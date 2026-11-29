@@ -1,5 +1,5 @@
-import chess_engine
+import engine
 
 
 def test_package_imports() -> None:
-    assert chess_engine.__version__ == "0.1.0"
+    assert engine.__version__ == "0.1.0"

@@ -152,7 +152,7 @@ def flip_file(square: Square) -> Square:
     return square ^ 7
 
 
-def relative_rank(color: Color, square: Square) -> int:
+def relative_rank(color: Color, square: Square) -> Rank:
     """Rank as seen from ``color``'s side: rank 0 is that colour's back rank."""
     return (square >> 3) ^ (color * 7)
 

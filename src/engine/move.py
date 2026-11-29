@@ -25,7 +25,7 @@ DOUBLE_PUSH: Final = 1
 KING_CASTLE: Final = 2
 QUEEN_CASTLE: Final = 3
 CAPTURE: Final = 4
-EP_CAPTURE: Final = 5
+EP_CAPTURE: Final = 5  # En passant capture
 PROMO_KNIGHT: Final = 8
 PROMO_BISHOP: Final = 9
 PROMO_ROOK: Final = 10
@@ -38,7 +38,7 @@ PROMO_CAPTURE_QUEEN: Final = 15
 CAPTURE_BIT: Final = 4
 PROMOTION_BIT: Final = 8
 
-#: Not a legal encoding of any real move, since origin == target.
+# Not a legal encoding of any real move, since origin == target.
 MOVE_NONE: Final[Move] = 0
 
 PROMOTION_CHARS: Final = "nbrq"
