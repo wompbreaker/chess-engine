@@ -28,6 +28,33 @@ cd chess-engine
 uv sync
 ```
 
+### Install cutechess-cli
+
+You can install cutechess-cli on Ubuntu by building it from source with CMake and Qt6.
+
+Install Dependencies
+
+```bash
+sudo apt update
+sudo apt install git build-essential cmake qt6-base-dev qt6-svg-dev qt6-base-dev-tools qt6-5compat-dev
+```
+
+Clone the [official cutechess repo](https://github.com/cutechess/cutechess)
+
+```bash
+cd ~
+git clone https://github.com/cutechess/cutechess.git
+cd cutechess
+cmake -S . -B build
+cmake --build build -j$(nproc)
+```
+
+Add cutechess to PATH
+
+```bash
+sudo cp build/cutechess-cli /usr/local/bin/
+```
+
 > The engine is under construction. UCI usage will be documented here once Phase N lands.
 
 ---

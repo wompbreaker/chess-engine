@@ -19,7 +19,11 @@ dev = [
   "mypy>=1.11",
   "ruff>=0.6",
   "pre-commit>=3.8",
+  "python-chess>=1.999",
 ]
+
+[project.scripts]
+chess-engine = "engine.__main__:main"
 
 [build-system]
 requires = ["hatchling"]
