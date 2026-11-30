@@ -63,16 +63,16 @@ class UciEngine:
             return False
 
         handlers: dict[str, Callable[[], None]] = {
-            "uci": lambda: self.cmd_uci(),
-            "isready": lambda: self.cmd_isready(),
-            "ucinewgame": lambda: self.cmd_ucinewgame(),
+            "uci": self.cmd_uci,
+            "isready": self.cmd_isready,
+            "ucinewgame": self.cmd_ucinewgame,
             "setoption": lambda: self.cmd_setoption(args),
             "debug": lambda: self.cmd_debug(args),
             "position": lambda: self.cmd_position(args),
             "go": lambda: self.cmd_go(args),
-            "stop": lambda: self.cmd_stop(),
-            "d": lambda: self.cmd_display(),
-            "eval": lambda: self.cmd_eval(),
+            "stop": self.cmd_stop,
+            "d": self.cmd_display,
+            "eval": self.cmd_eval,
             "perft": lambda: self.cmd_perft(args),
             "bench": lambda: self.cmd_bench(args),
         }
