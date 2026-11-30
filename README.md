@@ -69,7 +69,7 @@ cutechess
 
 Add the engine:
 - Click Tools → Settings → Engines → Add
-- Name: `chess-engine-v3.5`
+- Name: `chess-engine-v4`
 - Command: `/path/to/chess-engine/tools/run_stub.sh`
 - Working Directory: `/path/to/chess-engine`
 - Protocol: `UCI`
@@ -84,7 +84,9 @@ To run the built-in selfplay match:
 ./tools/run_stub.sh selfplay
 ```
 
-The selfplay match runs two instances of the engine for 10 games and saves the PGN to a timestamped `selfplay-YYYYMMDD-HHMMSS.pgn` file.
+The match runs the current engine against the project specified by `engine2_path` in
+`tools/run_stub.sh` for 10 games. Set that path to the other engine project before
+running. The PGN is saved to a timestamped `selfplay-YYYYMMDD-HHMMSS.pgn` file.
 
 ---
 
@@ -122,7 +124,7 @@ Progress is tracked on the [project board]("https://github.com/users/wompbreaker
 | 2 | Move encoding, attack tables, move generation, make/unmake | **Done** |
 | 3 | Perft validation (correctness gate) | **Done** |
 | 3.5 | UCI stub — playable in a GUI | **Done** |
-| 4 | Static evaluation (material, PSTs, pawns, king safety) | **Not started** |
+| 4 | Static evaluation (material, PSTs, pawns, king safety) | **Done** |
 | 5 | Core search (negamax, alpha-beta, quiescence, time management) | **Not started** |
 | 6 | Search enhancements (TT, move ordering, null move, LMR) | **Not started** |
 | 7 | Full UCI (threading, `stop`, `info` output, options) | **Not started** |
@@ -155,11 +157,11 @@ position.
 (`d`, `eval`, `perft`, `bench`). `go` currently picks the move that maximises material
 after one ply.
 
-### What comes next
-
 **Phase 4** introduces the `Evaluator` protocol — the seam that NNUE will later plug
 into — and a classical tapered evaluation built from material, piece-square tables, pawn
 structure, mobility, and king safety.
+
+### What comes next
 
 **Phase 5** is the first real search: negamax with alpha-beta pruning, iterative
 deepening, and quiescence search. This is where the engine stops hanging pieces and

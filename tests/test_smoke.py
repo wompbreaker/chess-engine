@@ -2,4 +2,4 @@ import engine
 
 
 def test_package_imports() -> None:
-    assert engine.__version__ == "0.3.5"
+    assert engine.__version__ == "0.4.0"

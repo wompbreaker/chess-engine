@@ -7,7 +7,7 @@ convenience so common debugging does not require typing into the protocol loop.
 import os
 import sys
 
-from .uci import UciEngine, loop
+from .uci import UciEngine, _stdout_operation, loop
 
 
 def main() -> int:
@@ -35,11 +35,12 @@ def run() -> int:
     """Run the engine and handle common exit scenarios."""
     try:
         status = main()
-        sys.stdout.flush()
+        _stdout_operation(sys.stdout.flush)
     except BrokenPipeError:
         # The reader closed the pipe (`| head`, or a GUI exiting). Point stdout at
         # devnull so the interpreter's final flush cannot raise it again.
-        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        with open(os.devnull, "w") as devnull:
+            os.dup2(devnull.fileno(), sys.stdout.fileno())
         return 0
     except KeyboardInterrupt:
         return 130
