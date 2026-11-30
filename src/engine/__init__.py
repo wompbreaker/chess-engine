@@ -1,3 +1,3 @@
-"""A UCI chess engine written from scratch in Python."""
+"""A UCI chess engine."""
 
-__version__ = "0.3.5"
+__version__ = "0.4.0"

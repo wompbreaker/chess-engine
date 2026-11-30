@@ -18,10 +18,11 @@ from collections.abc import Callable, Iterable
 
 from . import __version__
 from .board import Position
+from .eval import ClassicalEvaluator, Evaluator
 from .move import MOVE_NONE, move_to_uci
 from .movegen import generate_legal, move_from_uci
 from .perft import divide, perft
-from .types import PIECE_TYPE_NB, STARTING_FEN, Move
+from .types import STARTING_FEN, Move
 
 ENGINE_NAME = f"chess-engine {__version__}"
 ENGINE_AUTHOR = "chess-engine"
@@ -37,21 +38,16 @@ BENCH_POSITIONS = (
 )
 
 
-def material_balance(pos: Position) -> int:
-    """Material from the side to move's point of view, in centipawns."""
-    score = 0
-    for piece_type in range(PIECE_TYPE_NB - 1):
-        value = _MATERIAL[piece_type]
-        score += value * pos.pieces[0][piece_type].bit_count()
-        score -= value * pos.pieces[1][piece_type].bit_count()
-    return score if pos.side_to_move == 0 else -score
-
-
 class UciEngine:
-    def __init__(self, write: Callable[[str], None] | None = None) -> None:
+    def __init__(
+        self,
+        write: Callable[[str], None] | None = None,
+        evaluator: Evaluator | None = None,
+    ) -> None:
         self.pos = Position()
         self.rng = random.Random()
         self.debug = False
+        self.evaluator: Evaluator = evaluator if evaluator is not None else ClassicalEvaluator()
         self._write = write if write is not None else _print_line
 
     # --- Protocol ---------------------------------------------------------
@@ -67,16 +63,16 @@ class UciEngine:
             return False
 
         handlers: dict[str, Callable[[], None]] = {
-            "uci": self.cmd_uci,
-            "isready": lambda: self._write("readyok"),
-            "ucinewgame": lambda: setattr(self, "pos", Position()),
-            "setoption": lambda: None,
-            "debug": lambda: setattr(self, "debug", args[:1] == ["on"]),
+            "uci": lambda: self.cmd_uci(),
+            "isready": lambda: self.cmd_isready(),
+            "ucinewgame": lambda: self.cmd_ucinewgame(),
+            "setoption": lambda: self.cmd_setoption(args),
+            "debug": lambda: self.cmd_debug(args),
             "position": lambda: self.cmd_position(args),
             "go": lambda: self.cmd_go(args),
-            "stop": lambda: None,
-            "d": self.cmd_display,
-            "eval": lambda: self._write(f"material {material_balance(self.pos)} cp (side to move)"),
+            "stop": lambda: self.cmd_stop(),
+            "d": lambda: self.cmd_display(),
+            "eval": lambda: self.cmd_eval(),
             "perft": lambda: self.cmd_perft(args),
             "bench": lambda: self.cmd_bench(args),
         }
@@ -93,6 +89,22 @@ class UciEngine:
         self._write("option name Hash type spin default 16 min 1 max 1024")
         self._write("option name Move Overhead type spin default 10 min 0 max 5000")
         self._write("uciok")
+
+    def cmd_isready(self) -> None:
+        self._write("readyok")
+
+    def cmd_ucinewgame(self) -> None:
+        self.pos = Position()
+        self.evaluator.reset(self.pos)
+
+    def cmd_setoption(self, args: list[str]) -> None:
+        # no options are currently implemented
+        pass
+
+    def cmd_debug(self, args: list[str]) -> None:
+        if not args:
+            return
+        self.debug = args[:1] == ["on"]
 
     def cmd_position(self, args: list[str]) -> None:
         if not args:
@@ -142,10 +154,18 @@ class UciEngine:
         )
         self._write(f"bestmove {move_to_uci(move)}")
 
+    def cmd_stop(self) -> None:
+        # no actual stopping logic implemented, just a placeholder
+        pass
+
+    def cmd_eval(self) -> None:
+        score = self.evaluator.evaluate(self.pos)
+        self._write(f"score {score} cp (side to move)")
+
     # --- Stub search ------------------------------------------------------
 
     def search(self) -> tuple[Move, int, int]:
-        """Pick the move leaving the best material balance after one ply."""
+        """Pick the move leaving the best static evaluation after one ply."""
         moves = generate_legal(self.pos)
         if not moves:
             return MOVE_NONE, 0, 0
@@ -154,7 +174,7 @@ class UciEngine:
         best: list[Move] = []
         for move in moves:
             self.pos.make_move(move)
-            score = -material_balance(self.pos)
+            score = -self.evaluator.evaluate(self.pos)
             self.pos.unmake_move()
             if score > best_score:
                 best_score, best = score, [move]
