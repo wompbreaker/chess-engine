@@ -197,7 +197,8 @@ def run_subprocess(stdin: str) -> str:
     env_src = str(REPO / "src")
     result = subprocess.run(
         [sys.executable, "-m", "engine"],
-        check=False, input=stdin,
+        check=False,
+        input=stdin,
         capture_output=True,
         text=True,
         timeout=60,
@@ -211,6 +212,7 @@ def run_subprocess(stdin: str) -> str:
 def test_closed_stdout_exits_quietly():
     """A GUI exiting mid-output closes the pipe; that must not raise BrokenPipeError."""
     reader = subprocess.Popen(["head", "-2"], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL)
+    assert reader.stdin is not None
     engine = subprocess.Popen(
         [sys.executable, "-m", "engine", "d"],
         stdout=reader.stdin,
@@ -229,9 +231,7 @@ def test_closed_stdout_exits_quietly():
 
 
 def test_subprocess_handshake_and_game():
-    out = run_subprocess(
-        "uci\nisready\nucinewgame\nposition startpos moves e2e4 e7e5\ngo\nquit\n"
-    )
+    out = run_subprocess("uci\nisready\nucinewgame\nposition startpos moves e2e4 e7e5\ngo\nquit\n")
     lines = out.splitlines()
     assert "uciok" in lines
     assert "readyok" in lines
