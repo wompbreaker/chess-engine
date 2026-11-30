@@ -1,6 +1,6 @@
 [project]
 name = "chess-engine"
-version = "0.1.0"
+version = "0.3.5"
 description = "A chess engine in Python, later ported to C++"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -19,7 +19,11 @@ dev = [
   "mypy>=1.11",
   "ruff>=0.6",
   "pre-commit>=3.8",
+  "python-chess>=1.999",
 ]
+
+[project.scripts]
+chess-engine = "engine.__main__:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -44,6 +48,11 @@ ignore = ["PLR2004"]          # magic numbers are everywhere in chess code
 strict = true
 python_version = "3.12"
 files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+disallow_untyped_calls = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

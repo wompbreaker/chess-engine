@@ -5,6 +5,166 @@ All notable changes to this project, grouped by development phase.
 Phases follow the roadmap in [README.md](README.md). Each entry records what was added,
 why it was needed, and how it was verified.
 
+---
+
+## [Phase 3.5] — UCI stub
+
+The engine becomes loadable in a chess GUI and playable by hand.
+
+### Added
+- `src/engine/uci.py` — UCI protocol loop supporting `uci`, `isready`, `ucinewgame`,
+  `setoption`, `debug`, `position` (both `startpos` and `fen`, with `moves`), `go`,
+  `stop` and `quit`.
+- Placeholder search: `go` picks the move maximising material after one ply, with random
+  tie-breaking so games vary.
+- Debug commands `d` (board, legal moves, check status), `eval`, `perft <n>`,
+  `bench <depth>`, and `go perft <n>`.
+- `src/engine/__main__.py` — `python -m engine`, with `perft`, `bench` and `d`
+  subcommands so routine debugging does not require typing into the protocol loop.
+- Console script entry point: `chess-engine`.
+- `tests/test_uci.py` — 29 tests.
+
+### Fixed
+- `perft` emitted a newline embedded inside a single write. Harmless in a terminal but
+  wrong for a line-based protocol where each write must be exactly one line.
+- `BrokenPipeError` traceback when the reader closed the pipe (`| head`, or a GUI exiting
+  mid-output). Python's shutdown flush raises a second time, so the fix redirects stdout
+  to devnull after catching it, per the recipe in the Python docs. `KeyboardInterrupt`
+  now returns 130 instead of a traceback.
+
+### Notes
+- `UciEngine` accepts a `write` callback, letting tests drive the protocol in-process.
+  Fast, and failures produce real stack traces rather than parsed output.
+- `material_balance()` is explicitly a placeholder and is replaced in phase 4.
+- Threading, `stop` interruption and full `info` output are deferred to phase 7.
+
+### Verification
+- 224 fast tests, ruff and `mypy --strict` clean.
+- Two tests run over real subprocess pipes to catch buffering issues the in-process path
+  cannot. One plays a 40-ply game through subprocesses, validating every `bestmove`
+  against python-chess.
+
+---
+
+## [Phase 3] — Perft validation
+
+The correctness gate for move generation. Nothing after this point is built on unproven
+foundations.
+
+### Added
+- `src/engine/perft.py` — `perft()` with bulk counting at depth 1, and `divide()`
+  returning node counts per root move.
+- `tests/data/perft_standard.epd` — the six standard perft positions plus Position 4
+  mirrored.
+- `tests/data/perft_edge_cases.epd` — fourteen positions each isolating one rule engines
+  commonly break: en passant giving check, en passant while pinned diagonally, en passant
+  exposing a discovered check, castling that gives check, castling blocked by attacked
+  transit squares, promotion resolving a check, underpromotion giving check, self
+  stalemate.
+- `tests/test_perft.py` — splits cases by node count rather than by position, so CI gets
+  a fast tier and `pytest -m slow` runs everything.
+- `tools/perft_divide.py` — divide, plus `--bisect` which compares against python-chess
+  and walks down to the shallowest position whose move set is wrong.
+- Makefile targets `perft` and `perft-bisect`.
+
+### Verification
+- **All six standard positions match published node counts.**
+- Fast tier: 195 tests, ~1M nodes, 13s. Slow tier: 32 tests, ~41M nodes, 4m30s.
+- The bisect tool was validated against a deliberately planted bug (movegen silently
+  dropping castling); it correctly reported the missing `e1c1` and `e1g1`.
+
+### Notes
+- Intermediate perft depths initially written from memory turned out to be wrong, in
+  some cases by a wide margin, while every canonical published depth was correct. All
+  intermediate values are now computed rather than recalled. Never hand-write perft
+  numbers.
+- Deeper published values are deferred to the C++ port: startpos D6 = 119,060,324,
+  Kiwipete D5 = 193,690,690, Position 3 D7 = 178,633,661. Python is too slow for these
+  to be practical test cases.
+
+---
+
+## [Phase 2] — Move generation
+
+### Added
+- `src/engine/move.py` — moves encoded as a single 16-bit integer:
+  `from(6) | to(6) << 6 | flags(4) << 12`. Flag bit 4 marks a capture and bit 8 marks a
+  promotion, making `is_capture` and `is_promotion` single mask tests and the promoted
+  piece type `KNIGHT + (flags & 3)`.
+- `src/engine/attacks.py` — precomputed knight, king and pawn attack tables; sliding
+  attacks by classical ray scan behind `rook_attacks(sq, occ)` and
+  `bishop_attacks(sq, occ)`, the exact signatures magic bitboards will later replace.
+- `src/engine/movegen.py` — set-wise pawn generation (pushes, double pushes, captures,
+  en passant, promotions), piece and castling generation, pseudo-legal generation with a
+  legality filter, a captures-only generator for quiescence, and checkmate/stalemate
+  detection.
+- `Position.attackers_to`, `is_attacked_by`, `checkers`, `in_check`.
+- `Position.make_move` / `unmake_move` on an `UndoInfo` stack, plus `make_null_move` /
+  `unmake_null_move` for null-move pruning in phase 6.
+- `CASTLING_MASK` in `types.py`: `rights & MASK[origin] & MASK[target]` handles king
+  moves, rook moves and rook captures in one step.
+
+### Changed
+- **En passant squares are now recorded only when the capture is actually legal**
+  (`Position._en_passant_is_legal`), applied both after a double push and when parsing a
+  FEN. Two positions differing only by an uncapturable en passant square are the same
+  position; recording it unconditionally would split transposition table entries and
+  caused FEN mismatches against python-chess.
+
+### Fixed
+- Double-push generation masked the target rank instead of the intermediate rank,
+  allowing double pushes from the wrong rank. Caught before it ever ran.
+
+### Verification
+- Differential tests against python-chess over randomly played games, comparing the full
+  legal move set, FEN and Zobrist key at every ply.
+- `make`/`unmake` round-trip tests asserting byte-for-byte restoration.
+- 150 tests passing at the close of the phase.
+
+### Notes
+- Castling is encoded as the king's own move (`e1g1`, `e1c1`), with rook movement implied
+  by the flag. Standard chess only; Chess960 was considered and explicitly dropped.
+- Generation is pseudo-legal plus filtering rather than fully legal with pin detection:
+  slower, but far easier to get right, and perft is what matters first.
+- Make/unmake uses an undo stack rather than copy-make, because NNUE's incremental
+  accumulator updates will require it and the C++ port will do the same.
+
+---
+
+## [Phase 1] — Board representation
+
+### Added
+- `src/engine/types.py` — colours, piece types, pieces, squares, castling constants, FEN
+  character tables, and square name conversion. LERF indexing (A1 = 0, H8 = 63).
+- `src/engine/bitboard.py` — bit scanning (`lsb`, `msb`, `pop_lsb`, `popcount` via
+  `int.bit_count()`), non-wrapping directional shifts, file/rank masks, and precomputed
+  geometry: `RAY_BB`, `BETWEEN_BB`, `LINE_BB`, passed and isolated pawn masks, king
+  zones. Plus `print_bb` for debugging.
+- `src/engine/zobrist.py` — fixed-seed keys for piece-square, castling, en passant file
+  and side to move. Castling is indexed by the full 4-bit mask so updates are one XOR.
+- `src/engine/board.py` — `Position` holding bitboards plus a redundant `piece_on[64]`
+  array, with FEN parsing and serialisation. All mutation funnels through `put_piece`,
+  `remove_piece` and `move_piece`, which also maintain `key` and `pawn_key`
+  incrementally.
+- `tests/test_bitboard.py`, `tests/test_board.py`.
+
+### Verification
+- Geometry tables checked exhaustively across all 4,096 square pairs, so they are proven
+  before perft rather than surfacing as movegen bugs later.
+- FEN round-trip property tests; incremental Zobrist keys compared against full
+  recomputation.
+- 55 tests passing at the close of the phase.
+
+### Notes
+- Colours, piece types and squares are plain `int` aliases rather than enums: enum
+  attribute lookups are slow in hot loops, and plain integers map directly onto the C++
+  enums this becomes.
+- Python has no native unsigned 64-bit integer, so every left shift is masked with
+  `U64_MASK`. Unmasked shifts do not overflow — they silently keep growing.
+- The FEN parser accepts 4, 5 or 6 fields, since EPD-style FENs omit the clocks.
+
+---
+
 ## [Phase 0] — Project scaffolding
 
 ### Added

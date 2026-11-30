@@ -6,13 +6,8 @@
 
 A UCI chess engine written from scratch in Python, built as a learning project, with a planned port to C++ once the design is proven correct.
 
-The goal is **not** to produce a top-tier engine in one go. It is to build each
-component properly, understand why it works, and prove it correct before moving on. The
-engine uses bitboards, a classical hand-written evaluation, and a minimax search with
-alpha-beta pruning. The evaluation sits behind an interface so that a neural network
-(NNUE) can replace it later without touching the search.
-
-**Current state:** engine is still not functional
+**Current state:** legal move generation is complete and verified by perft, and the
+engine speaks UCI well enough to load in a chess GUI. It plays legal chess with no thinking whatsoever. There is no real search yet — that is the next milestone.
 
 ---
 
@@ -37,7 +32,59 @@ cd chess-engine
 uv sync
 ```
 
-> The engine is under construction. UCI usage will be documented here once Phase 3.5 lands.
+### Install cutechess-cli
+
+You can install cutechess-cli on Ubuntu by building it from source with CMake and Qt6.
+
+Install Dependencies
+
+```bash
+sudo apt update
+sudo apt install git build-essential cmake qt6-base-dev qt6-svg-dev qt6-base-dev-tools qt6-5compat-dev
+```
+
+Clone the [official cutechess repo](https://github.com/cutechess/cutechess)
+
+```bash
+cd ~
+git clone https://github.com/cutechess/cutechess.git
+cd cutechess
+cmake -S . -B build
+cmake --build build -j$(nproc)
+```
+
+Add cutechess to PATH
+
+```bash
+sudo cp build/cutechess-cli /usr/local/bin/
+```
+
+### Playing against the engine
+
+Run the engine interactively with cutechess GUI:
+
+```bash
+cutechess
+```
+
+Add the engine:
+- Click Tools → Settings → Engines → Add
+- Name: `chess-engine-v3.5`
+- Command: `/path/to/chess-engine/tools/run_stub.sh`
+- Working Directory: `/path/to/chess-engine`
+- Protocol: `UCI`
+
+Then click "OK" and start a new game.
+
+### Selfplay
+
+To run the built-in selfplay match:
+
+```bash
+./tools/run_stub.sh selfplay
+```
+
+The selfplay match runs two instances of the engine for 10 games and saves the PGN to a timestamped `selfplay-YYYYMMDD-HHMMSS.pgn` file.
 
 ---
 
@@ -71,10 +118,10 @@ Progress is tracked on the [project board]("https://github.com/users/wompbreaker
 | Phase | Description | Status |
 |-------|-------------|--------|
 | 0 | Project scaffolding, CI, linting, type checking | **Done** |
-| 1 | Types, bitboards, Zobrist hashing, board + FEN | **Not started** |
-| 2 | Move encoding, attack tables, move generation, make/unmake | **Not started** |
-| 3 | Perft validation (correctness gate) | **Not started** |
-| 3.5 | UCI stub — playable in a GUI | **Not started** |
+| 1 | Types, bitboards, Zobrist hashing, board + FEN | **Done** |
+| 2 | Move encoding, attack tables, move generation, make/unmake | **Done** |
+| 3 | Perft validation (correctness gate) | **Done** |
+| 3.5 | UCI stub — playable in a GUI | **Done** |
 | 4 | Static evaluation (material, PSTs, pawns, king safety) | **Not started** |
 | 5 | Core search (negamax, alpha-beta, quiescence, time management) | **Not started** |
 | 6 | Search enhancements (TT, move ordering, null move, LMR) | **Not started** |
@@ -87,8 +134,6 @@ Progress is tracked on the [project board]("https://github.com/users/wompbreaker
 
 **Phase 0 — Scaffolding.** `pyproject.toml` with a src-layout package, dev dependencies,
 GitHub Actions CI, a `Makefile`, `ruff` linting and `mypy --strict` type checking.
-
-### What comes next
 
 **Phase 1 — Board representation.** Square indexing, colour/piece/square types, bitboard
 primitives with 64-bit masking, precomputed geometry tables (rays, between-squares,
@@ -109,6 +154,8 @@ position.
 **Phase 3.5 — UCI stub.** Enough of the protocol to load in a GUI, with debug commands
 (`d`, `eval`, `perft`, `bench`). `go` currently picks the move that maximises material
 after one ply.
+
+### What comes next
 
 **Phase 4** introduces the `Evaluator` protocol — the seam that NNUE will later plug
 into — and a classical tapered evaluation built from material, piece-square tables, pawn
