@@ -15,6 +15,7 @@ from .movegen import generate_pseudo_legal
 
 
 def perft(pos: Position, depth: int) -> int:
+    """Count the number of leaf nodes in the move tree to a given depth."""
     if depth <= 0:
         return 1
 
