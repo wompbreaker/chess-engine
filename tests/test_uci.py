@@ -197,7 +197,7 @@ def run_subprocess(stdin: str) -> str:
     env_src = str(REPO / "src")
     result = subprocess.run(
         [sys.executable, "-m", "engine"],
-        input=stdin,
+        check=False, input=stdin,
         capture_output=True,
         text=True,
         timeout=60,
