@@ -494,6 +494,15 @@ class Position:
 
         self.castling_rights = castling_rights_from_string(castling) & ANY_CASTLING
         self.ep_square = square_from_name(ep)
+
+        for color in (WHITE, BLACK):
+            if self.pieces[color][KING].bit_count() != 1:
+                raise ValueError(f"FEN must have exactly one king per side: {fen!r}")
+        # A position where the side that just moved is still in check is unreachable, and
+        # would let move generation capture a king and corrupt everything downstream.
+        if self.is_attacked_by(self.king_square(self.side_to_move ^ 1), self.side_to_move):
+            raise ValueError(f"side not to move is left in check: {fen!r}")
+
         if self.ep_square != NO_SQUARE:
             victim = self.ep_square - 8 if self.side_to_move == WHITE else self.ep_square + 8
             if not self._en_passant_is_legal(self.ep_square, victim):
