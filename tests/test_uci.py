@@ -6,10 +6,12 @@ import chess
 import pytest
 
 from engine.board import Position
+from engine.eval import ClassicalEvaluator
+from engine.eval.terms import TEMPO
 from engine.move import move_to_uci
 from engine.movegen import generate_legal
 from engine.types import STARTING_FEN
-from engine.uci import UciEngine, material_balance
+from engine.uci import UciEngine
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -151,12 +153,10 @@ def test_stub_search_avoids_losing_material():
     assert best != "e2e8"  # would hang the queen next move, but 1-ply cannot see that
 
 
-def test_material_balance_is_side_relative():
-    assert material_balance(Position(STARTING_FEN)) == 0
-    white_up = Position("4k3/8/8/8/8/8/8/3QK3 w - - 0 1")
-    assert material_balance(white_up) == 900
-    black_to_move = Position("4k3/8/8/8/8/8/8/3QK3 b - - 0 1")
-    assert material_balance(black_to_move) == -900
+def test_engine_uses_the_classical_evaluator():
+    engine = UciEngine(write=lambda _: None)
+    assert isinstance(engine.evaluator, ClassicalEvaluator)
+    assert engine.evaluator.evaluate(Position(STARTING_FEN)) == TEMPO
 
 
 def test_checkmated_side_reports_null_move():
@@ -181,7 +181,7 @@ def test_perft_command_matches_known_counts():
 
 def test_eval_command():
     lines = drive("position startpos", "eval")
-    assert lines[-1].startswith("material 0 cp")
+    assert lines[-1] == f"score {TEMPO} cp (side to move)"
 
 
 def test_bench_command():
@@ -197,7 +197,6 @@ def run_subprocess(stdin: str) -> str:
     env_src = str(REPO / "src")
     result = subprocess.run(
         [sys.executable, "-m", "engine"],
-        check=False,
         input=stdin,
         capture_output=True,
         text=True,
@@ -209,8 +208,30 @@ def run_subprocess(stdin: str) -> str:
     return result.stdout
 
 
+def test_closed_stdout_exits_quietly():
+    """A GUI exiting mid-output closes the pipe; that must not raise BrokenPipeError."""
+    reader = subprocess.Popen(["head", "-2"], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL)
+    engine = subprocess.Popen(
+        [sys.executable, "-m", "engine", "d"],
+        stdout=reader.stdin,
+        stderr=subprocess.PIPE,
+        text=True,
+        cwd=REPO,
+        env={"PYTHONPATH": str(REPO / "src"), "PATH": "/usr/bin:/bin"},
+    )
+    assert engine.stdin is None
+    reader.stdin.close()
+    stderr = engine.communicate(timeout=60)[1]
+    reader.wait(timeout=60)
+    assert "BrokenPipeError" not in stderr
+    assert "Exception ignored" not in stderr
+    assert engine.returncode == 0, stderr
+
+
 def test_subprocess_handshake_and_game():
-    out = run_subprocess("uci\nisready\nucinewgame\nposition startpos moves e2e4 e7e5\ngo\nquit\n")
+    out = run_subprocess(
+        "uci\nisready\nucinewgame\nposition startpos moves e2e4 e7e5\ngo\nquit\n"
+    )
     lines = out.splitlines()
     assert "uciok" in lines
     assert "readyok" in lines
