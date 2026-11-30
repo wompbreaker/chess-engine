@@ -91,9 +91,9 @@ def test_evaluation_is_symmetric_over_random_games(evaluator):
         while not board.is_game_over() and board.fullmove_number < 60:
             board.push(rng.choice(list(board.legal_moves)))
             fen = board.fen()
-            assert evaluator.evaluate(Position(fen)) == evaluator.evaluate(
-                Position(mirror(fen))
-            ), fen
+            assert evaluator.evaluate(Position(fen)) == evaluator.evaluate(Position(mirror(fen))), (
+                fen
+            )
             checked += 1
     assert checked > 500
 
