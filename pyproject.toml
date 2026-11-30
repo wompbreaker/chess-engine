@@ -1,6 +1,6 @@
 [project]
 name = "chess-engine"
-version = "0.1.0"
+version = "0.3.5"
 description = "A chess engine in Python, later ported to C++"
 readme = "README.md"
 license = { file = "LICENSE" }
