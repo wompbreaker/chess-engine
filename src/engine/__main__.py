@@ -4,12 +4,14 @@ With no arguments this speaks UCI on stdin/stdout. A few subcommands are accepte
 convenience so common debugging does not require typing into the protocol loop.
 """
 
+import os
 import sys
 
 from .uci import UciEngine, loop
 
 
 def main() -> int:
+    """Parse command-line arguments and execute the corresponding engine command."""
     args = sys.argv[1:]
     if not args:
         loop()
@@ -29,5 +31,20 @@ def main() -> int:
     return 0
 
 
+def run() -> int:
+    """Run the engine and handle common exit scenarios."""
+    try:
+        status = main()
+        sys.stdout.flush()
+    except BrokenPipeError:
+        # The reader closed the pipe (`| head`, or a GUI exiting). Point stdout at
+        # devnull so the interpreter's final flush cannot raise it again.
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 0
+    except KeyboardInterrupt:
+        return 130
+    return status
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run())

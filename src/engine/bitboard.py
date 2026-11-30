@@ -120,11 +120,8 @@ def east(bitboard: Bitboard) -> Bitboard:
     return (bitboard & NOT_FILE_H) << 1
 
 
-def west(bitboard: Bitboard) -> Bitboard:
-    """Shift bitboard one file west.
-
-    This truncates to 64 bits and masks off the A file."""
-    return (bitboard & NOT_FILE_A) >> 1
+def west(bb: Bitboard) -> Bitboard:
+    return (bb & NOT_FILE_A) >> 1
 
 
 def north_east(bitboard: Bitboard) -> Bitboard:
