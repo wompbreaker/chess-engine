@@ -7,6 +7,67 @@ why it was needed, and how it was verified.
 
 ---
 
+## [Phase 5] — Core search
+
+The engine starts actually playing chess rather than reacting to the position in front
+of it.
+
+### Added
+- `src/engine/search/searcher.py` — fail-soft negamax with alpha-beta pruning, iterative
+  deepening, a triangular principal-variation table, and mate-distance pruning.
+- **Quiescence search** — captures and promotions only, with stand-pat and delta pruning,
+  and full evasion generation when in check. Without it the search stops mid-exchange and
+  believes a half-finished trade.
+- Draw detection inside the search: repetition, the fifty-move rule, and insufficient
+  material. A single repetition counts as a draw, since waiting for a threefold would let
+  the search believe it can repeat once for free.
+- Mate scores adjusted by distance, so a faster mate is preferred, plus
+  `is_mate_score` and `mate_distance_in_moves` for UCI reporting.
+- Move ordering: previous iteration's PV first, then promotions, then captures by
+  most-valuable-victim / least-valuable-attacker. Phase 6 replaces this.
+- `src/engine/search/time_manager.py` — `SearchLimits` parsed from `go`, and a
+  `TimeManager` producing a soft limit (checked between iterations) and a hard limit
+  (aborts mid-search).
+- `tests/test_search.py` — 58 tests.
+
+### Changed
+- `go` now runs a real search and streams one `info` line per iteration with depth,
+  seldepth, score, nodes, nps, time and the full principal variation.
+- `bestmove` includes a `ponder` move when the principal variation is long enough.
+- `stop` sets the searcher's stop flag, which is honoured both mid-search and between
+  iterations.
+- `setoption name Move Overhead` now takes effect.
+- `bench` searches fixed positions to a fixed depth instead of running perft, giving a
+  deterministic node count that acts as a regression canary.
+
+### Fixed
+- **Illegal positions could crash the engine.** A FEN where the side *not* to move is in
+  check is unreachable, but move generation would happily capture the king and then index
+  off the end of a bitboard list. `Position.set_fen` now rejects positions with the wrong
+  number of kings, or with the side not to move left in check.
+- A checkmated or stalemated root returned a score of zero regardless; it now returns a
+  proper mate or draw score.
+
+### Verification
+- Finds mate in one and back-rank mates, prefers the faster mate, and reports mate scores
+  correctly through UCI.
+- Quiescence proven to avoid a capture that loses a queen to a recapture, which a search
+  without it would play.
+- Alpha-beta proven to prune: depth 4 from the starting position costs roughly 3k nodes
+  against the 197,281 that perft visits.
+- Invariants across a corpus of positions: the search never mutates the position, always
+  returns a legal move, and the principal variation is a playable sequence validated move
+  by move against python-chess.
+- Depth, node, movetime and stop-flag limits all tested.
+- 341 fast tests, ruff and `mypy --strict` clean.
+
+### Notes
+- Baseline `bench 4`: 225,394 nodes at roughly 10k nodes per second. Useful depth in a
+  few seconds is about 5 ply; phase 6 is what makes that number respectable.
+- Recursion is bounded by `MAX_PLY = 128`, which also keeps Python's stack happy.
+
+---
+
 ## [Phase 4] — Static evaluation
 
 The first component with no objectively correct answer. Verified by invariants and
