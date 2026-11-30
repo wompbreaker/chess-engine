@@ -1,3 +1,5 @@
+import errno
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -5,13 +7,14 @@ from pathlib import Path
 import chess
 import pytest
 
+from engine import __main__ as engine_main
 from engine.board import Position
 from engine.eval import ClassicalEvaluator
 from engine.eval.terms import TEMPO
 from engine.move import move_to_uci
 from engine.movegen import generate_legal
 from engine.types import STARTING_FEN
-from engine.uci import UciEngine
+from engine.uci import UciEngine, _stdout_operation
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -209,25 +212,81 @@ def run_subprocess(stdin: str) -> str:
     return result.stdout
 
 
-def test_closed_stdout_exits_quietly():
-    """A GUI exiting mid-output closes the pipe; that must not raise BrokenPipeError."""
-    reader = subprocess.Popen(["head", "-2"], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL)
-    assert reader.stdin is not None
-    engine = subprocess.Popen(
-        [sys.executable, "-m", "engine", "d"],
-        stdout=reader.stdin,
-        stderr=subprocess.PIPE,
-        text=True,
-        cwd=REPO,
-        env={"PYTHONPATH": str(REPO / "src"), "PATH": "/usr/bin:/bin"},
-    )
-    assert engine.stdin is None
-    reader.stdin.close()
-    stderr = engine.communicate(timeout=60)[1]
-    reader.wait(timeout=60)
-    assert "BrokenPipeError" not in stderr
-    assert "Exception ignored" not in stderr
-    assert engine.returncode == 0, stderr
+@pytest.mark.parametrize(("args", "stdin"), [(["d"], ""), ([], "d\n")])
+def test_closed_stdout_exits_quietly(args, stdin):
+    """A GUI closing its output pipe must not produce an error."""
+    read_fd, write_fd = os.pipe()
+    os.close(read_fd)
+    with os.fdopen(write_fd, "wb") as write_pipe:
+        engine = subprocess.run(
+            [sys.executable, "-m", "engine", *args],
+            input=stdin,
+            stdout=write_pipe,
+            stderr=subprocess.PIPE,
+            text=True,
+            timeout=60,
+            cwd=REPO,
+            env={**os.environ, "PYTHONPATH": str(REPO / "src")},
+            check=False,
+        )
+    assert engine.stderr == ""
+    assert engine.returncode == 0, engine.stderr
+
+
+@pytest.mark.parametrize(
+    ("platform", "error_number", "expected"),
+    [
+        ("win32", errno.EINVAL, BrokenPipeError),
+        ("linux", errno.EINVAL, OSError),
+        ("win32", errno.EACCES, PermissionError),
+    ],
+)
+def test_stdout_operation_handles_only_windows_invalid_argument(
+    monkeypatch, platform, error_number, expected
+):
+    monkeypatch.setattr(sys, "platform", platform)
+
+    def fail():
+        raise OSError(error_number, "test error")
+
+    with pytest.raises(expected) as exc_info:
+        _stdout_operation(fail)
+    assert type(exc_info.value) is expected
+
+
+@pytest.mark.parametrize("fail_during_output", [True, False])
+def test_run_handles_windows_stdout_error(monkeypatch, fail_during_output):
+    class FailedStdout:
+        def write(self, text):
+            raise OSError(errno.EINVAL, "closed pipe")
+
+        def flush(self):
+            raise OSError(errno.EINVAL, "closed pipe")
+
+        def fileno(self):
+            return 1
+
+    redirected = []
+    with monkeypatch.context() as patch:
+        patch.setattr(sys, "platform", "win32")
+        patch.setattr(sys, "stdout", FailedStdout())
+        patch.setattr(os, "dup2", lambda source, target: redirected.append(target))
+        if fail_during_output:
+            patch.setattr(sys, "argv", ["engine", "d"])
+        else:
+            patch.setattr(engine_main, "main", lambda: 0)
+        assert engine_main.run() == 0
+    assert redirected == [1]
+
+
+def test_run_does_not_hide_unrelated_windows_errors(monkeypatch):
+    def fail():
+        raise OSError(errno.EINVAL, "unrelated error")
+
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.setattr(engine_main, "main", fail)
+    with pytest.raises(OSError, match="unrelated error"):
+        engine_main.run()
 
 
 def test_subprocess_handshake_and_game():

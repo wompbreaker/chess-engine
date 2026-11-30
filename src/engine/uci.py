@@ -11,6 +11,7 @@ debugging from a terminal and are what most of the manual testing goes through.
 
 from __future__ import annotations
 
+import errno
 import random
 import sys
 import time
@@ -213,9 +214,19 @@ class UciEngine:
         self._write(f"nps {int(total / elapsed)}")
 
 
+def _stdout_operation(operation: Callable[[], None]) -> None:
+    try:
+        operation()
+    except OSError as error:
+        # Windows can report a closed pipe as EINVAL instead of EPIPE.
+        if sys.platform == "win32" and error.errno == errno.EINVAL:
+            raise BrokenPipeError from error
+        raise
+
+
 def _print_line(text: str) -> None:
     # GUIs read line by line, so unflushed output looks like a hung engine.
-    print(text, flush=True)
+    _stdout_operation(lambda: print(text, flush=True))
 
 
 def loop(stream: Iterable[str] | None = None) -> None:
