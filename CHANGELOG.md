@@ -7,6 +7,64 @@ why it was needed, and how it was verified.
 
 ---
 
+## [Phase 4] — Static evaluation
+
+The first component with no objectively correct answer. Verified by invariants and
+directional sanity rather than by matching a reference.
+
+### Added
+- `src/engine/eval/__init__.py` — the `Evaluator` protocol: `evaluate`, `reset`,
+  `on_make`, `on_unmake`. The search will depend only on this, never on a concrete
+  evaluator. **This is the NNUE seam.**
+- `src/engine/eval/terms.py` — every tunable weight in one module as `(midgame, endgame)`
+  pairs, so phase 8's Texel tuning has a single place to fit.
+- `src/engine/eval/psqt.py` — piece-square tables generated from chess principles rather
+  than written out as literals, keeping the reasoning visible in code.
+- `src/engine/eval/classical.py` — `ClassicalEvaluator`, scoring material, piece-square
+  tables, mobility (excluding squares covered by enemy pawns), pawn structure (isolated,
+  doubled, backward, passed with rank scaling and a protected-passer bonus), king safety
+  (pawn shield plus a king-zone attacker count), bishop pair, rook on open and semi-open
+  files, rook on the seventh, knight and bishop outposts, a tempo bonus, and
+  insufficient-material draw detection.
+- Pawn structure results cached by the pawn-only Zobrist key, which barely changes
+  during a search.
+- `tests/test_eval.py` — 58 tests.
+
+### Changed
+- `go` and the `eval` command now use the full evaluation instead of a material count.
+  `eval` output changed from `material <n> cp` to `score <n> cp`.
+- `UciEngine` accepts an `evaluator` argument, so the search can be run against a
+  different evaluation without touching the protocol layer.
+
+### Removed
+- The placeholder `material_balance()` from `uci.py`.
+
+### Fixed
+- **Evaluation was asymmetric by one centipawn** between a position and its mirror.
+  Every term was symmetric; the cause was `//`, which floors toward negative infinity, so
+  `floor(n/24)` and `-floor(-n/24)` differ whenever there is a remainder. The taper now
+  truncates toward zero. This is exactly the class of bug the symmetry test exists to
+  catch, and it would have been invisible in play.
+
+### Verification
+- Evaluation is exactly symmetric under colour reversal, checked both on a fixed corpus
+  and across more than 500 positions from randomly played games.
+- Directional tests per term: passed pawns beat blocked ones, advanced passers beat
+  backward ones, isolated and doubled pawns are penalised, the bishop pair is a bonus,
+  rooks prefer open files, knights prefer the centre, exposed kings are penalised.
+- King shelter is confirmed to be midgame-only, vanishing in pawn endgames as intended.
+- Caching proven not to affect results, and evaluation proven not to mutate the position.
+- 282 fast tests, ruff and `mypy --strict` clean.
+
+### Notes
+- Scores are side-to-move relative, which the search will assume everywhere.
+- Weights are hand-chosen from chess principles, not tuned. They are expected to be wrong
+  in detail and right in direction; phase 8 fits them properly.
+- A lone minor piece is correctly scored as a dead draw, which makes some obvious-looking
+  test positions evaluate to zero.
+
+---
+
 ## [Phase 3.5] — UCI stub
 
 The engine becomes loadable in a chess GUI and playable by hand.
