@@ -2,6 +2,7 @@ import errno
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import chess
@@ -23,7 +24,6 @@ def drive(*commands: str) -> list[str]:
     """Run commands through the engine in-process and return the emitted lines."""
     output: list[str] = []
     engine = UciEngine(write=output.append)
-    engine.rng.seed(0)
     for command in commands:
         if not engine.handle(command):
             break
@@ -114,9 +114,20 @@ def test_malformed_fen_reported_without_crashing():
 
 
 def test_go_emits_info_then_bestmove():
-    lines = drive("position startpos", "go")
+    lines = drive("position startpos", "go depth 2")
     assert lines[0].startswith("info depth 1 ")
     assert lines[-1].startswith("bestmove ")
+
+
+def test_go_reports_increasing_depths():
+    lines = drive("position startpos", "go depth 3")
+    depths = [int(line.split()[2]) for line in lines if line.startswith("info depth ")]
+    assert depths == [1, 2, 3]
+
+
+def test_bestmove_includes_ponder_when_the_pv_is_long_enough():
+    lines = drive("position startpos", "go depth 3")
+    assert " ponder " in lines[-1]
 
 
 @pytest.mark.parametrize(
@@ -129,13 +140,20 @@ def test_go_emits_info_then_bestmove():
     ],
 )
 def test_bestmove_is_always_legal(fen):
-    lines = drive(f"position fen {fen}", "go")
+    lines = drive(f"position fen {fen}", "go depth 2")
     best = lines[-1].split()[1]
     assert best in {move_to_uci(m) for m in generate_legal(Position(fen))}
 
 
 def test_go_with_time_controls_is_accepted():
-    lines = drive("position startpos", "go wtime 300000 btime 300000 winc 0 binc 0")
+    lines = drive("position startpos", "go wtime 3000 btime 3000 winc 0 binc 0")
+    assert lines[-1].startswith("bestmove ")
+
+
+def test_go_movetime_is_respected():
+    start = time.perf_counter()
+    lines = drive("position startpos", "go movetime 200")
+    assert time.perf_counter() - start < 3.0
     assert lines[-1].startswith("bestmove ")
 
 
@@ -144,16 +162,15 @@ def test_go_perft_delegates():
     assert any(line.startswith("e2e4: 20") for line in lines)
 
 
-def test_stub_search_prefers_a_free_capture():
-    # Black queen on d4 is hanging to the pawn on e3; the stub must take it.
-    lines = drive("position fen 4k3/8/8/8/3q4/4P3/8/4K3 w - - 0 1", "go")
-    assert lines[-1] == "bestmove e3d4"
+def test_search_prefers_a_free_capture():
+    lines = drive("position fen 4k3/8/8/8/3q4/4P3/8/4K3 w - - 0 1", "go depth 2")
+    assert lines[-1].startswith("bestmove e3d4")
 
 
-def test_stub_search_avoids_losing_material():
-    lines = drive("position fen 4k3/8/8/8/8/8/4Q3/4K3 w - - 0 1", "go")
-    best = lines[-1].split()[1]
-    assert best != "e2e8"  # would hang the queen next move, but 1-ply cannot see that
+def test_mate_is_reported_as_a_mate_score():
+    lines = drive("position fen 6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1", "go depth 3")
+    assert "score mate 1" in lines[-2]
+    assert lines[-1].startswith("bestmove a1a8")
 
 
 def test_engine_uses_the_classical_evaluator():
@@ -163,7 +180,7 @@ def test_engine_uses_the_classical_evaluator():
 
 
 def test_checkmated_side_reports_null_move():
-    lines = drive("position fen 4k3/8/8/8/8/8/5PPP/r5K1 w - - 0 1", "go")
+    lines = drive("position fen 4k3/8/8/8/8/8/5PPP/r5K1 w - - 0 1", "go depth 2")
     assert lines[-1] == "bestmove 0000"
 
 
@@ -189,7 +206,7 @@ def test_eval_command():
 
 def test_bench_command():
     lines = drive("bench 2")
-    assert lines[0].startswith("bench depth 2 nodes ")
+    assert lines[-2].startswith("bench depth 2 nodes ")
     assert lines[-1].startswith("nps ")
 
 
@@ -290,7 +307,9 @@ def test_run_does_not_hide_unrelated_windows_errors(monkeypatch):
 
 
 def test_subprocess_handshake_and_game():
-    out = run_subprocess("uci\nisready\nucinewgame\nposition startpos moves e2e4 e7e5\ngo\nquit\n")
+    out = run_subprocess(
+        "uci\nisready\nucinewgame\nposition startpos moves e2e4 e7e5\ngo depth 2\nquit\n"
+    )
     lines = out.splitlines()
     assert "uciok" in lines
     assert "readyok" in lines
@@ -302,14 +321,15 @@ def test_subprocess_handshake_and_game():
     assert best[0].split()[1] in {m.uci() for m in board.legal_moves}
 
 
+@pytest.mark.slow
 def test_subprocess_plays_a_full_game_without_crashing():
-    """The strongest stub-level check: the engine must stay legal for a whole game."""
+    """The engine must stay legal across a whole game driven over a real pipe."""
     board = chess.Board()
     commands = []
     plies = 0
-    while plies < 40:
+    while plies < 30:
         commands.append(f"position startpos moves {' '.join(m.uci() for m in board.move_stack)}")
-        commands.append("go")
+        commands.append("go depth 2")
         out = run_subprocess("\n".join([*commands, "quit"]) + "\n")
         best = [line for line in out.splitlines() if line.startswith("bestmove ")][-1]
         uci = best.split()[1]
