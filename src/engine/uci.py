@@ -12,7 +12,6 @@ debugging from a terminal and are what most of the manual testing goes through.
 from __future__ import annotations
 
 import errno
-import random
 import sys
 import time
 from collections.abc import Callable, Iterable
@@ -22,14 +21,18 @@ from .board import Position
 from .eval import ClassicalEvaluator, Evaluator
 from .move import MOVE_NONE, move_to_uci
 from .movegen import generate_legal, move_from_uci
-from .perft import divide, perft
-from .types import STARTING_FEN, Move
+from .perft import divide
+from .search import (
+    Searcher,
+    SearchLimits,
+    SearchResult,
+    is_mate_score,
+    mate_distance_in_moves,
+)
+from .types import STARTING_FEN
 
 ENGINE_NAME = f"chess-engine {__version__}"
 ENGINE_AUTHOR = "chess-engine"
-
-#: Placeholder piece values for the stub search. Phase 4 supersedes this entirely.
-_MATERIAL = (100, 320, 330, 500, 900, 0)
 
 BENCH_POSITIONS = (
     STARTING_FEN,
@@ -46,9 +49,10 @@ class UciEngine:
         evaluator: Evaluator | None = None,
     ) -> None:
         self.pos = Position()
-        self.rng = random.Random()
         self.debug = False
+        self.move_overhead = 10
         self.evaluator: Evaluator = evaluator if evaluator is not None else ClassicalEvaluator()
+        self.searcher = Searcher(self.evaluator)
         self._write = write if write is not None else _print_line
 
     # --- Protocol ---------------------------------------------------------
@@ -97,10 +101,15 @@ class UciEngine:
     def cmd_ucinewgame(self) -> None:
         self.pos = Position()
         self.evaluator.reset(self.pos)
+        self.searcher = Searcher(self.evaluator)
 
     def cmd_setoption(self, args: list[str]) -> None:
-        # no options are currently implemented
-        pass
+        if "name" not in args or "value" not in args:
+            return
+        name = " ".join(args[args.index("name") + 1 : args.index("value")]).lower()
+        value = " ".join(args[args.index("value") + 1 :])
+        if name == "move overhead" and value.isdigit():
+            self.move_overhead = int(value)
 
     def cmd_debug(self, args: list[str]) -> None:
         if not args:
@@ -145,43 +154,36 @@ class UciEngine:
             self.cmd_perft(args[index + 1 :])
             return
 
-        start = time.perf_counter()
-        move, score, nodes = self.search()
-        elapsed = max(time.perf_counter() - start, 1e-9)
-        self._write(
-            f"info depth 1 score cp {score} nodes {nodes} "
-            f"nps {int(nodes / elapsed)} time {int(elapsed * 1000)} "
-            f"pv {move_to_uci(move)}"
-        )
-        self._write(f"bestmove {move_to_uci(move)}")
+        limits = SearchLimits.parse(args, move_overhead=self.move_overhead)
+        result = self.searcher.search(self.pos, limits, on_iteration=self._report)
+        if result.best_move == MOVE_NONE:
+            self._write("bestmove 0000")
+            return
+        ponder = result.pv[1] if len(result.pv) > 1 else None
+        if ponder is not None:
+            self._write(f"bestmove {move_to_uci(result.best_move)} ponder {move_to_uci(ponder)}")
+        else:
+            self._write(f"bestmove {move_to_uci(result.best_move)}")
 
     def cmd_stop(self) -> None:
-        # no actual stopping logic implemented, just a placeholder
-        pass
+        self.searcher.stopped = True
 
     def cmd_eval(self) -> None:
         score = self.evaluator.evaluate(self.pos)
         self._write(f"score {score} cp (side to move)")
 
-    # --- Stub search ------------------------------------------------------
-
-    def search(self) -> tuple[Move, int, int]:
-        """Pick the move leaving the best static evaluation after one ply."""
-        moves = generate_legal(self.pos)
-        if not moves:
-            return MOVE_NONE, 0, 0
-
-        best_score = -(10**9)
-        best: list[Move] = []
-        for move in moves:
-            self.pos.make_move(move)
-            score = -self.evaluator.evaluate(self.pos)
-            self.pos.unmake_move()
-            if score > best_score:
-                best_score, best = score, [move]
-            elif score == best_score:
-                best.append(move)
-        return self.rng.choice(best), best_score, len(moves)
+    def _report(self, result: SearchResult) -> None:
+        if is_mate_score(result.score):
+            score = f"mate {mate_distance_in_moves(result.score)}"
+        else:
+            score = f"cp {result.score}"
+        elapsed = max(result.time, 1e-9)
+        pv = " ".join(move_to_uci(move) for move in result.pv)
+        self._write(
+            f"info depth {result.depth} seldepth {result.seldepth} score {score} "
+            f"nodes {result.nodes} nps {int(result.nodes / elapsed)} "
+            f"time {int(elapsed * 1000)} pv {pv}"
+        )
 
     # --- Debug commands ---------------------------------------------------
 
@@ -204,11 +206,20 @@ class UciEngine:
         self._write(f"nodes {total} time {elapsed:.3f}s nps {int(total / elapsed)}")
 
     def cmd_bench(self, args: list[str]) -> None:
-        depth = int(args[0]) if args and args[0].isdigit() else 3
+        """Search fixed positions to a fixed depth.
+
+        The node count is deterministic, so any unexpected change to it means search
+        behaviour changed. That makes it the cheapest regression check available.
+        """
+        depth = int(args[0]) if args and args[0].isdigit() else 4
+        limits = SearchLimits(depth=depth)
         total = 0
         start = time.perf_counter()
         for fen in BENCH_POSITIONS:
-            total += perft(Position(fen), depth)
+            searcher = Searcher(ClassicalEvaluator())
+            result = searcher.search(Position(fen), limits)
+            total += result.nodes
+            self._write(f"{move_to_uci(result.best_move)}  {result.nodes:>9d}  {fen}")
         elapsed = max(time.perf_counter() - start, 1e-9)
         self._write(f"bench depth {depth} nodes {total} time {elapsed:.3f}s")
         self._write(f"nps {int(total / elapsed)}")
