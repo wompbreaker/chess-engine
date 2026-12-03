@@ -43,6 +43,8 @@ ignore = ["PLR2004"]          # magic numbers are everywhere in chess code
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["PLR0913", "S101"]
+# Search/ordering hot paths are intentionally monolithic and take many positional args.
+"src/engine/search/**" = ["PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917"]
 
 [tool.mypy]
 strict = true

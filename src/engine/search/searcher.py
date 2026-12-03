@@ -18,6 +18,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from math import log
 
 from ..board import Position
 from ..eval import Evaluator
@@ -25,8 +26,10 @@ from ..eval.classical import is_insufficient_material
 from ..eval.terms import PIECE_VALUE
 from ..move import CAPTURE_BIT, EP_CAPTURE, PROMOTION_BIT
 from ..movegen import generate_pseudo_legal, generate_pseudo_legal_captures
-from ..types import KNIGHT, PIECE_TYPE_NB, Move
+from ..types import BISHOP, KNIGHT, PIECE_TYPE_NB, QUEEN, ROOK, Move
+from .ordering import OrderingTables, see
 from .time_manager import SearchLimits, TimeManager
+from .tt import EXACT, LOWER, UPPER, TranspositionTable
 
 #: Comfortably beyond any real score, but small enough to negate without overflow worries.
 INFINITY = 32_000
@@ -53,6 +56,22 @@ class SearchAbortedError(Exception):
     """Raised internally when a limit is hit, to unwind out of the recursion."""
 
 
+def _build_reductions() -> list[list[int]]:
+    """How much to shave off a late quiet move, by depth and move number.
+
+    Logarithmic in both: reduce more as the tree gets deeper and as a move appears later
+    in an ordering that is usually right about which moves matter.
+    """
+    table = [[0] * 64 for _ in range(64)]
+    for depth in range(1, 64):
+        for number in range(1, 64):
+            table[depth][number] = int(0.75 + log(depth) * log(number) / 2.25)
+    return table
+
+
+_REDUCTION = _build_reductions()
+
+
 @dataclass
 class SearchResult:
     best_move: Move = 0
@@ -76,8 +95,10 @@ def mate_distance_in_moves(score: int) -> int:
 
 
 class Searcher:
-    def __init__(self, evaluator: Evaluator) -> None:
+    def __init__(self, evaluator: Evaluator, hash_mb: int = 16) -> None:
         self.evaluator = evaluator
+        self.tt = TranspositionTable(hash_mb)
+        self.ordering = OrderingTables()
         self.nodes = 0
         self.seldepth = 0
         self.stopped = False
@@ -85,7 +106,6 @@ class Searcher:
         # One extra row so a node at the deepest ply can still read its child's length.
         self._pv: list[list[Move]] = [[0] * MAX_PLY for _ in range(MAX_PLY + 1)]
         self._pv_length: list[int] = [0] * (MAX_PLY + 1)
-        self._previous_pv: list[Move] = []
 
     # --- Entry point ------------------------------------------------------
 
@@ -103,7 +123,7 @@ class Searcher:
         """
         self.nodes = 0
         self.stopped = False
-        self._previous_pv = []
+        self.tt.new_search()
         self._time = TimeManager(limits, pos.side_to_move)
 
         result = SearchResult()
@@ -127,7 +147,6 @@ class Searcher:
             if pv:
                 result.best_move = pv[0]
                 result.pv = pv
-                self._previous_pv = pv
             result.score = score
             result.depth = depth
             result.seldepth = self.seldepth
@@ -148,6 +167,7 @@ class Searcher:
 
     def _negamax(self, pos: Position, depth: int, alpha: int, beta: int, ply: int) -> int:
         self._pv_length[ply] = 0
+        is_pv = beta - alpha > 1
 
         if ply > 0:
             if self._is_draw(pos):
@@ -165,33 +185,112 @@ class Searcher:
         self._check_limits()
         self.nodes += 1
 
+        tt_move = 0
+        entry = self.tt.probe(pos.key, ply)
+        if entry is not None:
+            tt_depth, tt_score, tt_bound, tt_move = entry
+            # Outside the principal variation a shallower window is good enough, but a PV
+            # node needs an exact value or the PV itself becomes unreliable.
+            if not is_pv and ply > 0 and tt_depth >= depth:
+                if tt_bound == EXACT:
+                    return tt_score
+                if tt_bound == LOWER and tt_score >= beta:
+                    return tt_score
+                if tt_bound == UPPER and tt_score <= alpha:
+                    return tt_score
+
         us = pos.side_to_move
         them = us ^ 1
+        in_check = pos.in_check()
+
+        if self._can_use_null_move(pos, depth, beta, ply, is_pv, in_check):
+            reduction = 2 + depth // 6
+            pos.make_null_move()
+            score = -self._negamax(pos, depth - 1 - reduction, -beta, -beta + 1, ply + 1)
+            pos.unmake_null_move()
+            if score >= beta:
+                # Verified only loosely: a mate score here may be an artefact of the pass.
+                return beta if is_mate_score(score) else score
+
+        self.ordering.clear_killers(ply + 2)
         moves = generate_pseudo_legal(pos)
-        self._order(pos, moves, ply)
+        moves.sort(key=lambda m: self.ordering.score(pos, m, ply, tt_move), reverse=True)
 
         best = -INFINITY
+        best_move = 0
         legal = 0
+        quiets_tried = 0
+        original_alpha = alpha
+
         for move in moves:
             pos.make_move(move)
             if pos.is_attacked_by(pos.king_square(us), them):
                 pos.unmake_move()
                 continue
             legal += 1
-            score = -self._negamax(pos, depth - 1, -beta, -alpha, ply + 1)
+            is_quiet = not (move >> 12) & (CAPTURE_BIT | PROMOTION_BIT)
+
+            if legal == 1:
+                score = -self._negamax(pos, depth - 1, -beta, -alpha, ply + 1)
+            else:
+                reduction = 0
+                if is_quiet and depth >= 3 and not in_check and quiets_tried >= 3:
+                    reduction = _REDUCTION[min(depth, 63)][min(quiets_tried, 63)]
+                    if is_pv:
+                        reduction -= 1
+                    reduction = max(0, min(reduction, depth - 2))
+
+                # Null window first: most moves only need to be shown to be no better
+                # than the one already found.
+                score = -self._negamax(pos, depth - 1 - reduction, -alpha - 1, -alpha, ply + 1)
+                if reduction and score > alpha:
+                    score = -self._negamax(pos, depth - 1, -alpha - 1, -alpha, ply + 1)
+                if alpha < score < beta:
+                    score = -self._negamax(pos, depth - 1, -beta, -alpha, ply + 1)
+
             pos.unmake_move()
+            if is_quiet:
+                quiets_tried += 1
 
             if score > best:
                 best = score
+                best_move = move
                 if score > alpha:
                     alpha = score
                     self._update_pv(ply, move)
                     if alpha >= beta:
+                        if is_quiet:
+                            self.ordering.record_cutoff(pos, move, depth, ply)
                         break
 
         if legal == 0:
-            return -MATE + ply if pos.in_check() else DRAW
+            return -MATE + ply if in_check else DRAW
+
+        if best >= beta:
+            bound = LOWER
+        elif alpha > original_alpha:
+            bound = EXACT
+        else:
+            bound = UPPER
+        self.tt.store(pos.key, ply, depth, best, bound, best_move)
         return best
+
+    def _can_use_null_move(
+        self, pos: Position, depth: int, beta: int, ply: int, is_pv: bool, in_check: bool
+    ) -> bool:
+        """Whether giving the opponent a free move is a safe way to prove a cutoff.
+
+        The idea is that passing is worse than any real move, so if the position still
+        beats beta after passing, it is good enough to prune. That reasoning collapses in
+        zugzwang, where every move makes things worse, which is why a side with only
+        pawns and a king is excluded.
+        """
+        if is_pv or in_check or depth < 3 or ply == 0:
+            return False
+        if is_mate_score(beta):
+            return False
+        ours = pos.pieces[pos.side_to_move]
+        return bool(ours[KNIGHT] | ours[BISHOP] | ours[ROOK] | ours[QUEEN])
 
     def _quiescence(self, pos: Position, alpha: int, beta: int, ply: int) -> int:
         """Search captures until the position is quiet.
@@ -225,7 +324,7 @@ class Searcher:
             alpha = max(alpha, best)
             moves = generate_pseudo_legal_captures(pos)
 
-        self._order(pos, moves, ply)
+        moves.sort(key=lambda m: self.ordering.score(pos, m, ply, 0), reverse=True)
 
         legal = 0
         for move in moves:
@@ -251,38 +350,19 @@ class Searcher:
         return best
 
     def _worth_searching(self, pos: Position, move: Move, stand_pat: int, alpha: int) -> bool:
-        """Delta pruning: skip captures that cannot plausibly reach alpha."""
+        """Whether a quiescence capture can plausibly matter."""
         flags = move >> 12
         if flags & PROMOTION_BIT:
             return True
         target = (move >> 6) & 0x3F
         victim = pos.piece_on[target]
         gain = _VALUE[0] if flags == EP_CAPTURE else _VALUE[victim % PIECE_TYPE_NB]
-        return stand_pat + gain + _DELTA_MARGIN >= alpha
-
-    # --- Move ordering ----------------------------------------------------
-
-    def _order(self, pos: Position, moves: list[Move], ply: int) -> None:
-        pv_move = self._previous_pv[ply] if ply < len(self._previous_pv) else 0
-        piece_on = pos.piece_on
-
-        def score(move: Move) -> int:
-            if move == pv_move:
-                return _PV_BONUS
-            flags = move >> 12
-            if flags & PROMOTION_BIT:
-                return _PROMO_BONUS + _VALUE[KNIGHT + (flags & 3)]
-            if flags & CAPTURE_BIT:
-                if flags == EP_CAPTURE:
-                    victim = attacker = 0
-                else:
-                    victim = piece_on[(move >> 6) & 0x3F] % PIECE_TYPE_NB
-                    attacker = piece_on[move & 0x3F] % PIECE_TYPE_NB
-                # Most valuable victim, least valuable attacker.
-                return _CAPTURE_BONUS + _VALUE[victim] * 16 - _VALUE[attacker]
-            return 0
-
-        moves.sort(key=score, reverse=True)
+        # Delta pruning: even winning this material would not reach alpha.
+        if stand_pat + gain + _DELTA_MARGIN < alpha:
+            return False
+        # Captures that lose material on the exchange only make quiescence explode.
+        attacker = _VALUE[pos.piece_on[move & 0x3F] % PIECE_TYPE_NB]
+        return gain >= attacker or see(pos, move) >= 0
 
     # --- Draws ------------------------------------------------------------
 

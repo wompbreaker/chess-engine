@@ -51,8 +51,9 @@ class UciEngine:
         self.pos = Position()
         self.debug = False
         self.move_overhead = 10
+        self.hash_mb = 16
         self.evaluator: Evaluator = evaluator if evaluator is not None else ClassicalEvaluator()
-        self.searcher = Searcher(self.evaluator)
+        self.searcher = Searcher(self.evaluator, hash_mb=self.hash_mb)
         self._write = write if write is not None else _print_line
 
     # --- Protocol ---------------------------------------------------------
@@ -101,7 +102,8 @@ class UciEngine:
     def cmd_ucinewgame(self) -> None:
         self.pos = Position()
         self.evaluator.reset(self.pos)
-        self.searcher = Searcher(self.evaluator)
+        self.searcher.tt.clear()
+        self.searcher.ordering.clear()
 
     def cmd_setoption(self, args: list[str]) -> None:
         if "name" not in args or "value" not in args:
@@ -110,6 +112,9 @@ class UciEngine:
         value = " ".join(args[args.index("value") + 1 :])
         if name == "move overhead" and value.isdigit():
             self.move_overhead = int(value)
+        elif name == "hash" and value.isdigit():
+            self.hash_mb = max(1, min(1024, int(value)))
+            self.searcher.tt.resize(self.hash_mb)
 
     def cmd_debug(self, args: list[str]) -> None:
         if not args:
@@ -182,6 +187,7 @@ class UciEngine:
         self._write(
             f"info depth {result.depth} seldepth {result.seldepth} score {score} "
             f"nodes {result.nodes} nps {int(result.nodes / elapsed)} "
+            f"hashfull {self.searcher.tt.hashfull()} "
             f"time {int(elapsed * 1000)} pv {pv}"
         )
 
@@ -216,7 +222,7 @@ class UciEngine:
         total = 0
         start = time.perf_counter()
         for fen in BENCH_POSITIONS:
-            searcher = Searcher(ClassicalEvaluator())
+            searcher = Searcher(ClassicalEvaluator(), hash_mb=self.hash_mb)
             result = searcher.search(Position(fen), limits)
             total += result.nodes
             self._write(f"{move_to_uci(result.best_move)}  {result.nodes:>9d}  {fen}")
