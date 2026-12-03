@@ -91,8 +91,26 @@ def test_position_fen_without_moves():
 def test_ucinewgame_resets():
     engine = UciEngine(write=lambda _: None)
     engine.handle("position startpos moves e2e4")
+    engine.handle("setoption name Hash value 1")
+    searcher = engine.searcher
+    for key in range(1, 101):
+        searcher.tt.store(key, 0, 1, 10, 0, 0)
+    assert searcher.tt.hashfull() > 0
+    searcher.ordering.history[0][0] = 1
     engine.handle("ucinewgame")
     assert engine.pos.fen() == STARTING_FEN
+    assert engine.searcher is searcher
+    assert searcher.tt.hashfull() == 0
+    assert searcher.ordering.history[0][0] == 0
+
+
+def test_hash_option_resizes_table_and_reports_usage():
+    lines: list[str] = []
+    engine = UciEngine(write=lines.append)
+    engine.handle("setoption name Hash value 1")
+    engine.handle("position startpos")
+    engine.handle("go depth 1")
+    assert any(" hashfull " in line for line in lines if line.startswith("info depth "))
 
 
 def test_illegal_move_reported_without_crashing():
