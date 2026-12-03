@@ -14,10 +14,11 @@ alpha-beta pruning. The evaluation sits behind an interface so that a neural net
 (NNUE) can replace it later without touching the search.
 
 **Current state:** legal move generation is complete and verified by perft, a classical
-tapered evaluation is in place, and an alpha-beta search with quiescence drives a UCI
-engine that loads in any chess GUI. It finds mates, wins hanging material and no longer
-hangs pieces in exchanges. It is slow — roughly 10k nodes per second in Python — so it
-searches only about 5 ply in a few seconds.
+tapered evaluation is in place, and an alpha-beta search with a transposition table,
+enhanced move ordering, null-move pruning and late move reductions drives a UCI engine
+that loads in any chess GUI. It finds mates, wins hanging material and no longer hangs
+pieces in exchanges. The depth-4 benchmark uses 28,499 nodes, down from 225,394, about
+eight times fewer nodes.
 
 ---
 
@@ -99,7 +100,7 @@ To run the built-in selfplay match:
 ./tools/run_stub.sh selfplay
 ```
 
-The match runs the two configured engines for 10 games. Override either engine's name,
+The match runs the two configured engines for one game. Override either engine's name,
 command, or protocol with `ENGINE1_NAME`, `ENGINE1_CMD`, `ENGINE1_PROTO` and the
 corresponding `ENGINE2_*` variables. For example:
 
@@ -107,8 +108,8 @@ corresponding `ENGINE2_*` variables. For example:
 ENGINE2_CMD=/path/to/other-engine ./tools/run_stub.sh selfplay
 ```
 
-By default, both engines use this project's `run_stub.sh` command and the UCI protocol.
-The PGN is saved to a timestamped `selfplay-YYYYMMDD-HHMMSS.pgn` file.
+Both engines default to this project's `run_stub.sh` and use the UCI protocol. The PGN
+is saved to a timestamped `selfplay-YYYYMMDD-HHMMSS.pgn` file.
 
 ---
 
@@ -148,8 +149,8 @@ Progress is tracked on the [project board]("https://github.com/users/wompbreaker
 | 3.5 | UCI stub — playable in a GUI | **Done** |
 | 4 | Static evaluation (material, PSTs, pawns, king safety) | **Done** |
 | 5 | Core search (negamax, alpha-beta, quiescence, time management) | **Done** |
-| 6 | Search enhancements (TT, move ordering, null move, LMR) | Not started |
-| 7 | Full UCI (threading, `stop`, `info` output, options) | Not started |
+| 6 | Search enhancements (TT, move ordering, null move, LMR) | **Done** |
+| 7 | Worker-thread search and remaining UCI work | Not started |
 | 8 | Strength testing and tuning (SPRT, Texel tuning) | Not started |
 | 9 | NNUE seams (interface only, no neural network) | Not started |
 | 10 | C++ port | Not started |
@@ -190,13 +191,18 @@ and delta pruning. Mate scores are adjusted by distance so faster mates are pref
 and draws by repetition, the fifty-move rule and insufficient material are detected.
 A time manager converts UCI clock information into soft and hard deadlines.
 
+**Phase 6 — Search enhancements.** A transposition table with depth-preferred
+replacement and node-relative mate scores; move ordering by table move, promotions,
+winning captures, killers, history and losing captures, with static exchange evaluation;
+null-move pruning with a zugzwang guard; and late move reductions with full-depth
+re-searches when needed. The depth-4 benchmark uses 28,499 nodes, down from 225,394.
+
 ### What comes next
 
-**Phase 6** adds the four highest-value search improvements: a transposition table, much
-better move ordering, null-move pruning, and late move reductions. Everything else is
-deliberately out of scope.
+**Phase 7** moves search to a worker thread so `stop` can interrupt it, then completes
+the remaining UCI options and protocol work.
 
-**Phases 7-10** complete the UCI layer, measure strength properly with self-play, define
+**Phases 8-10** measure strength properly with self-play, define
 the NNUE interface, and port the whole thing to C++.
 
 ---
@@ -220,6 +226,8 @@ src/engine/
     classical.py Hand-written tapered evaluation
   search/
     searcher.py       Negamax, alpha-beta, iterative deepening, quiescence
+    tt.py             Transposition table
+    ordering.py       Static exchange evaluation, killers, history
     time_manager.py   UCI limits and soft/hard time budgets
   uci.py         Protocol loop, debug commands
   __main__.py    Entry point for `python -m engine`
@@ -231,11 +239,16 @@ tests/
   test_perft.py      The correctness gate, split into fast and slow tiers
   test_eval.py       Colour symmetry, term direction, draw detection
   test_search.py     Invariants, tactics, mates, limits
+  test_search_enhancements.py  Exchange evaluation, table bookkeeping, equivalence
   test_uci.py        Protocol handling, in-process and over real pipes
-  data/*.epd         Perft positions with expected node counts
+  test_smoke.py      Package import smoke test
+
+data/
+  *.epd              Perft positions with expected node counts
 
 tools/
   perft_divide.py    Debugging tool: locates move generation bugs automatically
+  run_stub.sh        UCI launcher and self-play wrapper
 ```
 
 ---
@@ -246,7 +259,7 @@ tools/
 
 | Tool | Why |
 |------|-----|
-| **Python 3.11+** | `int.bit_count()` (3.10+) for fast population counts, and modern typing syntax. Developed on 3.12. |
+| **Python 3.12+** | Required by the package configuration; developed on Python 3.12. |
 
 The engine itself has **zero runtime dependencies**. Everything in `src/engine/` is
 written from scratch using only the standard library. This is deliberate: the point is to
@@ -301,6 +314,231 @@ uv run mypy                               # type check
 ```
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `test:`, ...).
+
+---
+
+## Testing strategy
+
+The fast tier runs by default; the slow tier contains deeper perft cases and is run
+separately.
+
+```bash
+uv run pytest          # 391 fast tests
+uv run pytest -m slow  # 34 slow tests
+```
+
+Four kinds of test carry most of the weight:
+
+**Perft.** Counting leaf nodes in the move tree and comparing against published values.
+A single wrong, missing or extra move anywhere in the tree changes the count.
+
+**Differential testing.** Random games are played out, comparing the full legal move
+list, FEN and Zobrist key against python-chess at every ply.
+
+**Invariant testing.** Incremental Zobrist keys must match a full recomputation;
+`make_move` followed by `unmake_move` must restore the position; bitboards and the
+piece array must agree; evaluation must be symmetric under colour reversal.
+
+**Edge-case positions.** Dedicated positions isolate rules engines commonly break,
+including en passant, castling through attacked squares, underpromotion and stalemate.
+
+---
+
+## Design decisions
+
+**Hybrid board representation.** Bitboards support set-wise operations while the
+piece-on-square array provides fast lookups.
+
+**Plain `int` types, not enums.** Colours, piece types and squares are integer aliases.
+This avoids enum lookups in hot loops and maps directly onto the C++ port.
+
+**Masking every left shift.** Python integers are arbitrary-precision, so shifted bits
+past square 63 do not fall off the board. Every bitboard left shift is masked to 64 bits.
+
+**Pseudo-legal generation plus filtering.** Generate moves by piece movement rules,
+then make each move and reject it if it leaves the king in check. This is slower than
+pin-aware generation but simpler to verify.
+
+**Make/unmake rather than copy-make.** Moves mutate the position and an undo stack
+restores it. This supports incremental evaluation updates and the planned C++ port.
+
+**Classical ray-scan sliders first.** Sliding attacks use clear ray scans before any
+faster implementation replaces them behind the same interface.
+
+**Legal en passant state.** An en passant square is recorded only when the capture is
+legal, preventing equivalent positions from receiving different transposition keys.
+
+---
+
+## Glossary
+
+### Board representation
+
+**Bitboard** — A 64-bit integer used as a set of squares, one bit per square.
+
+**LERF (Little-Endian Rank-File)** — The square numbering convention used here: A1 = 0
+and H8 = 63.
+
+**Occupancy** — A bitboard of occupied squares, used to calculate sliding attacks.
+
+**Mailbox / piece-square array** — A 64-entry array storing the piece on each square,
+redundant with the bitboards but useful for direct lookups.
+
+**FEN (Forsyth-Edwards Notation)** — A text description of piece placement, side to move,
+castling rights, en passant square and move clocks.
+
+**EPD (Extended Position Description)** — FEN plus named fields; used for perft test
+positions and expected node counts.
+
+**Zobrist hashing** — A position hash updated incrementally by XORing keys for pieces,
+side to move, castling rights and en passant state.
+
+### Pieces and moves
+
+**Leaper** — A piece whose attacks do not depend on intervening pieces: knights, kings
+and pawn captures.
+
+**Slider** — A bishop, rook or queen whose attacks are blocked by other pieces.
+
+**Ray attack** — The squares extending from a slider in one direction, up to and
+including the first blocker.
+
+**Magic bitboards** — A multiplication-and-lookup technique planned to replace the
+current ray scans for sliding-piece attacks.
+
+**Pseudo-legal move** — A move that follows piece movement rules but may leave its own
+king in check.
+
+**Legal move** — A pseudo-legal move that does not leave its own king in check.
+
+**Pin** — A piece constrained from moving because that would expose its king to attack.
+
+**Discovered check** — Check delivered by a piece whose line of attack was uncovered by
+another piece moving.
+
+**En passant** — A pawn capture of an enemy pawn that has just advanced two squares.
+
+**Promotion / underpromotion** — A pawn reaching the last rank becomes another piece;
+choosing a piece other than a queen is an underpromotion.
+
+**Castling rights** — The remaining ability to castle, permanently lost when the king or
+relevant rook moves or that rook is captured.
+
+**Make / unmake** — Applying a move to a position and restoring the previous position
+from the undo stack.
+
+**Null move** — A search-only pass that gives the opponent a move without changing the
+board; it is not legal chess.
+
+**UCI (Universal Chess Interface)** — The text protocol used by chess GUIs to communicate
+with engines.
+
+### Testing
+
+**Perft** — Counting leaf nodes in a move tree to validate move generation.
+
+**Perft divide** — Perft counts broken down by root move to help localise a discrepancy.
+
+**Differential testing** — Running two implementations on the same inputs and checking
+that their results agree.
+
+### Evaluation
+
+**Centipawn (cp)** — One hundredth of a pawn's value, used as an evaluation unit.
+
+**Static evaluation** — Scoring a position without searching ahead.
+
+**Piece-square table (PST)** — Positional bonuses indexed by piece and square.
+
+**Game phase** — A measure of how much material remains, used to blend middlegame and
+endgame evaluations.
+
+**Tapered evaluation** — Interpolating between separate middlegame and endgame scores.
+
+**Mobility** — The number of useful squares available to a piece.
+
+**Passed pawn** — A pawn with no enemy pawns ahead of it on its file or adjacent files.
+
+**Isolated / doubled / backward pawn** — Common pawn-structure weaknesses: no friendly
+pawn on an adjacent file; multiple friendly pawns on one file; or a pawn that cannot
+advance safely or be supported by another pawn.
+
+**NNUE (Efficiently Updatable Neural Network)** — A neural-network evaluation design
+whose first layer can be updated incrementally as pieces move.
+
+**Accumulator** — The incrementally maintained first layer of an NNUE network.
+
+### Search
+
+**Minimax** — Choosing moves under the assumption that both players play optimally.
+
+**Negamax** — A minimax formulation using the fact that one side's score is the
+negative of the opponent's score.
+
+**Alpha-beta pruning** — Skipping branches that cannot change the result because a
+better alternative is already known.
+
+**Ply** — One move by one side; six plies are three moves per player.
+
+**Node** — A position examined during search; nps means nodes per second.
+
+**Principal variation (PV)** — The sequence of moves the search currently considers best.
+
+**Iterative deepening** — Searching depth 1, then 2, then 3, using earlier results to
+improve later searches and allowing the search to stop at any point.
+
+**Quiescence search** — Extending search through captures until the position is quiet.
+
+**Horizon effect** — Misjudging a position because a consequence lies just beyond the
+search depth.
+
+**Stand-pat** — In quiescence search, accepting the static evaluation without making a
+capture.
+
+**Transposition table (TT)** — A cache of previously searched positions keyed by their
+Zobrist hashes.
+
+**Bound (exact / lower / upper)** — Whether a stored search score is exact or only a
+bound established by alpha-beta.
+
+**Move ordering** — Trying promising moves first to make alpha-beta prune more.
+
+**MVV-LVA** — “Most Valuable Victim, Least Valuable Attacker,” a heuristic for ordering
+captures.
+
+**SEE (Static Exchange Evaluation)** — Estimating the material result of a sequence of
+captures on one square.
+
+**Killer move** — A quiet move that caused a cutoff at the same search ply.
+
+**History heuristic** — A score based on how often a move has caused a search cutoff.
+
+**Null-move pruning** — Using a speculative pass to prove a position is sufficiently
+good to prune; it must be guarded against zugzwang.
+
+**Zugzwang** — A position where having to move is a disadvantage.
+
+**Late move reductions (LMR)** — Searching later-ordered moves to reduced depth, then
+re-searching at full depth if a move appears better than expected.
+
+**Aspiration window** — Searching within a narrow score range around a previous result,
+then widening it if necessary.
+
+**Mate score** — A search score for forced mate, adjusted by distance to prefer faster
+mates.
+
+### Strength measurement
+
+**Elo** — A rating scale where a 100-point difference corresponds to roughly a 64% score
+for the stronger player.
+
+**SPRT (Sequential Probability Ratio Test)** — A statistical method for deciding whether
+a change improves playing strength.
+
+**Texel tuning** — Fitting evaluation weights to game results using logistic regression.
+
+**Bench** — Searching a fixed set of positions to a fixed depth and comparing the
+resulting node count.
 
 ---
 

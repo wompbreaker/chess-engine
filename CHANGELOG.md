@@ -7,6 +7,52 @@ why it was needed, and how it was verified.
 
 ---
 
+## [Phase 6] — Search enhancements
+
+Four additions, deliberately scoped. Every one is a pure speed optimisation, so the
+tests prove that the search still reaches the same conclusions.
+
+### Added
+- `src/engine/search/tt.py` — a direct-mapped transposition table with depth-preferred
+  replacement, generation-based ageing, exact/lower/upper bounds, and mate scores
+  converted to be node-relative on store and root-relative on probe.
+- `src/engine/search/ordering.py` — static exchange evaluation with x-ray attackers,
+  killer moves and a butterfly history table that halves itself when it saturates.
+- **Null-move pruning** with a zugzwang guard; it is skipped in check, at principal
+  variation nodes, at shallow depth, near mate scores, and in pawn-and-king-only endings.
+- **Late move reductions** using a logarithmic depth/move-number table, with a reduced
+  null-window search and a full-depth re-search when a move beats alpha.
+- SEE-based pruning of losing captures in quiescence.
+- `tests/test_search_enhancements.py` — 41 focused tests.
+
+### Changed
+- Move ordering is now: table move, promotions, winning captures, killers, history,
+  losing captures.
+- `setoption name Hash` resizes the table; `ucinewgame` clears the table and ordering
+  heuristics without rebuilding the searcher.
+- UCI `info` lines report `hashfull`.
+
+### Verification
+- **Depth-4 benchmark: 225,394 nodes → 28,499, about eight times fewer.** Best moves
+  remained unchanged in the benchmark positions.
+- Five seconds from the starting position reaches depth 7 instead of depth 5;
+  Kiwipete reaches depth 5 instead of depth 3.
+- Exchange evaluation tests cover free captures, defended pawns, equal trades,
+  recapture chains, least-valuable-attacker ordering and x-ray attackers.
+- Table tests cover round-trips, key collisions, mate-score conversion, replacement,
+  move preservation, resizing and clearing.
+- Equivalence tests cover tactics, mates, determinism and searcher reuse.
+- The fast suite passes 391 tests; 34 slow tests are run separately. `mypy --strict` passes.
+
+### Notes
+- Still out of scope: futility and reverse-futility pruning, late-move pruning, history
+  pruning, aspiration windows, check and singular extensions, counter-move heuristics,
+  and fully legal move generation with pin detection.
+- Exchange evaluation costs nodes per second, but the node reduction more than offsets
+  that cost.
+
+---
+
 ## [Phase 5] — Core search
 
 The engine starts actually playing chess rather than reacting to the position in front
