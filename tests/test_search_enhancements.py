@@ -97,10 +97,10 @@ def test_mate_scores_are_stored_relative_to_the_node():
     tt = TranspositionTable(1)
     tt.store(key=7, ply=4, depth=3, score=MATE - 6, bound=EXACT, move=1)
     probed = tt.probe(7, 4)
-    assert probed is not None 
+    assert probed is not None
     assert probed[1] == MATE - 6
     at_root = tt.probe(7, 0)
-    assert at_root is not None 
+    assert at_root is not None
     assert at_root[1] == MATE - 2
 
 
@@ -108,7 +108,7 @@ def test_negative_mate_scores_round_trip():
     tt = TranspositionTable(1)
     tt.store(key=7, ply=5, depth=3, score=-(MATE - 8), bound=UPPER, move=1)
     probed = tt.probe(7, 5)
-    assert probed is not None 
+    assert probed is not None
     assert probed[1] == -(MATE - 8)
 
 
@@ -126,7 +126,7 @@ def test_exact_bound_replaces_a_deeper_entry():
     tt.store(key=5, ply=0, depth=8, score=100, bound=LOWER, move=11)
     tt.store(key=5, ply=0, depth=2, score=-50, bound=EXACT, move=22)
     probed = tt.probe(5, 0)
-    assert probed is not None 
+    assert probed is not None
     assert probed[2] == EXACT
 
 
@@ -135,7 +135,7 @@ def test_a_known_move_survives_a_moveless_store():
     tt.store(key=5, ply=0, depth=4, score=100, bound=EXACT, move=99)
     tt.store(key=5, ply=0, depth=6, score=120, bound=EXACT, move=0)
     probed = tt.probe(5, 0)
-    assert probed is not None 
+    assert probed is not None
     assert probed[3] == 99
 
 
