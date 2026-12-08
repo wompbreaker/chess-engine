@@ -281,8 +281,15 @@ def test_parse_depth_nodes_movetime():
 
 def test_parse_infinite_and_movestogo():
     assert SearchLimits.parse(["infinite"]).infinite
-    assert SearchLimits.parse(["ponder"]).infinite
     assert SearchLimits.parse(["movestogo", "12"]).movestogo == 12
+
+
+def test_ponder_is_not_the_same_as_infinite():
+    """Ponder must keep the clock information so ponderhit can use it."""
+    limits = SearchLimits.parse(["ponder", "wtime", "1000"])
+    assert limits.ponder
+    assert not limits.infinite
+    assert limits.wtime == 1000
 
 
 def test_parse_ignores_junk():
