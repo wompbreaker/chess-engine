@@ -15,6 +15,24 @@ from ..types import WHITE, Color, Move
 #: Depth beyond which iterative deepening stops regardless of time.
 MAX_DEPTH = 64
 
+#: Tokens that end a ``searchmoves`` list.
+_KEYWORDS = frozenset(
+    {
+        "searchmoves",
+        "ponder",
+        "wtime",
+        "btime",
+        "winc",
+        "binc",
+        "movestogo",
+        "depth",
+        "nodes",
+        "mate",
+        "movetime",
+        "infinite",
+    }
+)
+
 
 @dataclass
 class SearchLimits:
@@ -29,8 +47,10 @@ class SearchLimits:
     binc: int = 0
     movestogo: int | None = None
     infinite: bool = False
+    ponder: bool = False
     move_overhead: int = 10
     searchmoves: list[Move] = field(default_factory=list)
+    searchmoves_uci: list[str] = field(default_factory=list)
 
     @classmethod
     def parse(cls, tokens: list[str], move_overhead: int = 10) -> SearchLimits:
@@ -38,8 +58,17 @@ class SearchLimits:
         index = 0
         while index < len(tokens):
             token = tokens[index]
-            if token in {"infinite", "ponder"}:
+            if token == "infinite":
                 limits.infinite = True
+            elif token == "ponder":
+                limits.ponder = True
+            elif token == "searchmoves":
+                # Everything up to the next keyword is a move to restrict the search to.
+                index += 1
+                while index < len(tokens) and tokens[index] not in _KEYWORDS:
+                    limits.searchmoves_uci.append(tokens[index])
+                    index += 1
+                continue
             elif index + 1 < len(tokens):
                 value = tokens[index + 1]
                 if not value.lstrip("-").isdigit():
@@ -72,10 +101,24 @@ class TimeManager:
 
     def __init__(self, limits: SearchLimits, side_to_move: Color) -> None:
         self.limits = limits
+        self.side_to_move = side_to_move
         self.start = time.perf_counter()
-        self.soft_limit, self.hard_limit = self._budget(limits, side_to_move)
+        if limits.ponder:
+            # Pondering is on the opponent's clock, so think until told otherwise.
+            self.soft_limit = self.hard_limit = float("inf")
+        else:
+            self.soft_limit, self.hard_limit = self._budget(limits, side_to_move)
         self.max_depth = min(limits.depth or MAX_DEPTH, MAX_DEPTH)
         self.max_nodes = limits.nodes
+
+    def ponderhit(self) -> None:
+        """The predicted move was played: keep searching, but now against the clock.
+
+        The start time is deliberately left alone, so time already spent pondering counts
+        against the budget rather than being given away for free.
+        """
+        self.limits.ponder = False
+        self.soft_limit, self.hard_limit = self._budget(self.limits, self.side_to_move)
 
     @staticmethod
     def _budget(limits: SearchLimits, side_to_move: Color) -> tuple[float, float]:

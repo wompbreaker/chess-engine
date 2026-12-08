@@ -7,6 +7,62 @@ why it was needed, and how it was verified.
 
 ---
 
+## [Phase 7] — Full UCI
+
+The search moves off the main thread, which is what makes the rest of the protocol
+possible: until now `stop` could not work, because nothing was reading input while the
+engine thought.
+
+### Added
+- Search runs on a daemon worker thread. The main thread stays in its read loop, so
+  `isready`, `stop`, `ponderhit` and `quit` are processed while a search is running.
+- `stop` ends the search and waits for it to report a move. Measured at roughly 0.1s to
+  go from `stop` to `bestmove` on an infinite search.
+- **Pondering.** `go ponder` searches on the opponent's clock and, per the protocol,
+  withholds `bestmove` until released. `ponderhit` switches the running search onto the
+  real time budget without restarting it, deliberately keeping the original start time so
+  time already spent counts rather than being given away.
+- `searchmoves` restricts the search to a given set of root moves.
+- Options `Threads` (declared, accepts 1), `Ponder`, and the `Clear Hash` button, joining
+  the existing `Hash` and `Move Overhead`.
+- `UciEngine.wait_for_search()` and `stop_search()` so scripts and tests can drive an
+  asynchronous search deterministically.
+- `tests/test_uci_threading.py` — 29 tests.
+
+### Changed
+- Output goes through a lock, since the search thread emits `info` lines while the main
+  thread may be writing replies.
+- `go` hands the search a **copy** of the position, so a `position` command arriving
+  mid-search cannot mutate the board being searched.
+- `go` while a search is running stops the previous one first.
+- `position`, `ucinewgame` and `quit` all stop any running search.
+- `setoption` accepts valueless buttons as well as `name ... value ...`.
+- An exception inside the search is reported as `info string` followed by
+  `bestmove 0000`, rather than leaving the GUI waiting forever.
+
+### Fixed
+- **`searchmoves` had no effect.** The root was filtered in `_legal_root_moves`, but the
+  search then regenerated its own moves at ply 0 and ignored the restriction. The root
+  move list is now fixed up front and used directly by the search.
+- `ponder` was parsed as `infinite`, which discarded the clock information that
+  `ponderhit` needs.
+
+### Verification
+- Concurrency tested by timing: `isready` answered mid-search in under half a second
+  while the search provably continues, `stop` returns a legal move promptly, and a
+  `position` command during a search does not corrupt the move being searched.
+- Two subprocess tests drive a real engine process over pipes: one interrupts an infinite
+  search with `stop`, the other sends `quit` mid-search and asserts a clean exit.
+- Benchmark unchanged at 28,499 nodes, confirming the root rework did not alter search
+  behaviour.
+- 421 fast tests and 34 slow, ruff and `mypy --strict` clean.
+
+### Notes
+- `Threads` is declared but fixed at 1; parallel search is a phase 10 concern, since
+  Python's global interpreter lock makes it pointless here.
+
+---
+
 ## [Phase 6] — Search enhancements
 
 Four additions, deliberately scoped. Every one is a pure speed optimisation, so the

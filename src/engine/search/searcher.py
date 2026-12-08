@@ -106,6 +106,7 @@ class Searcher:
         # One extra row so a node at the deepest ply can still read its child's length.
         self._pv: list[list[Move]] = [[0] * MAX_PLY for _ in range(MAX_PLY + 1)]
         self._pv_length: list[int] = [0] * (MAX_PLY + 1)
+        self._root_moves: list[Move] = []
 
     # --- Entry point ------------------------------------------------------
 
@@ -131,6 +132,7 @@ class Searcher:
         if not root_moves:
             result.score = -MATE if pos.in_check() else DRAW
             return result
+        self._root_moves = root_moves
         result.best_move = root_moves[0]
 
         for depth in range(1, MAX_PLY):
@@ -162,6 +164,11 @@ class Searcher:
         result.nodes = self.nodes
         result.time = self._time.elapsed()
         return result
+
+    def ponderhit(self) -> None:
+        """Called when the opponent plays the move being pondered on."""
+        if self._time is not None:
+            self._time.ponderhit()
 
     # --- Core search ------------------------------------------------------
 
@@ -213,7 +220,9 @@ class Searcher:
                 return beta if is_mate_score(score) else score
 
         self.ordering.clear_killers(ply + 2)
-        moves = generate_pseudo_legal(pos)
+        # At the root the move list is fixed up front, which is also how `searchmoves`
+        # restricts the search.
+        moves = self._root_moves if ply == 0 else generate_pseudo_legal(pos)
         moves.sort(key=lambda m: self.ordering.score(pos, m, ply, tt_move), reverse=True)
 
         best = -INFINITY

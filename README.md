@@ -15,10 +15,11 @@ alpha-beta pruning. The evaluation sits behind an interface so that a neural net
 
 **Current state:** legal move generation is complete and verified by perft, a classical
 tapered evaluation is in place, and an alpha-beta search with a transposition table,
-enhanced move ordering, null-move pruning and late move reductions drives a UCI engine
-that loads in any chess GUI. It finds mates, wins hanging material and no longer hangs
-pieces in exchanges. The depth-4 benchmark uses 28,499 nodes, down from 225,394, about
-eight times fewer nodes.
+enhanced move ordering, null-move pruning and late move reductions runs on a worker
+thread behind a complete UCI interface. It loads in any chess GUI, responds to `stop`
+promptly and supports pondering. It finds mates, wins hanging material and no longer
+hangs pieces in exchanges. The depth-4 benchmark uses 28,499 nodes, down from 225,394,
+about eight times fewer nodes.
 
 ---
 
@@ -150,7 +151,7 @@ Progress is tracked on the [project board]("https://github.com/users/wompbreaker
 | 4 | Static evaluation (material, PSTs, pawns, king safety) | **Done** |
 | 5 | Core search (negamax, alpha-beta, quiescence, time management) | **Done** |
 | 6 | Search enhancements (TT, move ordering, null move, LMR) | **Done** |
-| 7 | Worker-thread search and remaining UCI work | Not started |
+| 7 | Full UCI (threading, `stop`, pondering, options) | **Done** |
 | 8 | Strength testing and tuning (SPRT, Texel tuning) | Not started |
 | 9 | NNUE seams (interface only, no neural network) | Not started |
 | 10 | C++ port | Not started |
@@ -197,13 +198,18 @@ winning captures, killers, history and losing captures, with static exchange eva
 null-move pruning with a zugzwang guard; and late move reductions with full-depth
 re-searches when needed. The depth-4 benchmark uses 28,499 nodes, down from 225,394.
 
+**Phase 7 — Full UCI.** The search runs on a worker thread, so the main thread stays in
+its read loop and a command arriving mid-search is answered immediately. `stop` ends a
+search in about a tenth of a second, `ponder` and `ponderhit` are implemented with the
+clock switching over on the hit, `searchmoves` restricts the root, and the `Hash`,
+`Threads`, `Move Overhead`, `Ponder` and `Clear Hash` options are wired up.
+
 ### What comes next
 
-**Phase 7** moves search to a worker thread so `stop` can interrupt it, then completes
-the remaining UCI options and protocol work.
+**Phase 8** measures strength properly: self-play matches with SPRT to decide whether a
+change actually helps, and Texel tuning to fit the evaluation weights.
 
-**Phases 8-10** measure strength properly with self-play, define
-the NNUE interface, and port the whole thing to C++.
+**Phases 9-10** define the NNUE interface and port the whole thing to C++.
 
 ---
 
@@ -241,6 +247,7 @@ tests/
   test_search.py     Invariants, tactics, mates, limits
   test_search_enhancements.py  Exchange evaluation, table bookkeeping, equivalence
   test_uci.py        Protocol handling, in-process and over real pipes
+  test_uci_threading.py  Concurrency, stop, pondering, options
   test_smoke.py      Package import smoke test
 
 data/
@@ -323,7 +330,7 @@ The fast tier runs by default; the slow tier contains deeper perft cases and is 
 separately.
 
 ```bash
-uv run pytest          # 391 fast tests
+uv run pytest          # 421 fast tests
 uv run pytest -m slow  # 34 slow tests
 ```
 

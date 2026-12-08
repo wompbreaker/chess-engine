@@ -21,12 +21,18 @@ REPO = Path(__file__).resolve().parent.parent
 
 
 def drive(*commands: str) -> list[str]:
-    """Run commands through the engine in-process and return the emitted lines."""
+    """Run commands through the engine in-process and return the emitted lines.
+
+    The search runs on a worker thread, so each command is followed by a wait to keep
+    these tests deterministic.
+    """
     output: list[str] = []
     engine = UciEngine(write=output.append)
     for command in commands:
         if not engine.handle(command):
             break
+        engine.wait_for_search()
+    engine.stop_search()
     return output
 
 
@@ -110,6 +116,7 @@ def test_hash_option_resizes_table_and_reports_usage():
     engine.handle("setoption name Hash value 1")
     engine.handle("position startpos")
     engine.handle("go depth 1")
+    engine.wait_for_search()
     assert any(" hashfull " in line for line in lines if line.startswith("info depth "))
 
 
