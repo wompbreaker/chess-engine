@@ -1,18 +1,23 @@
 """UCI protocol loop.
 
-This is deliberately a stub: ``go`` picks the move that maximises material after one
-ply, so the engine is weak but legal and immediately loadable in a GUI. Phases 5-7
-replace :meth:`UciEngine.search` with a real search and move the work onto a worker
-thread so ``stop`` can interrupt it.
+The search runs on a worker thread. That is what makes ``stop`` work at all: the main
+thread stays in its read loop, so a command arriving mid-search is processed immediately
+rather than after the search finishes.
 
-Commands beyond the protocol (``d``, ``eval``, ``perft``, ``bench``) exist for
-debugging from a terminal and are what most of the manual testing goes through.
+Two consequences shape the code here. Output goes through a lock, since the search
+thread writes ``info`` lines while the main thread may write replies. And ``go`` hands
+the search a *copy* of the position, so a ``position`` command arriving during a search
+cannot mutate the board being searched.
+
+Commands beyond the protocol (``d``, ``eval``, ``perft``, ``bench``) exist for debugging
+from a terminal and are what most manual testing goes through.
 """
 
 from __future__ import annotations
 
 import errno
 import sys
+import threading
 import time
 from collections.abc import Callable, Iterable
 
@@ -52,9 +57,87 @@ class UciEngine:
         self.debug = False
         self.move_overhead = 10
         self.hash_mb = 16
+        self.ponder_enabled = False
         self.evaluator: Evaluator = evaluator if evaluator is not None else ClassicalEvaluator()
         self.searcher = Searcher(self.evaluator, hash_mb=self.hash_mb)
-        self._write = write if write is not None else _print_line
+        self._write_raw = write if write is not None else _print_line
+        self._write_lock = threading.Lock()
+        self._thread: threading.Thread | None = None
+        # Set by `stop` or `ponderhit` to release a finished ponder search.
+        self._ponder_release = threading.Event()
+
+    # --- Internal helpers -----------------------------------------------
+
+    def _report(self, result: SearchResult) -> None:
+        if is_mate_score(result.score):
+            score = f"mate {mate_distance_in_moves(result.score)}"
+        else:
+            score = f"cp {result.score}"
+        elapsed = max(result.time, 1e-9)
+        pv = " ".join(move_to_uci(move) for move in result.pv)
+        self._write(
+            f"info depth {result.depth} seldepth {result.seldepth} score {score} "
+            f"nodes {result.nodes} nps {int(result.nodes / elapsed)} "
+            f"hashfull {self.searcher.tt.hashfull()} "
+            f"time {int(elapsed * 1000)} pv {pv}"
+        )
+
+    def _write(self, text: str) -> None:
+        # The search thread and the main thread both emit lines; interleaving them
+        # mid-line would corrupt the protocol.
+        with self._write_lock:
+            self._write_raw(text)
+
+    def _resolve_searchmoves(self, uci_moves: list[str]) -> list[int]:
+        legal = {move_to_uci(move): move for move in generate_legal(self.pos)}
+        resolved = []
+        for uci in uci_moves:
+            if uci in legal:
+                resolved.append(legal[uci])
+            else:
+                self._write(f"info string ignoring unknown searchmove {uci}")
+        return resolved
+
+    def _run_search(self, pos: Position, limits: SearchLimits) -> None:
+        try:
+            result = self.searcher.search(pos, limits, on_iteration=self._report)
+            if limits.ponder:
+                # The protocol forbids reporting a move while still pondering, so hold
+                # the result until `ponderhit` or `stop` arrives.
+                self._ponder_release.wait()
+            self._emit_bestmove(result)
+        except Exception as error:  # a crash here must not silently hang the GUI
+            self._write(f"info string search failed: {error!r}")
+            self._write("bestmove 0000")
+
+    def _emit_bestmove(self, result: SearchResult) -> None:
+        if result.best_move == MOVE_NONE:
+            self._write("bestmove 0000")
+            return
+        best = move_to_uci(result.best_move)
+        if len(result.pv) > 1:
+            self._write(f"bestmove {best} ponder {move_to_uci(result.pv[1])}")
+        else:
+            self._write(f"bestmove {best}")
+
+    def stop_search(self, timeout: float = 10.0) -> None:
+        """Ask the search to stop and wait for it to report a move."""
+        if self._thread is None:
+            return
+        self.searcher.stopped = True
+        self._ponder_release.set()
+        if self._thread.is_alive():
+            self._thread.join(timeout)
+        self._thread = None
+
+    def wait_for_search(self, timeout: float = 60.0) -> None:
+        """Block until the current search reports a move. For scripts and tests."""
+        if self._thread is not None:
+            self._thread.join(timeout)
+
+    @property
+    def searching(self) -> bool:
+        return self._thread is not None and self._thread.is_alive()
 
     # --- Protocol ---------------------------------------------------------
 
@@ -66,6 +149,7 @@ class UciEngine:
         command, args = tokens[0], tokens[1:]
 
         if command in ("quit", "exit"):
+            self.stop_search()
             return False
 
         handlers: dict[str, Callable[[], None]] = {
@@ -77,6 +161,7 @@ class UciEngine:
             "position": lambda: self.cmd_position(args),
             "go": lambda: self.cmd_go(args),
             "stop": self.cmd_stop,
+            "ponderhit": self.cmd_ponderhit,
             "d": self.cmd_display,
             "eval": self.cmd_eval,
             "perft": lambda: self.cmd_perft(args),
@@ -93,28 +178,45 @@ class UciEngine:
         self._write(f"id name {ENGINE_NAME}")
         self._write(f"id author {ENGINE_AUTHOR}")
         self._write("option name Hash type spin default 16 min 1 max 1024")
+        self._write("option name Threads type spin default 1 min 1 max 1")
         self._write("option name Move Overhead type spin default 10 min 0 max 5000")
+        self._write("option name Ponder type check default false")
+        self._write("option name Clear Hash type button")
         self._write("uciok")
 
     def cmd_isready(self) -> None:
+        # Must answer even mid-search, which is exactly why the search is elsewhere.
         self._write("readyok")
 
     def cmd_ucinewgame(self) -> None:
+        self.stop_search()
         self.pos = Position()
         self.evaluator.reset(self.pos)
         self.searcher.tt.clear()
         self.searcher.ordering.clear()
 
     def cmd_setoption(self, args: list[str]) -> None:
-        if "name" not in args or "value" not in args:
+        if "name" not in args:
             return
-        name = " ".join(args[args.index("name") + 1 : args.index("value")]).lower()
-        value = " ".join(args[args.index("value") + 1 :])
+        if "value" in args:
+            name = " ".join(args[args.index("name") + 1 : args.index("value")]).lower()
+            value = " ".join(args[args.index("value") + 1 :])
+        else:
+            name = " ".join(args[args.index("name") + 1 :]).lower()
+            value = ""
+
         if name == "move overhead" and value.isdigit():
             self.move_overhead = int(value)
         elif name == "hash" and value.isdigit():
             self.hash_mb = max(1, min(1024, int(value)))
             self.searcher.tt.resize(self.hash_mb)
+        elif name == "ponder":
+            self.ponder_enabled = value.lower() == "true"
+        elif name == "clear hash":
+            self.searcher.tt.clear()
+            self.searcher.ordering.clear()
+        elif name == "threads" and value not in ("", "1"):
+            self._write("info string only one search thread is supported")
 
     def cmd_debug(self, args: list[str]) -> None:
         if not args:
@@ -122,6 +224,7 @@ class UciEngine:
         self.debug = args[:1] == ["on"]
 
     def cmd_position(self, args: list[str]) -> None:
+        self.stop_search()
         if not args:
             return
         if args[0] == "startpos":
@@ -159,39 +262,27 @@ class UciEngine:
             self.cmd_perft(args[index + 1 :])
             return
 
+        self.stop_search()
         limits = SearchLimits.parse(args, move_overhead=self.move_overhead)
-        result = self.searcher.search(self.pos, limits, on_iteration=self._report)
-        if result.best_move == MOVE_NONE:
-            self._write("bestmove 0000")
-            return
-        ponder = result.pv[1] if len(result.pv) > 1 else None
-        if ponder is not None:
-            self._write(f"bestmove {move_to_uci(result.best_move)} ponder {move_to_uci(ponder)}")
-        else:
-            self._write(f"bestmove {move_to_uci(result.best_move)}")
+        if limits.searchmoves_uci:
+            limits.searchmoves = self._resolve_searchmoves(limits.searchmoves_uci)
+
+        self._ponder_release.clear()
+        # The search gets its own copy, so a `position` command arriving mid-search
+        # cannot change the board underneath it.
+        snapshot = self.pos.copy()
+        self._thread = threading.Thread(
+            target=self._run_search, args=(snapshot, limits), daemon=True
+        )
+        self._thread.start()
 
     def cmd_stop(self) -> None:
-        self.searcher.stopped = True
+        self.stop_search()
 
-    def cmd_eval(self) -> None:
-        score = self.evaluator.evaluate(self.pos)
-        self._write(f"score {score} cp (side to move)")
-
-    def _report(self, result: SearchResult) -> None:
-        if is_mate_score(result.score):
-            score = f"mate {mate_distance_in_moves(result.score)}"
-        else:
-            score = f"cp {result.score}"
-        elapsed = max(result.time, 1e-9)
-        pv = " ".join(move_to_uci(move) for move in result.pv)
-        self._write(
-            f"info depth {result.depth} seldepth {result.seldepth} score {score} "
-            f"nodes {result.nodes} nps {int(result.nodes / elapsed)} "
-            f"hashfull {self.searcher.tt.hashfull()} "
-            f"time {int(elapsed * 1000)} pv {pv}"
-        )
-
-    # --- Debug commands ---------------------------------------------------
+    def cmd_ponderhit(self) -> None:
+        """The opponent played the move being pondered on; switch to the real clock."""
+        self.searcher.ponderhit()
+        self._ponder_release.set()
 
     def cmd_display(self) -> None:
         for line in str(self.pos).splitlines():
@@ -199,6 +290,10 @@ class UciEngine:
         legal = generate_legal(self.pos)
         self._write(f"legal moves ({len(legal)}): {' '.join(sorted(map(move_to_uci, legal)))}")
         self._write(f"in check: {self.pos.in_check()}")
+
+    def cmd_eval(self) -> None:
+        score = self.evaluator.evaluate(self.pos)
+        self._write(f"score {score} cp (side to move)")
 
     def cmd_perft(self, args: list[str]) -> None:
         depth = int(args[0]) if args and args[0].isdigit() else 1
@@ -249,6 +344,9 @@ def _print_line(text: str) -> None:
 def loop(stream: Iterable[str] | None = None) -> None:
     source = sys.stdin if stream is None else stream
     engine = UciEngine()
-    for line in source:
-        if not engine.handle(line):
-            break
+    try:
+        for line in source:
+            if not engine.handle(line):
+                break
+    finally:
+        engine.stop_search()
