@@ -8,8 +8,11 @@ The values are hand-chosen from standard chess principles, not tuned. They are e
 to be wrong in detail and right in direction.
 """
 
+from __future__ import annotations
+
+from dataclasses import dataclass, replace
 from math import sqrt
-from typing import Final
+from typing import Any, Final
 
 Score = tuple[int, int]
 
@@ -111,3 +114,43 @@ MOBILITY: Final[tuple[tuple[Score, ...] | None, ...]] = (
     QUEEN_MOBILITY,
     None,  # king
 )
+
+
+# --- Tunable weight set ---------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Weights:
+    """The scalar weights a tuner is allowed to change.
+
+    Grouping them in one object means the evaluator can be handed a candidate weight set
+    without touching module state, so several can be compared in the same process.
+    Piece-square and mobility tables stay fixed; they are derived, not fitted.
+    """
+
+    piece_value: tuple[Score, ...] = PIECE_VALUE
+    isolated_pawn: Score = ISOLATED_PAWN
+    doubled_pawn: Score = DOUBLED_PAWN
+    backward_pawn: Score = BACKWARD_PAWN
+    passed_pawn: tuple[Score, ...] = PASSED_PAWN
+    protected_passer: Score = PROTECTED_PASSER
+    bishop_pair: Score = BISHOP_PAIR
+    rook_open_file: Score = ROOK_OPEN_FILE
+    rook_semi_open_file: Score = ROOK_SEMI_OPEN_FILE
+    rook_on_seventh: Score = ROOK_ON_SEVENTH
+    knight_outpost: Score = KNIGHT_OUTPOST
+    bishop_outpost: Score = BISHOP_OUTPOST
+    tempo: int = TEMPO
+
+    def with_value(self, name: str, value: Any) -> Weights:
+        """A copy with one named weight replaced. Used by the tuner."""
+        return replace(self, **{name: value})
+
+    def replace_piece_value(self, piece_type: int, midgame: int, endgame: int) -> Weights:
+        """A copy with one piece type's (midgame, endgame) value replaced."""
+        values = list(self.piece_value)
+        values[piece_type] = (midgame, endgame)
+        return replace(self, piece_value=tuple(values))
+
+
+DEFAULT_WEIGHTS: Final = Weights()
