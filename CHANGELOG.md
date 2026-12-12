@@ -7,6 +7,68 @@ why it was needed, and how it was verified.
 
 ---
 
+## [Phase 8] — Strength testing and tuning
+
+Infrastructure for answering the only question that really matters about a change: did
+it make the engine stronger? Everything before this measured whether the engine was
+*correct*.
+
+### Added
+- `src/engine/stats.py` — Elo conversions, confidence intervals on a match result, and a
+  generalised SPRT giving an accept / reject / keep-playing verdict.
+- `src/engine/selfplay.py` — engine-versus-engine matches. Each randomised opening is
+  played twice with colours reversed, so an unbalanced start helps both sides equally.
+  Optionally records labelled positions for tuning.
+- `src/engine/epd.py` — EPD parsing with `bm`, `am`, `dm` and `id` operations.
+- `data/mates.epd` — 24 forced-mate positions, generated from random games and each
+  verified by an independent brute-force solver, not written from memory.
+- `tools/epdsuite.py` — runs a suite and reports the solve rate.
+- `tools/bench.py` — benchmark with a recorded baseline (`data/bench.json`) and a
+  `--check` mode that fails when the node count moves.
+- `tools/selfplay.py` — match runner with live Elo and SPRT output, and a `--record` mode
+  for building tuning datasets.
+- `tools/tune.py` — Texel tuning: fits scalar evaluation weights by coordinate descent
+  against game results, after finding the sigmoid scaling for the dataset.
+- `tests/test_stats.py` and `tests/test_selfplay.py` — 54 tests.
+- Makefile targets `bench-check`, `tactics` and `selfplay`.
+
+### Changed
+- `ClassicalEvaluator` accepts an optional `Weights` set, so candidate weights can be
+  compared in one process without touching module state. Behaviour with the default set
+  is identical, confirmed by an unchanged benchmark of 28,499 nodes.
+- `Weights` groups every scalar term a tuner may fit. Piece-square and mobility tables
+  stay fixed; they are derived, not fitted.
+- `make bench` now runs `tools/bench.py`, and `make check` also runs `bench-check`.
+
+### Fixed
+- **`--sprt` did not end the match.** Once the test was decided, the runner stopped
+  printing but kept playing every remaining pair, and the final verdict could differ from
+  the one reached. The `on_pair` callback of `run_match` can now return `True` to stop.
+
+### Verification
+- A configuration playing itself scores exactly 50%. Any deviation would indicate a
+  colour bug or state leaking between games.
+- Depth 3 beats depth 1 over a match, which is the most basic strength sanity check.
+- The mate suite is validated independently of the engine: every listed move is confirmed
+  legal, and every mate-in-one is confirmed to be mate by playing it out.
+- Elo and SPRT arithmetic checked against known values; SPRT bounds against the closed
+  form for 5%/5% error rates.
+- Tuned weight sets are checked to preserve the colour-symmetry invariant.
+- 474 fast tests and 35 slow, ruff and `mypy --strict` clean.
+
+### Notes
+- **A lower tuning error is not a stronger engine.** Tuning on 1,642 positions from
+  twenty depth-2 games reduced the error by 11.8%, but the tuned weights then scored
+  13W-21L-6D at depth 3, about -70 Elo. The 95% interval (-181 to +28) still includes
+  zero, so the match does not prove them weaker, but it gives no reason to adopt them.
+  The default weights are unchanged.
+- The mate suite is solved 24/24 at depth 4, so it works as a regression gate rather than
+  as a discriminating benchmark.
+- Self-play in Python is slow: 40 games at depth 3 take about six minutes, so a
+  1,000-game SPRT is impractical here. For serious testing, use `cutechess-cli`.
+
+---
+
 ## [Phase 7] — Full UCI
 
 The search moves off the main thread, which is what makes the rest of the protocol
