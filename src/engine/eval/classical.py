@@ -45,27 +45,16 @@ from ..types import (
 )
 from .psqt import PSQT
 from .terms import (
-    BACKWARD_PAWN,
-    BISHOP_OUTPOST,
-    BISHOP_PAIR,
-    DOUBLED_PAWN,
-    ISOLATED_PAWN,
+    DEFAULT_WEIGHTS,
     KING_ATTACK_SCALE,
     KING_ATTACKER_WEIGHT,
     KING_OPEN_FILE,
     KING_SHIELD_ADVANCED,
     KING_SHIELD_MISSING,
-    KNIGHT_OUTPOST,
     MOBILITY,
-    PASSED_PAWN,
     PHASE_WEIGHT,
-    PIECE_VALUE,
-    PROTECTED_PASSER,
-    ROOK_ON_SEVENTH,
-    ROOK_OPEN_FILE,
-    ROOK_SEMI_OPEN_FILE,
-    TEMPO,
     TOTAL_PHASE,
+    Weights,
 )
 
 #: Beyond this the pawn cache is cleared wholesale; a plain dict with a cap is enough
@@ -94,7 +83,8 @@ def is_insufficient_material(pos: Position) -> bool:
 class ClassicalEvaluator:
     """Implements :class:`~engine.eval.Evaluator` with hand-written terms."""
 
-    def __init__(self) -> None:
+    def __init__(self, weights: Weights | None = None) -> None:
+        self.weights = weights if weights is not None else DEFAULT_WEIGHTS
         self._pawn_cache: dict[int, tuple[int, int]] = {}
 
     # --- Evaluator protocol ----------------------------------------------
@@ -133,7 +123,7 @@ class ClassicalEvaluator:
 
         phase = min(phase, TOTAL_PHASE)
         score = _taper(midgame, endgame, phase)
-        return (score if pos.side_to_move == WHITE else -score) + TEMPO
+        return (score if pos.side_to_move == WHITE else -score) + self.weights.tempo
 
     # --- Piece terms ------------------------------------------------------
 
@@ -147,6 +137,7 @@ class ClassicalEvaluator:
         midgame = 0
         endgame = 0
         phase = 0
+        weights = self.weights
 
         # Squares attacked by enemy pawns are not real mobility: a piece there can be
         # chased off for free.
@@ -158,7 +149,7 @@ class ClassicalEvaluator:
             bb = ours[piece_type]
             if not bb:
                 continue
-            value_mg, value_eg = PIECE_VALUE[piece_type]
+            value_mg, value_eg = weights.piece_value[piece_type]
             table = PSQT[piece_type]
             mobility_table = MOBILITY[piece_type]
 
@@ -184,7 +175,9 @@ class ClassicalEvaluator:
                 if piece_type in (KNIGHT, BISHOP) and self._is_outpost(
                     pos, us, square, our_pawn_attacks
                 ):
-                    bonus = KNIGHT_OUTPOST if piece_type == KNIGHT else BISHOP_OUTPOST
+                    bonus = (
+                        weights.knight_outpost if piece_type == KNIGHT else weights.bishop_outpost
+                    )
                     midgame += bonus[0]
                     endgame += bonus[1]
 
@@ -193,12 +186,12 @@ class ClassicalEvaluator:
                     midgame += mg
                     endgame += eg
                     if relative_rank(us, square) == 6:
-                        midgame += ROOK_ON_SEVENTH[0]
-                        endgame += ROOK_ON_SEVENTH[1]
+                        midgame += weights.rook_on_seventh[0]
+                        endgame += weights.rook_on_seventh[1]
 
         if ours[BISHOP].bit_count() >= 2:
-            midgame += BISHOP_PAIR[0]
-            endgame += BISHOP_PAIR[1]
+            midgame += weights.bishop_pair[0]
+            endgame += weights.bishop_pair[1]
 
         return midgame, endgame, phase
 
@@ -218,8 +211,8 @@ class ClassicalEvaluator:
         file_bb = FILE_BB[square & 7]
         if not file_bb & pos.pieces[us][PAWN]:
             if not file_bb & pos.pieces[us ^ 1][PAWN]:
-                return ROOK_OPEN_FILE
-            return ROOK_SEMI_OPEN_FILE
+                return self.weights.rook_open_file
+            return self.weights.rook_semi_open_file
         return 0, 0
 
     # --- Pawn structure ---------------------------------------------------
@@ -258,6 +251,7 @@ class ClassicalEvaluator:
 
         midgame = 0
         endgame = 0
+        weights = self.weights
         bb = pawns
         while bb:
             low = bb & -bb
@@ -267,28 +261,28 @@ class ClassicalEvaluator:
             adjacent = ADJACENT_FILES_BB[file]
 
             if not pawns & adjacent:
-                midgame += ISOLATED_PAWN[0]
-                endgame += ISOLATED_PAWN[1]
+                midgame += weights.isolated_pawn[0]
+                endgame += weights.isolated_pawn[1]
             else:
                 # Backward: every friendly pawn on an adjacent file is already further
                 # advanced, so none can defend this one, and an enemy pawn covers the
                 # square it would advance to.
                 support = pawns & adjacent & ~FORWARD_RANKS_BB[us][square] & 0xFFFF_FFFF_FFFF_FFFF
                 if not support and their_pawn_attacks >> (square + forward) & 1:
-                    midgame += BACKWARD_PAWN[0]
-                    endgame += BACKWARD_PAWN[1]
+                    midgame += weights.backward_pawn[0]
+                    endgame += weights.backward_pawn[1]
 
             if FORWARD_FILE_BB[us][square] & pawns:
-                midgame += DOUBLED_PAWN[0]
-                endgame += DOUBLED_PAWN[1]
+                midgame += weights.doubled_pawn[0]
+                endgame += weights.doubled_pawn[1]
 
             if not PASSED_PAWN_MASK[us][square] & their_pawns:
                 rank = relative_rank(us, square)
-                midgame += PASSED_PAWN[rank][0]
-                endgame += PASSED_PAWN[rank][1]
+                midgame += weights.passed_pawn[rank][0]
+                endgame += weights.passed_pawn[rank][1]
                 if our_pawn_attacks >> square & 1:
-                    midgame += PROTECTED_PASSER[0]
-                    endgame += PROTECTED_PASSER[1]
+                    midgame += weights.protected_passer[0]
+                    endgame += weights.protected_passer[1]
 
         return midgame, endgame
 

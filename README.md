@@ -19,7 +19,8 @@ enhanced move ordering, null-move pruning and late move reductions runs on a wor
 thread behind a complete UCI interface. It loads in any chess GUI, responds to `stop`
 promptly and supports pondering. It finds mates, wins hanging material and no longer
 hangs pieces in exchanges. The depth-4 benchmark uses 28,499 nodes, down from 225,394,
-about eight times fewer nodes.
+about eight times fewer nodes. Self-play with SPRT, a forced-mate suite, a benchmark
+baseline and a Texel tuner measure whether a change actually helps.
 
 ---
 
@@ -112,6 +113,9 @@ ENGINE2_CMD=/path/to/other-engine ./tools/run_stub.sh selfplay
 Both engines default to this project's `run_stub.sh` and use the UCI protocol. The PGN
 is saved to a timestamped `selfplay-YYYYMMDD-HHMMSS.pgn` file.
 
+To measure whether a change made the engine stronger, use the built-in match runner
+described under [Measuring a change](#measuring-a-change) instead.
+
 ---
 
 ## What this project is building
@@ -152,7 +156,7 @@ Progress is tracked on the [project board]("https://github.com/users/wompbreaker
 | 5 | Core search (negamax, alpha-beta, quiescence, time management) | **Done** |
 | 6 | Search enhancements (TT, move ordering, null move, LMR) | **Done** |
 | 7 | Full UCI (threading, `stop`, pondering, options) | **Done** |
-| 8 | Strength testing and tuning (SPRT, Texel tuning) | Not started |
+| 8 | Strength testing and tuning (SPRT, Texel tuning) | **Done** |
 | 9 | NNUE seams (interface only, no neural network) | Not started |
 | 10 | C++ port | Not started |
 
@@ -204,12 +208,19 @@ search in about a tenth of a second, `ponder` and `ponderhit` are implemented wi
 clock switching over on the hit, `searchmoves` restricts the root, and the `Hash`,
 `Threads`, `Move Overhead`, `Ponder` and `Clear Hash` options are wired up.
 
+**Phase 8 — Strength testing and tuning.** Infrastructure for answering "did that change
+actually help?". A self-play match runner plays paired games from randomised openings, an
+SPRT decides accept/reject/keep-playing after every pair, a verified forced-mate suite
+acts as a tactical regression gate, the benchmark has a recorded baseline that `make
+check` enforces, and a Texel tuner fits evaluation weights to self-play results.
+
 ### What comes next
 
-**Phase 8** measures strength properly: self-play matches with SPRT to decide whether a
-change actually helps, and Texel tuning to fit the evaluation weights.
+**Phase 9** defines the NNUE interface: incremental update hooks and a documented feature
+set, with no neural network behind it yet.
 
-**Phases 9-10** define the NNUE interface and port the whole thing to C++.
+**Phase 10** ports the whole thing to C++, where the Python engine serves as the
+behavioural specification.
 
 ---
 
@@ -227,7 +238,7 @@ src/engine/
   perft.py       Node counting and per-move divide
   eval/
     __init__.py  Evaluator protocol (the NNUE seam)
-    terms.py     Every tunable weight, as (midgame, endgame) pairs
+    terms.py     Every tunable weight, plus the Weights set a tuner fits
     psqt.py      Piece-square tables, generated from chess principles
     classical.py Hand-written tapered evaluation
   search/
@@ -236,6 +247,9 @@ src/engine/
     ordering.py       Static exchange evaluation, killers, history
     time_manager.py   UCI limits and soft/hard time budgets
   uci.py         Protocol loop, debug commands
+  epd.py         EPD test-suite parsing
+  stats.py       Elo estimates and SPRT
+  selfplay.py    Engine-versus-engine matches and labelled position collection
   __main__.py    Entry point for `python -m engine`
 
 tests/
@@ -248,14 +262,22 @@ tests/
   test_search_enhancements.py  Exchange evaluation, table bookkeeping, equivalence
   test_uci.py        Protocol handling, in-process and over real pipes
   test_uci_threading.py  Concurrency, stop, pondering, options
+  test_stats.py      Elo conversions and SPRT decisions
+  test_selfplay.py   EPD parsing, mate suite, match mechanics, weight sets
   test_smoke.py      Package import smoke test
 
 data/
-  *.epd              Perft positions with expected node counts
+  perft_*.epd        Perft positions with expected node counts
+  mates.epd          Forced-mate positions with their solutions
+  bench.json         Recorded benchmark baseline
 
 tools/
   perft_divide.py    Debugging tool: locates move generation bugs automatically
   run_stub.sh        UCI launcher and self-play wrapper
+  bench.py           Fixed-depth node-count benchmark with a recorded baseline
+  epdsuite.py        Runs an EPD suite and reports the solve rate
+  selfplay.py        Self-play matches with Elo estimates and an SPRT verdict
+  tune.py            Texel tuning of evaluation weights
 ```
 
 ---
@@ -294,7 +316,8 @@ It is used to:
 - cross-check the full legal move list at every ply of randomly played games,
 - verify FEN output and attack bitboards,
 - power the auto-bisect in `tools/perft_divide.py`,
-- generate expected node counts for test data.
+- generate expected node counts for test data,
+- check that the mate suite's positions and solutions are legal.
 
 It is **never** imported by anything under `src/engine/`, so the engine remains entirely
 self-written.
@@ -310,7 +333,7 @@ self-written.
 
 ---
 
-## Development
+## Development commands
 
 ```bash
 uv sync                                   # install dependencies
@@ -322,6 +345,68 @@ uv run mypy                               # type check
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `test:`, ...).
 
+The same tasks, and a few more, are available as `make` targets:
+
+```bash
+make sync          # install dependencies
+make hooks         # install the pre-commit hooks
+make test          # fast test tier
+make test-slow     # deep perft and longer matches
+make lint          # ruff
+make typecheck     # mypy --strict
+make check         # lint, typecheck, test and bench-check
+
+make perft         # divide from the starting position
+make perft-bisect  # compare against python-chess and locate any bug
+make bench         # fixed-depth benchmark
+make bench-check   # fail if the benchmark moved from its baseline
+make tactics       # solve rate on the forced-mate suite
+make selfplay      # self-play match with an SPRT verdict
+```
+
+### Measuring a change
+
+The order matters. Cheap checks first, games last.
+
+```bash
+make bench-check    # seconds: did search behaviour change at all?
+make tactics        # seconds: are tactics still solved?
+make selfplay       # minutes: is it actually stronger?
+```
+
+Only the last one answers the question that matters, and it is the only one that can
+say a change made things *worse*. `make selfplay` compares the engine with its own
+default weights, so to measure something else, run the match runner directly:
+
+```bash
+uv run python tools/selfplay.py --pairs 50 --sprt --challenger data/tuned.json
+```
+
+If a change is meant to alter search behaviour, record the new benchmark baseline with
+`uv run python tools/bench.py --save`.
+
+To tune the evaluation weights, record labelled positions, fit them, then validate the
+result with a match:
+
+```bash
+uv run python tools/selfplay.py --pairs 40 --depth 2 --record data/positions.txt
+uv run python tools/tune.py data/positions.txt --out data/tuned.json
+uv run python tools/selfplay.py --pairs 50 --sprt --challenger data/tuned.json
+```
+
+Tuning must always be validated by games: a weight set that lowers the tuner's error can
+still lose a match.
+
+For serious testing, use a real tournament manager:
+
+```bash
+cutechess-cli -engine cmd=./tools/run_stub.sh -engine cmd=/path/to/other \
+    -each proto=uci tc=10+0.1 -games 1000 -sprt elo0=0 elo1=5 alpha=0.05 beta=0.05
+```
+
+Add an opening file with `-openings`, otherwise many games will repeat each other and
+the SPRT result will be misleading.
+
 ---
 
 ## Testing strategy
@@ -330,8 +415,8 @@ The fast tier runs by default; the slow tier contains deeper perft cases and is 
 separately.
 
 ```bash
-uv run pytest          # 421 fast tests
-uv run pytest -m slow  # 34 slow tests
+uv run pytest          # 474 fast tests
+uv run pytest -m slow  # 35 slow tests
 ```
 
 Four kinds of test carry most of the weight:
