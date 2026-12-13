@@ -141,6 +141,61 @@ def test_quit_during_a_search_stops_it(engine):
     assert not engine.searching
 
 
+def _delay_search_start(engine, monkeypatch):
+    """Widen the window between starting the worker and the search beginning."""
+    original = engine.searcher.search
+
+    def delayed(*args, **kwargs):
+        time.sleep(0.05)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(engine.searcher, "search", delayed)
+
+
+def test_immediate_stop_is_never_lost(engine, monkeypatch):
+    """A stop sent before the worker has started searching must still end it."""
+    _delay_search_start(engine, monkeypatch)
+    engine.handle("position startpos")
+    workers = []
+    for _ in range(5):
+        engine.handle("go infinite")
+        workers.append(engine._thread)
+        engine.handle("stop")
+        assert not engine.searching
+    bestmoves = [line for line in engine.out.snapshot() if line.startswith("bestmove ")]
+    assert len(bestmoves) == 5
+    assert not any(worker.is_alive() for worker in workers)
+
+
+def test_immediate_go_after_go_leaves_no_worker_behind(engine, monkeypatch):
+    _delay_search_start(engine, monkeypatch)
+    engine.handle("position startpos")
+    engine.handle("go infinite")
+    first = engine._thread
+    engine.handle("go depth 1")
+    engine.wait_for_search()
+    assert len([line for line in engine.out.snapshot() if line.startswith("bestmove ")]) == 2
+    assert not first.is_alive()
+
+
+@pytest.mark.parametrize(
+    ("fen", "expected"),
+    [
+        ("6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1", "bestmove a1a8"),  # mate in one
+        ("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1", "bestmove 0000"),  # stalemate
+    ],
+    ids=["mate", "stalemate"],
+)
+def test_infinite_search_waits_for_stop_even_when_finished(engine, fen, expected):
+    """UCI forbids `bestmove` during `go infinite` until `stop`, however early it's done."""
+    engine.handle(f"position fen {fen}")
+    engine.handle("go infinite")
+    time.sleep(0.3)
+    assert not any(line.startswith("bestmove ") for line in engine.out.snapshot())
+    engine.handle("stop")
+    assert engine.out.wait_for("bestmove ").startswith(expected)
+
+
 # --- Pondering ------------------------------------------------------------
 
 
@@ -159,6 +214,15 @@ def test_ponderhit_releases_the_move(engine):
     time.sleep(0.3)
     engine.handle("ponderhit")
     assert engine.out.wait_for("bestmove ")
+
+
+def test_immediate_ponderhit_is_never_lost(engine, monkeypatch):
+    """A ponderhit sent before the worker starts must still switch to the real clock."""
+    _delay_search_start(engine, monkeypatch)
+    engine.handle("position startpos")
+    engine.handle("go ponder wtime 2000 btime 2000")
+    engine.handle("ponderhit")
+    assert engine.out.wait_for("bestmove ", timeout=5.0)
 
 
 def test_ponderhit_switches_to_the_real_clock(engine):

@@ -63,8 +63,13 @@ class UciEngine:
         self._write_raw = write if write is not None else _print_line
         self._write_lock = threading.Lock()
         self._thread: threading.Thread | None = None
-        # Set by `stop` or `ponderhit` to release a finished ponder search.
-        self._ponder_release = threading.Event()
+        # Created on the main thread before each worker starts, so a `stop` or
+        # `ponderhit` that arrives before the search begins is still seen by it.
+        self._stop_event = threading.Event()
+        self._ponderhit_event = threading.Event()
+        # Holds back `bestmove` for `go ponder` and `go infinite` until it is allowed:
+        # set by `stop`, and by `ponderhit`.
+        self._release_bestmove = threading.Event()
 
     # --- Internal helpers -----------------------------------------------
 
@@ -98,13 +103,22 @@ class UciEngine:
                 self._write(f"info string ignoring unknown searchmove {uci}")
         return resolved
 
-    def _run_search(self, pos: Position, limits: SearchLimits) -> None:
+    def _run_search(
+        self,
+        pos: Position,
+        limits: SearchLimits,
+        stop: threading.Event,
+        ponderhit: threading.Event,
+    ) -> None:
         try:
-            result = self.searcher.search(pos, limits, on_iteration=self._report)
-            if limits.ponder:
-                # The protocol forbids reporting a move while still pondering, so hold
-                # the result until `ponderhit` or `stop` arrives.
-                self._ponder_release.wait()
+            result = self.searcher.search(
+                pos, limits, on_iteration=self._report, stop_event=stop, ponderhit_event=ponderhit
+            )
+            if limits.ponder or limits.infinite:
+                # The protocol forbids `bestmove` while pondering or during an infinite
+                # search, even one that has finished early (a forced mate, no legal
+                # moves, the depth cap). Hold it until `ponderhit` or `stop`.
+                self._release_bestmove.wait()
             self._emit_bestmove(result)
         except Exception as error:  # a crash here must not silently hang the GUI
             self._write(f"info string search failed: {error!r}")
@@ -120,14 +134,17 @@ class UciEngine:
         else:
             self._write(f"bestmove {best}")
 
-    def stop_search(self, timeout: float = 10.0) -> None:
-        """Ask the search to stop and wait for it to report a move."""
+    def stop_search(self) -> None:
+        """Ask the search to stop and wait for it to report a move.
+
+        The join has no timeout on purpose: abandoning a live worker would leave two
+        searches sharing one Searcher. The search checks for a stop every 2048 nodes.
+        """
         if self._thread is None:
             return
-        self.searcher.stopped = True
-        self._ponder_release.set()
-        if self._thread.is_alive():
-            self._thread.join(timeout)
+        self._stop_event.set()
+        self._release_bestmove.set()
+        self._thread.join()
         self._thread = None
 
     def wait_for_search(self, timeout: float = 60.0) -> None:
@@ -267,12 +284,16 @@ class UciEngine:
         if limits.searchmoves_uci:
             limits.searchmoves = self._resolve_searchmoves(limits.searchmoves_uci)
 
-        self._ponder_release.clear()
+        self._release_bestmove.clear()
+        self._stop_event = threading.Event()
+        self._ponderhit_event = threading.Event()
         # The search gets its own copy, so a `position` command arriving mid-search
         # cannot change the board underneath it.
         snapshot = self.pos.copy()
         self._thread = threading.Thread(
-            target=self._run_search, args=(snapshot, limits), daemon=True
+            target=self._run_search,
+            args=(snapshot, limits, self._stop_event, self._ponderhit_event),
+            daemon=True,
         )
         self._thread.start()
 
@@ -281,8 +302,8 @@ class UciEngine:
 
     def cmd_ponderhit(self) -> None:
         """The opponent played the move being pondered on; switch to the real clock."""
-        self.searcher.ponderhit()
-        self._ponder_release.set()
+        self._ponderhit_event.set()
+        self._release_bestmove.set()
 
     def cmd_display(self) -> None:
         for line in str(self.pos).splitlines():

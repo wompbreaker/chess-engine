@@ -8,6 +8,7 @@ Three kinds of check here:
 * **Limits** — depth, node and time budgets must actually be respected.
 """
 
+import threading
 import time
 
 import chess
@@ -229,6 +230,22 @@ def test_node_limit_is_respected(searcher):
     assert result.best_move in generate_legal(Position(STARTING_FEN))
 
 
+@pytest.mark.parametrize("limit", [1, 100, 500])
+def test_small_node_limits_are_exact(searcher, limit):
+    result = searcher.search(Position(STARTING_FEN), SearchLimits(nodes=limit))
+    assert result.nodes <= limit
+    assert result.best_move in generate_legal(Position(STARTING_FEN))
+
+
+def test_a_limit_abort_does_not_set_the_callers_stop_event(searcher):
+    """The stop event is the caller's request; hitting a limit is not a stop request."""
+    stop = threading.Event()
+    searcher.search(Position(STARTING_FEN), SearchLimits(nodes=3000), stop_event=stop)
+    assert not stop.is_set()
+    result = searcher.search(Position(STARTING_FEN), SearchLimits(depth=3), stop_event=stop)
+    assert result.depth == 3
+
+
 def test_movetime_limit_is_respected(searcher):
     start = time.perf_counter()
     result = searcher.search(Position(STARTING_FEN), SearchLimits(movetime=300))
@@ -248,6 +265,15 @@ def test_stop_flag_aborts_the_search(searcher):
         Position(STARTING_FEN), SearchLimits(depth=30), on_iteration=stop_after_second
     )
     assert result.depth <= 3
+    assert result.best_move in generate_legal(Position(STARTING_FEN))
+
+
+def test_a_stop_set_before_the_search_starts_is_honoured(searcher):
+    stop = threading.Event()
+    stop.set()
+    start = time.perf_counter()
+    result = searcher.search(Position(STARTING_FEN), SearchLimits(infinite=True), stop_event=stop)
+    assert time.perf_counter() - start < 1.0
     assert result.best_move in generate_legal(Position(STARTING_FEN))
 
 

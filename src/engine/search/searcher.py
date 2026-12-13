@@ -16,6 +16,7 @@ with.
 
 from __future__ import annotations
 
+import threading
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from math import log
@@ -101,12 +102,25 @@ class Searcher:
         self.ordering = OrderingTables()
         self.nodes = 0
         self.seldepth = 0
-        self.stopped = False
+        self._stop = threading.Event()
+        self._ponderhit = threading.Event()
+        self._max_nodes: int | None = None
         self._time: TimeManager | None = None
         # One extra row so a node at the deepest ply can still read its child's length.
         self._pv: list[list[Move]] = [[0] * MAX_PLY for _ in range(MAX_PLY + 1)]
         self._pv_length: list[int] = [0] * (MAX_PLY + 1)
         self._root_moves: list[Move] = []
+
+    @property
+    def stopped(self) -> bool:
+        return self._stop.is_set()
+
+    @stopped.setter
+    def stopped(self, value: bool) -> None:
+        if value:
+            self._stop.set()
+        else:
+            self._stop.clear()
 
     # --- Entry point ------------------------------------------------------
 
@@ -115,17 +129,26 @@ class Searcher:
         pos: Position,
         limits: SearchLimits,
         on_iteration: Callable[[SearchResult], None] | None = None,
+        stop_event: threading.Event | None = None,
+        ponderhit_event: threading.Event | None = None,
     ) -> SearchResult:
         """Iterative deepening: search depth 1, then 2, and so on.
 
         Each iteration is cheap relative to the next, and the shallow result orders the
         deeper search well enough to more than pay for itself. It also means there is
         always a usable move available when time runs out.
+
+        ``stop_event`` and ``ponderhit_event`` belong to the caller and are only ever
+        read here, never set. A threaded caller must create them before starting the
+        worker, so a signal sent before the search begins is not lost. Without them,
+        fresh events are used.
         """
+        self._stop = stop_event if stop_event is not None else threading.Event()
+        self._ponderhit = ponderhit_event if ponderhit_event is not None else threading.Event()
         self.nodes = 0
-        self.stopped = False
         self.tt.new_search()
-        self._time = TimeManager(limits, pos.side_to_move)
+        self._time = TimeManager(limits, pos.side_to_move, self._ponderhit)
+        self._max_nodes = limits.nodes
 
         result = SearchResult()
         root_moves = self._legal_root_moves(pos, limits)
@@ -142,7 +165,6 @@ class Searcher:
             try:
                 score = self._negamax(pos, depth, -INFINITY, INFINITY, 0)
             except SearchAbortedError:
-                self.stopped = True
                 break
 
             pv = self._collect_pv()
@@ -167,8 +189,7 @@ class Searcher:
 
     def ponderhit(self) -> None:
         """Called when the opponent plays the move being pondered on."""
-        if self._time is not None:
-            self._time.ponderhit()
+        self._ponderhit.set()
 
     # --- Core search ------------------------------------------------------
 
@@ -427,13 +448,14 @@ class Searcher:
         return moves
 
     def _check_limits(self) -> None:
-        # Checking the clock costs a syscall, so only do it occasionally.
+        # The node limit is a cheap compare, so it is exact. Checking the clock costs a
+        # syscall, so that only happens occasionally.
+        if self._max_nodes is not None and self.nodes >= self._max_nodes:
+            raise SearchAbortedError
         if self.nodes & 2047:
             return
         if self.stopped:
             raise SearchAbortedError
         assert self._time is not None
-        if self._time.max_nodes is not None and self.nodes >= self._time.max_nodes:
-            raise SearchAbortedError
         if self._time.should_stop():
             raise SearchAbortedError

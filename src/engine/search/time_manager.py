@@ -7,6 +7,7 @@ finish, while the hard limit aborts mid-search to avoid losing on time.
 
 from __future__ import annotations
 
+import threading
 import time
 from dataclasses import dataclass, field
 
@@ -99,10 +100,18 @@ class SearchLimits:
 class TimeManager:
     """Turns :class:`SearchLimits` into soft and hard deadlines."""
 
-    def __init__(self, limits: SearchLimits, side_to_move: Color) -> None:
+    def __init__(
+        self,
+        limits: SearchLimits,
+        side_to_move: Color,
+        ponderhit_event: threading.Event | None = None,
+    ) -> None:
         self.limits = limits
         self.side_to_move = side_to_move
         self.start = time.perf_counter()
+        # Polled rather than called into, so a ponderhit that arrives before this
+        # object exists still takes effect.
+        self._ponderhit = ponderhit_event
         if limits.ponder:
             # Pondering is on the opponent's clock, so think until told otherwise.
             self.soft_limit = self.hard_limit = float("inf")
@@ -119,6 +128,10 @@ class TimeManager:
         """
         self.limits.ponder = False
         self.soft_limit, self.hard_limit = self._budget(self.limits, self.side_to_move)
+
+    def _poll_ponderhit(self) -> None:
+        if self.limits.ponder and self._ponderhit is not None and self._ponderhit.is_set():
+            self.ponderhit()
 
     @staticmethod
     def _budget(limits: SearchLimits, side_to_move: Color) -> tuple[float, float]:
@@ -152,9 +165,11 @@ class TimeManager:
     def should_start_iteration(self, depth: int) -> bool:
         if depth > self.max_depth:
             return False
+        self._poll_ponderhit()
         # An iteration typically costs several times the previous one, so starting a new
         # one past roughly half the budget usually means aborting it part-way.
         return self.elapsed() < self.soft_limit * 0.5
 
     def should_stop(self) -> bool:
+        self._poll_ponderhit()
         return self.elapsed() >= self.hard_limit
