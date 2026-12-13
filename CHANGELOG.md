@@ -7,6 +7,47 @@ why it was needed, and how it was verified.
 
 ---
 
+## [Unreleased] — Phase 10: C++ port of every version
+
+Every playable tag, v3.5 to v8.1, is ported to C++ as its own UCI binary. All seven are
+built from one shared source tree in `cpp/`, so the versions can play each other and show
+what each phase was worth.
+
+### Added
+- **`cpp/`:** a CMake/C++20 build of `chess-engine-v3.5` … `chess-engine-v8.1`. A shared
+  core (board, movegen, classical eval, the v5 and v6 searchers, TT, ordering, time
+  manager, UCI shell) sits behind per-version traits in `cpp/core/version.hpp`.
+- **`tools/gen_cpp_tables.py`:** emits the Zobrist keys, PSQTs, eval terms, mobility curves
+  and LMR table from the Python modules, because Python's RNG, rounding and `log` cannot be
+  re-derived bit for bit. A `--check` mode runs in pre-commit and CI.
+- **`tools/version_parity.py`** and `tests/test_cpp_parity.py`: extract each tag with
+  `git archive` and diff its Python engine against the matching binary. They compare perft,
+  `d`/`eval` along random games, bench, every `go depth` info line, and `go nodes` for v8.1.
+- **`tools/tournament.py`:** round robins, gauntlets and SPRT matches between versions
+  (and optionally the original Python engines) through cutechess-cli, with standings from
+  `engine.stats`. `data/openings.epd` holds 200 balanced openings.
+- `tools/run_cpp.sh`, `epdsuite.py --engine`, Makefile targets (`cpp-build`, `cpp-test`,
+  `parity`, `tournament`, ...), and a CI job building and testing on Ubuntu (GCC) and
+  Windows (MSVC).
+
+### Behaviour per version
+- Each binary keeps its tag's chess behaviour, options and output formats. This includes
+  v6's per-iteration root regeneration against v7's persistent root list, v6–v8's 32-byte
+  TT sizing, and the one-ply versions' random tie-break (seedable through a hidden `Seed`
+  option).
+- The v8.1 protocol fixes apply to every version, so none can hang a tournament: a worker
+  thread, an always-working `stop`, `bestmove` held for `go infinite`, exact `go nodes`,
+  and unwinding after an aborted search.
+
+### Verified
+- `make parity-full` passes for all seven versions.
+- GoogleTest passes in release and under ASan/UBSan. ThreadSanitizer reports no races in
+  the UCI threading tests.
+- Speed on the bench positions: about 17k → 0.9–3M nodes per second in search, and
+  0.29M → 50M in perft.
+
+---
+
 ## [Unreleased] — Pre-port correctness fixes
 
 Fixes found in an architecture review and a follow-up code review, made in Python first

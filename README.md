@@ -22,6 +22,12 @@ hangs pieces in exchanges. The depth-4 benchmark uses 28,499 nodes, down from 22
 about eight times fewer nodes. Self-play with SPRT, a forced-mate suite, a benchmark
 baseline and a Texel tuner measure whether a change actually helps.
 
+**C++ port:** every playable version, from the v3.5 stub to v8.1, now also exists as a
+C++ binary that reproduces its Python tag exactly: the same perft counts, evaluations,
+benchmark nodes and best moves. The C++ search is 50 to 100 times faster, and the
+versions can play each other in a tournament to show what each phase added. See
+[The C++ engines](#the-c-engines).
+
 ---
 
 ## Table of Contents
@@ -32,6 +38,7 @@ baseline and a Texel tuner measure whether a change actually helps.
 - [Project layout](#project-layout)
 - [Prerequisites](#prerequisites)
 - [Development commands](#development-commands)
+- [The C++ engines](#the-c-engines)
 - [Testing strategy](#testing-strategy)
 - [Design decisions](#design-decisions)
 - [Glossary](#glossary)
@@ -158,7 +165,7 @@ Progress is tracked on the [project board]("https://github.com/users/wompbreaker
 | 7 | Full UCI (threading, `stop`, pondering, options) | **Done** |
 | 8 | Strength testing and tuning (SPRT, Texel tuning) | **Done** |
 | 9 | NNUE seams (interface only, no neural network) | Not started |
-| 10 | C++ port | Not started |
+| 10 | C++ port, one binary per version | **Done** (optimisation ongoing) |
 
 ### Done so far
 
@@ -220,8 +227,11 @@ check` enforces, and a Texel tuner fits evaluation weights to self-play results.
 **Phase 9** defines the NNUE interface: incremental update hooks and a documented feature
 set, with no neural network behind it yet.
 
-**Phase 10** ports the whole thing to C++, where the Python engine serves as the
-behavioural specification.
+**Phase 10** has its first milestone: each version is ported to C++ with exact
+parity, and the Python engine is the behavioural specification. Next comes speed work
+that does not change behaviour (magic bitboards, allocation-free move lists, profile-guided
+builds), gated on every version's parity. Behaviour changes become new versions
+rather than edits to old ones.
 
 ---
 
@@ -266,11 +276,21 @@ tests/
   test_stats.py      Elo conversions and SPRT decisions
   test_selfplay.py   EPD parsing, mate suite, match mechanics, weight sets
   test_smoke.py      Package import smoke test
+  test_cpp_parity.py C++ engines against their Python tags (needs CHESS_ENGINE_CPP_DIR)
+  test_tournament.py Tournament result bookkeeping
 
 data/
   perft_*.epd        Perft positions with expected node counts
   mates.epd          Forced-mate positions with their solutions
   bench.json         Recorded benchmark baseline
+  openings.epd       Balanced openings for version tournaments
+
+cpp/                 The C++ engines; see "The C++ engines" below
+  core/              Shared library: board, movegen, eval, search, UCI shell
+    generated/       Tables emitted from the Python modules (do not edit)
+    version.hpp      What distinguishes each version
+  app/main.cpp       Built once per version as chess-engine-<tag>
+  tests/             GoogleTest unit tests
 
 tools/
   perft_divide.py    Debugging tool: locates move generation bugs automatically
@@ -279,6 +299,10 @@ tools/
   epdsuite.py        Runs an EPD suite and reports the solve rate
   selfplay.py        Self-play matches with Elo estimates and an SPRT verdict
   tune.py            Texel tuning of evaluation weights
+  gen_cpp_tables.py  Emits cpp/core/generated/tables.hpp from the Python modules
+  version_parity.py  Diffs each C++ version against its own Python tag over UCI
+  tournament.py      Version-against-version tournaments through cutechess-cli
+  run_cpp.sh         UCI launcher for one C++ version
 ```
 
 ---
@@ -330,7 +354,7 @@ self-written.
 | **Cute Chess** | Now, and phase 8 | Play against the engine by hand; later run automated engine-vs-engine matches. |
 | **fastchess** | Phase 8 | Faster alternative for running thousands of self-play games with SPRT. |
 | **PyTorch** | Beyond phase 9 | Training an NNUE network, if the project goes that far. |
-| **CMake + a C++20 compiler** | Phase 10 | Building the ported engine. |
+| **CMake 3.20+ and a C++20 compiler** | Phase 10 | Building the C++ engines (GCC 13, Clang 16 and MSVC 2022 work). GoogleTest is downloaded at configure time. |
 
 ---
 
@@ -407,6 +431,69 @@ cutechess-cli -engine cmd=./tools/run_stub.sh -engine cmd=/path/to/other \
 
 Add an opening file with `-openings`, otherwise many games will repeat each other and
 the SPRT result will be misleading.
+
+---
+
+## The C++ engines
+
+`cpp/` builds one UCI binary per playable tag, `chess-engine-v3.5` to
+`chess-engine-v8.1`, from one shared source tree. Each reproduces its own Python tag:
+
+| Version | Plays by | bench (default depth) |
+|---------|----------|-----------------------|
+| v3.5 | best material after one ply, random among ties | perft 3: 199,466 |
+| v4 | best classical evaluation after one ply, random among ties | perft 3: 199,466 |
+| v5 | alpha-beta, quiescence, iterative deepening, time management | 225,394 |
+| v6 | + transposition table, SEE/killer/history ordering, null move, LMR | 28,499 |
+| v7 | v6 search plus a persistent root move list; worker thread, `ponder`, `searchmoves` | 28,499 |
+| v8 | same engine as v7 (v8 added the Python tuning tools) | 28,499 |
+| v8.1 | v7 plus the pre-port fixes and a 16-byte TT entry | 28,499 |
+
+v6, v7, v8 and v8.1 play almost the same chess. Only TT sizing and root ordering
+of ties differ, so a tournament should show them within noise of each other.
+
+```bash
+make cpp-build        # cpp/build/release/bin/chess-engine-<tag>
+make cpp-test         # GoogleTest, then pytest parity against every Python tag
+make parity-full      # deeper parity: perft, d/eval along games, bench, go depth/nodes
+make cpp-bench        # bench every version
+make cpp-tactics      # forced-mate suite on the C++ v8.1
+make tournament       # round robin of all versions through cutechess-cli
+make cpp-debug        # debug build with AddressSanitizer and UBSan
+tools/run_cpp.sh v8.1 # play one version in a GUI
+```
+
+**How parity is kept.** Values that C++ cannot re-derive bit for bit are generated from
+the Python modules into `cpp/core/generated/tables.hpp`: the Zobrist keys (Python's
+Mersenne Twister), the mobility curves (Python's round-half-to-even) and the LMR table
+(floating-point `log`). `tools/gen_cpp_tables.py --check` runs in pre-commit and CI.
+Move generation order is identical and move ordering is a stable sort, because ties in
+ordering change node counts. Floor division of negative numbers is ported explicitly.
+
+`tools/version_parity.py` extracts each tag with `git archive` and drives the tag's
+Python engine and the matching binary side by side. It compares:
+
+- perft divides
+- `d` and `eval` along seeded random games
+- `bench` per-position nodes and moves
+- every `info` line of `go depth N` (minus timing)
+- `go nodes N` for v8.1
+
+TT and history state carry over between searches, as in a game. v3.5 and v4 pick
+randomly among tied moves, so for them the move must be one of the tied best.
+
+**What is shared.** Chess behaviour is faithful to each tag. The protocol shell is
+v8.1's for every version: a worker thread, a `stop` that always works, `bestmove` held
+back during `go infinite`, exact `go nodes`, and the position restored after an aborted
+search. That way no version hangs a tournament.
+
+```bash
+uv run python tools/tournament.py --versions v5 v6 v8.1 --games 40 --tc 5+0.05
+uv run python tools/tournament.py --gauntlet v8.1 --depth 5
+uv run python tools/tournament.py --versions v8.1 --python-tags v8.1   # C++ vs Python
+```
+
+Tournaments write PGN, the cutechess log and standings to `tournaments/<timestamp>/`.
 
 ---
 
