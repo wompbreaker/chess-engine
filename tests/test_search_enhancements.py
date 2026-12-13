@@ -17,6 +17,7 @@ from engine.search import MATE, Searcher, SearchLimits, is_mate_score
 from engine.search.ordering import VALUE, OrderingTables, see
 from engine.search.tt import EXACT, LOWER, UPPER, TranspositionTable
 from engine.types import BISHOP, KNIGHT, PAWN, QUEEN, ROOK, STARTING_FEN
+from engine.uci import UciEngine
 
 
 @pytest.fixture
@@ -289,6 +290,88 @@ def test_hash_option_resizes_without_breaking_search():
     engine = Searcher(ClassicalEvaluator(), hash_mb=1)
     result = engine.search(Position(STARTING_FEN), SearchLimits(depth=4))
     assert result.best_move in generate_legal(Position(STARTING_FEN))
+
+
+# --- Evaluator hook contract ----------------------------------------------
+
+
+class MirrorEvaluator(ClassicalEvaluator):
+    """Tracks the board only through the hooks, as an incremental evaluator must.
+
+    Any make or unmake the search forgets to report shows up as a mismatch between the
+    mirror and the position being evaluated.
+    """
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.mirror = Position()
+        self.stack: list[int] = []
+        self.evaluations = 0
+
+    def reset(self, pos: Position) -> None:
+        super().reset(pos)
+        self.mirror = pos.copy()
+        self.stack = []
+
+    def on_make(self, pos: Position, move: int) -> None:
+        self.mirror.make_move(move)
+        self.stack.append(move)
+
+    def on_unmake(self, pos: Position, move: int) -> None:
+        assert self.stack.pop() == move, "on_unmake does not match the last on_make"
+        self.mirror.unmake_move()
+
+    def evaluate(self, pos: Position) -> int:
+        assert list(self.mirror.piece_on) == list(pos.piece_on), "evaluator out of sync"
+        self.evaluations += 1
+        return super().evaluate(pos)
+
+
+HOOK_POSITIONS = [
+    STARTING_FEN,
+    # Kiwipete: castling, en passant, promotions and plenty of null-move cutoffs.
+    "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+    # Side to move in check, so quiescence has to search evasions.
+    "4k3/8/8/8/8/8/3q4/4K2R w K - 0 1",
+]
+
+
+@pytest.mark.parametrize("fen", HOOK_POSITIONS)
+def test_search_keeps_an_incremental_evaluator_in_sync(fen):
+    evaluator = MirrorEvaluator()
+    searcher = Searcher(evaluator)
+    searcher.search(Position(fen), SearchLimits(depth=4))
+    assert evaluator.evaluations > 0
+    assert evaluator.stack == [], "every on_make must be matched by an on_unmake"
+
+
+def test_an_aborted_search_unwinds_the_evaluator():
+    """A limit aborts mid-tree; every on_make must still be matched by an on_unmake."""
+    evaluator = MirrorEvaluator()
+    searcher = Searcher(evaluator)
+    pos = Position(HOOK_POSITIONS[1])
+    searcher.search(pos, SearchLimits(nodes=3000))
+    assert evaluator.stack == []
+    assert list(evaluator.mirror.piece_on) == list(pos.piece_on)
+    searcher.search(Position(STARTING_FEN), SearchLimits(depth=3))
+    assert evaluator.stack == []
+
+
+@pytest.mark.parametrize(
+    "commands",
+    [
+        ["position startpos moves e2e4"],
+        ["position startpos", "go infinite", "stop", "position startpos moves d2d4"],
+    ],
+)
+def test_uci_eval_resynchronises_the_evaluator(commands):
+    """`position` never touches the evaluator, so `eval` must resync before scoring."""
+    output: list[str] = []
+    engine = UciEngine(write=output.append, evaluator=MirrorEvaluator())
+    for command in commands:
+        engine.handle(command)
+    engine.handle("eval")
+    assert any(line.startswith("score ") for line in output)
 
 
 @pytest.mark.parametrize("piece_type", [PAWN, KNIGHT, BISHOP, ROOK, QUEEN])

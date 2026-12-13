@@ -330,6 +330,17 @@ def test_threads_above_one_is_reported(engine):
     assert any("only one search thread" in line for line in engine.out.snapshot())
 
 
+def test_eval_is_refused_during_a_search(engine):
+    """The worker owns the evaluator's incremental state while it searches."""
+    engine.handle("position startpos")
+    engine.handle("go infinite")
+    engine.handle("eval")
+    assert "info string eval unavailable during search" in engine.out.snapshot()
+    engine.handle("stop")
+    engine.handle("eval")
+    assert any(line.startswith("score ") for line in engine.out.snapshot())
+
+
 def test_unknown_option_is_ignored(engine):
     engine.handle("setoption name Nonsense value 7")
     engine.handle("isready")

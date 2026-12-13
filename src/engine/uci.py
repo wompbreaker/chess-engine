@@ -316,6 +316,13 @@ class UciEngine:
         self._write(f"in check: {self.pos.in_check()}")
 
     def cmd_eval(self) -> None:
+        if self.searching:
+            # The worker drives the evaluator's incremental state; evaluating here
+            # would race with it.
+            self._write("info string eval unavailable during search")
+            return
+        # `position` never touches the evaluator, so resynchronise before scoring.
+        self.evaluator.reset(self.pos)
         score = self.evaluator.evaluate(self.pos)
         self._write(f"score {score} cp (side to move)")
 

@@ -25,7 +25,7 @@ from ..board import Position
 from ..eval import Evaluator
 from ..eval.classical import is_insufficient_material
 from ..eval.terms import PIECE_VALUE
-from ..move import CAPTURE_BIT, EP_CAPTURE, PROMOTION_BIT
+from ..move import CAPTURE_BIT, EP_CAPTURE, MOVE_NONE, PROMOTION_BIT
 from ..movegen import generate_pseudo_legal, generate_pseudo_legal_captures
 from ..types import BISHOP, KNIGHT, PIECE_TYPE_NB, QUEEN, ROOK, Move
 from .ordering import OrderingTables, see
@@ -142,13 +142,19 @@ class Searcher:
         read here, never set. A threaded caller must create them before starting the
         worker, so a signal sent before the search begins is not lost. Without them,
         fresh events are used.
+
+        Hitting a node or time limit aborts mid-tree. The position and the evaluator
+        are unwound back to the root before returning, so the caller gets ``pos`` back
+        exactly as it passed it in.
         """
         self._stop = stop_event if stop_event is not None else threading.Event()
         self._ponderhit = ponderhit_event if ponderhit_event is not None else threading.Event()
         self.nodes = 0
         self.tt.new_search()
+        self.evaluator.reset(pos)
         self._time = TimeManager(limits, pos.side_to_move, self._ponderhit)
         self._max_nodes = limits.nodes
+        root_ply = len(pos.history)
 
         result = SearchResult()
         root_moves = self._legal_root_moves(pos, limits)
@@ -165,6 +171,7 @@ class Searcher:
             try:
                 score = self._negamax(pos, depth, -INFINITY, INFINITY, 0)
             except SearchAbortedError:
+                self._unwind_to(pos, root_ply)
                 break
 
             pv = self._collect_pv()
@@ -253,9 +260,9 @@ class Searcher:
         original_alpha = alpha
 
         for move in moves:
-            pos.make_move(move)
+            self._make(pos, move)
             if pos.is_attacked_by(pos.king_square(us), them):
-                pos.unmake_move()
+                self._unmake(pos, move)
                 continue
             legal += 1
             is_quiet = not (move >> 12) & (CAPTURE_BIT | PROMOTION_BIT)
@@ -278,7 +285,7 @@ class Searcher:
                 if alpha < score < beta:
                     score = -self._negamax(pos, depth - 1, -beta, -alpha, ply + 1)
 
-            pos.unmake_move()
+            self._unmake(pos, move)
             if is_quiet:
                 quiets_tried += 1
 
@@ -360,13 +367,13 @@ class Searcher:
         for move in moves:
             if not in_check and not self._worth_searching(pos, move, best, alpha):
                 continue
-            pos.make_move(move)
+            self._make(pos, move)
             if pos.is_attacked_by(pos.king_square(us), them):
-                pos.unmake_move()
+                self._unmake(pos, move)
                 continue
             legal += 1
             score = -self._quiescence(pos, -beta, -alpha, ply + 1)
-            pos.unmake_move()
+            self._unmake(pos, move)
 
             if score > best:
                 best = score
@@ -393,6 +400,35 @@ class Searcher:
         # Captures that lose material on the exchange only make quiescence explode.
         attacker = _VALUE[pos.piece_on[move & 0x3F] % PIECE_TYPE_NB]
         return gain >= attacker or see(pos, move) >= 0
+
+    # --- Making moves -----------------------------------------------------
+
+    def _make(self, pos: Position, move: Move) -> None:
+        """Make a move and tell the evaluator, so incremental state stays in step.
+
+        Null moves deliberately bypass this: they move no pieces, and the evaluator
+        already scores from the side to move's point of view.
+        """
+        pos.make_move(move)
+        self.evaluator.on_make(pos, move)
+
+    def _unmake(self, pos: Position, move: Move) -> None:
+        pos.unmake_move()
+        self.evaluator.on_unmake(pos, move)
+
+    def _unwind_to(self, pos: Position, root_ply: int) -> None:
+        """Take back everything an aborted search left on the board.
+
+        An abort unwinds by exception, skipping every unmake between the node that hit
+        the limit and the root. Undoing through the same helpers keeps the evaluator's
+        hooks paired.
+        """
+        while len(pos.history) > root_ply:
+            move = pos.history[-1].move
+            if move == MOVE_NONE:
+                pos.unmake_null_move()
+            else:
+                self._unmake(pos, move)
 
     # --- Draws ------------------------------------------------------------
 
@@ -438,10 +474,10 @@ class Searcher:
         them = us ^ 1
         moves = []
         for move in generate_pseudo_legal(pos):
-            pos.make_move(move)
+            self._make(pos, move)
             if not pos.is_attacked_by(pos.king_square(us), them):
                 moves.append(move)
-            pos.unmake_move()
+            self._unmake(pos, move)
         if limits.searchmoves:
             allowed = set(limits.searchmoves)
             moves = [m for m in moves if m in allowed] or moves

@@ -29,6 +29,11 @@ class Evaluator(Protocol):
     def on_make(self, pos: Position, move: Move) -> None:
         """Called after a move is made. No-op for evaluations without cached state.
 
+        The search calls this and :meth:`on_unmake` in strict pairs for every real move,
+        including pseudo-legal moves it immediately takes back and the moves it unwinds
+        after hitting a limit. Null moves are not reported, since they move no pieces.
+        :meth:`reset` is called at the start of every search with the root position.
+
         Phase 9 refines this into piece-level add/remove/move deltas, which is what an
         NNUE accumulator needs to update incrementally instead of recomputing.
         """

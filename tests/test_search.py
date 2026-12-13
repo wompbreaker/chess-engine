@@ -237,6 +237,19 @@ def test_small_node_limits_are_exact(searcher, limit):
     assert result.best_move in generate_legal(Position(STARTING_FEN))
 
 
+@pytest.mark.parametrize(
+    "limits", [SearchLimits(nodes=3000), SearchLimits(movetime=50)], ids=["nodes", "movetime"]
+)
+def test_an_aborted_search_leaves_the_position_unchanged(searcher, limits):
+    """A limit aborts mid-tree; the caller's position must still come back as it was."""
+    fen = "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1"
+    pos = Position(fen)
+    searcher.search(pos, limits)
+    assert pos.fen() == fen
+    assert len(pos.history) == 0
+    assert pos.key == Position(fen).key
+
+
 def test_a_limit_abort_does_not_set_the_callers_stop_event(searcher):
     """The stop event is the caller's request; hitting a limit is not a stop request."""
     stop = threading.Event()

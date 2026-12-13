@@ -173,6 +173,32 @@ def test_recorded_positions_are_legal(fast):
         Position(fen)
 
 
+def test_node_limited_games_play_legal_moves():
+    """Selfplay searches the live game position, so an aborted search must restore it.
+
+    Before the fix, the search left the game several plies deep and the next move was
+    played from the wrong position, or raised.
+    """
+    limited = PlayerConfig("nodes", SearchLimits(nodes=3000))
+    game = play_game(limited, limited, max_plies=8, record_positions=True)
+    assert game.plies > 0
+    assert len(game.positions) >= 2
+    previous = None
+    for fen in game.positions:
+        board = chess.Board(fen)
+        assert board.is_valid()
+        # Positions in check are not recorded. When the side to move alternates, the
+        # two recorded positions are exactly one move apart.
+        if previous is not None and board.turn != previous.turn:
+            successors = set()
+            for move in previous.legal_moves:
+                previous.push(move)
+                successors.add(previous.board_fen())
+                previous.pop()
+            assert board.board_fen() in successors, f"{fen} does not follow {previous.fen()}"
+        previous = board
+
+
 def test_identical_configs_score_exactly_even(fast):
     """A deterministic engine against itself, with colours reversed, must break even."""
     result, _ = run_match(fast, fast, game_pairs=3, seed=11, opening_plies=4)
