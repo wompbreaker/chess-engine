@@ -42,6 +42,36 @@ jobs:
       - run: uv sync --locked
       - run: uv run pytest --cov --cov-report=term-missing
 
+  cpp:
+    needs: lint
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the parity tests compare against every tag's Python engine
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run python tools/gen_cpp_tables.py --check
+      - name: Configure
+        working-directory: cpp
+        run: cmake --preset release
+      - name: Build
+        working-directory: cpp
+        run: cmake --build --preset release --parallel 4
+      - name: Unit tests
+        working-directory: cpp
+        run: ctest --preset release
+      - name: Parity with every Python tag
+        env:
+          CHESS_ENGINE_CPP_DIR: cpp/build/release/bin
+        run: uv run pytest tests/test_cpp_parity.py
+
   build:
     runs-on: ubuntu-latest
     steps:

@@ -21,6 +21,13 @@ repos:
         args: [--fix]
       - id: ruff-format
 
+  - repo: https://github.com/pre-commit/mirrors-clang-format
+    rev: v19.1.7
+    hooks:
+      - id: clang-format
+        types_or: [c++]
+        exclude: ^cpp/core/generated/
+
   - repo: https://github.com/compilerla/conventional-pre-commit
     rev: v4.5.0
     hooks:
@@ -40,6 +47,13 @@ repos:
         entry: uv run mypy
         language: system
         types: [python]
+        pass_filenames: false
+
+      - id: cpp-tables
+        name: generated C++ tables are up to date
+        entry: uv run python tools/gen_cpp_tables.py --check
+        language: system
+        files: ^(src/engine/(zobrist|eval/terms|eval/psqt|search/searcher)\.py|tools/gen_cpp_tables\.py|cpp/core/generated/.*)$
         pass_filenames: false
 
       - id: pytest

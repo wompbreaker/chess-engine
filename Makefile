@@ -1,4 +1,5 @@
-.PHONY: test test-slow perft perft-bisect bench bench-check tactics selfplay lint typecheck sync hooks check
+.PHONY: test test-slow perft perft-bisect bench bench-check tactics selfplay lint typecheck sync hooks check \
+	cpp-build cpp-debug cpp-test cpp-bench cpp-tactics gen-tables gen-tables-check parity parity-full tournament
 
 sync:
 	uv sync
@@ -38,3 +39,38 @@ typecheck:
 	uv run mypy
 
 check: lint typecheck test bench-check
+
+# --- C++ engines (one binary per Python tag, see cpp/) ---------------------------
+
+CPP_BIN := cpp/build/release/bin
+
+cpp-build:
+	cd cpp && cmake --preset release && cmake --build --preset release -j
+
+cpp-debug:
+	cd cpp && cmake --preset debug && cmake --build --preset debug -j && ctest --preset debug -j 4
+
+cpp-test: cpp-build
+	cd cpp && ctest --preset release -j 4
+	CHESS_ENGINE_CPP_DIR=$(CPP_BIN) uv run pytest tests/test_cpp_parity.py
+
+cpp-bench: cpp-build
+	@for v in v3.5 v4 v5 v6 v7 v8 v8.1; do echo "== $$v"; $(CPP_BIN)/chess-engine-$$v bench | tail -2; done
+
+cpp-tactics: cpp-build
+	uv run python tools/epdsuite.py data/mates.epd --depth 4 --engine $(CPP_BIN)/chess-engine-v8.1
+
+gen-tables:
+	uv run python tools/gen_cpp_tables.py
+
+gen-tables-check:
+	uv run python tools/gen_cpp_tables.py --check
+
+parity: cpp-build
+	uv run python tools/version_parity.py
+
+parity-full: cpp-build
+	uv run python tools/version_parity.py --full
+
+tournament: cpp-build
+	uv run python tools/tournament.py
