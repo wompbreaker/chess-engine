@@ -1,0 +1,28 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {"major": 3, "minor": 20, "patch": 0},
+  "configurePresets": [
+    {
+      "name": "release",
+      "displayName": "Release",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Release"}
+    },
+    {
+      "name": "debug",
+      "displayName": "Debug with sanitizers",
+      "binaryDir": "${sourceDir}/build/debug",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug", "CE_SANITIZE": "ON"}
+    }
+  ],
+  "buildPresets": [
+    {"name": "release", "configurePreset": "release", "configuration": "Release"},
+    {"name": "debug", "configurePreset": "debug", "configuration": "Debug"}
+  ],
+  "testPresets": [
+    {"name": "release", "configurePreset": "release", "configuration": "Release",
+     "output": {"outputOnFailure": true}},
+    {"name": "debug", "configurePreset": "debug", "configuration": "Debug",
+     "output": {"outputOnFailure": true}}
+  ]
+}

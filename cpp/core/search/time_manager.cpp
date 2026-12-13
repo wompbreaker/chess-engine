@@ -1,0 +1,151 @@
+#include "core/search/time_manager.hpp"
+
+#include <algorithm>
+#include <limits>
+#include <set>
+
+#include "core/pyutil.hpp"
+
+namespace ce {
+
+namespace {
+
+constexpr double INF_TIME = std::numeric_limits<double>::infinity();
+
+const std::set<std::string> KEYWORDS = {"searchmoves", "ponder", "wtime",     "btime",
+                                        "winc",        "binc",   "movestogo", "depth",
+                                        "nodes",       "mate",   "movetime",  "infinite"};
+
+// ``value.lstrip("-").isdigit()`` followed by ``int(value)``.
+std::optional<std::int64_t> numeric(const std::string& value) {
+    const auto start = value.find_first_not_of('-');
+    if (start == std::string::npos || !py::isdigit(std::string_view(value).substr(start))) {
+        return std::nullopt;
+    }
+    return py::parse_int(value);
+}
+
+}  // namespace
+
+SearchLimits SearchLimits::parse(const std::vector<std::string>& tokens, std::int64_t move_overhead,
+                                 bool supports_ponder) {
+    SearchLimits limits;
+    limits.move_overhead = move_overhead;
+    std::size_t index = 0;
+    while (index < tokens.size()) {
+        const std::string& token = tokens[index];
+        if (token == "infinite") {
+            limits.infinite = true;
+        } else if (token == "ponder") {
+            (supports_ponder ? limits.ponder : limits.infinite) = true;
+        } else if (supports_ponder && token == "searchmoves") {
+            ++index;
+            while (index < tokens.size() && !KEYWORDS.contains(tokens[index])) {
+                limits.searchmoves_uci.push_back(tokens[index]);
+                ++index;
+            }
+            continue;
+        } else if (index + 1 < tokens.size()) {
+            const auto number = numeric(tokens[index + 1]);
+            if (!number) {
+                ++index;
+                continue;
+            }
+            if (token == "depth")
+                limits.depth = number;
+            else if (token == "nodes")
+                limits.nodes = number;
+            else if (token == "movetime")
+                limits.movetime = number;
+            else if (token == "wtime")
+                limits.wtime = number;
+            else if (token == "btime")
+                limits.btime = number;
+            else if (token == "winc")
+                limits.winc = *number;
+            else if (token == "binc")
+                limits.binc = *number;
+            else if (token == "movestogo")
+                limits.movestogo = number;
+            ++index;
+        }
+        ++index;
+    }
+    return limits;
+}
+
+TimeManager::TimeManager(const SearchLimits& limits, Color side_to_move,
+                         std::shared_ptr<Event> ponderhit)
+    : limits_(limits),
+      side_to_move_(side_to_move),
+      ponderhit_(std::move(ponderhit)),
+      start_(std::chrono::steady_clock::now()) {
+    if (limits_.ponder) {
+        // Pondering is on the opponent's clock, so think until told otherwise.
+        soft_limit_ = hard_limit_ = INF_TIME;
+    } else {
+        set_budget();
+    }
+    const std::int64_t depth = limits_.depth.value_or(0);
+    max_depth_ = std::min<std::int64_t>(depth ? depth : MAX_DEPTH, MAX_DEPTH);
+}
+
+void TimeManager::set_budget() {
+    const SearchLimits& l = limits_;
+    if (l.infinite || (l.depth && !l.movetime)) {
+        soft_limit_ = hard_limit_ = INF_TIME;
+        return;
+    }
+    if (l.movetime) {
+        const double budget =
+            static_cast<double>(std::max<std::int64_t>(1, *l.movetime - l.move_overhead)) / 1000;
+        soft_limit_ = hard_limit_ = budget;
+        return;
+    }
+    const auto remaining = side_to_move_ == WHITE ? l.wtime : l.btime;
+    if (!remaining) {
+        if (l.nodes) {
+            soft_limit_ = hard_limit_ = INF_TIME;
+        } else {
+            soft_limit_ = hard_limit_ = 1.0;  // no clock information at all
+        }
+        return;
+    }
+    const std::int64_t increment = side_to_move_ == WHITE ? l.winc : l.binc;
+    const std::int64_t moves_left = l.movestogo.value_or(0) ? *l.movestogo : 30;
+    const double usable =
+        static_cast<double>(std::max<std::int64_t>(1, *remaining - l.move_overhead));
+    double target =
+        usable / static_cast<double>(moves_left) + static_cast<double>(increment) * 0.75;
+    // Never commit more than a fifth of the clock to one move.
+    target = std::min(target, usable * 0.2);
+    const double hard = std::min(usable * 0.5, target * 4);
+    soft_limit_ = std::max(target, 1.0) / 1000;
+    hard_limit_ = std::max(hard, 1.0) / 1000;
+}
+
+double TimeManager::elapsed() const {
+    return std::chrono::duration<double>(std::chrono::steady_clock::now() - start_).count();
+}
+
+void TimeManager::poll_ponderhit() {
+    if (limits_.ponder && ponderhit_ && ponderhit_->is_set()) {
+        // Time already spent pondering counts against the budget.
+        limits_.ponder = false;
+        set_budget();
+    }
+}
+
+bool TimeManager::should_start_iteration(int depth) {
+    if (depth > max_depth_) return false;
+    poll_ponderhit();
+    // Starting a new iteration past half the budget usually means aborting it part-way.
+    return elapsed() < soft_limit_ * 0.5;
+}
+
+bool TimeManager::should_stop() {
+    poll_ponderhit();
+    return elapsed() >= hard_limit_;
+}
+
+}  // namespace ce

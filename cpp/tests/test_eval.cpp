@@ -1,0 +1,67 @@
+#include <gtest/gtest.h>
+
+#include <cctype>
+#include <random>
+#include <sstream>
+
+#include "core/eval/classical.hpp"
+#include "core/movegen.hpp"
+
+using namespace ce;
+
+namespace {
+
+// The same position with colours swapped and the board flipped vertically.
+std::string mirror(const std::string& fen) {
+    std::stringstream fields(fen);
+    std::string placement, side, castling, ep, halfmove, fullmove;
+    fields >> placement >> side >> castling >> ep >> halfmove >> fullmove;
+    std::vector<std::string> ranks;
+    std::stringstream rows(placement);
+    for (std::string row; std::getline(rows, row, '/');) ranks.insert(ranks.begin(), row);
+    std::string flipped;
+    for (std::size_t i = 0; i < ranks.size(); ++i) {
+        for (char& c : ranks[i])
+            c = std::isupper(c) ? char(std::tolower(c)) : char(std::toupper(c));
+        flipped += (i ? "/" : "") + ranks[i];
+    }
+    std::string rights;
+    for (const char c : std::string("kqKQ")) {
+        if (castling.find(c) != std::string::npos)
+            rights += c == 'k' ? 'K' : c == 'q' ? 'Q' : c == 'K' ? 'k' : 'q';
+    }
+    if (ep != "-") ep[1] = ep[1] == '3' ? '6' : '3';
+    return flipped + (side == "w" ? " b " : " w ") + (rights.empty() ? "-" : rights) + " " + ep +
+           " " + halfmove + " " + fullmove;
+}
+
+}  // namespace
+
+TEST(Eval, MatchesPythonReferenceScores) {
+    ClassicalEvaluator evaluator;
+    const std::pair<const char*, int> cases[] = {
+        {STARTING_FEN, 14},
+        {"r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1", 71},
+        {"8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1", -35},
+        {"r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10", 14},
+        {"4k3/8/8/8/8/8/8/4KN2 w - - 0 1", 0},  // insufficient material
+        {"r1bqk2r/ppp2ppp/2n2n2/3pp3/1bPP4/2N1PN2/PP3PPP/R1BQKB1R w KQkq - 0 6", -9},
+    };
+    for (const auto& [fen, score] : cases)
+        EXPECT_EQ(evaluator.evaluate(Position(fen)), score) << fen;
+}
+
+TEST(Eval, ColourMirrorScoresIdentically) {
+    ClassicalEvaluator evaluator;
+    std::mt19937 rng(7);
+    for (int game = 0; game < 40; ++game) {
+        Position pos;
+        for (int ply = 0; ply < 80; ++ply) {
+            const auto moves = generate_legal(pos);
+            if (moves.empty()) break;
+            pos.make_move(moves[rng() % moves.size()]);
+            const Position mirrored(mirror(pos.fen()));
+            ASSERT_EQ(evaluator.evaluate(pos), evaluator.evaluate(mirrored)) << pos.fen();
+        }
+    }
+}
