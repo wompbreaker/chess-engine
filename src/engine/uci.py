@@ -225,11 +225,14 @@ class UciEngine:
         if name == "move overhead" and value.isdigit():
             self.move_overhead = int(value)
         elif name == "hash" and value.isdigit():
+            # Resizing swaps the table out from under a running search.
+            self.stop_search()
             self.hash_mb = max(1, min(1024, int(value)))
             self.searcher.tt.resize(self.hash_mb)
         elif name == "ponder":
             self.ponder_enabled = value.lower() == "true"
         elif name == "clear hash":
+            self.stop_search()
             self.searcher.tt.clear()
             self.searcher.ordering.clear()
         elif name == "threads" and value not in ("", "1"):

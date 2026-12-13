@@ -311,6 +311,20 @@ def test_clear_hash_button_takes_no_value(engine):
     assert engine.searcher.tt.hashfull() == 0
 
 
+@pytest.mark.parametrize("option", ["Hash value 1", "Clear Hash"])
+def test_table_options_during_a_search_stop_it_safely(engine, option):
+    engine.handle("position startpos")
+    engine.handle("go infinite")
+    time.sleep(0.05)
+    engine.handle(f"setoption name {option}")
+    assert not engine.searching
+    lines = engine.out.snapshot()
+    assert not any("search failed" in line for line in lines)
+    best = engine.out.wait_for("bestmove ").split()[1]
+    assert best in {move_to_uci(m) for m in generate_legal(Position(STARTING_FEN))}
+    assert engine.searcher.tt.hashfull() == 0
+
+
 def test_threads_above_one_is_reported(engine):
     engine.handle("setoption name Threads value 4")
     assert any("only one search thread" in line for line in engine.out.snapshot())
