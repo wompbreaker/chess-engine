@@ -50,6 +50,7 @@ ignore = ["PLR2004"]          # magic numbers are everywhere in chess code
 strict = true
 python_version = "3.12"
 files = ["src", "tests"]
+mypy_path = ["src", "tools"]
 
 [[tool.mypy.overrides]]
 module = ["tests.*"]
