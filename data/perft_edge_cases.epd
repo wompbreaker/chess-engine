@@ -14,3 +14,10 @@ r3k2r/8/3Q4/8/8/5q2/8/R3K2R b KQkq - 0 1 ;D3 50509 ;D4 1720476  # castling preve
 K1k5/8/P7/8/8/8/8/8 w - - 0 1 ;D4 63 ;D5 382 ;D6 2217  # self stalemate
 8/k1P5/8/1K6/8/8/8/8 w - - 0 1 ;D4 926 ;D5 10857 ;D6 43261 ;D7 567584  # stalemate and checkmate
 8/8/2k5/5q2/5n2/8/5K2/8 b - - 0 1 ;D3 6559 ;D4 23527  # stalemate and checkmate
+r6r/1b2k1bq/8/8/7B/8/8/R3K2R b KQ - 3 2 ;D1 8  # check evasion by a bishop
+8/8/8/2k5/2pP4/8/B7/4K3 b - d3 0 3 ;D1 8  # en passant capture that removes the checking pawn
+r1bqkbnr/pppppppp/n7/8/8/P7/1PPPPPPP/RNBQKBNR w KQkq - 2 2 ;D1 19  # opening position, no special rules
+r3k2r/p1pp1pb1/bn2Qnp1/2qPN3/1p2P3/2N5/PPPBBPPP/R3K2R b KQkq - 3 2 ;D1 5  # check evasion by a queen
+2kr3r/p1ppqpb1/bn2Qnp1/3PN3/1p2P3/2N5/PPPBBPPP/R3K2R b KQ - 3 2 ;D1 44  # castling rights lost with a queen on the board
+rnb2k1r/pp1Pbppp/2p5/q7/2B5/8/PPPQNnPP/RNB1K2R w KQ - 3 9 ;D1 39  # promotion with capture
+2r5/3pk3/8/2P5/8/2K5/8/8 w - - 5 4 ;D1 9  # pawn pinned along a file
