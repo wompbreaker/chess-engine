@@ -197,7 +197,8 @@ and draws by repetition, the fifty-move rule and insufficient material are detec
 A time manager converts UCI clock information into soft and hard deadlines.
 
 **Phase 6 — Search enhancements.** A transposition table with depth-preferred
-replacement and node-relative mate scores; move ordering by table move, promotions,
+replacement and node-relative mate scores, packed into fixed-size arrays so its memory
+use matches the `Hash` setting; move ordering by table move, promotions,
 winning captures, killers, history and losing captures, with static exchange evaluation;
 null-move pruning with a zugzwang guard; and late move reductions with full-depth
 re-searches when needed. The depth-4 benchmark uses 28,499 nodes, down from 225,394.

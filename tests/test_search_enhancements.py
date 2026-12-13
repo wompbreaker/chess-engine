@@ -6,6 +6,8 @@ evaluation, the table's bookkeeping), and equivalence tests asserting that enabl
 optimisations still finds the same mates and legal moves.
 """
 
+import tracemalloc
+
 import chess
 import pytest
 
@@ -161,6 +163,69 @@ def test_hashfull_grows_with_use():
     for key in range(500):
         tt.store(key=key, ply=0, depth=1, score=0, bound=EXACT, move=1)
     assert tt.hashfull() > 0
+
+
+def test_key_zero_is_a_real_entry_not_an_empty_slot():
+    tt = TranspositionTable(1)
+    assert tt.probe(0, 0) is None
+    tt.store(key=0, ply=0, depth=1, score=0, bound=EXACT, move=0)
+    assert tt.probe(0, 0) == (1, 0, EXACT, 0)
+
+
+@pytest.mark.parametrize(
+    ("ply", "depth", "score", "bound", "move"),
+    [
+        (0, 255, MATE - 1, LOWER, 0xFFFF),
+        (127, 1, -(MATE - 127), UPPER, 1),
+        (3, 64, -32_000, UPPER, 0x8001),
+        (3, 64, 32_000, LOWER, 0x7FFF),
+        (0, 7, -1, EXACT, 4242),
+    ],
+)
+def test_extreme_fields_survive_packing(ply, depth, score, bound, move):
+    tt = TranspositionTable(1)
+    key = 0xFFFF_FFFF_FFFF_FFFF
+    tt.store(key=key, ply=ply, depth=depth, score=score, bound=bound, move=move)
+    assert tt.probe(key, ply) == (depth, score, bound, move)
+
+
+@pytest.mark.parametrize("megabytes", [1, 16, 64])
+def test_memory_matches_the_hash_setting(megabytes):
+    tt = TranspositionTable(megabytes)
+    assert megabytes * 1024 * 1024 // 2 < tt.size_bytes <= megabytes * 1024 * 1024
+
+
+@pytest.mark.parametrize("operation", ["clear", "resize"])
+def test_rebuilding_the_table_does_not_double_memory(operation):
+    """Old buffers are released and new ones built without a temporary copy."""
+    tt = TranspositionTable(16)
+    rebuild = tt.clear if operation == "clear" else lambda: tt.resize(16)
+    tracemalloc.start()
+    try:
+        rebuild()
+        _, peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+    assert peak <= tt.size_bytes * 1.05
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"depth": 256},
+        {"depth": -1},
+        {"move": 0x10000},
+        {"score": 40_000},
+        {"score": -40_000},
+        {"bound": 3},
+    ],
+)
+def test_out_of_range_fields_are_rejected(fields):
+    """Packing would silently corrupt neighbouring fields, so it must refuse instead."""
+    tt = TranspositionTable(1)
+    entry = {"key": 1, "ply": 0, "depth": 1, "score": 0, "bound": EXACT, "move": 1} | fields
+    with pytest.raises(AssertionError):
+        tt.store(**entry)
 
 
 # --- Ordering tables ------------------------------------------------------
