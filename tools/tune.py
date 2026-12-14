@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Texel tuning: fit evaluation weights to real game results.
 
 The idea is simple. Take many positions, each labelled with the result of the game it

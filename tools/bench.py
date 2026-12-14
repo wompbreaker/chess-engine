@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Fixed-depth search benchmark, used as a regression canary.
 
 Node counts at a fixed depth are deterministic. If a change is meant to be behaviour

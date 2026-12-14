@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Check each C++ engine version against its own Python tag.
 
 Every tag from v3.5 to v8.1 is a playable Python engine, and ``cpp/`` builds one C++

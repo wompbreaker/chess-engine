@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Play a self-play match and report the Elo difference, with an SPRT verdict.
 
 Compares two weight sets, or the same weights at different search limits. Results are

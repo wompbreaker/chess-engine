@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Generate the C++ lookup tables from the Python engine, the single source of truth.
 
 Some tables cannot be re-derived in C++ and still match bit for bit:

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Play the engine versions against each other with cutechess-cli.
 
 Each tag from v3.5 to v8.1 has its own C++ binary (``make cpp-build``), so the whole

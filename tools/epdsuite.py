@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Run an EPD test suite and report how many positions the engine solves.
 
 A suite gives a position and the move or moves that solve it. Tracking the solve rate

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Perft divide, with automatic bisection against python-chess.
 
 Plain divide prints the node count per root move::
