@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import sys
+import time
 from pathlib import Path
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
@@ -59,3 +62,159 @@ def test_standings_and_head_to_head():
     assert report.splitlines()[0] == "3 games"
     ranking = [line.split()[1] for line in report.splitlines()[3:6]]
     assert ranking == ["v3.5", "v8.1", "v5"]  # by score: 1.0, 0.75, 0.167
+
+
+ENDINGS_PGN = """[Event "?"]
+[White "v5"]
+[Black "v8.1"]
+[Result "0-1"]
+
+1. f3 {0.00/1 0s} e5 {0.00/1 0s} 2. g4 {0.00/1 0s} Qh4# {+M1/1 0s, Black mates}
+0-1
+
+[Event "?"]
+[White "v8.1"]
+[Black "v5"]
+[Result "1-0"]
+
+1. e4 {+9.00/1 0s} e5 {-9.00/1 0s, White wins by
+adjudication} 1-0
+
+[Event "?"]
+[White "v5"]
+[Black "v8.1"]
+[Result "1/2-1/2"]
+
+1. d4 {0.00/1 0s} d5 {0.00/1 0s, Draw by stalemate} 1/2-1/2
+
+[Event "?"]
+[White "v8.1"]
+[Black "v5"]
+[Result "1-0"]
+
+{Black disconnects} 1-0
+
+[Event "?"]
+[White "v5"]
+[Black "v8.1"]
+[Result "*"]
+
+1. c4 {0.00/1 0s} *
+"""
+
+
+def test_read_endings():
+    assert [game[3] for game in tournament.read_endings(ENDINGS_PGN)] == [
+        "checkmate",
+        "adjudication",
+        "rule",
+        "forfeit",
+    ]
+
+
+def test_release_order():
+    names = {"v8.1", "py-v5", "v3.5", "v5", "v8"}
+    assert tournament.release_order(names) == ["v3.5", "v5", "py-v5", "v8", "v8.1"]
+
+
+def test_draw_plots(tmp_path):
+    pytest.importorskip("matplotlib")
+    assert tournament.draw_plots(ENDINGS_PGN, tmp_path / "plots.png")
+    assert (tmp_path / "plots.png").read_bytes().startswith(b"\x89PNG")
+    assert not tournament.draw_plots("", tmp_path / "empty.png")
+    assert not (tmp_path / "empty.png").exists()
+
+
+@pytest.mark.parametrize(
+    ("argv", "expected"),
+    [
+        ([], "roundrobin_v3.5-to-v8.1_tc10+0.1"),
+        (["--versions", "v8.1", "v5", "v6"], "roundrobin_v5+v6+v8.1_tc10+0.1"),
+        (["--gauntlet", "v8.1", "--depth", "5"], "gauntlet_v8.1-vs-v3.5-to-v8_depth5"),
+        (["--versions", "v8.1", "v6", "--sprt", "0", "5"], "sprt_v8.1-vs-v6_tc10+0.1"),
+        (["--versions", "v8.1", "--python-tags", "v8.1"], "match_v8.1-vs-py-v8.1_tc10+0.1"),
+        (["--versions", "v5", "v6", "--nodes", "5000"], "match_v5-vs-v6_nodes5000"),
+        (["--versions", "v5", "v6", "--tc", "40/1:00"], "match_v5-vs-v6_tc40in1m00"),
+    ],
+)
+def test_run_name(argv, expected):
+    started = time.strptime("2026-12-14 15:30:00", "%Y-%m-%d %H:%M:%S")
+    name = tournament.run_name(tournament.parse_args(argv), started)
+    assert name == f"2026-12-14_153000_{expected}"
+
+
+# --- Progression --------------------------------------------------------------------------------
+
+
+def _pair_pgn(older: str, newer: str, pairs: list[tuple[str, str]]) -> str:
+    """Two games per round on the same FEN, colours reversed; results are from white's side."""
+    games = []
+    for round_number, (first, second) in enumerate(pairs, start=1):
+        fen = f"8/8/8/8/8/8/8/K{round_number}k w - - 0 1"
+        for white, black, result in ((older, newer, first), (newer, older, second)):
+            games.append(
+                f'[Event "?"]\n[Round "{round_number}"]\n[White "{white}"]\n'
+                f'[Black "{black}"]\n[Result "{result}"]\n[FEN "{fen}"]\n\n{result}\n'
+            )
+    return "\n".join(games)
+
+
+def _match(tmp_path: Path, older: str, newer: str, pairs: list[tuple[str, str]]) -> Path:
+    directory = tmp_path / f"{older}-vs-{newer}"
+    directory.mkdir()
+    (directory / "games.pgn").write_text(_pair_pgn(older, newer, pairs), encoding="utf-8")
+    return directory
+
+
+def test_read_pairs_scores_each_opening_for_the_newer_engine():
+    # Pair 1: newer wins as black and draws as white (1.5). Pair 2: newer loses both (0).
+    pgn = _pair_pgn("v4", "v5", [("0-1", "1/2-1/2"), ("1-0", "0-1")])
+    assert sorted(tournament.read_pairs(pgn, "v5")) == [0.0, 1.5]
+
+
+def test_read_pairs_drops_games_without_a_partner():
+    pgn = _pair_pgn("v4", "v5", [("0-1", "1-0")])
+    pgn += '\n[Event "?"]\n[Round "9"]\n[White "v4"]\n[Black "v5"]\n[Result "0-1"]\n\n0-1\n'
+    assert tournament.read_pairs(pgn, "v5") == [2.0]
+
+
+def test_pair_interval_is_narrower_when_pairs_cancel_out():
+    # Every opening is won by white: 50% and no noise between pairs, unlike game by game.
+    pairs = [1.0] * 18 + [2.0, 0.0]
+    step = tournament.Step("v5", "v4", tournament.MatchResult(20, 20, 0), pairs)
+    paired = step.elo_interval
+    unpaired = step.result.elo_interval()
+    assert paired[1] - paired[0] < unpaired[1] - unpaired[0]
+
+
+def test_progression_chains_the_matches_and_adds_up(tmp_path):
+    first = _match(tmp_path, "v3.5", "v4", [("0-1", "1-0")] * 6 + [("1/2-1/2", "1/2-1/2")] * 4)
+    second = _match(tmp_path, "v4", "v5", [("0-1", "1/2-1/2")] * 5 + [("1-0", "0-1")] * 5)
+    # Given out of order: the chain is put back in release order.
+    steps = tournament.chain_steps([tournament.read_step(second), tournament.read_step(first)])
+    assert [(step.older, step.newer) for step in steps] == [("v3.5", "v4"), ("v4", "v5")]
+    totals = tournament.cumulative(steps)
+    assert [name for name, _, _ in totals] == ["v3.5", "v4", "v5"]
+    assert totals[2][1] == pytest.approx(steps[0].elo + steps[1].elo)
+    assert totals[2][2] == pytest.approx((steps[0].sigma ** 2 + steps[1].sigma ** 2) ** 0.5)
+    table = tournament.format_progression(steps)
+    assert "| v4 vs v3.5 | 20 | 12 / 8 / 0 |" in table
+    assert "| v5 vs v4 | 20 |" in table
+
+
+def test_progression_refuses_a_broken_chain(tmp_path):
+    first = _match(tmp_path, "v3.5", "v4", [("0-1", "1-0")])
+    second = _match(tmp_path, "v5", "v6", [("0-1", "1-0")])
+    steps = [tournament.read_step(first), tournament.read_step(second)]
+    with pytest.raises(SystemExit, match="do not form a chain"):
+        tournament.chain_steps(steps)
+
+
+def test_progression_chart_is_written(tmp_path):
+    pytest.importorskip("matplotlib")
+    first = _match(tmp_path, "v3.5", "v4", [("0-1", "1-0")] * 6 + [("1-0", "0-1")] * 2)
+    second = _match(tmp_path, "v4", "v5", [("1-0", "0-1")] * 4 + [("0-1", "1-0")])
+    out = tmp_path / "progression.png"
+    assert tournament.progression_command([str(first), str(second), "--out", str(out)]) == 0
+    assert out.stat().st_size > 0
+    assert out.with_suffix(".md").read_text(encoding="utf-8").startswith("Elo of each release")

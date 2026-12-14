@@ -20,6 +20,7 @@ dev = [
   "ruff>=0.6",
   "pre-commit>=3.8",
   "python-chess>=1.999",
+  "matplotlib>=3.9",    # tournament plots
 ]
 
 [project.scripts]
