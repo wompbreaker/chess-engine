@@ -12,6 +12,10 @@ both engines over UCI side by side, and compares their output:
   apart from timing, plus ``bestmove`` (v5 onwards, with TT and history carried over
   between searches exactly as in a game)
 * ``go nodes N``, whose limit is exact from v8.1
+* positions whose history matters: a repetition, a halfmove clock of 97-99 and a game
+  of 200+ plies sent as one move list (``d``, then ``eval`` or ``go depth N``)
+* ``go depth N searchmoves ...`` (v7 onwards) and ``go depth N`` after
+  ``setoption name Hash value 1`` (v5 onwards)
 * the one-ply versions (v3.5, v4) choose randomly among tied moves, so for those the
   reported score and node count must match and the move must be one of the tied best
 
@@ -47,6 +51,7 @@ from engine.movegen import generate_legal  # noqa: E402
 
 VERSIONS = ("v3.5", "v4", "v5", "v6", "v7", "v8", "v8.1")
 ONE_PLY = frozenset({"v3.5", "v4"})
+FULL_UCI = frozenset({"v7", "v8", "v8.1"})  # searchmoves, ponder, the full option set
 DEFAULT_ENGINE_DIR = ROOT / "cpp" / "build" / "release" / "bin"
 BENCH_POSITIONS = (
     "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
@@ -55,6 +60,24 @@ BENCH_POSITIONS = (
     "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10",
 )
 TIMEOUT = 600.0
+# Positions whose history changes the search: repetition and the fifty-move rule.
+HISTORY_SETUPS = (
+    # The start position twice already: the search can claim a draw by repeating.
+    "position startpos moves g1f3 g8f6 f3g1 f6g8 g1f3",
+    # The start position for the third time.
+    "position startpos moves g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1 f6g8",
+    "position fen 8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 97 60",
+    "position fen 8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 98 60",
+    "position fen 8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 99 60",
+    "position fen r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 99 60",
+)
+# (fen, searchmoves) for ``go depth N searchmoves ...``.
+SEARCHMOVES_CASES = (
+    ("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "a2a3 b1a3 h2h4"),
+    ("r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1", "e1g1 d5e6 a2a4"),
+    ("r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10", "g5f6"),
+)
+LONG_GAME_PLIES = 200
 
 
 @dataclass
@@ -224,6 +247,15 @@ def random_games(count: int, plies: int, seed: int = 2026) -> list[list[str]]:
     return games
 
 
+def long_game(min_plies: int = LONG_GAME_PLIES) -> list[str]:
+    """The first seeded random game that lasts at least ``min_plies`` plies."""
+    for seed in range(100):
+        moves = random_games(1, min_plies + 20, seed=seed)[0]
+        if len(moves) >= min_plies:
+            return moves
+    raise RuntimeError(f"no random game reached {min_plies} plies")
+
+
 def game_positions(games: list[list[str]], every: int = 7) -> list[str]:
     fens = []
     for moves in games:
@@ -330,6 +362,34 @@ def check_go(py: UciProcess, cpp: UciProcess, fens: list[str], command: str) -> 
     return problems
 
 
+def check_history(py: UciProcess, cpp: UciProcess, version: str, depth: int) -> list[str]:
+    """Repetitions, a fifty-move clock near 100, and a long game as one move list."""
+
+    def run(engine: UciProcess, setup: str) -> list[str]:
+        engine.send(setup)
+        lines = engine.ask("d", lambda line: line.startswith("in check:"))
+        if version in ONE_PLY:
+            # The move is a random pick among ties; eval is the deterministic part.
+            return lines + engine.ask("eval", lambda line: " cp " in line or "info string" in line)
+        searched = engine.ask(f"go depth {depth}", lambda line: line.startswith("bestmove"))
+        return lines + [without_timing(line) for line in searched]
+
+    for engine in (py, cpp):
+        engine.send("ucinewgame")
+    setups = [*HISTORY_SETUPS, "position startpos moves " + " ".join(long_game())]
+    problems = []
+    for setup in setups:
+        problems += diff(setup[:80], run(py, setup), run(cpp, setup))
+    return problems
+
+
+def check_searchmoves(py: UciProcess, cpp: UciProcess, depth: int) -> list[str]:
+    problems = []
+    for fen, moves in SEARCHMOVES_CASES:
+        problems += check_go(py, cpp, [fen], f"go depth {depth} searchmoves {moves}")
+    return problems
+
+
 _TIED_SCRIPT = r"""
 import json, sys
 from engine.board import Position
@@ -413,6 +473,14 @@ def check_version(version: str, engine_dir: Path, cache: Path, settings: Setting
             report.record(
                 "go nodes", check_go(py, cpp, fens[:6], f"go nodes {settings.nodes_limit}")
             )
+        report.record("history", check_history(py, cpp, version, settings.go_depth))
+        if version in FULL_UCI:
+            report.record("searchmoves", check_searchmoves(py, cpp, settings.go_depth))
+        if version not in ONE_PLY:
+            # A one-megabyte table forces replacements the default 16 MB never sees.
+            for engine in (py, cpp):
+                engine.send("setoption name Hash value 1")
+            report.record("hash 1", check_go(py, cpp, fens[:6], f"go depth {settings.go_depth}"))
     finally:
         py.close()
         cpp.close()

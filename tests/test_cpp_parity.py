@@ -12,6 +12,8 @@ import subprocess
 import sys
 import tempfile
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 import chess
@@ -113,24 +115,53 @@ def test_stop_interrupts_infinite_search(version):
             process.wait(timeout=10)
 
 
+def is_bestmove(line: str) -> bool:
+    return line.startswith("bestmove ")
+
+
+@contextmanager
+def live_engine(version: str) -> Iterator[version_parity.UciProcess]:
+    """An engine whose stdin stays open, so only the commands sent can end a search.
+
+    End of input counts as ``quit`` and stops any search at once, so a test that pipes
+    all its input in one go cannot tell a working time limit from end of input.
+    """
+    engine = version_parity.UciProcess([binary(version)])
+    try:
+        # Wait out start-up so the timings below measure only the search.
+        engine.send("isready")
+        engine.read_until(lambda line: line == "readyok", timeout=30)
+        yield engine
+    finally:
+        engine.close()
+
+
 @pytest.mark.parametrize("version", ["v5", "v6", "v8.1"])
 def test_movetime_is_honoured(version):
-    start = time.perf_counter()
-    lines = run(version, "position startpos\ngo movetime 300\n", timeout=30)
-    elapsed = time.perf_counter() - start
-    assert any(line.startswith("bestmove ") for line in lines)
-    assert elapsed < 5.0
+    with live_engine(version) as engine:
+        engine.send("position startpos")
+        start = time.perf_counter()
+        engine.send("go movetime 300")
+        best = engine.read_until(is_bestmove, timeout=30)[-1]
+        elapsed = time.perf_counter() - start
+    assert best.split()[1] in {move.uci() for move in chess.Board().legal_moves}
+    # 300 ms less the 10 ms default Move Overhead: far above an immediate answer.
+    assert 0.1 <= elapsed < 5.0, elapsed
 
 
 @pytest.mark.parametrize("version", ["v7", "v8.1"])
 def test_ponder_then_ponderhit_reports_a_move(version):
-    lines = run(
-        version,
-        "position startpos moves e2e4\ngo ponder wtime 2000 btime 2000\nponderhit\nisready\n",
-        timeout=30,
-    )
-    assert "readyok" in lines
-    assert any(line.startswith("bestmove ") for line in lines)
+    board = chess.Board()
+    board.push_uci("e2e4")
+    with live_engine(version) as engine:
+        engine.send("position startpos moves e2e4")
+        engine.send("go ponder wtime 2000 btime 2000")
+        # Pondering is on the opponent's clock: no move may come before ponderhit.
+        with pytest.raises(TimeoutError):
+            engine.read_until(is_bestmove, timeout=0.3)
+        engine.send("ponderhit")
+        best = engine.read_until(is_bestmove, timeout=30)[-1]
+    assert best.split()[1] in {move.uci() for move in board.legal_moves}
 
 
 @pytest.mark.skipif(sys.platform == "win32", reason="closing a pipe early is POSIX-specific")
