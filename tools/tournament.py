@@ -361,27 +361,30 @@ class Step:
 def read_pairs(pgn: str, newer: str) -> list[float]:
     """``newer``'s points in each opening played twice, once with each colour.
 
-    cutechess gives both games of a pair the same Round and FEN, so they pair up even
-    when concurrent games finish out of order. Games without a partner are left out.
+    The two games of a pair start from the same FEN, so each game is matched with an
+    earlier unmatched one from that FEN that had the colours reversed. The Round tag is
+    not used: openings shifted against the rounds put a pair's games in two of them.
+    Games without a partner are left out.
     """
-    games: dict[tuple[str, str], list[tuple[str, str, str]]] = defaultdict(list)
+    # Points still waiting for a partner, by (FEN, whether ``newer`` had white).
+    waiting: dict[tuple[str, bool], list[float]] = defaultdict(list)
+    pairs = []
     for game in re.split(r"(?m)^(?=\[Event )", pgn):
         tags: dict[str, str] = {}
         for line in game.splitlines():
             match = _TAG.match(line.strip())
             if match:
                 tags[match.group(1)] = match.group(2)
-        if tags.get("Result") in _POINTS and "Round" in tags:
-            key = (tags["Round"], tags.get("FEN", ""))
-            games[key].append((tags["White"], tags["Black"], tags["Result"]))
-    pairs = []
-    for pair in games.values():
-        if len(pair) != 2 or pair[0][0] != pair[1][1]:
+        if tags.get("Result") not in _POINTS:
             continue
-        points = 0.0
-        for white, _, result in pair:
-            points += _POINTS[result] if white == newer else 1.0 - _POINTS[result]
-        pairs.append(points)
+        white = tags["White"] == newer
+        points = _POINTS[tags["Result"]] if white else 1.0 - _POINTS[tags["Result"]]
+        fen = tags.get("FEN", "")
+        partners = waiting[(fen, not white)]
+        if partners:
+            pairs.append(partners.pop(0) + points)
+        else:
+            waiting[(fen, white)].append(points)
     return pairs
 
 
@@ -500,12 +503,8 @@ def openings_command(argv: list[str]) -> int:
     parser.add_argument("--margin", type=int, default=60, help="max |score| in cp")
     args = parser.parse_args(argv)
     fens = make_openings(args.count, args.plies, args.seed, args.margin)
-    header = (
-        f"# {len(fens)} balanced openings for tools/tournament.py: {args.plies} random plies,\n"
-        f"# kept when a depth-3 search scores them within {args.margin} cp. Regenerate with\n"
-        f"# `python3 tools/tournament.py make-openings --seed {args.seed}`.\n"
-    )
-    OPENINGS.write_text(header + "".join(f"{fen}\n" for fen in fens), encoding="utf-8")
+    # No header: cutechess reads every line, comments included, as an opening.
+    OPENINGS.write_text("".join(f"{fen}\n" for fen in fens), encoding="utf-8")
     print(f"wrote {len(fens)} openings to {OPENINGS.relative_to(ROOT)}")
     return 0
 

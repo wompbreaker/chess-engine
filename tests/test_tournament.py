@@ -8,6 +8,9 @@ from pathlib import Path
 
 import pytest
 
+from engine.board import Position
+from engine.stats import MatchResult
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
 import tournament
@@ -178,10 +181,34 @@ def test_read_pairs_drops_games_without_a_partner():
     assert tournament.read_pairs(pgn, "v5") == [2.0]
 
 
+def test_read_pairs_matches_an_opening_split_over_two_rounds():
+    # Rounds 1 and 2 share a FEN across their boundary, as when the openings are shifted.
+    games = [
+        (1, "v4", "v5", "a", "0-1"),
+        (1, "v5", "v4", "b", "1-0"),
+        (2, "v4", "v5", "b", "1/2-1/2"),
+        (2, "v5", "v4", "c", "0-1"),
+    ]
+    pgn = "\n".join(
+        f'[Event "?"]\n[Round "{number}"]\n[White "{white}"]\n[Black "{black}"]\n'
+        f'[Result "{result}"]\n[FEN "{fen}"]\n\n{result}\n'
+        for number, white, black, fen, result in games
+    )
+    assert tournament.read_pairs(pgn, "v5") == [1.5]
+
+
+def test_every_line_of_the_openings_file_is_a_position():
+    # cutechess takes each line as an opening, so a comment would shift the colour pairs.
+    lines = tournament.OPENINGS.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 600
+    for line in lines:
+        assert Position(line).fen() == line
+
+
 def test_pair_interval_is_narrower_when_pairs_cancel_out():
     # Every opening is won by white: 50% and no noise between pairs, unlike game by game.
     pairs = [1.0] * 18 + [2.0, 0.0]
-    step = tournament.Step("v5", "v4", tournament.MatchResult(20, 20, 0), pairs)
+    step = tournament.Step("v5", "v4", MatchResult(20, 20, 0), pairs)
     paired = step.elo_interval
     unpaired = step.result.elo_interval()
     assert paired[1] - paired[0] < unpaired[1] - unpaired[0]

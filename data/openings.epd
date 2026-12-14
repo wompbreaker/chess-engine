@@ -1,6 +1,3 @@
-# 600 balanced openings for tools/tournament.py: 8 random plies,
-# kept when a depth-3 search scores them within 60 cp. Regenerate with
-# `python3 tools/tournament.py make-openings --seed 20261213`.
 r1bqkb1r/1pppppp1/p1n2n1p/8/4P1P1/3PB3/PPP2P1P/RN1QKBNR w KQkq - 2 5
 rn1qkbnr/1bpppp1p/pp4p1/8/6P1/P2P1P2/1PP1P2P/RNBQKBNR w KQkq - 1 5
 1nbqkbnr/1p1ppppp/2p5/r7/p7/1P3P2/P1PPP1PP/RNBQKBNR w KQk - 2 5
