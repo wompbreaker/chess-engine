@@ -14,7 +14,7 @@ built from one shared source tree in `cpp/`, so the versions can play each other
 what each phase was worth.
 
 ### Added
-- **`cpp/`:** a CMake/C++20 build of `chess-engine-v3.5` … `chess-engine-v8.1`. A shared
+- **`cpp/`:** a CMake/C++20 build of `chess-engine-v3.5` ... `chess-engine-v8.1`. A shared
   core (board, movegen, classical eval, the v5 and v6 searchers, TT, ordering, time
   manager, UCI shell) sits behind per-version traits in `cpp/core/version.hpp`.
 - **`tools/gen_cpp_tables.py`:** emits the Zobrist keys, PSQTs, eval terms, mobility curves
@@ -25,7 +25,15 @@ what each phase was worth.
   `d`/`eval` along random games, bench, every `go depth` info line, and `go nodes` for v8.1.
 - **`tools/tournament.py`:** round robins, gauntlets and SPRT matches between versions
   (and optionally the original Python engines) through cutechess-cli, with standings from
-  `engine.stats`. `data/openings.epd` holds 200 balanced openings.
+  `engine.stats`. `data/openings.epd` holds 600 balanced openings, played in file order
+  with colours reversed, so a 1000-game match never repeats one. Each run's directory is
+  named for its date, format, engines and search limit.
+- **`tools/tournament_plot.py`:** `plots.png` after every tournament (Elo, wins/draws/losses,
+  head to head, how games ended), and `tournament.py plot <dir>` to redraw a run. matplotlib
+  joins the `dev` dependency group.
+- **`tournament.py progression <dirs>`:** chains two-engine matches (v4 vs v3.5, v5 vs v4,
+  ...) into a chart of each release's gain and the running total, with 95% intervals
+  scored by colour-reversed pairs, plus the same numbers as a Markdown table.
 - `tools/run_cpp.sh`, `epdsuite.py --engine`, Makefile targets (`cpp-build`, `cpp-test`,
   `parity`, `tournament`, ...), and a CI job building and testing on Ubuntu (GCC) and
   Windows (MSVC).
@@ -38,11 +46,20 @@ what each phase was worth.
 - The v8.1 protocol fixes apply to every version, so none can hang a tournament: a worker
   thread, an always-working `stop`, `bestmove` held for `go infinite`, exact `go nodes`,
   and unwinding after an aborted search.
+- With a single legal move, a clock-limited search (`wtime`/`btime`, `movetime`, or bare
+  `go`) stops after depth 1 instead of spending its budget, in every searching version
+  and in the Python engine. `go depth`, `go nodes`, `infinite` and pondering still run to
+  their limit, so parity is unaffected.
+- Malformed input cannot corrupt a binary: a castling right whose king or rook is not on
+  its home square is dropped when the FEN is read (the Python tags crash there), numbers
+  past int64 in `setoption`, `perft` and `bench` saturate (Hash still clamps to 1024, as in
+  Python), and the hidden `Seed` option stops a running search before re-seeding.
 
 ### Verified
 - `make parity-full` passes for all seven versions.
-- GoogleTest passes in release and under ASan/UBSan. ThreadSanitizer reports no races in
-  the UCI threading tests.
+- GoogleTest passes in release and under ASan/UBSan (`make cpp-debug`), and under
+  ThreadSanitizer (the `tsan` CMake preset, see the README). Both sanitizer runs were done
+  locally; CI runs only the release build.
 - Speed on the bench positions: about 17k → 0.9–3M nodes per second in search, and
   0.29M → 50M in perft.
 

@@ -283,7 +283,7 @@ data/
   perft_*.epd        Perft positions with expected node counts
   mates.epd          Forced-mate positions with their solutions
   bench.json         Recorded benchmark baseline
-  openings.epd       Balanced openings for version tournaments
+  openings.epd       600 balanced openings for version tournaments
 
 cpp/                 The C++ engines; see "The C++ engines" below
   core/              Shared library: board, movegen, eval, search, UCI shell
@@ -302,6 +302,7 @@ tools/
   gen_cpp_tables.py  Emits cpp/core/generated/tables.hpp from the Python modules
   version_parity.py  Diffs each C++ version against its own Python tag over UCI
   tournament.py      Version-against-version tournaments through cutechess-cli
+  tournament_plot.py Charts of a finished tournament (matplotlib)
   run_cpp.sh         UCI launcher for one C++ version
 ```
 
@@ -463,6 +464,13 @@ make cpp-debug        # debug build with AddressSanitizer and UBSan
 tools/run_cpp.sh v8.1 # play one version in a GUI
 ```
 
+ThreadSanitizer cannot share a build with ASan, so it has its own preset (GCC or Clang;
+the sanitizers are not run in CI):
+
+```bash
+cd cpp && cmake --preset tsan && cmake --build --preset tsan -j && ctest --preset tsan
+```
+
 **How parity is kept.** Values that C++ cannot re-derive bit for bit are generated from
 the Python modules into `cpp/core/generated/tables.hpp`: the Zobrist keys (Python's
 Mersenne Twister), the mobility curves (Python's round-half-to-even) and the LMR table
@@ -493,7 +501,44 @@ uv run python tools/tournament.py --gauntlet v8.1 --depth 5
 uv run python tools/tournament.py --versions v8.1 --python-tags v8.1   # C++ vs Python
 ```
 
-Tournaments write PGN, the cutechess log and standings to `tournaments/<timestamp>/`.
+Tournaments write PGN, the cutechess log and standings to `tournaments/<run>/`, where
+`<run>` is `<date>_<time>_<format>_<engines>_<limit>`, so a listing sorts by date and says
+what was played:
+
+```
+2026-12-14_153000_roundrobin_v3.5-to-v8.1_tc10+0.1
+2026-12-14_160500_gauntlet_v8.1-vs-v3.5-to-v8_depth5
+2026-12-14_171200_sprt_v6-vs-v8.1_tc10+0.1
+```
+
+When the games are over they also draw `plots.png` there: Elo against the field, wins,
+draws and losses, head-to-head scores, and how the games ended (mate, adjudication, draw
+by rule, or a time, crash or illegal-move forfeit). Pass `--no-plot` to skip it, or redraw
+an earlier run:
+
+```bash
+uv run python tools/tournament.py plot tournaments/<run>
+```
+
+### Measuring progress between releases
+
+To show what each release gained, play every version against the one before it. Pairs
+that are far apart score close to 100%, and the Elo from that score is almost meaningless.
+At 1000 games a match measures a step to about ±20 Elo (95%):
+
+```bash
+for pair in "v3.5 v4" "v4 v5" "v5 v6" "v6 v7" "v7 v8" "v8 v8.1"; do
+  uv run python tools/tournament.py --versions $pair --games 1000 --tc 5+0.05 --concurrency 3
+done
+uv run python tools/tournament.py progression tournaments/*_match_*
+```
+
+`progression` puts the matches in release order and refuses a chain with a gap. It writes
+`tournaments/progression.png`, with the gain of each release and the running total above
+the oldest, plus the same numbers as a Markdown table in `progression.md`. Intervals are
+scored by colour-reversed pairs (pentanomial), because the two games played from one
+opening are not independent. The total's interval widens along the chain, since the
+uncertainty of every step adds up.
 
 ---
 
