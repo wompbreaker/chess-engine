@@ -25,6 +25,12 @@ std::optional<std::int64_t> numeric(const std::string& value) {
     return py::parse_int(value);
 }
 
+// ``max(1, time - overhead)``. Move Overhead is never negative (setoption accepts
+// digits only), so this cannot overflow even when the overhead saturated to int64.
+std::int64_t after_overhead(std::int64_t time, std::int64_t overhead) {
+    return time > overhead ? time - overhead : 1;
+}
+
 }  // namespace
 
 SearchLimits SearchLimits::parse(const std::vector<std::string>& tokens, std::int64_t move_overhead,
@@ -98,7 +104,7 @@ void TimeManager::set_budget() {
     }
     if (l.movetime) {
         const double budget =
-            static_cast<double>(std::max<std::int64_t>(1, *l.movetime - l.move_overhead)) / 1000;
+            static_cast<double>(after_overhead(*l.movetime, l.move_overhead)) / 1000;
         soft_limit_ = hard_limit_ = budget;
         return;
     }
@@ -114,7 +120,7 @@ void TimeManager::set_budget() {
     const std::int64_t increment = side_to_move_ == WHITE ? l.winc : l.binc;
     const std::int64_t moves_left = l.movestogo.value_or(0) ? *l.movestogo : 30;
     const double usable =
-        static_cast<double>(std::max<std::int64_t>(1, *remaining - l.move_overhead));
+        static_cast<double>(after_overhead(*remaining, l.move_overhead));
     double target =
         usable / static_cast<double>(moves_left) + static_cast<double>(increment) * 0.75;
     // Never commit more than a fifth of the clock to one move.
@@ -141,6 +147,11 @@ bool TimeManager::should_start_iteration(int depth) {
     poll_ponderhit();
     // Starting a new iteration past half the budget usually means aborting it part-way.
     return elapsed() < soft_limit_ * 0.5;
+}
+
+bool TimeManager::has_deadline() {
+    poll_ponderhit();
+    return soft_limit_ != INF_TIME;
 }
 
 bool TimeManager::should_stop() {

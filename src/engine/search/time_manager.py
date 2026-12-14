@@ -170,6 +170,14 @@ class TimeManager:
         # one past roughly half the budget usually means aborting it part-way.
         return self.elapsed() < self.soft_limit * 0.5
 
+    def has_deadline(self) -> bool:
+        """Whether a clock limits this search, as opposed to depth, nodes or ``stop``.
+
+        Only then may the search end early on its own, e.g. with a single legal move.
+        """
+        self._poll_ponderhit()
+        return self.soft_limit != float("inf")
+
     def should_stop(self) -> bool:
         self._poll_ponderhit()
         return self.elapsed() >= self.hard_limit

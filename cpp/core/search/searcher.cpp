@@ -151,6 +151,8 @@ SearchResult SearcherV5::search(Position& pos, const SearchLimits& limits,
 
         // A forced mate is already proven; searching deeper cannot improve on it.
         if (is_mate_score(score) && depth >= MATE - std::abs(score)) break;
+        // One legal move: depth 1 gives a score and a ponder move; save the clock.
+        if (root_moves.size() == 1 && time_->has_deadline()) break;
     }
     result.nodes = nodes_;
     result.time = time_->elapsed();
@@ -331,6 +333,8 @@ SearchResult SearcherV6::search(Position& pos, const SearchLimits& limits,
         if (on_iteration) on_iteration(result);
 
         if (is_mate_score(score) && depth >= MATE - std::abs(score)) break;
+        // One legal move: depth 1 gives a score and a ponder move; save the clock.
+        if (root_moves_.size() == 1 && time_->has_deadline()) break;
     }
     result.nodes = nodes_;
     result.time = time_->elapsed();

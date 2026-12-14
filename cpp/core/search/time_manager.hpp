@@ -42,6 +42,9 @@ public:
     double elapsed() const;
     bool should_start_iteration(int depth);
     bool should_stop();
+    // Whether a clock limits this search, as opposed to depth, nodes or `stop`. Only
+    // then may the search end early on its own, e.g. with a single legal move.
+    bool has_deadline();
 
 private:
     void poll_ponderhit();

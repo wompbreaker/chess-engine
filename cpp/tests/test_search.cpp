@@ -1,5 +1,7 @@
 #include <gtest/gtest.h>
 
+#include <chrono>
+
 #include "core/eval/classical.hpp"
 #include "core/search/searcher.hpp"
 #include "core/version.hpp"
@@ -100,4 +102,21 @@ TEST(Search, NoLegalMovesReportsMateOrStalemate) {
     const auto stalemate = search(*find_version("v5"), "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1", depth(3));
     EXPECT_EQ(stalemate.best_move, MOVE_NONE);
     EXPECT_EQ(stalemate.score, DRAW);
+}
+
+TEST(Search, SingleLegalMoveStopsAfterDepthOneOnTheClock) {
+    // White is in check from the rook and Kg2 is the only legal move.
+    const std::string fen = "7k/8/8/8/8/8/7P/r6K w - - 0 1";
+    for (const char* tag : {"v5", "v6", "v8.1"}) {
+        SearchLimits timed;
+        timed.wtime = timed.btime = 600'000;
+        const auto start = std::chrono::steady_clock::now();
+        const auto quick = search(*find_version(tag), fen, timed);
+        EXPECT_LT(std::chrono::steady_clock::now() - start, std::chrono::seconds(1)) << tag;
+        EXPECT_EQ(quick.depth, 1) << tag;
+        EXPECT_EQ(move_to_uci(quick.best_move), "h1g2") << tag;
+
+        // An explicit depth is still searched in full.
+        EXPECT_EQ(search(*find_version(tag), fen, depth(4)).depth, 4) << tag;
+    }
 }

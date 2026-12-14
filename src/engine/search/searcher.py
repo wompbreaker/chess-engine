@@ -189,6 +189,11 @@ class Searcher:
             # A forced mate is already proven; searching deeper cannot improve on it.
             if is_mate_score(score) and depth >= MATE - abs(score):
                 break
+            # With one legal move there is nothing to decide: depth 1 gives a score and a
+            # ponder move, and the clock is better saved. A depth, node or infinite
+            # search still runs to its limit.
+            if len(root_moves) == 1 and self._time.has_deadline():
+                break
 
         result.nodes = self.nodes
         result.time = self._time.elapsed()

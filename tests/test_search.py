@@ -230,6 +230,29 @@ def test_node_limit_is_respected(searcher):
     assert result.best_move in generate_legal(Position(STARTING_FEN))
 
 
+#: White is in check from the rook and Kg2 is the only legal move.
+ONLY_MOVE_FEN = "7k/8/8/8/8/8/7P/r6K w - - 0 1"
+
+
+@pytest.mark.parametrize(
+    "limits",
+    [{"movetime": 60_000}, {"wtime": 600_000, "btime": 600_000}, {}],
+    ids=["movetime", "clock", "no-limits"],
+)
+def test_a_single_legal_move_is_played_without_thinking(searcher, limits):
+    start = time.perf_counter()
+    result = run(searcher, ONLY_MOVE_FEN, **limits)
+    assert time.perf_counter() - start < 1.0
+    assert result.depth == 1
+    assert move_to_uci(result.best_move) == "h1g2"
+
+
+@pytest.mark.parametrize("limits", [{"depth": 4}, {"nodes": 20_000}], ids=["depth", "nodes"])
+def test_a_single_legal_move_still_searches_to_an_explicit_limit(searcher, limits):
+    result = run(searcher, ONLY_MOVE_FEN, **limits)
+    assert result.depth > 1
+
+
 @pytest.mark.parametrize("limit", [1, 100, 500])
 def test_small_node_limits_are_exact(searcher, limit):
     result = searcher.search(Position(STARTING_FEN), SearchLimits(nodes=limit))
