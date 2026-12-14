@@ -13,16 +13,25 @@
       "displayName": "Debug with sanitizers",
       "binaryDir": "${sourceDir}/build/debug",
       "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug", "CE_SANITIZE": "ON"}
+    },
+    {
+      "name": "tsan",
+      "displayName": "ThreadSanitizer (GCC/Clang only)",
+      "binaryDir": "${sourceDir}/build/tsan",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "RelWithDebInfo", "CE_TSAN": "ON"}
     }
   ],
   "buildPresets": [
     {"name": "release", "configurePreset": "release", "configuration": "Release"},
-    {"name": "debug", "configurePreset": "debug", "configuration": "Debug"}
+    {"name": "debug", "configurePreset": "debug", "configuration": "Debug"},
+    {"name": "tsan", "configurePreset": "tsan", "configuration": "RelWithDebInfo"}
   ],
   "testPresets": [
     {"name": "release", "configurePreset": "release", "configuration": "Release",
      "output": {"outputOnFailure": true}},
     {"name": "debug", "configurePreset": "debug", "configuration": "Debug",
+     "output": {"outputOnFailure": true}},
+    {"name": "tsan", "configurePreset": "tsan", "configuration": "RelWithDebInfo",
      "output": {"outputOnFailure": true}}
   ]
 }
