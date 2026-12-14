@@ -4,6 +4,7 @@
 #include <chrono>
 #include <cstdio>
 #include <iostream>
+#include <limits>
 
 #include "core/eval/material.hpp"
 #include "core/movegen.hpp"
@@ -73,6 +74,18 @@ std::string strip(const std::string& text) {
     const auto begin = text.find(parts.front());
     const auto end = text.rfind(parts.back()) + parts.back().size();
     return text.substr(begin, end - begin);
+}
+
+// ``int(text)`` for a string that already passed ``isdigit``. Python's ints are
+// unbounded, so a value past int64 saturates instead of failing.
+std::int64_t saturated_int(const std::string& text) {
+    return py::parse_int(text).value_or(std::numeric_limits<std::int64_t>::max());
+}
+
+// A perft or bench depth: anything past int is far beyond what could ever finish.
+int saturated_depth(const std::string& text) {
+    return static_cast<int>(
+        std::min<std::int64_t>(saturated_int(text), std::numeric_limits<int>::max()));
 }
 
 }  // namespace
@@ -192,7 +205,11 @@ void UciEngine::cmd_setoption(const std::vector<std::string>& args) {
 
     // Hidden, for reproducible tests: seeds the tie-break of the one-ply versions.
     if (name == "seed") {
-        if (const auto seed = py::parse_int(value)) rng_.seed(static_cast<std::uint64_t>(*seed));
+        if (const auto seed = py::parse_int(value)) {
+            // The one-ply versions draw from rng_ on the search thread.
+            stop_search();
+            rng_.seed(static_cast<std::uint64_t>(*seed));
+        }
         return;
     }
 
@@ -200,11 +217,11 @@ void UciEngine::cmd_setoption(const std::vector<std::string>& args) {
     if (!traits_.full_uci() && !contains(args, "value")) return;
 
     if (name == "move overhead" && py::isdigit(value)) {
-        move_overhead_ = *py::parse_int(value);
+        move_overhead_ = saturated_int(value);
     } else if (name == "hash" && py::isdigit(value) && traits_.has_tt()) {
         // Resizing swaps the table out from under a running search.
         stop_search();
-        const auto requested = *py::parse_int(value);
+        const auto requested = saturated_int(value);
         hash_mb_ = static_cast<int>(std::clamp<std::int64_t>(requested, 1, 1024));
         searcher_->resize_hash(hash_mb_);
     } else if (!traits_.full_uci()) {
@@ -414,7 +431,7 @@ void UciEngine::cmd_display() {
 
 void UciEngine::cmd_perft(const std::vector<std::string>& args) {
     const int depth =
-        !args.empty() && py::isdigit(args[0]) ? static_cast<int>(*py::parse_int(args[0])) : 1;
+        !args.empty() && py::isdigit(args[0]) ? saturated_depth(args[0]) : 1;
     const auto start = std::chrono::steady_clock::now();
     const auto counts = divide(pos_, depth);
     const double elapsed = std::max(seconds_since(start), 1e-9);
@@ -432,7 +449,7 @@ void UciEngine::cmd_bench(const std::vector<std::string>& args) {
     const bool perft_bench = searcher_ == nullptr;
     const int default_depth = perft_bench ? 3 : 4;
     const int depth = !args.empty() && py::isdigit(args[0])
-                          ? static_cast<int>(*py::parse_int(args[0]))
+                          ? saturated_depth(args[0])
                           : default_depth;
     std::uint64_t total = 0;
     const auto start = std::chrono::steady_clock::now();

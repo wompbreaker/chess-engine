@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 
 #include <random>
+#include <utility>
 
 #include "core/movegen.hpp"
 #include "core/position.hpp"
@@ -51,6 +52,30 @@ TEST(Position, RejectsInvalidFenWithPythonMessages) {
               "invalid side to move 'x' in FEN: '4k3/8/8/8/8/8/8/4K3 x - -'");
     EXPECT_EQ(message("4k3/8/8/8/8/8/8/4K3 w - - a 1"),
               "invalid literal for int() with base 10: 'a'");
+}
+
+TEST(Position, CastlingRightsNeedKingAndRookOnHomeSquares) {
+    // A right whose rook (or king) is missing would make move generation index past
+    // the board; set_fen drops it, and the key must still match a recomputation.
+    const std::pair<const char*, const char*> cases[] = {
+        {"4k3/8/8/8/8/8/8/4K3 w K - 0 1", "-"},
+        {"4k3/8/8/8/8/8/8/4K3 w KQkq - 0 1", "-"},
+        {"r3k2r/8/8/8/8/8/8/3K3R w KQkq - 0 1", "kq"},
+        {"4k3/8/8/8/8/8/8/R3K2r w KQ - 0 1", "Q"},
+    };
+    for (const auto& [fen, rights] : cases) {
+        Position pos(fen);
+        EXPECT_EQ(castling_rights_to_string(pos.castling_rights()), rights) << fen;
+        const auto [key, pawn_key] = pos.compute_keys();
+        EXPECT_EQ(key, pos.key()) << fen;
+    }
+
+    Position pos("4k3/8/8/8/8/8/8/4K3 w K - 0 1");
+    EXPECT_EQ(pos.castling_rights(), 0);
+    for (const Move move : generate_legal(pos)) {
+        EXPECT_NE(move_flags(move), KING_CASTLE) << move_to_uci(move);
+        EXPECT_NE(move_flags(move), QUEEN_CASTLE) << move_to_uci(move);
+    }
 }
 
 TEST(Position, MakeUnmakeRestoresEverythingAlongRandomGames) {

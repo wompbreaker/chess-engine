@@ -338,6 +338,27 @@ void Position::set_fen(const std::string& fen) {
     side_to_move_ = active == "w" ? WHITE : BLACK;
 
     castling_rights_ = castling_rights_from_string(fields[2]) & ANY_CASTLING;
+    // Keep a right only when its king and rook stand on their home squares: move
+    // generation and make_move assume both are there. Python crashes on such FENs,
+    // so dropping the right cannot change parity. Done before the key is computed.
+    struct HomeSquares {
+        int right;
+        Color color;
+        Square king;
+        Square rook;
+    };
+    static constexpr HomeSquares HOMES[] = {
+        {WHITE_OO, WHITE, E1, H1},
+        {WHITE_OOO, WHITE, E1, A1},
+        {BLACK_OO, BLACK, E8, H8},
+        {BLACK_OOO, BLACK, E8, A8},
+    };
+    for (const auto& home : HOMES) {
+        if (board_[home.king] != make_piece(home.color, KING) ||
+            board_[home.rook] != make_piece(home.color, ROOK)) {
+            castling_rights_ &= ~home.right;
+        }
+    }
     ep_square_ = square_from_name(fields[3]);
 
     for (Color color : {WHITE, BLACK}) {

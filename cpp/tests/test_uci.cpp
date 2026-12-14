@@ -151,3 +151,18 @@ TEST(Uci, OnePlySeedMakesTieBreakReproducible) {
             EXPECT_EQ(lines.back(), first);
     }
 }
+
+TEST(Uci, NumbersPastInt64Saturate) {
+    // Python's ints are unbounded; the C++ engine must not dereference an empty parse.
+    for (const char* version : {"v5", "v8.1"}) {
+        Capture out;
+        UciEngine engine(*find_version(version), out.writer());
+        engine.handle("setoption name Hash value 99999999999999999999");
+        engine.handle("setoption name Move Overhead value 99999999999999999999");
+        engine.handle("isready");
+        EXPECT_TRUE(out.has_prefix("readyok")) << version;
+        // A saturated overhead leaves the 1 ms floor, even against a negative movetime.
+        engine.handle("go movetime -5");
+        EXPECT_TRUE(out.wait_for("bestmove ", std::chrono::seconds(10))) << version;
+    }
+}
