@@ -13,68 +13,32 @@ permissions:
   contents: read
 
 jobs:
-  lint:
+  format:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: jidicula/clang-format-action@v4.19.0
         with:
-          enable-cache: true
-      - run: uv sync --locked
-      - run: uv run ruff check .
-      - run: uv run ruff format --check .
-      - run: uv run mypy
+          clang-format-version: "19"  # the major version in .pre-commit-config.yaml
+          check-path: src
+      - uses: jidicula/clang-format-action@v4.19.0
+        with:
+          clang-format-version: "19"
+          check-path: tests
 
   test:
-    needs: lint
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        python: ["3.12", "3.13"]
+        include:
+          - { os: ubuntu-latest, preset: release }
+          - { os: windows-latest, preset: release }
+          - { os: ubuntu-latest, preset: debug }  # ASan and UBSan
+          - { os: ubuntu-latest, preset: tsan }
     runs-on: ${{ matrix.os }}
+    name: ${{ matrix.preset }} (${{ matrix.os }})
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: true
-          python-version: ${{ matrix.python }}
-      - run: uv sync --locked
-      - run: uv run pytest --cov --cov-report=term-missing
-
-  cpp:
-    needs: lint
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0  # the parity tests compare against every tag's Python engine
-      - uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: true
-      - run: uv sync --locked
-      - run: uv run python tools/gen_cpp_tables.py --check
-      - name: Configure
-        working-directory: cpp
-        run: cmake --preset release
-      - name: Build
-        working-directory: cpp
-        run: cmake --build --preset release --parallel 4
-      - name: Unit tests
-        working-directory: cpp
-        run: ctest --preset release
-      - name: Parity with every Python tag
-        env:
-          CHESS_ENGINE_CPP_DIR: cpp/build/release/bin
-        run: uv run pytest tests/test_cpp_parity.py
-
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
-      - run: uv build
+      - run: cmake --preset ${{ matrix.preset }}
+      - run: cmake --build --preset ${{ matrix.preset }} --parallel 4
+      - run: ctest --preset ${{ matrix.preset }} --parallel 4
