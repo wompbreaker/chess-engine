@@ -7,7 +7,42 @@ why it was needed, and how it was verified.
 
 ---
 
-## [Unreleased] — Phase 10: C++ port of every version
+## [Unreleased] — C++ only
+
+Development continues in C++ alone, for strength and speed rather than parity with Python.
+The engine still plays exactly as v8.1 did.
+
+### Changed
+- **One engine, at the top level.** `cpp/` became `src/` and `tests/`. The version switches,
+  the v5 searcher and the one-ply players are gone; v3.5 to v8.1 stay buildable from the tag
+  `cpp-v3.5-v8.1`.
+- **The Python engine moved to `python/`** and is frozen.
+- **Tables are ordinary C++.** They are no longer generated from Python. The weights are in
+  `src/eval/weights.hpp`, and late move reductions come from their formula.
+- **Input handling no longer imitates Python:** plainer error messages and strict decimal
+  numbers. A FEN with a negative or absurd move counter is rejected. `d` prints
+  `in check: yes` or `no`.
+- **`tools/` no longer needs the Python engine.** `epdsuite.py` and `perft_divide.py` drive
+  the engine over UCI, and `make-openings` uses python-chess to generate positions.
+- **CI is C++ only:** Ubuntu and Windows builds, ASan with UBSan, ThreadSanitizer, and
+  clang-format. The parity checks and all Python jobs are gone.
+
+### Added
+- **`tools/engines.py`** builds the engines of any tag or commit and records how.
+- **`run.json`** in every tournament run: commits, checksums, compiler, machine and command.
+- **`results/`** tracks the matches between versions.
+
+### Verified
+- 648 searches at depths 4 and 8, on positions from match games with their move histories and
+  on the mate suite, gave the same output as the v8.1 binary (scores, nodes and lines). Bench
+  is still 28,499 nodes, at the same speed.
+- All 31 C++ tests pass in the release, ASan with UBSan, and ThreadSanitizer builds, with no
+  compiler warnings. The mate suite is 24/24, and perft agrees with python-chess.
+- The Python engine passes all its tests from `python/`, including the slow ones.
+
+---
+
+## [cpp-v3.5-v8.1] — Phase 10: C++ port of every version
 
 Every playable tag, v3.5 to v8.1, is ported to C++ as its own UCI binary. All seven are
 built from one shared source tree in `cpp/`, so the versions can play each other and show
@@ -49,7 +84,8 @@ what each phase was worth.
 - With a single legal move, a clock-limited search (`wtime`/`btime`, `movetime`, or bare
   `go`) stops after depth 1 instead of spending its budget, in every searching version
   and in the Python engine. `go depth`, `go nodes`, `infinite` and pondering still run to
-  their limit, so parity is unaffected.
+  their limit. This is a deliberate difference from the Python tags, which do not have it;
+  the parity checks only use depth and node limits, so they do not cover it.
 - Malformed input cannot corrupt a binary: a castling right whose king or rook is not on
   its home square is dropped when the FEN is read (the Python tags crash there), numbers
   past int64 in `setoption`, `perft` and `bench` saturate (Hash still clamps to 1024, as in
@@ -65,7 +101,7 @@ what each phase was worth.
 
 ---
 
-## [Unreleased] — Pre-port correctness fixes
+## [v8.1] — Pre-port correctness fixes
 
 Fixes found in an architecture review and a follow-up code review, made in Python first
 so the C++ port starts from a known-good reference. Apart from exact node limits, none
