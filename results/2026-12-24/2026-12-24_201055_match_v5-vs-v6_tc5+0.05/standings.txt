@@ -1,0 +1,5 @@
+1000 games
+
+ # engine   games  score  elo vs field  [95% interval]
+ 1 v6        1000  0.941    +479.5      [+445, +521]
+ 2 v5        1000  0.059    -479.5      [-521, -445]

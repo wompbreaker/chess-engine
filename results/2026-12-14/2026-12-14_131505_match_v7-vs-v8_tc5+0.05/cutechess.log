@@ -1,0 +1,3041 @@
+Warning: Invalid FEN string: # 600 balanced openings 0 1
+Warning: The opening suite is incompatible with the current chess variant
+Warning: Invalid FEN string: # kept when a 0 1
+Warning: The opening suite is incompatible with the current chess variant
+Warning: Invalid FEN string: # `python3 tools/tournament.py make-openings 0 1
+Warning: The opening suite is incompatible with the current chess variant
+Started game 1 of 1000 (v7 vs v8)
+Started game 2 of 1000 (v8 vs v7)
+Started game 3 of 1000 (v7 vs v8)
+Finished game 3 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 1 - 0 - 0  [1.000] 1
+Started game 4 of 1000 (v8 vs v7)
+Finished game 2 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 2 - 0 - 0  [1.000] 2
+Started game 5 of 1000 (v7 vs v8)
+Finished game 1 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 2 - 0 - 1  [0.833] 3
+Started game 6 of 1000 (v8 vs v7)
+Finished game 4 (v8 vs v7): 1/2-1/2 {Draw by stalemate}
+Score of v7 vs v8: 2 - 0 - 2  [0.750] 4
+Started game 7 of 1000 (v7 vs v8)
+Finished game 5 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 2 - 1 - 2  [0.600] 5
+Started game 8 of 1000 (v8 vs v7)
+Finished game 6 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 3 - 1 - 2  [0.667] 6
+Started game 9 of 1000 (v7 vs v8)
+Finished game 7 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 3 - 2 - 2  [0.571] 7
+Started game 10 of 1000 (v8 vs v7)
+Finished game 8 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 3 - 3 - 2  [0.500] 8
+Started game 11 of 1000 (v7 vs v8)
+Finished game 9 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 4 - 3 - 2  [0.556] 9
+Started game 12 of 1000 (v8 vs v7)
+Finished game 10 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 4 - 4 - 2  [0.500] 10
+Started game 13 of 1000 (v7 vs v8)
+Finished game 11 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 4 - 5 - 2  [0.455] 11
+Started game 14 of 1000 (v8 vs v7)
+Finished game 13 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 5 - 5 - 2  [0.500] 12
+Started game 15 of 1000 (v7 vs v8)
+Finished game 12 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 5 - 6 - 2  [0.462] 13
+Started game 16 of 1000 (v8 vs v7)
+Finished game 14 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 6 - 6 - 2  [0.500] 14
+Started game 17 of 1000 (v7 vs v8)
+Finished game 15 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 6 - 7 - 2  [0.467] 15
+Started game 18 of 1000 (v8 vs v7)
+Finished game 16 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 6 - 7 - 3  [0.469] 16
+Started game 19 of 1000 (v7 vs v8)
+Finished game 17 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 6 - 8 - 3  [0.441] 17
+Started game 20 of 1000 (v8 vs v7)
+Finished game 18 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 7 - 8 - 3  [0.472] 18
+Started game 21 of 1000 (v7 vs v8)
+Finished game 19 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 8 - 8 - 3  [0.500] 19
+Started game 22 of 1000 (v8 vs v7)
+Finished game 20 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 9 - 8 - 3  [0.525] 20
+Started game 23 of 1000 (v7 vs v8)
+Finished game 21 (v7 vs v8): 0-1 {Black mates}
+Score of v7 vs v8: 9 - 9 - 3  [0.500] 21
+Started game 24 of 1000 (v8 vs v7)
+Finished game 22 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 9 - 10 - 3  [0.477] 22
+Started game 25 of 1000 (v7 vs v8)
+Finished game 23 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 10 - 10 - 3  [0.500] 23
+Started game 26 of 1000 (v8 vs v7)
+Finished game 24 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 10 - 10 - 4  [0.500] 24
+Started game 27 of 1000 (v7 vs v8)
+Finished game 26 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 11 - 10 - 4  [0.520] 25
+Started game 28 of 1000 (v8 vs v7)
+Finished game 25 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 11 - 11 - 4  [0.500] 26
+Started game 29 of 1000 (v7 vs v8)
+Finished game 27 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 11 - 12 - 4  [0.481] 27
+Started game 30 of 1000 (v8 vs v7)
+Finished game 28 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 12 - 12 - 4  [0.500] 28
+Started game 31 of 1000 (v7 vs v8)
+Finished game 29 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 12 - 13 - 4  [0.483] 29
+Started game 32 of 1000 (v8 vs v7)
+Finished game 31 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 12 - 14 - 4  [0.467] 30
+Started game 33 of 1000 (v7 vs v8)
+Finished game 30 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 13 - 14 - 4  [0.484] 31
+Started game 34 of 1000 (v8 vs v7)
+Finished game 32 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 14 - 14 - 4  [0.500] 32
+Started game 35 of 1000 (v7 vs v8)
+Finished game 33 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 14 - 15 - 4  [0.485] 33
+Started game 36 of 1000 (v8 vs v7)
+Finished game 34 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 15 - 15 - 4  [0.500] 34
+Started game 37 of 1000 (v7 vs v8)
+Finished game 35 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 16 - 15 - 4  [0.514] 35
+Started game 38 of 1000 (v8 vs v7)
+Finished game 37 (v7 vs v8): 0-1 {Black mates}
+Score of v7 vs v8: 16 - 16 - 4  [0.500] 36
+Started game 39 of 1000 (v7 vs v8)
+Finished game 36 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 16 - 17 - 4  [0.486] 37
+Started game 40 of 1000 (v8 vs v7)
+Finished game 38 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 16 - 17 - 5  [0.487] 38
+Started game 41 of 1000 (v7 vs v8)
+Finished game 39 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 16 - 17 - 6  [0.487] 39
+Started game 42 of 1000 (v8 vs v7)
+Finished game 40 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 17 - 17 - 6  [0.500] 40
+Started game 43 of 1000 (v7 vs v8)
+Finished game 41 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 17 - 17 - 7  [0.500] 41
+Started game 44 of 1000 (v8 vs v7)
+Finished game 42 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 17 - 17 - 8  [0.500] 42
+Started game 45 of 1000 (v7 vs v8)
+Finished game 44 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 17 - 18 - 8  [0.488] 43
+Started game 46 of 1000 (v8 vs v7)
+Finished game 43 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 17 - 18 - 9  [0.489] 44
+Started game 47 of 1000 (v7 vs v8)
+Finished game 45 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 18 - 18 - 9  [0.500] 45
+Started game 48 of 1000 (v8 vs v7)
+Finished game 46 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 18 - 18 - 10  [0.500] 46
+Started game 49 of 1000 (v7 vs v8)
+Finished game 47 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 18 - 19 - 10  [0.489] 47
+Started game 50 of 1000 (v8 vs v7)
+Finished game 48 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 19 - 19 - 10  [0.500] 48
+Started game 51 of 1000 (v7 vs v8)
+Finished game 49 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 19 - 19 - 11  [0.500] 49
+Started game 52 of 1000 (v8 vs v7)
+Finished game 50 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 20 - 19 - 11  [0.510] 50
+Started game 53 of 1000 (v7 vs v8)
+Finished game 52 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 20 - 20 - 11  [0.500] 51
+Started game 54 of 1000 (v8 vs v7)
+Finished game 51 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 21 - 20 - 11  [0.510] 52
+Started game 55 of 1000 (v7 vs v8)
+Finished game 53 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 22 - 20 - 11  [0.519] 53
+Started game 56 of 1000 (v8 vs v7)
+Finished game 55 (v7 vs v8): 1-0 {White mates}
+Score of v7 vs v8: 23 - 20 - 11  [0.528] 54
+Started game 57 of 1000 (v7 vs v8)
+Finished game 54 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 23 - 21 - 11  [0.518] 55
+Started game 58 of 1000 (v8 vs v7)
+Finished game 56 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 23 - 22 - 11  [0.509] 56
+Started game 59 of 1000 (v7 vs v8)
+Finished game 57 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 24 - 22 - 11  [0.518] 57
+Started game 60 of 1000 (v8 vs v7)
+Finished game 58 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 24 - 22 - 12  [0.517] 58
+Started game 61 of 1000 (v7 vs v8)
+Finished game 59 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 24 - 22 - 13  [0.517] 59
+Started game 62 of 1000 (v8 vs v7)
+Finished game 60 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 25 - 22 - 13  [0.525] 60
+Started game 63 of 1000 (v7 vs v8)
+Finished game 62 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 25 - 22 - 14  [0.525] 61
+Started game 64 of 1000 (v8 vs v7)
+Finished game 61 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 25 - 23 - 14  [0.516] 62
+Started game 65 of 1000 (v7 vs v8)
+Finished game 63 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 25 - 23 - 15  [0.516] 63
+Started game 66 of 1000 (v8 vs v7)
+Finished game 64 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 26 - 23 - 15  [0.523] 64
+Started game 67 of 1000 (v7 vs v8)
+Finished game 65 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 26 - 24 - 15  [0.515] 65
+Started game 68 of 1000 (v8 vs v7)
+Finished game 66 (v8 vs v7): 1-0 {White mates}
+Score of v7 vs v8: 26 - 25 - 15  [0.508] 66
+Started game 69 of 1000 (v7 vs v8)
+Finished game 67 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 26 - 25 - 16  [0.507] 67
+Started game 70 of 1000 (v8 vs v7)
+Finished game 69 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 26 - 26 - 16  [0.500] 68
+Started game 71 of 1000 (v7 vs v8)
+Finished game 70 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 26 - 26 - 17  [0.500] 69
+Started game 72 of 1000 (v8 vs v7)
+Finished game 68 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 26 - 26 - 18  [0.500] 70
+Started game 73 of 1000 (v7 vs v8)
+Finished game 72 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 27 - 26 - 18  [0.507] 71
+Started game 74 of 1000 (v8 vs v7)
+Finished game 73 (v7 vs v8): 0-1 {Black mates}
+Score of v7 vs v8: 27 - 27 - 18  [0.500] 72
+Started game 75 of 1000 (v7 vs v8)
+Finished game 71 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 27 - 27 - 19  [0.500] 73
+Started game 76 of 1000 (v8 vs v7)
+Finished game 74 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 27 - 27 - 20  [0.500] 74
+Started game 77 of 1000 (v7 vs v8)
+Finished game 75 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 28 - 27 - 20  [0.507] 75
+Started game 78 of 1000 (v8 vs v7)
+Finished game 76 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 28 - 27 - 21  [0.507] 76
+Started game 79 of 1000 (v7 vs v8)
+Finished game 77 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 28 - 27 - 22  [0.506] 77
+Started game 80 of 1000 (v8 vs v7)
+Finished game 78 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 29 - 27 - 22  [0.513] 78
+Started game 81 of 1000 (v7 vs v8)
+Finished game 79 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 29 - 27 - 23  [0.513] 79
+Started game 82 of 1000 (v8 vs v7)
+Finished game 81 (v7 vs v8): 1-0 {White mates}
+Score of v7 vs v8: 30 - 27 - 23  [0.519] 80
+Started game 83 of 1000 (v7 vs v8)
+Finished game 80 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 30 - 27 - 24  [0.519] 81
+Started game 84 of 1000 (v8 vs v7)
+Finished game 82 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 30 - 27 - 25  [0.518] 82
+Started game 85 of 1000 (v7 vs v8)
+Finished game 84 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 30 - 28 - 25  [0.512] 83
+Started game 86 of 1000 (v8 vs v7)
+Finished game 83 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 30 - 29 - 25  [0.506] 84
+Started game 87 of 1000 (v7 vs v8)
+Finished game 85 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 30 - 30 - 25  [0.500] 85
+Started game 88 of 1000 (v8 vs v7)
+Finished game 86 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 30 - 30 - 26  [0.500] 86
+Started game 89 of 1000 (v7 vs v8)
+Finished game 87 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 31 - 30 - 26  [0.506] 87
+Started game 90 of 1000 (v8 vs v7)
+Finished game 88 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 31 - 31 - 26  [0.500] 88
+Started game 91 of 1000 (v7 vs v8)
+Finished game 89 (v7 vs v8): 1-0 {White mates}
+Score of v7 vs v8: 32 - 31 - 26  [0.506] 89
+Started game 92 of 1000 (v8 vs v7)
+Finished game 90 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 32 - 31 - 27  [0.506] 90
+Started game 93 of 1000 (v7 vs v8)
+Finished game 91 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 33 - 31 - 27  [0.511] 91
+Started game 94 of 1000 (v8 vs v7)
+Finished game 92 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 34 - 31 - 27  [0.516] 92
+Started game 95 of 1000 (v7 vs v8)
+Finished game 93 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 35 - 31 - 27  [0.522] 93
+Started game 96 of 1000 (v8 vs v7)
+Finished game 94 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 35 - 31 - 28  [0.521] 94
+Started game 97 of 1000 (v7 vs v8)
+Finished game 96 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 35 - 32 - 28  [0.516] 95
+Started game 98 of 1000 (v8 vs v7)
+Finished game 95 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 35 - 33 - 28  [0.510] 96
+Started game 99 of 1000 (v7 vs v8)
+Finished game 97 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 36 - 33 - 28  [0.515] 97
+Started game 100 of 1000 (v8 vs v7)
+Finished game 99 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 37 - 33 - 28  [0.520] 98
+Started game 101 of 1000 (v7 vs v8)
+Finished game 98 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 37 - 34 - 28  [0.515] 99
+Started game 102 of 1000 (v8 vs v7)
+Finished game 100 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 37 - 35 - 28  [0.510] 100
+Started game 103 of 1000 (v7 vs v8)
+Finished game 101 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 37 - 35 - 29  [0.510] 101
+Started game 104 of 1000 (v8 vs v7)
+Finished game 102 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 38 - 35 - 29  [0.515] 102
+Started game 105 of 1000 (v7 vs v8)
+Finished game 103 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 39 - 35 - 29  [0.519] 103
+Started game 106 of 1000 (v8 vs v7)
+Finished game 104 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 40 - 35 - 29  [0.524] 104
+Started game 107 of 1000 (v7 vs v8)
+Finished game 105 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 40 - 35 - 30  [0.524] 105
+Started game 108 of 1000 (v8 vs v7)
+Finished game 106 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 40 - 35 - 31  [0.524] 106
+Started game 109 of 1000 (v7 vs v8)
+Finished game 107 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 40 - 35 - 32  [0.523] 107
+Started game 110 of 1000 (v8 vs v7)
+Finished game 108 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 40 - 35 - 33  [0.523] 108
+Started game 111 of 1000 (v7 vs v8)
+Finished game 109 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 40 - 36 - 33  [0.518] 109
+Started game 112 of 1000 (v8 vs v7)
+Finished game 111 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 40 - 36 - 34  [0.518] 110
+Started game 113 of 1000 (v7 vs v8)
+Finished game 112 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 41 - 36 - 34  [0.523] 111
+Started game 114 of 1000 (v8 vs v7)
+Finished game 110 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 41 - 36 - 35  [0.522] 112
+Started game 115 of 1000 (v7 vs v8)
+Finished game 113 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 41 - 36 - 36  [0.522] 113
+Started game 116 of 1000 (v8 vs v7)
+Finished game 114 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 41 - 36 - 37  [0.522] 114
+Started game 117 of 1000 (v7 vs v8)
+Finished game 115 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 42 - 36 - 37  [0.526] 115
+Started game 118 of 1000 (v8 vs v7)
+Finished game 116 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 43 - 36 - 37  [0.530] 116
+Started game 119 of 1000 (v7 vs v8)
+Finished game 117 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 43 - 37 - 37  [0.526] 117
+Started game 120 of 1000 (v8 vs v7)
+Finished game 118 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 43 - 37 - 38  [0.525] 118
+Started game 121 of 1000 (v7 vs v8)
+Finished game 119 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 43 - 37 - 39  [0.525] 119
+Started game 122 of 1000 (v8 vs v7)
+Finished game 120 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 44 - 37 - 39  [0.529] 120
+Started game 123 of 1000 (v7 vs v8)
+Finished game 121 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 44 - 38 - 39  [0.525] 121
+Started game 124 of 1000 (v8 vs v7)
+Finished game 122 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 45 - 38 - 39  [0.529] 122
+Started game 125 of 1000 (v7 vs v8)
+Finished game 124 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 45 - 39 - 39  [0.524] 123
+Started game 126 of 1000 (v8 vs v7)
+Finished game 123 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 45 - 39 - 40  [0.524] 124
+Started game 127 of 1000 (v7 vs v8)
+Finished game 125 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 45 - 40 - 40  [0.520] 125
+Started game 128 of 1000 (v8 vs v7)
+Finished game 126 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 45 - 41 - 40  [0.516] 126
+Started game 129 of 1000 (v7 vs v8)
+Finished game 127 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 46 - 41 - 40  [0.520] 127
+Started game 130 of 1000 (v8 vs v7)
+Finished game 128 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 47 - 41 - 40  [0.523] 128
+Started game 131 of 1000 (v7 vs v8)
+Finished game 130 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 47 - 41 - 41  [0.523] 129
+Started game 132 of 1000 (v8 vs v7)
+Finished game 131 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 47 - 42 - 41  [0.519] 130
+Started game 133 of 1000 (v7 vs v8)
+Finished game 129 (v7 vs v8): 0-1 {Black mates}
+Score of v7 vs v8: 47 - 43 - 41  [0.515] 131
+Started game 134 of 1000 (v8 vs v7)
+Finished game 132 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 48 - 43 - 41  [0.519] 132
+Started game 135 of 1000 (v7 vs v8)
+Finished game 133 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 49 - 43 - 41  [0.523] 133
+Started game 136 of 1000 (v8 vs v7)
+Finished game 134 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 50 - 43 - 41  [0.526] 134
+Started game 137 of 1000 (v7 vs v8)
+Finished game 135 (v7 vs v8): 1-0 {White mates}
+Score of v7 vs v8: 51 - 43 - 41  [0.530] 135
+Started game 138 of 1000 (v8 vs v7)
+Finished game 137 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 51 - 43 - 42  [0.529] 136
+Started game 139 of 1000 (v7 vs v8)
+Finished game 136 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 52 - 43 - 42  [0.533] 137
+Started game 140 of 1000 (v8 vs v7)
+Finished game 138 (v8 vs v7): 1-0 {White mates}
+Score of v7 vs v8: 52 - 44 - 42  [0.529] 138
+Started game 141 of 1000 (v7 vs v8)
+Finished game 139 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 53 - 44 - 42  [0.532] 139
+Started game 142 of 1000 (v8 vs v7)
+Finished game 140 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 53 - 45 - 42  [0.529] 140
+Started game 143 of 1000 (v7 vs v8)
+Finished game 142 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 53 - 46 - 42  [0.525] 141
+Started game 144 of 1000 (v8 vs v7)
+Finished game 141 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 53 - 46 - 43  [0.525] 142
+Started game 145 of 1000 (v7 vs v8)
+Finished game 143 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 53 - 46 - 44  [0.524] 143
+Started game 146 of 1000 (v8 vs v7)
+Finished game 145 (v7 vs v8): 0-1 {Black mates}
+Score of v7 vs v8: 53 - 47 - 44  [0.521] 144
+Started game 147 of 1000 (v7 vs v8)
+Finished game 144 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 53 - 48 - 44  [0.517] 145
+Started game 148 of 1000 (v8 vs v7)
+Finished game 146 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 53 - 49 - 44  [0.514] 146
+Started game 149 of 1000 (v7 vs v8)
+Finished game 148 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 54 - 49 - 44  [0.517] 147
+Started game 150 of 1000 (v8 vs v7)
+Finished game 147 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 54 - 49 - 45  [0.517] 148
+Started game 151 of 1000 (v7 vs v8)
+Finished game 149 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 54 - 49 - 46  [0.517] 149
+Started game 152 of 1000 (v8 vs v7)
+Finished game 151 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 54 - 49 - 47  [0.517] 150
+Started game 153 of 1000 (v7 vs v8)
+Finished game 150 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 54 - 49 - 48  [0.517] 151
+Started game 154 of 1000 (v8 vs v7)
+Finished game 152 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 54 - 50 - 48  [0.513] 152
+Started game 155 of 1000 (v7 vs v8)
+Finished game 153 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 55 - 50 - 48  [0.516] 153
+Started game 156 of 1000 (v8 vs v7)
+Finished game 154 (v8 vs v7): 1-0 {White mates}
+Score of v7 vs v8: 55 - 51 - 48  [0.513] 154
+Started game 157 of 1000 (v7 vs v8)
+Finished game 155 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 56 - 51 - 48  [0.516] 155
+Started game 158 of 1000 (v8 vs v7)
+Finished game 156 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 56 - 51 - 49  [0.516] 156
+Started game 159 of 1000 (v7 vs v8)
+Finished game 158 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 56 - 52 - 49  [0.513] 157
+Started game 160 of 1000 (v8 vs v7)
+Finished game 157 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 56 - 52 - 50  [0.513] 158
+Started game 161 of 1000 (v7 vs v8)
+Finished game 159 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 57 - 52 - 50  [0.516] 159
+Started game 162 of 1000 (v8 vs v7)
+Finished game 160 (v8 vs v7): 1/2-1/2 {Draw by stalemate}
+Score of v7 vs v8: 57 - 52 - 51  [0.516] 160
+Started game 163 of 1000 (v7 vs v8)
+Finished game 161 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 57 - 53 - 51  [0.512] 161
+Started game 164 of 1000 (v8 vs v7)
+Finished game 162 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 58 - 53 - 51  [0.515] 162
+Started game 165 of 1000 (v7 vs v8)
+Finished game 163 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 58 - 53 - 52  [0.515] 163
+Started game 166 of 1000 (v8 vs v7)
+Finished game 165 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 58 - 53 - 53  [0.515] 164
+Started game 167 of 1000 (v7 vs v8)
+Finished game 164 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 58 - 53 - 54  [0.515] 165
+Started game 168 of 1000 (v8 vs v7)
+Finished game 166 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 59 - 53 - 54  [0.518] 166
+Started game 169 of 1000 (v7 vs v8)
+Finished game 167 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 59 - 54 - 54  [0.515] 167
+Started game 170 of 1000 (v8 vs v7)
+Finished game 168 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 60 - 54 - 54  [0.518] 168
+Started game 171 of 1000 (v7 vs v8)
+Finished game 170 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 60 - 54 - 55  [0.518] 169
+Started game 172 of 1000 (v8 vs v7)
+Finished game 169 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 60 - 55 - 55  [0.515] 170
+Started game 173 of 1000 (v7 vs v8)
+Finished game 171 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 60 - 55 - 56  [0.515] 171
+Started game 174 of 1000 (v8 vs v7)
+Finished game 174 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 60 - 55 - 57  [0.515] 172
+Started game 175 of 1000 (v7 vs v8)
+Finished game 172 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 61 - 55 - 57  [0.517] 173
+Started game 176 of 1000 (v8 vs v7)
+Finished game 173 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 61 - 55 - 58  [0.517] 174
+Started game 177 of 1000 (v7 vs v8)
+Finished game 176 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 61 - 55 - 59  [0.517] 175
+Started game 178 of 1000 (v8 vs v7)
+Finished game 175 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 61 - 55 - 60  [0.517] 176
+Started game 179 of 1000 (v7 vs v8)
+Finished game 178 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 61 - 55 - 61  [0.517] 177
+Started game 180 of 1000 (v8 vs v7)
+Finished game 177 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 61 - 55 - 62  [0.517] 178
+Started game 181 of 1000 (v7 vs v8)
+Finished game 179 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 61 - 56 - 62  [0.514] 179
+Started game 182 of 1000 (v8 vs v7)
+Finished game 180 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 61 - 57 - 62  [0.511] 180
+Started game 183 of 1000 (v7 vs v8)
+Finished game 182 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 62 - 57 - 62  [0.514] 181
+Started game 184 of 1000 (v8 vs v7)
+Finished game 181 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 63 - 57 - 62  [0.516] 182
+Started game 185 of 1000 (v7 vs v8)
+Finished game 184 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 63 - 57 - 63  [0.516] 183
+Started game 186 of 1000 (v8 vs v7)
+Finished game 183 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 64 - 57 - 63  [0.519] 184
+Started game 187 of 1000 (v7 vs v8)
+Finished game 185 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 64 - 57 - 64  [0.519] 185
+Started game 188 of 1000 (v8 vs v7)
+Finished game 186 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 64 - 57 - 65  [0.519] 186
+Started game 189 of 1000 (v7 vs v8)
+Finished game 187 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 65 - 57 - 65  [0.521] 187
+Started game 190 of 1000 (v8 vs v7)
+Finished game 188 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 65 - 58 - 65  [0.519] 188
+Started game 191 of 1000 (v7 vs v8)
+Finished game 190 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 65 - 58 - 66  [0.519] 189
+Started game 192 of 1000 (v8 vs v7)
+Finished game 189 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 65 - 58 - 67  [0.518] 190
+Started game 193 of 1000 (v7 vs v8)
+Finished game 191 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 66 - 58 - 67  [0.521] 191
+Started game 194 of 1000 (v8 vs v7)
+Finished game 192 (v8 vs v7): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 66 - 58 - 68  [0.521] 192
+Started game 195 of 1000 (v7 vs v8)
+Finished game 193 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 66 - 58 - 69  [0.521] 193
+Started game 196 of 1000 (v8 vs v7)
+Finished game 194 (v8 vs v7): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 66 - 58 - 70  [0.521] 194
+Started game 197 of 1000 (v7 vs v8)
+Finished game 195 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 66 - 59 - 70  [0.518] 195
+Started game 198 of 1000 (v8 vs v7)
+Finished game 198 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 66 - 59 - 71  [0.518] 196
+Started game 199 of 1000 (v7 vs v8)
+Finished game 197 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 66 - 60 - 71  [0.515] 197
+Started game 200 of 1000 (v8 vs v7)
+Finished game 196 (v8 vs v7): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 66 - 60 - 72  [0.515] 198
+Started game 201 of 1000 (v7 vs v8)
+Finished game 199 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 66 - 60 - 73  [0.515] 199
+Started game 202 of 1000 (v8 vs v7)
+Finished game 200 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 67 - 60 - 73  [0.517] 200
+Started game 203 of 1000 (v7 vs v8)
+Finished game 201 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 67 - 61 - 73  [0.515] 201
+Started game 204 of 1000 (v8 vs v7)
+Finished game 202 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 67 - 62 - 73  [0.512] 202
+Started game 205 of 1000 (v7 vs v8)
+Finished game 203 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 68 - 62 - 73  [0.515] 203
+Started game 206 of 1000 (v8 vs v7)
+Finished game 204 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 68 - 62 - 74  [0.515] 204
+Started game 207 of 1000 (v7 vs v8)
+Finished game 205 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 68 - 63 - 74  [0.512] 205
+Started game 208 of 1000 (v8 vs v7)
+Finished game 207 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 69 - 63 - 74  [0.515] 206
+Started game 209 of 1000 (v7 vs v8)
+Finished game 208 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 70 - 63 - 74  [0.517] 207
+Started game 210 of 1000 (v8 vs v7)
+Finished game 206 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 70 - 63 - 75  [0.517] 208
+Started game 211 of 1000 (v7 vs v8)
+Finished game 211 (v7 vs v8): 1-0 {White mates}
+Score of v7 vs v8: 71 - 63 - 75  [0.519] 209
+Started game 212 of 1000 (v8 vs v7)
+Finished game 209 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 72 - 63 - 75  [0.521] 210
+Started game 213 of 1000 (v7 vs v8)
+Finished game 210 (v8 vs v7): 0-1 {Black mates}
+Score of v7 vs v8: 73 - 63 - 75  [0.524] 211
+Started game 214 of 1000 (v8 vs v7)
+Finished game 212 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 73 - 63 - 76  [0.524] 212
+Started game 215 of 1000 (v7 vs v8)
+Finished game 213 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 73 - 64 - 76  [0.521] 213
+Started game 216 of 1000 (v8 vs v7)
+Finished game 214 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 74 - 64 - 76  [0.523] 214
+Started game 217 of 1000 (v7 vs v8)
+Finished game 215 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 74 - 64 - 77  [0.523] 215
+Started game 218 of 1000 (v8 vs v7)
+Finished game 218 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 74 - 64 - 78  [0.523] 216
+Started game 219 of 1000 (v7 vs v8)
+Finished game 216 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 75 - 64 - 78  [0.525] 217
+Started game 220 of 1000 (v8 vs v7)
+Finished game 217 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 76 - 64 - 78  [0.528] 218
+Started game 221 of 1000 (v7 vs v8)
+Finished game 220 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 77 - 64 - 78  [0.530] 219
+Started game 222 of 1000 (v8 vs v7)
+Finished game 219 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 77 - 65 - 78  [0.527] 220
+Started game 223 of 1000 (v7 vs v8)
+Finished game 221 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 77 - 66 - 78  [0.525] 221
+Started game 224 of 1000 (v8 vs v7)
+Finished game 222 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 78 - 66 - 78  [0.527] 222
+Started game 225 of 1000 (v7 vs v8)
+Finished game 224 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 78 - 67 - 78  [0.525] 223
+Started game 226 of 1000 (v8 vs v7)
+Finished game 223 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 78 - 67 - 79  [0.525] 224
+Started game 227 of 1000 (v7 vs v8)
+Finished game 225 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 79 - 67 - 79  [0.527] 225
+Started game 228 of 1000 (v8 vs v7)
+Finished game 226 (v8 vs v7): 0-1 {Black mates}
+Score of v7 vs v8: 80 - 67 - 79  [0.529] 226
+Started game 229 of 1000 (v7 vs v8)
+Finished game 227 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 80 - 68 - 79  [0.526] 227
+Started game 230 of 1000 (v8 vs v7)
+Finished game 228 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 80 - 69 - 79  [0.524] 228
+Started game 231 of 1000 (v7 vs v8)
+Finished game 230 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 80 - 70 - 79  [0.522] 229
+Started game 232 of 1000 (v8 vs v7)
+Finished game 229 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 81 - 70 - 79  [0.524] 230
+Started game 233 of 1000 (v7 vs v8)
+Finished game 231 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 81 - 71 - 79  [0.522] 231
+Started game 234 of 1000 (v8 vs v7)
+Finished game 233 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 81 - 72 - 79  [0.519] 232
+Started game 235 of 1000 (v7 vs v8)
+Finished game 232 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 82 - 72 - 79  [0.521] 233
+Started game 236 of 1000 (v8 vs v7)
+Finished game 235 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 82 - 73 - 79  [0.519] 234
+Started game 237 of 1000 (v7 vs v8)
+Finished game 234 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 83 - 73 - 79  [0.521] 235
+Started game 238 of 1000 (v8 vs v7)
+Finished game 236 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 84 - 73 - 79  [0.523] 236
+Started game 239 of 1000 (v7 vs v8)
+Finished game 237 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 85 - 73 - 79  [0.525] 237
+Started game 240 of 1000 (v8 vs v7)
+Finished game 238 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 85 - 73 - 80  [0.525] 238
+Started game 241 of 1000 (v7 vs v8)
+Finished game 240 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 85 - 74 - 80  [0.523] 239
+Started game 242 of 1000 (v8 vs v7)
+Finished game 239 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 86 - 74 - 80  [0.525] 240
+Started game 243 of 1000 (v7 vs v8)
+Finished game 241 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 87 - 74 - 80  [0.527] 241
+Started game 244 of 1000 (v8 vs v7)
+Finished game 242 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 87 - 74 - 81  [0.527] 242
+Started game 245 of 1000 (v7 vs v8)
+Finished game 243 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 87 - 74 - 82  [0.527] 243
+Started game 246 of 1000 (v8 vs v7)
+Finished game 244 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 88 - 74 - 82  [0.529] 244
+Started game 247 of 1000 (v7 vs v8)
+Finished game 245 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 88 - 74 - 83  [0.529] 245
+Started game 248 of 1000 (v8 vs v7)
+Finished game 246 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 88 - 74 - 84  [0.528] 246
+Started game 249 of 1000 (v7 vs v8)
+Finished game 247 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 88 - 75 - 84  [0.526] 247
+Started game 250 of 1000 (v8 vs v7)
+Finished game 248 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 88 - 75 - 85  [0.526] 248
+Started game 251 of 1000 (v7 vs v8)
+Finished game 249 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 88 - 75 - 86  [0.526] 249
+Started game 252 of 1000 (v8 vs v7)
+Finished game 250 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 88 - 76 - 86  [0.524] 250
+Started game 253 of 1000 (v7 vs v8)
+Finished game 252 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 88 - 77 - 86  [0.522] 251
+Started game 254 of 1000 (v8 vs v7)
+Finished game 253 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 89 - 77 - 86  [0.524] 252
+Started game 255 of 1000 (v7 vs v8)
+Finished game 251 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 89 - 78 - 86  [0.522] 253
+Started game 256 of 1000 (v8 vs v7)
+Finished game 255 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 89 - 79 - 86  [0.520] 254
+Started game 257 of 1000 (v7 vs v8)
+Finished game 256 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 90 - 79 - 86  [0.522] 255
+Started game 258 of 1000 (v8 vs v7)
+Finished game 254 (v8 vs v7): 1-0 {White mates}
+Score of v7 vs v8: 90 - 80 - 86  [0.520] 256
+Started game 259 of 1000 (v7 vs v8)
+Finished game 258 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 91 - 80 - 86  [0.521] 257
+Started game 260 of 1000 (v8 vs v7)
+Finished game 259 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 92 - 80 - 86  [0.523] 258
+Started game 261 of 1000 (v7 vs v8)
+Finished game 257 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 92 - 80 - 87  [0.523] 259
+Started game 262 of 1000 (v8 vs v7)
+Finished game 261 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 93 - 80 - 87  [0.525] 260
+Started game 263 of 1000 (v7 vs v8)
+Finished game 262 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 93 - 80 - 88  [0.525] 261
+Started game 264 of 1000 (v8 vs v7)
+Finished game 260 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 93 - 80 - 89  [0.525] 262
+Started game 265 of 1000 (v7 vs v8)
+Finished game 263 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 94 - 80 - 89  [0.527] 263
+Started game 266 of 1000 (v8 vs v7)
+Finished game 264 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 94 - 81 - 89  [0.525] 264
+Started game 267 of 1000 (v7 vs v8)
+Finished game 265 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 95 - 81 - 89  [0.526] 265
+Started game 268 of 1000 (v8 vs v7)
+Finished game 266 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 95 - 81 - 90  [0.526] 266
+Started game 269 of 1000 (v7 vs v8)
+Finished game 267 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 95 - 81 - 91  [0.526] 267
+Started game 270 of 1000 (v8 vs v7)
+Finished game 268 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 96 - 81 - 91  [0.528] 268
+Started game 271 of 1000 (v7 vs v8)
+Finished game 269 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 96 - 82 - 91  [0.526] 269
+Started game 272 of 1000 (v8 vs v7)
+Finished game 270 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 96 - 82 - 92  [0.526] 270
+Started game 273 of 1000 (v7 vs v8)
+Finished game 271 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 96 - 83 - 92  [0.524] 271
+Started game 274 of 1000 (v8 vs v7)
+Finished game 272 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 96 - 84 - 92  [0.522] 272
+Started game 275 of 1000 (v7 vs v8)
+Finished game 274 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 96 - 84 - 93  [0.522] 273
+Started game 276 of 1000 (v8 vs v7)
+Finished game 273 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 96 - 85 - 93  [0.520] 274
+Started game 277 of 1000 (v7 vs v8)
+Finished game 275 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 96 - 85 - 94  [0.520] 275
+Started game 278 of 1000 (v8 vs v7)
+Finished game 276 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 96 - 86 - 94  [0.518] 276
+Started game 279 of 1000 (v7 vs v8)
+Finished game 277 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 97 - 86 - 94  [0.520] 277
+Started game 280 of 1000 (v8 vs v7)
+Finished game 278 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 97 - 86 - 95  [0.520] 278
+Started game 281 of 1000 (v7 vs v8)
+Finished game 279 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 97 - 87 - 95  [0.518] 279
+Started game 282 of 1000 (v8 vs v7)
+Finished game 280 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 97 - 87 - 96  [0.518] 280
+Started game 283 of 1000 (v7 vs v8)
+Finished game 281 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 97 - 88 - 96  [0.516] 281
+Started game 284 of 1000 (v8 vs v7)
+Finished game 282 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 97 - 89 - 96  [0.514] 282
+Started game 285 of 1000 (v7 vs v8)
+Finished game 283 (v7 vs v8): 1-0 {White mates}
+Score of v7 vs v8: 98 - 89 - 96  [0.516] 283
+Started game 286 of 1000 (v8 vs v7)
+Finished game 284 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 99 - 89 - 96  [0.518] 284
+Started game 287 of 1000 (v7 vs v8)
+Finished game 286 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 99 - 89 - 97  [0.518] 285
+Started game 288 of 1000 (v8 vs v7)
+Finished game 285 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 99 - 89 - 98  [0.517] 286
+Started game 289 of 1000 (v7 vs v8)
+Finished game 287 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 100 - 89 - 98  [0.519] 287
+Started game 290 of 1000 (v8 vs v7)
+Finished game 288 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 100 - 89 - 99  [0.519] 288
+Started game 291 of 1000 (v7 vs v8)
+Finished game 289 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 101 - 89 - 99  [0.521] 289
+Started game 292 of 1000 (v8 vs v7)
+Finished game 290 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 101 - 89 - 100  [0.521] 290
+Started game 293 of 1000 (v7 vs v8)
+Finished game 291 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 101 - 89 - 101  [0.521] 291
+Started game 294 of 1000 (v8 vs v7)
+Finished game 292 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 101 - 89 - 102  [0.521] 292
+Started game 295 of 1000 (v7 vs v8)
+Finished game 294 (v8 vs v7): 0-1 {Black mates}
+Score of v7 vs v8: 102 - 89 - 102  [0.522] 293
+Started game 296 of 1000 (v8 vs v7)
+Finished game 293 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 102 - 90 - 102  [0.520] 294
+Started game 297 of 1000 (v7 vs v8)
+Finished game 296 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 102 - 91 - 102  [0.519] 295
+Started game 298 of 1000 (v8 vs v7)
+Finished game 295 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 102 - 91 - 103  [0.519] 296
+Started game 299 of 1000 (v7 vs v8)
+Finished game 297 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 102 - 91 - 104  [0.519] 297
+Started game 300 of 1000 (v8 vs v7)
+Finished game 298 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 102 - 92 - 104  [0.517] 298
+Started game 301 of 1000 (v7 vs v8)
+Finished game 299 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 102 - 92 - 105  [0.517] 299
+Started game 302 of 1000 (v8 vs v7)
+Finished game 300 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 102 - 93 - 105  [0.515] 300
+Started game 303 of 1000 (v7 vs v8)
+Finished game 301 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 102 - 93 - 106  [0.515] 301
+Started game 304 of 1000 (v8 vs v7)
+Finished game 303 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 102 - 93 - 107  [0.515] 302
+Started game 305 of 1000 (v7 vs v8)
+Finished game 302 (v8 vs v7): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 102 - 93 - 108  [0.515] 303
+Started game 306 of 1000 (v8 vs v7)
+Finished game 304 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 103 - 93 - 108  [0.516] 304
+Started game 307 of 1000 (v7 vs v8)
+Finished game 306 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 104 - 93 - 108  [0.518] 305
+Started game 308 of 1000 (v8 vs v7)
+Finished game 307 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 105 - 93 - 108  [0.520] 306
+Started game 309 of 1000 (v7 vs v8)
+Finished game 305 (v7 vs v8): 1-0 {White mates}
+Score of v7 vs v8: 106 - 93 - 108  [0.521] 307
+Started game 310 of 1000 (v8 vs v7)
+Finished game 308 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 106 - 94 - 108  [0.519] 308
+Started game 311 of 1000 (v7 vs v8)
+Finished game 309 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 106 - 94 - 109  [0.519] 309
+Started game 312 of 1000 (v8 vs v7)
+Finished game 310 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 106 - 94 - 110  [0.519] 310
+Started game 313 of 1000 (v7 vs v8)
+Finished game 311 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 106 - 94 - 111  [0.519] 311
+Started game 314 of 1000 (v8 vs v7)
+Finished game 312 (v8 vs v7): 1-0 {White mates}
+Score of v7 vs v8: 106 - 95 - 111  [0.518] 312
+Started game 315 of 1000 (v7 vs v8)
+Finished game 313 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 107 - 95 - 111  [0.519] 313
+Started game 316 of 1000 (v8 vs v7)
+Finished game 314 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 107 - 95 - 112  [0.519] 314
+Started game 317 of 1000 (v7 vs v8)
+Finished game 315 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 107 - 95 - 113  [0.519] 315
+Started game 318 of 1000 (v8 vs v7)
+Finished game 316 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 108 - 95 - 113  [0.521] 316
+Started game 319 of 1000 (v7 vs v8)
+Finished game 317 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 108 - 95 - 114  [0.521] 317
+Started game 320 of 1000 (v8 vs v7)
+Finished game 318 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 109 - 95 - 114  [0.522] 318
+Started game 321 of 1000 (v7 vs v8)
+Finished game 320 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 110 - 95 - 114  [0.524] 319
+Started game 322 of 1000 (v8 vs v7)
+Finished game 319 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 110 - 96 - 114  [0.522] 320
+Started game 323 of 1000 (v7 vs v8)
+Finished game 321 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 110 - 97 - 114  [0.520] 321
+Started game 324 of 1000 (v8 vs v7)
+Finished game 322 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 110 - 97 - 115  [0.520] 322
+Started game 325 of 1000 (v7 vs v8)
+Finished game 325 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 110 - 97 - 116  [0.520] 323
+Started game 326 of 1000 (v8 vs v7)
+Finished game 323 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 110 - 98 - 116  [0.519] 324
+Started game 327 of 1000 (v7 vs v8)
+Finished game 324 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 111 - 98 - 116  [0.520] 325
+Started game 328 of 1000 (v8 vs v7)
+Finished game 326 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 111 - 99 - 116  [0.518] 326
+Started game 329 of 1000 (v7 vs v8)
+Finished game 327 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 112 - 99 - 116  [0.520] 327
+Started game 330 of 1000 (v8 vs v7)
+Finished game 328 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 113 - 99 - 116  [0.521] 328
+Started game 331 of 1000 (v7 vs v8)
+Finished game 329 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 113 - 100 - 116  [0.520] 329
+Started game 332 of 1000 (v8 vs v7)
+Finished game 330 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 113 - 100 - 117  [0.520] 330
+Started game 333 of 1000 (v7 vs v8)
+Finished game 331 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 113 - 101 - 117  [0.518] 331
+Started game 334 of 1000 (v8 vs v7)
+Finished game 332 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 113 - 102 - 117  [0.517] 332
+Started game 335 of 1000 (v7 vs v8)
+Finished game 333 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 113 - 102 - 118  [0.517] 333
+Started game 336 of 1000 (v8 vs v7)
+Finished game 334 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 114 - 102 - 118  [0.518] 334
+Started game 337 of 1000 (v7 vs v8)
+Finished game 335 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 114 - 103 - 118  [0.516] 335
+Started game 338 of 1000 (v8 vs v7)
+Finished game 338 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 114 - 103 - 119  [0.516] 336
+Started game 339 of 1000 (v7 vs v8)
+Finished game 337 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 115 - 103 - 119  [0.518] 337
+Started game 340 of 1000 (v8 vs v7)
+Finished game 336 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 116 - 103 - 119  [0.519] 338
+Started game 341 of 1000 (v7 vs v8)
+Finished game 340 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 116 - 104 - 119  [0.518] 339
+Started game 342 of 1000 (v8 vs v7)
+Finished game 339 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 116 - 104 - 120  [0.518] 340
+Started game 343 of 1000 (v7 vs v8)
+Finished game 341 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 116 - 105 - 120  [0.516] 341
+Started game 344 of 1000 (v8 vs v7)
+Finished game 342 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 117 - 105 - 120  [0.518] 342
+Started game 345 of 1000 (v7 vs v8)
+Finished game 343 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 117 - 105 - 121  [0.517] 343
+Started game 346 of 1000 (v8 vs v7)
+Finished game 344 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 117 - 105 - 122  [0.517] 344
+Started game 347 of 1000 (v7 vs v8)
+Finished game 345 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 117 - 105 - 123  [0.517] 345
+Started game 348 of 1000 (v8 vs v7)
+Finished game 346 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 118 - 105 - 123  [0.519] 346
+Started game 349 of 1000 (v7 vs v8)
+Finished game 349 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 118 - 105 - 124  [0.519] 347
+Started game 350 of 1000 (v8 vs v7)
+Finished game 347 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 118 - 106 - 124  [0.517] 348
+Started game 351 of 1000 (v7 vs v8)
+Finished game 348 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 118 - 106 - 125  [0.517] 349
+Started game 352 of 1000 (v8 vs v7)
+Finished game 350 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 118 - 106 - 126  [0.517] 350
+Started game 353 of 1000 (v7 vs v8)
+Finished game 351 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 118 - 107 - 126  [0.516] 351
+Started game 354 of 1000 (v8 vs v7)
+Finished game 352 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 118 - 107 - 127  [0.516] 352
+Started game 355 of 1000 (v7 vs v8)
+Finished game 353 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 118 - 108 - 127  [0.514] 353
+Started game 356 of 1000 (v8 vs v7)
+Finished game 354 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 118 - 109 - 127  [0.513] 354
+Started game 357 of 1000 (v7 vs v8)
+Finished game 355 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 119 - 109 - 127  [0.514] 355
+Started game 358 of 1000 (v8 vs v7)
+Finished game 357 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 120 - 109 - 127  [0.515] 356
+Started game 359 of 1000 (v7 vs v8)
+Finished game 356 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 121 - 109 - 127  [0.517] 357
+Started game 360 of 1000 (v8 vs v7)
+Finished game 358 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 122 - 109 - 127  [0.518] 358
+Started game 361 of 1000 (v7 vs v8)
+Finished game 359 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 122 - 110 - 127  [0.517] 359
+Started game 362 of 1000 (v8 vs v7)
+Finished game 360 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 123 - 110 - 127  [0.518] 360
+Started game 363 of 1000 (v7 vs v8)
+Finished game 361 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 123 - 111 - 127  [0.517] 361
+Started game 364 of 1000 (v8 vs v7)
+Finished game 362 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 124 - 111 - 127  [0.518] 362
+Started game 365 of 1000 (v7 vs v8)
+Finished game 363 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 125 - 111 - 127  [0.519] 363
+Started game 366 of 1000 (v8 vs v7)
+Finished game 364 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 126 - 111 - 127  [0.521] 364
+Started game 367 of 1000 (v7 vs v8)
+Finished game 365 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 126 - 112 - 127  [0.519] 365
+Started game 368 of 1000 (v8 vs v7)
+Finished game 367 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 127 - 112 - 127  [0.520] 366
+Started game 369 of 1000 (v7 vs v8)
+Finished game 366 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 127 - 113 - 127  [0.519] 367
+Started game 370 of 1000 (v8 vs v7)
+Finished game 368 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 127 - 114 - 127  [0.518] 368
+Started game 371 of 1000 (v7 vs v8)
+Finished game 371 (v7 vs v8): 0-1 {Black mates}
+Score of v7 vs v8: 127 - 115 - 127  [0.516] 369
+Started game 372 of 1000 (v8 vs v7)
+Finished game 370 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 128 - 115 - 127  [0.518] 370
+Started game 373 of 1000 (v7 vs v8)
+Finished game 369 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 129 - 115 - 127  [0.519] 371
+Started game 374 of 1000 (v8 vs v7)
+Finished game 372 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 130 - 115 - 127  [0.520] 372
+Started game 375 of 1000 (v7 vs v8)
+Finished game 374 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 131 - 115 - 127  [0.521] 373
+Started game 376 of 1000 (v8 vs v7)
+Finished game 373 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 132 - 115 - 127  [0.523] 374
+Started game 377 of 1000 (v7 vs v8)
+Finished game 376 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 133 - 115 - 127  [0.524] 375
+Started game 378 of 1000 (v8 vs v7)
+Finished game 375 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 134 - 115 - 127  [0.525] 376
+Started game 379 of 1000 (v7 vs v8)
+Finished game 377 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 134 - 115 - 128  [0.525] 377
+Started game 380 of 1000 (v8 vs v7)
+Finished game 378 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 134 - 115 - 129  [0.525] 378
+Started game 381 of 1000 (v7 vs v8)
+Finished game 379 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 135 - 115 - 129  [0.526] 379
+Started game 382 of 1000 (v8 vs v7)
+Finished game 380 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 135 - 116 - 129  [0.525] 380
+Started game 383 of 1000 (v7 vs v8)
+Finished game 381 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 135 - 116 - 130  [0.525] 381
+Started game 384 of 1000 (v8 vs v7)
+Finished game 382 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 135 - 117 - 130  [0.524] 382
+Started game 385 of 1000 (v7 vs v8)
+Finished game 383 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 136 - 117 - 130  [0.525] 383
+Started game 386 of 1000 (v8 vs v7)
+Finished game 385 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 136 - 118 - 130  [0.523] 384
+Started game 387 of 1000 (v7 vs v8)
+Finished game 384 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 136 - 118 - 131  [0.523] 385
+Started game 388 of 1000 (v8 vs v7)
+Finished game 386 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 136 - 118 - 132  [0.523] 386
+Started game 389 of 1000 (v7 vs v8)
+Finished game 388 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 137 - 118 - 132  [0.525] 387
+Started game 390 of 1000 (v8 vs v7)
+Finished game 387 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 138 - 118 - 132  [0.526] 388
+Started game 391 of 1000 (v7 vs v8)
+Finished game 389 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 138 - 119 - 132  [0.524] 389
+Started game 392 of 1000 (v8 vs v7)
+Finished game 390 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 138 - 119 - 133  [0.524] 390
+Started game 393 of 1000 (v7 vs v8)
+Finished game 391 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 139 - 119 - 133  [0.526] 391
+Started game 394 of 1000 (v8 vs v7)
+Finished game 394 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 139 - 120 - 133  [0.524] 392
+Started game 395 of 1000 (v7 vs v8)
+Finished game 392 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 139 - 121 - 133  [0.523] 393
+Started game 396 of 1000 (v8 vs v7)
+Finished game 393 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 139 - 121 - 134  [0.523] 394
+Started game 397 of 1000 (v7 vs v8)
+Finished game 396 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 139 - 122 - 134  [0.522] 395
+Started game 398 of 1000 (v8 vs v7)
+Finished game 395 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 140 - 122 - 134  [0.523] 396
+Started game 399 of 1000 (v7 vs v8)
+Finished game 397 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 141 - 122 - 134  [0.524] 397
+Started game 400 of 1000 (v8 vs v7)
+Finished game 398 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 141 - 122 - 135  [0.524] 398
+Started game 401 of 1000 (v7 vs v8)
+Finished game 399 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 141 - 123 - 135  [0.523] 399
+Started game 402 of 1000 (v8 vs v7)
+Finished game 401 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 141 - 124 - 135  [0.521] 400
+Started game 403 of 1000 (v7 vs v8)
+Finished game 400 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 142 - 124 - 135  [0.522] 401
+Started game 404 of 1000 (v8 vs v7)
+Finished game 403 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 142 - 125 - 135  [0.521] 402
+Started game 405 of 1000 (v7 vs v8)
+Finished game 404 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 142 - 125 - 136  [0.521] 403
+Started game 406 of 1000 (v8 vs v7)
+Finished game 402 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 142 - 126 - 136  [0.520] 404
+Started game 407 of 1000 (v7 vs v8)
+Finished game 405 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 142 - 126 - 137  [0.520] 405
+Started game 408 of 1000 (v8 vs v7)
+Finished game 407 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 143 - 126 - 137  [0.521] 406
+Started game 409 of 1000 (v7 vs v8)
+Finished game 408 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 143 - 126 - 138  [0.521] 407
+Started game 410 of 1000 (v8 vs v7)
+Finished game 406 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 143 - 126 - 139  [0.521] 408
+Started game 411 of 1000 (v7 vs v8)
+Finished game 409 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 143 - 126 - 140  [0.521] 409
+Started game 412 of 1000 (v8 vs v7)
+Finished game 410 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 143 - 126 - 141  [0.521] 410
+Started game 413 of 1000 (v7 vs v8)
+Finished game 411 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 144 - 126 - 141  [0.522] 411
+Started game 414 of 1000 (v8 vs v7)
+Finished game 412 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 144 - 127 - 141  [0.521] 412
+Started game 415 of 1000 (v7 vs v8)
+Finished game 413 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 144 - 127 - 142  [0.521] 413
+Started game 416 of 1000 (v8 vs v7)
+Finished game 414 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 145 - 127 - 142  [0.522] 414
+Started game 417 of 1000 (v7 vs v8)
+Finished game 415 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 146 - 127 - 142  [0.523] 415
+Started game 418 of 1000 (v8 vs v7)
+Finished game 418 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 146 - 128 - 142  [0.522] 416
+Started game 419 of 1000 (v7 vs v8)
+Finished game 416 (v8 vs v7): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 146 - 128 - 143  [0.522] 417
+Started game 420 of 1000 (v8 vs v7)
+Finished game 417 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 146 - 128 - 144  [0.522] 418
+Started game 421 of 1000 (v7 vs v8)
+Finished game 419 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 147 - 128 - 144  [0.523] 419
+Started game 422 of 1000 (v8 vs v7)
+Finished game 420 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 148 - 128 - 144  [0.524] 420
+Started game 423 of 1000 (v7 vs v8)
+Finished game 421 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 148 - 129 - 144  [0.523] 421
+Started game 424 of 1000 (v8 vs v7)
+Finished game 423 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 148 - 129 - 145  [0.523] 422
+Started game 425 of 1000 (v7 vs v8)
+Finished game 424 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 149 - 129 - 145  [0.524] 423
+Started game 426 of 1000 (v8 vs v7)
+Finished game 422 (v8 vs v7): 0-1 {Black mates}
+Score of v7 vs v8: 150 - 129 - 145  [0.525] 424
+Started game 427 of 1000 (v7 vs v8)
+Finished game 427 (v7 vs v8): 0-1 {Black mates}
+Score of v7 vs v8: 150 - 130 - 145  [0.524] 425
+Started game 428 of 1000 (v8 vs v7)
+Finished game 425 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 150 - 131 - 145  [0.522] 426
+Started game 429 of 1000 (v7 vs v8)
+Finished game 426 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 151 - 131 - 145  [0.523] 427
+Started game 430 of 1000 (v8 vs v7)
+Finished game 428 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 151 - 132 - 145  [0.522] 428
+Started game 431 of 1000 (v7 vs v8)
+Finished game 429 (v7 vs v8): 1-0 {White mates}
+Score of v7 vs v8: 152 - 132 - 145  [0.523] 429
+Started game 432 of 1000 (v8 vs v7)
+Finished game 430 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 152 - 133 - 145  [0.522] 430
+Started game 433 of 1000 (v7 vs v8)
+Finished game 431 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 153 - 133 - 145  [0.523] 431
+Started game 434 of 1000 (v8 vs v7)
+Finished game 432 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 153 - 134 - 145  [0.522] 432
+Started game 435 of 1000 (v7 vs v8)
+Finished game 433 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 154 - 134 - 145  [0.523] 433
+Started game 436 of 1000 (v8 vs v7)
+Finished game 434 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 155 - 134 - 145  [0.524] 434
+Started game 437 of 1000 (v7 vs v8)
+Finished game 435 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 155 - 135 - 145  [0.523] 435
+Started game 438 of 1000 (v8 vs v7)
+Finished game 436 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 155 - 136 - 145  [0.522] 436
+Started game 439 of 1000 (v7 vs v8)
+Finished game 437 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 155 - 136 - 146  [0.522] 437
+Started game 440 of 1000 (v8 vs v7)
+Finished game 438 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 155 - 136 - 147  [0.522] 438
+Started game 441 of 1000 (v7 vs v8)
+Finished game 439 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 155 - 136 - 148  [0.522] 439
+Started game 442 of 1000 (v8 vs v7)
+Finished game 440 (v8 vs v7): 1-0 {White mates}
+Score of v7 vs v8: 155 - 137 - 148  [0.520] 440
+Started game 443 of 1000 (v7 vs v8)
+Finished game 441 (v7 vs v8): 1-0 {White mates}
+Score of v7 vs v8: 156 - 137 - 148  [0.522] 441
+Started game 444 of 1000 (v8 vs v7)
+Finished game 442 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 156 - 137 - 149  [0.521] 442
+Started game 445 of 1000 (v7 vs v8)
+Finished game 443 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 156 - 137 - 150  [0.521] 443
+Started game 446 of 1000 (v8 vs v7)
+Finished game 444 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 156 - 138 - 150  [0.520] 444
+Started game 447 of 1000 (v7 vs v8)
+Finished game 445 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 157 - 138 - 150  [0.521] 445
+Started game 448 of 1000 (v8 vs v7)
+Finished game 446 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 158 - 138 - 150  [0.522] 446
+Started game 449 of 1000 (v7 vs v8)
+Finished game 447 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 158 - 139 - 150  [0.521] 447
+Started game 450 of 1000 (v8 vs v7)
+Finished game 448 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 158 - 140 - 150  [0.520] 448
+Started game 451 of 1000 (v7 vs v8)
+Finished game 449 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 159 - 140 - 150  [0.521] 449
+Started game 452 of 1000 (v8 vs v7)
+Finished game 450 (v8 vs v7): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 159 - 140 - 151  [0.521] 450
+Started game 453 of 1000 (v7 vs v8)
+Finished game 451 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 159 - 141 - 151  [0.520] 451
+Started game 454 of 1000 (v8 vs v7)
+Finished game 452 (v8 vs v7): 1-0 {White mates}
+Score of v7 vs v8: 159 - 142 - 151  [0.519] 452
+Started game 455 of 1000 (v7 vs v8)
+Finished game 454 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 159 - 143 - 151  [0.518] 453
+Started game 456 of 1000 (v8 vs v7)
+Finished game 453 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 160 - 143 - 151  [0.519] 454
+Started game 457 of 1000 (v7 vs v8)
+Finished game 455 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 161 - 143 - 151  [0.520] 455
+Started game 458 of 1000 (v8 vs v7)
+Finished game 456 (v8 vs v7): 1/2-1/2 {Draw by stalemate}
+Score of v7 vs v8: 161 - 143 - 152  [0.520] 456
+Started game 459 of 1000 (v7 vs v8)
+Finished game 458 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 161 - 143 - 153  [0.520] 457
+Started game 460 of 1000 (v8 vs v7)
+Finished game 457 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 161 - 143 - 154  [0.520] 458
+Started game 461 of 1000 (v7 vs v8)
+Finished game 459 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 161 - 143 - 155  [0.520] 459
+Started game 462 of 1000 (v8 vs v7)
+Finished game 460 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 161 - 143 - 156  [0.520] 460
+Started game 463 of 1000 (v7 vs v8)
+Finished game 461 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 161 - 144 - 156  [0.518] 461
+Started game 464 of 1000 (v8 vs v7)
+Finished game 462 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 162 - 144 - 156  [0.519] 462
+Started game 465 of 1000 (v7 vs v8)
+Finished game 464 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 163 - 144 - 156  [0.521] 463
+Started game 466 of 1000 (v8 vs v7)
+Finished game 463 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 164 - 144 - 156  [0.522] 464
+Started game 467 of 1000 (v7 vs v8)
+Finished game 465 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 164 - 144 - 157  [0.522] 465
+Started game 468 of 1000 (v8 vs v7)
+Finished game 467 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 164 - 145 - 157  [0.520] 466
+Started game 469 of 1000 (v7 vs v8)
+Finished game 466 (v8 vs v7): 0-1 {Black mates}
+Score of v7 vs v8: 165 - 145 - 157  [0.521] 467
+Started game 470 of 1000 (v8 vs v7)
+Finished game 469 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 165 - 146 - 157  [0.520] 468
+Started game 471 of 1000 (v7 vs v8)
+Finished game 468 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 166 - 146 - 157  [0.521] 469
+Started game 472 of 1000 (v8 vs v7)
+Finished game 470 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 167 - 146 - 157  [0.522] 470
+Started game 473 of 1000 (v7 vs v8)
+Finished game 471 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 167 - 147 - 157  [0.521] 471
+Started game 474 of 1000 (v8 vs v7)
+Finished game 472 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 167 - 148 - 157  [0.520] 472
+Started game 475 of 1000 (v7 vs v8)
+Finished game 473 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 167 - 148 - 158  [0.520] 473
+Started game 476 of 1000 (v8 vs v7)
+Finished game 475 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 167 - 148 - 159  [0.520] 474
+Started game 477 of 1000 (v7 vs v8)
+Finished game 474 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 167 - 148 - 160  [0.520] 475
+Started game 478 of 1000 (v8 vs v7)
+Finished game 476 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 167 - 149 - 160  [0.519] 476
+Started game 479 of 1000 (v7 vs v8)
+Finished game 477 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 168 - 149 - 160  [0.520] 477
+Started game 480 of 1000 (v8 vs v7)
+Finished game 479 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 169 - 149 - 160  [0.521] 478
+Started game 481 of 1000 (v7 vs v8)
+Finished game 478 (v8 vs v7): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 169 - 149 - 161  [0.521] 479
+Started game 482 of 1000 (v8 vs v7)
+Finished game 480 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 170 - 149 - 161  [0.522] 480
+Started game 483 of 1000 (v7 vs v8)
+Finished game 483 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 171 - 149 - 161  [0.523] 481
+Started game 484 of 1000 (v8 vs v7)
+Finished game 482 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 171 - 150 - 161  [0.522] 482
+Started game 485 of 1000 (v7 vs v8)
+Finished game 481 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 171 - 150 - 162  [0.522] 483
+Started game 486 of 1000 (v8 vs v7)
+Finished game 484 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 171 - 150 - 163  [0.522] 484
+Started game 487 of 1000 (v7 vs v8)
+Finished game 486 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 171 - 151 - 163  [0.521] 485
+Started game 488 of 1000 (v8 vs v7)
+Finished game 485 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 171 - 152 - 163  [0.520] 486
+Started game 489 of 1000 (v7 vs v8)
+Finished game 487 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 171 - 152 - 164  [0.520] 487
+Started game 490 of 1000 (v8 vs v7)
+Finished game 489 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 171 - 153 - 164  [0.518] 488
+Started game 491 of 1000 (v7 vs v8)
+Finished game 490 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 171 - 153 - 165  [0.518] 489
+Started game 492 of 1000 (v8 vs v7)
+Finished game 488 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 172 - 153 - 165  [0.519] 490
+Started game 493 of 1000 (v7 vs v8)
+Finished game 491 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 173 - 153 - 165  [0.520] 491
+Started game 494 of 1000 (v8 vs v7)
+Finished game 492 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 174 - 153 - 165  [0.521] 492
+Started game 495 of 1000 (v7 vs v8)
+Finished game 493 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 174 - 153 - 166  [0.521] 493
+Started game 496 of 1000 (v8 vs v7)
+Finished game 494 (v8 vs v7): 0-1 {Black mates}
+Score of v7 vs v8: 175 - 153 - 166  [0.522] 494
+Started game 497 of 1000 (v7 vs v8)
+Finished game 496 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 175 - 154 - 166  [0.521] 495
+Started game 498 of 1000 (v8 vs v7)
+Finished game 497 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 175 - 154 - 167  [0.521] 496
+Started game 499 of 1000 (v7 vs v8)
+Finished game 495 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 176 - 154 - 167  [0.522] 497
+Started game 500 of 1000 (v8 vs v7)
+Finished game 498 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 177 - 154 - 167  [0.523] 498
+Started game 501 of 1000 (v7 vs v8)
+Finished game 499 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 177 - 155 - 167  [0.522] 499
+Started game 502 of 1000 (v8 vs v7)
+Finished game 500 (v8 vs v7): 1-0 {White mates}
+Score of v7 vs v8: 177 - 156 - 167  [0.521] 500
+Started game 503 of 1000 (v7 vs v8)
+Finished game 501 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 177 - 156 - 168  [0.521] 501
+Started game 504 of 1000 (v8 vs v7)
+Finished game 502 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 177 - 157 - 168  [0.520] 502
+Started game 505 of 1000 (v7 vs v8)
+Finished game 503 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 177 - 157 - 169  [0.520] 503
+Started game 506 of 1000 (v8 vs v7)
+Finished game 504 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 177 - 158 - 169  [0.519] 504
+Started game 507 of 1000 (v7 vs v8)
+Finished game 505 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 177 - 158 - 170  [0.519] 505
+Started game 508 of 1000 (v8 vs v7)
+Finished game 506 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 178 - 158 - 170  [0.520] 506
+Started game 509 of 1000 (v7 vs v8)
+Finished game 507 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 179 - 158 - 170  [0.521] 507
+Started game 510 of 1000 (v8 vs v7)
+Finished game 509 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 179 - 158 - 171  [0.521] 508
+Started game 511 of 1000 (v7 vs v8)
+Finished game 508 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 179 - 158 - 172  [0.521] 509
+Started game 512 of 1000 (v8 vs v7)
+Finished game 512 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 179 - 159 - 172  [0.520] 510
+Started game 513 of 1000 (v7 vs v8)
+Finished game 510 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 179 - 159 - 173  [0.520] 511
+Started game 514 of 1000 (v8 vs v7)
+Finished game 511 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 179 - 159 - 174  [0.520] 512
+Started game 515 of 1000 (v7 vs v8)
+Finished game 515 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 179 - 160 - 174  [0.519] 513
+Started game 516 of 1000 (v8 vs v7)
+Finished game 513 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 180 - 160 - 174  [0.519] 514
+Started game 517 of 1000 (v7 vs v8)
+Finished game 517 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 181 - 160 - 174  [0.520] 515
+Started game 518 of 1000 (v8 vs v7)
+Finished game 516 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 181 - 161 - 174  [0.519] 516
+Started game 519 of 1000 (v7 vs v8)
+Finished game 514 (v8 vs v7): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 181 - 161 - 175  [0.519] 517
+Started game 520 of 1000 (v8 vs v7)
+Finished game 519 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 182 - 161 - 175  [0.520] 518
+Started game 521 of 1000 (v7 vs v8)
+Finished game 518 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 183 - 161 - 175  [0.521] 519
+Started game 522 of 1000 (v8 vs v7)
+Finished game 520 (v8 vs v7): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 183 - 161 - 176  [0.521] 520
+Started game 523 of 1000 (v7 vs v8)
+Finished game 521 (v7 vs v8): 0-1 {Black mates}
+Score of v7 vs v8: 183 - 162 - 176  [0.520] 521
+Started game 524 of 1000 (v8 vs v7)
+Finished game 522 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 184 - 162 - 176  [0.521] 522
+Started game 525 of 1000 (v7 vs v8)
+Finished game 523 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 184 - 162 - 177  [0.521] 523
+Started game 526 of 1000 (v8 vs v7)
+Finished game 525 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 185 - 162 - 177  [0.522] 524
+Started game 527 of 1000 (v7 vs v8)
+Finished game 524 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 185 - 163 - 177  [0.521] 525
+Started game 528 of 1000 (v8 vs v7)
+Finished game 527 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 185 - 163 - 178  [0.521] 526
+Started game 529 of 1000 (v7 vs v8)
+Finished game 526 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 186 - 163 - 178  [0.522] 527
+Started game 530 of 1000 (v8 vs v7)
+Finished game 528 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 187 - 163 - 178  [0.523] 528
+Started game 531 of 1000 (v7 vs v8)
+Finished game 529 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 187 - 164 - 178  [0.522] 529
+Started game 532 of 1000 (v8 vs v7)
+Finished game 530 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 187 - 164 - 179  [0.522] 530
+Started game 533 of 1000 (v7 vs v8)
+Finished game 531 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 187 - 165 - 179  [0.521] 531
+Started game 534 of 1000 (v8 vs v7)
+Finished game 532 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 188 - 165 - 179  [0.522] 532
+Started game 535 of 1000 (v7 vs v8)
+Finished game 533 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 188 - 165 - 180  [0.522] 533
+Started game 536 of 1000 (v8 vs v7)
+Finished game 534 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 189 - 165 - 180  [0.522] 534
+Started game 537 of 1000 (v7 vs v8)
+Finished game 535 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 189 - 166 - 180  [0.521] 535
+Started game 538 of 1000 (v8 vs v7)
+Finished game 537 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 189 - 167 - 180  [0.521] 536
+Started game 539 of 1000 (v7 vs v8)
+Finished game 536 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 189 - 168 - 180  [0.520] 537
+Started game 540 of 1000 (v8 vs v7)
+Finished game 538 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 190 - 168 - 180  [0.520] 538
+Started game 541 of 1000 (v7 vs v8)
+Finished game 539 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 191 - 168 - 180  [0.521] 539
+Started game 542 of 1000 (v8 vs v7)
+Finished game 540 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 192 - 168 - 180  [0.522] 540
+Started game 543 of 1000 (v7 vs v8)
+Finished game 542 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 192 - 169 - 180  [0.521] 541
+Started game 544 of 1000 (v8 vs v7)
+Finished game 541 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 192 - 170 - 180  [0.520] 542
+Started game 545 of 1000 (v7 vs v8)
+Finished game 543 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 193 - 170 - 180  [0.521] 543
+Started game 546 of 1000 (v8 vs v7)
+Finished game 544 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 194 - 170 - 180  [0.522] 544
+Started game 547 of 1000 (v7 vs v8)
+Finished game 545 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 194 - 171 - 180  [0.521] 545
+Started game 548 of 1000 (v8 vs v7)
+Finished game 546 (v8 vs v7): 0-1 {Black mates}
+Score of v7 vs v8: 195 - 171 - 180  [0.522] 546
+Started game 549 of 1000 (v7 vs v8)
+Finished game 547 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 195 - 171 - 181  [0.522] 547
+Started game 550 of 1000 (v8 vs v7)
+Finished game 548 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 195 - 171 - 182  [0.522] 548
+Started game 551 of 1000 (v7 vs v8)
+Finished game 549 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 196 - 171 - 182  [0.523] 549
+Started game 552 of 1000 (v8 vs v7)
+Finished game 551 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 197 - 171 - 182  [0.524] 550
+Started game 553 of 1000 (v7 vs v8)
+Finished game 550 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 198 - 171 - 182  [0.525] 551
+Started game 554 of 1000 (v8 vs v7)
+Finished game 552 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 198 - 172 - 182  [0.524] 552
+Started game 555 of 1000 (v7 vs v8)
+Finished game 553 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 199 - 172 - 182  [0.524] 553
+Started game 556 of 1000 (v8 vs v7)
+Finished game 554 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 199 - 173 - 182  [0.523] 554
+Started game 557 of 1000 (v7 vs v8)
+Finished game 555 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 199 - 173 - 183  [0.523] 555
+Started game 558 of 1000 (v8 vs v7)
+Finished game 556 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 199 - 173 - 184  [0.523] 556
+Started game 559 of 1000 (v7 vs v8)
+Finished game 557 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 199 - 174 - 184  [0.522] 557
+Started game 560 of 1000 (v8 vs v7)
+Finished game 558 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 199 - 174 - 185  [0.522] 558
+Started game 561 of 1000 (v7 vs v8)
+Finished game 559 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 200 - 174 - 185  [0.523] 559
+Started game 562 of 1000 (v8 vs v7)
+Finished game 561 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 200 - 174 - 186  [0.523] 560
+Started game 563 of 1000 (v7 vs v8)
+Finished game 560 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 200 - 174 - 187  [0.523] 561
+Started game 564 of 1000 (v8 vs v7)
+Finished game 562 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 200 - 175 - 187  [0.522] 562
+Started game 565 of 1000 (v7 vs v8)
+Finished game 563 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 201 - 175 - 187  [0.523] 563
+Started game 566 of 1000 (v8 vs v7)
+Finished game 565 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 202 - 175 - 187  [0.524] 564
+Started game 567 of 1000 (v7 vs v8)
+Finished game 564 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 202 - 176 - 187  [0.523] 565
+Started game 568 of 1000 (v8 vs v7)
+Finished game 567 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 202 - 177 - 187  [0.522] 566
+Started game 569 of 1000 (v7 vs v8)
+Finished game 566 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 203 - 177 - 187  [0.523] 567
+Started game 570 of 1000 (v8 vs v7)
+Finished game 568 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 203 - 177 - 188  [0.523] 568
+Started game 571 of 1000 (v7 vs v8)
+Finished game 569 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 204 - 177 - 188  [0.524] 569
+Started game 572 of 1000 (v8 vs v7)
+Finished game 570 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 204 - 177 - 189  [0.524] 570
+Started game 573 of 1000 (v7 vs v8)
+Finished game 572 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 204 - 177 - 190  [0.524] 571
+Started game 574 of 1000 (v8 vs v7)
+Finished game 573 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 204 - 177 - 191  [0.524] 572
+Started game 575 of 1000 (v7 vs v8)
+Finished game 571 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 204 - 178 - 191  [0.523] 573
+Started game 576 of 1000 (v8 vs v7)
+Finished game 574 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 205 - 178 - 191  [0.524] 574
+Started game 577 of 1000 (v7 vs v8)
+Finished game 575 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 205 - 179 - 191  [0.523] 575
+Started game 578 of 1000 (v8 vs v7)
+Finished game 576 (v8 vs v7): 0-1 {Black mates}
+Score of v7 vs v8: 206 - 179 - 191  [0.523] 576
+Started game 579 of 1000 (v7 vs v8)
+Finished game 577 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 206 - 179 - 192  [0.523] 577
+Started game 580 of 1000 (v8 vs v7)
+Finished game 578 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 206 - 179 - 193  [0.523] 578
+Started game 581 of 1000 (v7 vs v8)
+Finished game 579 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 207 - 179 - 193  [0.524] 579
+Started game 582 of 1000 (v8 vs v7)
+Finished game 581 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 207 - 179 - 194  [0.524] 580
+Started game 583 of 1000 (v7 vs v8)
+Finished game 580 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 207 - 180 - 194  [0.523] 581
+Started game 584 of 1000 (v8 vs v7)
+Finished game 582 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 207 - 180 - 195  [0.523] 582
+Started game 585 of 1000 (v7 vs v8)
+Finished game 583 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 207 - 181 - 195  [0.522] 583
+Started game 586 of 1000 (v8 vs v7)
+Finished game 584 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 208 - 181 - 195  [0.523] 584
+Started game 587 of 1000 (v7 vs v8)
+Finished game 585 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 208 - 182 - 195  [0.522] 585
+Started game 588 of 1000 (v8 vs v7)
+Finished game 587 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 208 - 183 - 195  [0.521] 586
+Started game 589 of 1000 (v7 vs v8)
+Finished game 586 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 209 - 183 - 195  [0.522] 587
+Started game 590 of 1000 (v8 vs v7)
+Finished game 588 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 209 - 184 - 195  [0.521] 588
+Started game 591 of 1000 (v7 vs v8)
+Finished game 590 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 209 - 185 - 195  [0.520] 589
+Started game 592 of 1000 (v8 vs v7)
+Finished game 589 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 209 - 186 - 195  [0.519] 590
+Started game 593 of 1000 (v7 vs v8)
+Finished game 591 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 209 - 187 - 195  [0.519] 591
+Started game 594 of 1000 (v8 vs v7)
+Finished game 592 (v8 vs v7): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 209 - 187 - 196  [0.519] 592
+Started game 595 of 1000 (v7 vs v8)
+Finished game 594 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 210 - 187 - 196  [0.519] 593
+Started game 596 of 1000 (v8 vs v7)
+Finished game 593 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 211 - 187 - 196  [0.520] 594
+Started game 597 of 1000 (v7 vs v8)
+Finished game 595 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 211 - 188 - 196  [0.519] 595
+Started game 598 of 1000 (v8 vs v7)
+Finished game 596 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 212 - 188 - 196  [0.520] 596
+Started game 599 of 1000 (v7 vs v8)
+Finished game 597 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 213 - 188 - 196  [0.521] 597
+Started game 600 of 1000 (v8 vs v7)
+Finished game 599 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 214 - 188 - 196  [0.522] 598
+Started game 601 of 1000 (v7 vs v8)
+Finished game 598 (v8 vs v7): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 214 - 188 - 197  [0.522] 599
+Started game 602 of 1000 (v8 vs v7)
+Finished game 600 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 214 - 189 - 197  [0.521] 600
+Started game 603 of 1000 (v7 vs v8)
+Finished game 601 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 214 - 189 - 198  [0.521] 601
+Started game 604 of 1000 (v8 vs v7)
+Finished game 603 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 214 - 189 - 199  [0.521] 602
+Started game 605 of 1000 (v7 vs v8)
+Finished game 602 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 214 - 189 - 200  [0.521] 603
+Started game 606 of 1000 (v8 vs v7)
+Finished game 605 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 214 - 190 - 200  [0.520] 604
+Started game 607 of 1000 (v7 vs v8)
+Finished game 604 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 214 - 191 - 200  [0.519] 605
+Started game 608 of 1000 (v8 vs v7)
+Finished game 606 (v8 vs v7): 0-1 {Black mates}
+Score of v7 vs v8: 215 - 191 - 200  [0.520] 606
+Started game 609 of 1000 (v7 vs v8)
+Finished game 607 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 216 - 191 - 200  [0.521] 607
+Started game 610 of 1000 (v8 vs v7)
+Finished game 608 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 216 - 192 - 200  [0.520] 608
+Started game 611 of 1000 (v7 vs v8)
+Finished game 609 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 216 - 193 - 200  [0.519] 609
+Started game 612 of 1000 (v8 vs v7)
+Finished game 610 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 217 - 193 - 200  [0.520] 610
+Started game 613 of 1000 (v7 vs v8)
+Finished game 611 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 217 - 194 - 200  [0.519] 611
+Started game 614 of 1000 (v8 vs v7)
+Finished game 613 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 217 - 195 - 200  [0.518] 612
+Started game 615 of 1000 (v7 vs v8)
+Finished game 612 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 217 - 196 - 200  [0.517] 613
+Started game 616 of 1000 (v8 vs v7)
+Finished game 614 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 218 - 196 - 200  [0.518] 614
+Started game 617 of 1000 (v7 vs v8)
+Finished game 615 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 219 - 196 - 200  [0.519] 615
+Started game 618 of 1000 (v8 vs v7)
+Finished game 616 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 219 - 196 - 201  [0.519] 616
+Started game 619 of 1000 (v7 vs v8)
+Finished game 618 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 219 - 197 - 201  [0.518] 617
+Started game 620 of 1000 (v8 vs v7)
+Finished game 617 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 219 - 198 - 201  [0.517] 618
+Started game 621 of 1000 (v7 vs v8)
+Finished game 619 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 219 - 198 - 202  [0.517] 619
+Started game 622 of 1000 (v8 vs v7)
+Finished game 620 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 219 - 198 - 203  [0.517] 620
+Started game 623 of 1000 (v7 vs v8)
+Finished game 621 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 220 - 198 - 203  [0.518] 621
+Started game 624 of 1000 (v8 vs v7)
+Finished game 622 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 220 - 198 - 204  [0.518] 622
+Started game 625 of 1000 (v7 vs v8)
+Finished game 624 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 220 - 198 - 205  [0.518] 623
+Started game 626 of 1000 (v8 vs v7)
+Finished game 623 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 220 - 199 - 205  [0.517] 624
+Started game 627 of 1000 (v7 vs v8)
+Finished game 625 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 220 - 199 - 206  [0.517] 625
+Started game 628 of 1000 (v8 vs v7)
+Finished game 626 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 221 - 199 - 206  [0.518] 626
+Started game 629 of 1000 (v7 vs v8)
+Finished game 627 (v7 vs v8): 0-1 {Black mates}
+Score of v7 vs v8: 221 - 200 - 206  [0.517] 627
+Started game 630 of 1000 (v8 vs v7)
+Finished game 628 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 221 - 200 - 207  [0.517] 628
+Started game 631 of 1000 (v7 vs v8)
+Finished game 629 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 222 - 200 - 207  [0.517] 629
+Started game 632 of 1000 (v8 vs v7)
+Finished game 630 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 222 - 201 - 207  [0.517] 630
+Started game 633 of 1000 (v7 vs v8)
+Finished game 631 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 223 - 201 - 207  [0.517] 631
+Started game 634 of 1000 (v8 vs v7)
+Finished game 633 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 223 - 201 - 208  [0.517] 632
+Started game 635 of 1000 (v7 vs v8)
+Finished game 632 (v8 vs v7): 0-1 {Black mates}
+Score of v7 vs v8: 224 - 201 - 208  [0.518] 633
+Started game 636 of 1000 (v8 vs v7)
+Finished game 634 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 224 - 202 - 208  [0.517] 634
+Started game 637 of 1000 (v7 vs v8)
+Finished game 635 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 224 - 202 - 209  [0.517] 635
+Started game 638 of 1000 (v8 vs v7)
+Finished game 637 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 225 - 202 - 209  [0.518] 636
+Started game 639 of 1000 (v7 vs v8)
+Finished game 636 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 226 - 202 - 209  [0.519] 637
+Started game 640 of 1000 (v8 vs v7)
+Finished game 638 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 227 - 202 - 209  [0.520] 638
+Started game 641 of 1000 (v7 vs v8)
+Finished game 639 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 227 - 202 - 210  [0.520] 639
+Started game 642 of 1000 (v8 vs v7)
+Finished game 640 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 228 - 202 - 210  [0.520] 640
+Started game 643 of 1000 (v7 vs v8)
+Finished game 641 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 228 - 202 - 211  [0.520] 641
+Started game 644 of 1000 (v8 vs v7)
+Finished game 642 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 229 - 202 - 211  [0.521] 642
+Started game 645 of 1000 (v7 vs v8)
+Finished game 643 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 229 - 202 - 212  [0.521] 643
+Started game 646 of 1000 (v8 vs v7)
+Finished game 644 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 229 - 203 - 212  [0.520] 644
+Started game 647 of 1000 (v7 vs v8)
+Finished game 645 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 230 - 203 - 212  [0.521] 645
+Started game 648 of 1000 (v8 vs v7)
+Finished game 648 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 230 - 203 - 213  [0.521] 646
+Started game 649 of 1000 (v7 vs v8)
+Finished game 647 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 230 - 204 - 213  [0.520] 647
+Started game 650 of 1000 (v8 vs v7)
+Finished game 649 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 230 - 204 - 214  [0.520] 648
+Started game 651 of 1000 (v7 vs v8)
+Finished game 646 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 231 - 204 - 214  [0.521] 649
+Started game 652 of 1000 (v8 vs v7)
+Finished game 652 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 231 - 204 - 215  [0.521] 650
+Started game 653 of 1000 (v7 vs v8)
+Finished game 650 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 232 - 204 - 215  [0.522] 651
+Started game 654 of 1000 (v8 vs v7)
+Finished game 651 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 232 - 205 - 215  [0.521] 652
+Started game 655 of 1000 (v7 vs v8)
+Finished game 653 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 232 - 206 - 215  [0.520] 653
+Started game 656 of 1000 (v8 vs v7)
+Finished game 654 (v8 vs v7): 1-0 {White mates}
+Score of v7 vs v8: 232 - 207 - 215  [0.519] 654
+Started game 657 of 1000 (v7 vs v8)
+Finished game 655 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 233 - 207 - 215  [0.520] 655
+Started game 658 of 1000 (v8 vs v7)
+Finished game 656 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 234 - 207 - 215  [0.521] 656
+Started game 659 of 1000 (v7 vs v8)
+Finished game 657 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 235 - 207 - 215  [0.521] 657
+Started game 660 of 1000 (v8 vs v7)
+Finished game 658 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 236 - 207 - 215  [0.522] 658
+Started game 661 of 1000 (v7 vs v8)
+Finished game 659 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 236 - 208 - 215  [0.521] 659
+Started game 662 of 1000 (v8 vs v7)
+Finished game 660 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 236 - 209 - 215  [0.520] 660
+Started game 663 of 1000 (v7 vs v8)
+Finished game 661 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 237 - 209 - 215  [0.521] 661
+Started game 664 of 1000 (v8 vs v7)
+Finished game 662 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 238 - 209 - 215  [0.522] 662
+Started game 665 of 1000 (v7 vs v8)
+Finished game 663 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 238 - 209 - 216  [0.522] 663
+Started game 666 of 1000 (v8 vs v7)
+Finished game 664 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 238 - 210 - 216  [0.521] 664
+Started game 667 of 1000 (v7 vs v8)
+Finished game 666 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 239 - 210 - 216  [0.522] 665
+Started game 668 of 1000 (v8 vs v7)
+Finished game 665 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 239 - 211 - 216  [0.521] 666
+Started game 669 of 1000 (v7 vs v8)
+Finished game 667 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 239 - 212 - 216  [0.520] 667
+Started game 670 of 1000 (v8 vs v7)
+Finished game 668 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 239 - 212 - 217  [0.520] 668
+Started game 671 of 1000 (v7 vs v8)
+Finished game 670 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 240 - 212 - 217  [0.521] 669
+Started game 672 of 1000 (v8 vs v7)
+Finished game 669 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 240 - 212 - 218  [0.521] 670
+Started game 673 of 1000 (v7 vs v8)
+Finished game 672 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 241 - 212 - 218  [0.522] 671
+Started game 674 of 1000 (v8 vs v7)
+Finished game 671 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 242 - 212 - 218  [0.522] 672
+Started game 675 of 1000 (v7 vs v8)
+Finished game 673 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 242 - 212 - 219  [0.522] 673
+Started game 676 of 1000 (v8 vs v7)
+Finished game 676 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 243 - 212 - 219  [0.523] 674
+Started game 677 of 1000 (v7 vs v8)
+Finished game 675 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 243 - 212 - 220  [0.523] 675
+Started game 678 of 1000 (v8 vs v7)
+Finished game 674 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 244 - 212 - 220  [0.524] 676
+Started game 679 of 1000 (v7 vs v8)
+Finished game 678 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 245 - 212 - 220  [0.524] 677
+Started game 680 of 1000 (v8 vs v7)
+Finished game 679 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 245 - 213 - 220  [0.524] 678
+Started game 681 of 1000 (v7 vs v8)
+Finished game 677 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 245 - 213 - 221  [0.524] 679
+Started game 682 of 1000 (v8 vs v7)
+Finished game 680 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 246 - 213 - 221  [0.524] 680
+Started game 683 of 1000 (v7 vs v8)
+Finished game 681 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 246 - 214 - 221  [0.523] 681
+Started game 684 of 1000 (v8 vs v7)
+Finished game 682 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 246 - 215 - 221  [0.523] 682
+Started game 685 of 1000 (v7 vs v8)
+Finished game 683 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 246 - 215 - 222  [0.523] 683
+Started game 686 of 1000 (v8 vs v7)
+Finished game 684 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 247 - 215 - 222  [0.523] 684
+Started game 687 of 1000 (v7 vs v8)
+Finished game 685 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 247 - 215 - 223  [0.523] 685
+Started game 688 of 1000 (v8 vs v7)
+Finished game 686 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 247 - 215 - 224  [0.523] 686
+Started game 689 of 1000 (v7 vs v8)
+Finished game 687 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 247 - 216 - 224  [0.523] 687
+Started game 690 of 1000 (v8 vs v7)
+Finished game 688 (v8 vs v7): 1-0 {White mates}
+Score of v7 vs v8: 247 - 217 - 224  [0.522] 688
+Started game 691 of 1000 (v7 vs v8)
+Finished game 689 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 247 - 217 - 225  [0.522] 689
+Started game 692 of 1000 (v8 vs v7)
+Finished game 690 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 247 - 218 - 225  [0.521] 690
+Started game 693 of 1000 (v7 vs v8)
+Finished game 691 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 247 - 218 - 226  [0.521] 691
+Started game 694 of 1000 (v8 vs v7)
+Finished game 692 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 248 - 218 - 226  [0.522] 692
+Started game 695 of 1000 (v7 vs v8)
+Finished game 693 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 248 - 219 - 226  [0.521] 693
+Started game 696 of 1000 (v8 vs v7)
+Finished game 694 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 248 - 220 - 226  [0.520] 694
+Started game 697 of 1000 (v7 vs v8)
+Finished game 696 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 248 - 220 - 227  [0.520] 695
+Started game 698 of 1000 (v8 vs v7)
+Finished game 695 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 248 - 221 - 227  [0.519] 696
+Started game 699 of 1000 (v7 vs v8)
+Finished game 697 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 248 - 222 - 227  [0.519] 697
+Started game 700 of 1000 (v8 vs v7)
+Finished game 698 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 248 - 223 - 227  [0.518] 698
+Started game 701 of 1000 (v7 vs v8)
+Finished game 700 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 248 - 223 - 228  [0.518] 699
+Started game 702 of 1000 (v8 vs v7)
+Finished game 699 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 249 - 223 - 228  [0.519] 700
+Started game 703 of 1000 (v7 vs v8)
+Finished game 703 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 249 - 224 - 228  [0.518] 701
+Started game 704 of 1000 (v8 vs v7)
+Finished game 702 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 250 - 224 - 228  [0.519] 702
+Started game 705 of 1000 (v7 vs v8)
+Finished game 701 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 250 - 224 - 229  [0.518] 703
+Started game 706 of 1000 (v8 vs v7)
+Finished game 704 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 250 - 225 - 229  [0.518] 704
+Started game 707 of 1000 (v7 vs v8)
+Finished game 706 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 250 - 225 - 230  [0.518] 705
+Started game 708 of 1000 (v8 vs v7)
+Finished game 705 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 251 - 225 - 230  [0.518] 706
+Started game 709 of 1000 (v7 vs v8)
+Finished game 707 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 251 - 226 - 230  [0.518] 707
+Started game 710 of 1000 (v8 vs v7)
+Finished game 709 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 251 - 226 - 231  [0.518] 708
+Started game 711 of 1000 (v7 vs v8)
+Finished game 708 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 251 - 226 - 232  [0.518] 709
+Started game 712 of 1000 (v8 vs v7)
+Finished game 710 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 252 - 226 - 232  [0.518] 710
+Started game 713 of 1000 (v7 vs v8)
+Finished game 712 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 253 - 226 - 232  [0.519] 711
+Started game 714 of 1000 (v8 vs v7)
+Finished game 711 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 254 - 226 - 232  [0.520] 712
+Started game 715 of 1000 (v7 vs v8)
+Finished game 713 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 254 - 227 - 232  [0.519] 713
+Started game 716 of 1000 (v8 vs v7)
+Finished game 715 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 255 - 227 - 232  [0.520] 714
+Started game 717 of 1000 (v7 vs v8)
+Finished game 714 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 255 - 228 - 232  [0.519] 715
+Started game 718 of 1000 (v8 vs v7)
+Finished game 716 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 255 - 228 - 233  [0.519] 716
+Started game 719 of 1000 (v7 vs v8)
+Finished game 717 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 255 - 229 - 233  [0.518] 717
+Started game 720 of 1000 (v8 vs v7)
+Finished game 718 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 255 - 229 - 234  [0.518] 718
+Started game 721 of 1000 (v7 vs v8)
+Finished game 719 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 256 - 229 - 234  [0.519] 719
+Started game 722 of 1000 (v8 vs v7)
+Finished game 721 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 256 - 229 - 235  [0.519] 720
+Started game 723 of 1000 (v7 vs v8)
+Finished game 722 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 256 - 230 - 235  [0.518] 721
+Started game 724 of 1000 (v8 vs v7)
+Finished game 720 (v8 vs v7): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 256 - 230 - 236  [0.518] 722
+Started game 725 of 1000 (v7 vs v8)
+Finished game 723 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 256 - 231 - 236  [0.517] 723
+Started game 726 of 1000 (v8 vs v7)
+Finished game 724 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 256 - 231 - 237  [0.517] 724
+Started game 727 of 1000 (v7 vs v8)
+Finished game 725 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 257 - 231 - 237  [0.518] 725
+Started game 728 of 1000 (v8 vs v7)
+Finished game 726 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 257 - 231 - 238  [0.518] 726
+Started game 729 of 1000 (v7 vs v8)
+Finished game 727 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 257 - 231 - 239  [0.518] 727
+Started game 730 of 1000 (v8 vs v7)
+Finished game 728 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 257 - 231 - 240  [0.518] 728
+Started game 731 of 1000 (v7 vs v8)
+Finished game 729 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 258 - 231 - 240  [0.519] 729
+Started game 732 of 1000 (v8 vs v7)
+Finished game 730 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 258 - 231 - 241  [0.518] 730
+Started game 733 of 1000 (v7 vs v8)
+Finished game 732 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 259 - 231 - 241  [0.519] 731
+Started game 734 of 1000 (v8 vs v7)
+Finished game 731 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 259 - 231 - 242  [0.519] 732
+Started game 735 of 1000 (v7 vs v8)
+Finished game 733 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 259 - 232 - 242  [0.518] 733
+Started game 736 of 1000 (v8 vs v7)
+Finished game 734 (v8 vs v7): 1-0 {White mates}
+Score of v7 vs v8: 259 - 233 - 242  [0.518] 734
+Started game 737 of 1000 (v7 vs v8)
+Finished game 735 (v7 vs v8): 1-0 {White mates}
+Score of v7 vs v8: 260 - 233 - 242  [0.518] 735
+Started game 738 of 1000 (v8 vs v7)
+Finished game 737 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 261 - 233 - 242  [0.519] 736
+Started game 739 of 1000 (v7 vs v8)
+Finished game 736 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 261 - 233 - 243  [0.519] 737
+Started game 740 of 1000 (v8 vs v7)
+Finished game 738 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 262 - 233 - 243  [0.520] 738
+Started game 741 of 1000 (v7 vs v8)
+Finished game 739 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 262 - 234 - 243  [0.519] 739
+Started game 742 of 1000 (v8 vs v7)
+Finished game 740 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 262 - 234 - 244  [0.519] 740
+Started game 743 of 1000 (v7 vs v8)
+Finished game 741 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 263 - 234 - 244  [0.520] 741
+Started game 744 of 1000 (v8 vs v7)
+Finished game 742 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 263 - 235 - 244  [0.519] 742
+Started game 745 of 1000 (v7 vs v8)
+Finished game 744 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 264 - 235 - 244  [0.520] 743
+Started game 746 of 1000 (v8 vs v7)
+Finished game 743 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 264 - 236 - 244  [0.519] 744
+Started game 747 of 1000 (v7 vs v8)
+Finished game 745 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 265 - 236 - 244  [0.519] 745
+Started game 748 of 1000 (v8 vs v7)
+Finished game 746 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 265 - 237 - 244  [0.519] 746
+Started game 749 of 1000 (v7 vs v8)
+Finished game 747 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 265 - 237 - 245  [0.519] 747
+Started game 750 of 1000 (v8 vs v7)
+Finished game 748 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 266 - 237 - 245  [0.519] 748
+Started game 751 of 1000 (v7 vs v8)
+Finished game 749 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 266 - 238 - 245  [0.519] 749
+Started game 752 of 1000 (v8 vs v7)
+Finished game 750 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 267 - 238 - 245  [0.519] 750
+Started game 753 of 1000 (v7 vs v8)
+Finished game 751 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 267 - 238 - 246  [0.519] 751
+Started game 754 of 1000 (v8 vs v7)
+Finished game 752 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 268 - 238 - 246  [0.520] 752
+Started game 755 of 1000 (v7 vs v8)
+Finished game 754 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 268 - 238 - 247  [0.520] 753
+Started game 756 of 1000 (v8 vs v7)
+Finished game 753 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 268 - 239 - 247  [0.519] 754
+Started game 757 of 1000 (v7 vs v8)
+Finished game 755 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 268 - 240 - 247  [0.519] 755
+Started game 758 of 1000 (v8 vs v7)
+Finished game 757 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 269 - 240 - 247  [0.519] 756
+Started game 759 of 1000 (v7 vs v8)
+Finished game 756 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 269 - 241 - 247  [0.518] 757
+Started game 760 of 1000 (v8 vs v7)
+Finished game 758 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 269 - 241 - 248  [0.518] 758
+Started game 761 of 1000 (v7 vs v8)
+Finished game 760 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 269 - 241 - 249  [0.518] 759
+Started game 762 of 1000 (v8 vs v7)
+Finished game 759 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 269 - 241 - 250  [0.518] 760
+Started game 763 of 1000 (v7 vs v8)
+Finished game 761 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 270 - 241 - 250  [0.519] 761
+Started game 764 of 1000 (v8 vs v7)
+Finished game 762 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 270 - 241 - 251  [0.519] 762
+Started game 765 of 1000 (v7 vs v8)
+Finished game 763 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 270 - 241 - 252  [0.519] 763
+Started game 766 of 1000 (v8 vs v7)
+Finished game 764 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 271 - 241 - 252  [0.520] 764
+Started game 767 of 1000 (v7 vs v8)
+Finished game 765 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 271 - 242 - 252  [0.519] 765
+Started game 768 of 1000 (v8 vs v7)
+Finished game 766 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 271 - 242 - 253  [0.519] 766
+Started game 769 of 1000 (v7 vs v8)
+Finished game 767 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 271 - 242 - 254  [0.519] 767
+Started game 770 of 1000 (v8 vs v7)
+Finished game 768 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 271 - 242 - 255  [0.519] 768
+Started game 771 of 1000 (v7 vs v8)
+Finished game 769 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 271 - 243 - 255  [0.518] 769
+Started game 772 of 1000 (v8 vs v7)
+Finished game 771 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 271 - 243 - 256  [0.518] 770
+Started game 773 of 1000 (v7 vs v8)
+Finished game 772 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 272 - 243 - 256  [0.519] 771
+Started game 774 of 1000 (v8 vs v7)
+Finished game 770 (v8 vs v7): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 272 - 243 - 257  [0.519] 772
+Started game 775 of 1000 (v7 vs v8)
+Finished game 773 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 272 - 244 - 257  [0.518] 773
+Started game 776 of 1000 (v8 vs v7)
+Finished game 774 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 272 - 244 - 258  [0.518] 774
+Started game 777 of 1000 (v7 vs v8)
+Finished game 776 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 273 - 244 - 258  [0.519] 775
+Started game 778 of 1000 (v8 vs v7)
+Finished game 775 (v7 vs v8): 1-0 {White mates}
+Score of v7 vs v8: 274 - 244 - 258  [0.519] 776
+Started game 779 of 1000 (v7 vs v8)
+Finished game 777 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 274 - 245 - 258  [0.519] 777
+Started game 780 of 1000 (v8 vs v7)
+Finished game 779 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 274 - 245 - 259  [0.519] 778
+Started game 781 of 1000 (v7 vs v8)
+Finished game 778 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 275 - 245 - 259  [0.519] 779
+Started game 782 of 1000 (v8 vs v7)
+Finished game 780 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 276 - 245 - 259  [0.520] 780
+Started game 783 of 1000 (v7 vs v8)
+Finished game 782 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 276 - 245 - 260  [0.520] 781
+Started game 784 of 1000 (v8 vs v7)
+Finished game 781 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 276 - 246 - 260  [0.519] 782
+Started game 785 of 1000 (v7 vs v8)
+Finished game 783 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 276 - 247 - 260  [0.519] 783
+Started game 786 of 1000 (v8 vs v7)
+Finished game 785 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 276 - 248 - 260  [0.518] 784
+Started game 787 of 1000 (v7 vs v8)
+Finished game 784 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 276 - 248 - 261  [0.518] 785
+Started game 788 of 1000 (v8 vs v7)
+Finished game 786 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 276 - 249 - 261  [0.517] 786
+Started game 789 of 1000 (v7 vs v8)
+Finished game 787 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 276 - 250 - 261  [0.517] 787
+Started game 790 of 1000 (v8 vs v7)
+Finished game 789 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 277 - 250 - 261  [0.517] 788
+Started game 791 of 1000 (v7 vs v8)
+Finished game 788 (v8 vs v7): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 277 - 250 - 262  [0.517] 789
+Started game 792 of 1000 (v8 vs v7)
+Finished game 790 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 278 - 250 - 262  [0.518] 790
+Started game 793 of 1000 (v7 vs v8)
+Finished game 791 (v7 vs v8): 1/2-1/2 {Draw by stalemate}
+Score of v7 vs v8: 278 - 250 - 263  [0.518] 791
+Started game 794 of 1000 (v8 vs v7)
+Finished game 792 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 278 - 250 - 264  [0.518] 792
+Started game 795 of 1000 (v7 vs v8)
+Finished game 795 (v7 vs v8): 1-0 {White mates}
+Score of v7 vs v8: 279 - 250 - 264  [0.518] 793
+Started game 796 of 1000 (v8 vs v7)
+Finished game 794 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 280 - 250 - 264  [0.519] 794
+Started game 797 of 1000 (v7 vs v8)
+Finished game 793 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 280 - 251 - 264  [0.518] 795
+Started game 798 of 1000 (v8 vs v7)
+Finished game 798 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 281 - 251 - 264  [0.519] 796
+Started game 799 of 1000 (v7 vs v8)
+Finished game 796 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 281 - 252 - 264  [0.518] 797
+Started game 800 of 1000 (v8 vs v7)
+Finished game 797 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 281 - 252 - 265  [0.518] 798
+Started game 801 of 1000 (v7 vs v8)
+Finished game 799 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 281 - 252 - 266  [0.518] 799
+Started game 802 of 1000 (v8 vs v7)
+Finished game 800 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 282 - 252 - 266  [0.519] 800
+Started game 803 of 1000 (v7 vs v8)
+Finished game 801 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 283 - 252 - 266  [0.519] 801
+Started game 804 of 1000 (v8 vs v7)
+Finished game 802 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 284 - 252 - 266  [0.520] 802
+Started game 805 of 1000 (v7 vs v8)
+Finished game 804 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 285 - 252 - 266  [0.521] 803
+Started game 806 of 1000 (v8 vs v7)
+Finished game 803 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 285 - 252 - 267  [0.521] 804
+Started game 807 of 1000 (v7 vs v8)
+Finished game 805 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 285 - 253 - 267  [0.520] 805
+Started game 808 of 1000 (v8 vs v7)
+Finished game 806 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 285 - 253 - 268  [0.520] 806
+Started game 809 of 1000 (v7 vs v8)
+Finished game 807 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 285 - 254 - 268  [0.519] 807
+Started game 810 of 1000 (v8 vs v7)
+Finished game 808 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 285 - 255 - 268  [0.519] 808
+Started game 811 of 1000 (v7 vs v8)
+Finished game 809 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 285 - 255 - 269  [0.519] 809
+Started game 812 of 1000 (v8 vs v7)
+Finished game 810 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 286 - 255 - 269  [0.519] 810
+Started game 813 of 1000 (v7 vs v8)
+Finished game 811 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 286 - 256 - 269  [0.518] 811
+Started game 814 of 1000 (v8 vs v7)
+Finished game 812 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 286 - 257 - 269  [0.518] 812
+Started game 815 of 1000 (v7 vs v8)
+Finished game 813 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 287 - 257 - 269  [0.518] 813
+Started game 816 of 1000 (v8 vs v7)
+Finished game 814 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 288 - 257 - 269  [0.519] 814
+Started game 817 of 1000 (v7 vs v8)
+Finished game 815 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 289 - 257 - 269  [0.520] 815
+Started game 818 of 1000 (v8 vs v7)
+Finished game 816 (v8 vs v7): 1-0 {White mates}
+Score of v7 vs v8: 289 - 258 - 269  [0.519] 816
+Started game 819 of 1000 (v7 vs v8)
+Finished game 817 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 290 - 258 - 269  [0.520] 817
+Started game 820 of 1000 (v8 vs v7)
+Finished game 818 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 290 - 258 - 270  [0.520] 818
+Started game 821 of 1000 (v7 vs v8)
+Finished game 820 (v8 vs v7): 1-0 {White mates}
+Score of v7 vs v8: 290 - 259 - 270  [0.519] 819
+Started game 822 of 1000 (v8 vs v7)
+Finished game 819 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 291 - 259 - 270  [0.520] 820
+Started game 823 of 1000 (v7 vs v8)
+Finished game 821 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 291 - 260 - 270  [0.519] 821
+Started game 824 of 1000 (v8 vs v7)
+Finished game 822 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 292 - 260 - 270  [0.519] 822
+Started game 825 of 1000 (v7 vs v8)
+Finished game 823 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 292 - 261 - 270  [0.519] 823
+Started game 826 of 1000 (v8 vs v7)
+Finished game 824 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 292 - 262 - 270  [0.518] 824
+Started game 827 of 1000 (v7 vs v8)
+Finished game 825 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 293 - 262 - 270  [0.519] 825
+Started game 828 of 1000 (v8 vs v7)
+Finished game 826 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 293 - 262 - 271  [0.519] 826
+Started game 829 of 1000 (v7 vs v8)
+Finished game 827 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 293 - 262 - 272  [0.519] 827
+Started game 830 of 1000 (v8 vs v7)
+Finished game 828 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 293 - 263 - 272  [0.518] 828
+Started game 831 of 1000 (v7 vs v8)
+Finished game 829 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 294 - 263 - 272  [0.519] 829
+Started game 832 of 1000 (v8 vs v7)
+Finished game 830 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 294 - 264 - 272  [0.518] 830
+Started game 833 of 1000 (v7 vs v8)
+Finished game 831 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 295 - 264 - 272  [0.519] 831
+Started game 834 of 1000 (v8 vs v7)
+Finished game 832 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 295 - 264 - 273  [0.519] 832
+Started game 835 of 1000 (v7 vs v8)
+Finished game 833 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 295 - 265 - 273  [0.518] 833
+Started game 836 of 1000 (v8 vs v7)
+Finished game 834 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 296 - 265 - 273  [0.519] 834
+Started game 837 of 1000 (v7 vs v8)
+Finished game 836 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 296 - 265 - 274  [0.519] 835
+Started game 838 of 1000 (v8 vs v7)
+Finished game 835 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 296 - 266 - 274  [0.518] 836
+Started game 839 of 1000 (v7 vs v8)
+Finished game 837 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 296 - 266 - 275  [0.518] 837
+Started game 840 of 1000 (v8 vs v7)
+Finished game 838 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 296 - 267 - 275  [0.517] 838
+Started game 841 of 1000 (v7 vs v8)
+Finished game 839 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 297 - 267 - 275  [0.518] 839
+Started game 842 of 1000 (v8 vs v7)
+Finished game 840 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 297 - 267 - 276  [0.518] 840
+Started game 843 of 1000 (v7 vs v8)
+Finished game 841 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 297 - 267 - 277  [0.518] 841
+Started game 844 of 1000 (v8 vs v7)
+Finished game 842 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 298 - 267 - 277  [0.518] 842
+Started game 845 of 1000 (v7 vs v8)
+Finished game 843 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 298 - 267 - 278  [0.518] 843
+Started game 846 of 1000 (v8 vs v7)
+Finished game 844 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 298 - 267 - 279  [0.518] 844
+Started game 847 of 1000 (v7 vs v8)
+Finished game 846 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 298 - 268 - 279  [0.518] 845
+Started game 848 of 1000 (v8 vs v7)
+Finished game 845 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 298 - 269 - 279  [0.517] 846
+Started game 849 of 1000 (v7 vs v8)
+Finished game 848 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 299 - 269 - 279  [0.518] 847
+Started game 850 of 1000 (v8 vs v7)
+Finished game 847 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 299 - 269 - 280  [0.518] 848
+Started game 851 of 1000 (v7 vs v8)
+Finished game 849 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 299 - 270 - 280  [0.517] 849
+Started game 852 of 1000 (v8 vs v7)
+Finished game 850 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 299 - 271 - 280  [0.516] 850
+Started game 853 of 1000 (v7 vs v8)
+Finished game 851 (v7 vs v8): 0-1 {Black mates}
+Score of v7 vs v8: 299 - 272 - 280  [0.516] 851
+Started game 854 of 1000 (v8 vs v7)
+Finished game 852 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 300 - 272 - 280  [0.516] 852
+Started game 855 of 1000 (v7 vs v8)
+Finished game 854 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 301 - 272 - 280  [0.517] 853
+Started game 856 of 1000 (v8 vs v7)
+Finished game 855 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 302 - 272 - 280  [0.518] 854
+Started game 857 of 1000 (v7 vs v8)
+Finished game 856 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 303 - 272 - 280  [0.518] 855
+Started game 858 of 1000 (v8 vs v7)
+Finished game 853 (v7 vs v8): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 303 - 272 - 281  [0.518] 856
+Started game 859 of 1000 (v7 vs v8)
+Finished game 857 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 303 - 273 - 281  [0.518] 857
+Started game 860 of 1000 (v8 vs v7)
+Finished game 859 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 303 - 274 - 281  [0.517] 858
+Started game 861 of 1000 (v7 vs v8)
+Finished game 858 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 304 - 274 - 281  [0.517] 859
+Started game 862 of 1000 (v8 vs v7)
+Finished game 861 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 304 - 274 - 282  [0.517] 860
+Started game 863 of 1000 (v7 vs v8)
+Finished game 862 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 304 - 275 - 282  [0.517] 861
+Started game 864 of 1000 (v8 vs v7)
+Finished game 860 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 304 - 275 - 283  [0.517] 862
+Started game 865 of 1000 (v7 vs v8)
+Finished game 863 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 305 - 275 - 283  [0.517] 863
+Started game 866 of 1000 (v8 vs v7)
+Finished game 864 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 305 - 275 - 284  [0.517] 864
+Started game 867 of 1000 (v7 vs v8)
+Finished game 866 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 305 - 276 - 284  [0.517] 865
+Started game 868 of 1000 (v8 vs v7)
+Finished game 867 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 305 - 276 - 285  [0.517] 866
+Started game 869 of 1000 (v7 vs v8)
+Finished game 865 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 305 - 277 - 285  [0.516] 867
+Started game 870 of 1000 (v8 vs v7)
+Finished game 869 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 305 - 277 - 286  [0.516] 868
+Started game 871 of 1000 (v7 vs v8)
+Finished game 870 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 305 - 277 - 287  [0.516] 869
+Started game 872 of 1000 (v8 vs v7)
+Finished game 868 (v8 vs v7): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 305 - 277 - 288  [0.516] 870
+Started game 873 of 1000 (v7 vs v8)
+Finished game 871 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 305 - 278 - 288  [0.515] 871
+Started game 874 of 1000 (v8 vs v7)
+Finished game 872 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 306 - 278 - 288  [0.516] 872
+Started game 875 of 1000 (v7 vs v8)
+Finished game 873 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 307 - 278 - 288  [0.517] 873
+Started game 876 of 1000 (v8 vs v7)
+Finished game 874 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 308 - 278 - 288  [0.517] 874
+Started game 877 of 1000 (v7 vs v8)
+Finished game 876 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 308 - 278 - 289  [0.517] 875
+Started game 878 of 1000 (v8 vs v7)
+Finished game 875 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 309 - 278 - 289  [0.518] 876
+Started game 879 of 1000 (v7 vs v8)
+Finished game 877 (v7 vs v8): 1-0 {White mates}
+Score of v7 vs v8: 310 - 278 - 289  [0.518] 877
+Started game 880 of 1000 (v8 vs v7)
+Finished game 878 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 310 - 279 - 289  [0.518] 878
+Started game 881 of 1000 (v7 vs v8)
+Finished game 879 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 310 - 279 - 290  [0.518] 879
+Started game 882 of 1000 (v8 vs v7)
+Finished game 881 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 311 - 279 - 290  [0.518] 880
+Started game 883 of 1000 (v7 vs v8)
+Finished game 880 (v8 vs v7): 1-0 {White mates}
+Score of v7 vs v8: 311 - 280 - 290  [0.518] 881
+Started game 884 of 1000 (v8 vs v7)
+Finished game 884 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 311 - 280 - 291  [0.518] 882
+Started game 885 of 1000 (v7 vs v8)
+Finished game 882 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 312 - 280 - 291  [0.518] 883
+Started game 886 of 1000 (v8 vs v7)
+Finished game 883 (v7 vs v8): 1-0 {White mates}
+Score of v7 vs v8: 313 - 280 - 291  [0.519] 884
+Started game 887 of 1000 (v7 vs v8)
+Finished game 886 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 313 - 281 - 291  [0.518] 885
+Started game 888 of 1000 (v8 vs v7)
+Finished game 885 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 313 - 281 - 292  [0.518] 886
+Started game 889 of 1000 (v7 vs v8)
+Finished game 887 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 314 - 281 - 292  [0.519] 887
+Started game 890 of 1000 (v8 vs v7)
+Finished game 889 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 314 - 281 - 293  [0.519] 888
+Started game 891 of 1000 (v7 vs v8)
+Finished game 888 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 314 - 281 - 294  [0.519] 889
+Started game 892 of 1000 (v8 vs v7)
+Finished game 890 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 314 - 281 - 295  [0.519] 890
+Started game 893 of 1000 (v7 vs v8)
+Finished game 891 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 314 - 282 - 295  [0.518] 891
+Started game 894 of 1000 (v8 vs v7)
+Finished game 892 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 314 - 283 - 295  [0.517] 892
+Started game 895 of 1000 (v7 vs v8)
+Finished game 893 (v7 vs v8): 1-0 {White mates}
+Score of v7 vs v8: 315 - 283 - 295  [0.518] 893
+Started game 896 of 1000 (v8 vs v7)
+Finished game 894 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 316 - 283 - 295  [0.518] 894
+Started game 897 of 1000 (v7 vs v8)
+Finished game 896 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 317 - 283 - 295  [0.519] 895
+Started game 898 of 1000 (v8 vs v7)
+Finished game 895 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 317 - 283 - 296  [0.519] 896
+Started game 899 of 1000 (v7 vs v8)
+Finished game 897 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 317 - 284 - 296  [0.518] 897
+Started game 900 of 1000 (v8 vs v7)
+Finished game 899 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 317 - 284 - 297  [0.518] 898
+Started game 901 of 1000 (v7 vs v8)
+Finished game 898 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 318 - 284 - 297  [0.519] 899
+Started game 902 of 1000 (v8 vs v7)
+Finished game 900 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 319 - 284 - 297  [0.519] 900
+Started game 903 of 1000 (v7 vs v8)
+Finished game 902 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 319 - 284 - 298  [0.519] 901
+Started game 904 of 1000 (v8 vs v7)
+Finished game 903 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 319 - 284 - 299  [0.519] 902
+Started game 905 of 1000 (v7 vs v8)
+Finished game 901 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 319 - 285 - 299  [0.519] 903
+Started game 906 of 1000 (v8 vs v7)
+Finished game 904 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 320 - 285 - 299  [0.519] 904
+Started game 907 of 1000 (v7 vs v8)
+Finished game 905 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 320 - 286 - 299  [0.519] 905
+Started game 908 of 1000 (v8 vs v7)
+Finished game 906 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 321 - 286 - 299  [0.519] 906
+Started game 909 of 1000 (v7 vs v8)
+Finished game 907 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 321 - 287 - 299  [0.519] 907
+Started game 910 of 1000 (v8 vs v7)
+Finished game 909 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 321 - 287 - 300  [0.519] 908
+Started game 911 of 1000 (v7 vs v8)
+Finished game 908 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 321 - 288 - 300  [0.518] 909
+Started game 912 of 1000 (v8 vs v7)
+Finished game 910 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 321 - 289 - 300  [0.518] 910
+Started game 913 of 1000 (v7 vs v8)
+Finished game 911 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 321 - 289 - 301  [0.518] 911
+Started game 914 of 1000 (v8 vs v7)
+Finished game 912 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 322 - 289 - 301  [0.518] 912
+Started game 915 of 1000 (v7 vs v8)
+Finished game 913 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 322 - 290 - 301  [0.518] 913
+Started game 916 of 1000 (v8 vs v7)
+Finished game 915 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 322 - 290 - 302  [0.518] 914
+Started game 917 of 1000 (v7 vs v8)
+Finished game 914 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 323 - 290 - 302  [0.518] 915
+Started game 918 of 1000 (v8 vs v7)
+Finished game 916 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 324 - 290 - 302  [0.519] 916
+Started game 919 of 1000 (v7 vs v8)
+Finished game 918 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 324 - 290 - 303  [0.519] 917
+Started game 920 of 1000 (v8 vs v7)
+Finished game 917 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 324 - 290 - 304  [0.519] 918
+Started game 921 of 1000 (v7 vs v8)
+Finished game 920 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 324 - 291 - 304  [0.518] 919
+Started game 922 of 1000 (v8 vs v7)
+Finished game 919 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 324 - 292 - 304  [0.517] 920
+Started game 923 of 1000 (v7 vs v8)
+Finished game 921 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 325 - 292 - 304  [0.518] 921
+Started game 924 of 1000 (v8 vs v7)
+Finished game 922 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 325 - 293 - 304  [0.517] 922
+Started game 925 of 1000 (v7 vs v8)
+Finished game 923 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 326 - 293 - 304  [0.518] 923
+Started game 926 of 1000 (v8 vs v7)
+Finished game 924 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 327 - 293 - 304  [0.518] 924
+Started game 927 of 1000 (v7 vs v8)
+Finished game 926 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 328 - 293 - 304  [0.519] 925
+Started game 928 of 1000 (v8 vs v7)
+Finished game 925 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 328 - 293 - 305  [0.519] 926
+Started game 929 of 1000 (v7 vs v8)
+Finished game 928 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 328 - 293 - 306  [0.519] 927
+Started game 930 of 1000 (v8 vs v7)
+Finished game 927 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 328 - 294 - 306  [0.518] 928
+Started game 931 of 1000 (v7 vs v8)
+Finished game 929 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 328 - 294 - 307  [0.518] 929
+Started game 932 of 1000 (v8 vs v7)
+Finished game 932 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 328 - 294 - 308  [0.518] 930
+Started game 933 of 1000 (v7 vs v8)
+Finished game 930 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 328 - 295 - 308  [0.518] 931
+Started game 934 of 1000 (v8 vs v7)
+Finished game 931 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 329 - 295 - 308  [0.518] 932
+Started game 935 of 1000 (v7 vs v8)
+Finished game 933 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 330 - 295 - 308  [0.519] 933
+Started game 936 of 1000 (v8 vs v7)
+Finished game 935 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 331 - 295 - 308  [0.519] 934
+Started game 937 of 1000 (v7 vs v8)
+Finished game 934 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 332 - 295 - 308  [0.520] 935
+Started game 938 of 1000 (v8 vs v7)
+Finished game 936 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 332 - 296 - 308  [0.519] 936
+Started game 939 of 1000 (v7 vs v8)
+Finished game 938 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 332 - 296 - 309  [0.519] 937
+Started game 940 of 1000 (v8 vs v7)
+Finished game 937 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 332 - 297 - 309  [0.519] 938
+Started game 941 of 1000 (v7 vs v8)
+Finished game 939 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 332 - 298 - 309  [0.518] 939
+Started game 942 of 1000 (v8 vs v7)
+Finished game 940 (v8 vs v7): 0-1 {Black mates}
+Score of v7 vs v8: 333 - 298 - 309  [0.519] 940
+Started game 943 of 1000 (v7 vs v8)
+Finished game 941 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 333 - 298 - 310  [0.519] 941
+Started game 944 of 1000 (v8 vs v7)
+Finished game 942 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 333 - 299 - 310  [0.518] 942
+Started game 945 of 1000 (v7 vs v8)
+Finished game 943 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 334 - 299 - 310  [0.519] 943
+Started game 946 of 1000 (v8 vs v7)
+Finished game 945 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 334 - 300 - 310  [0.518] 944
+Started game 947 of 1000 (v7 vs v8)
+Finished game 944 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 335 - 300 - 310  [0.519] 945
+Started game 948 of 1000 (v8 vs v7)
+Finished game 946 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 335 - 300 - 311  [0.518] 946
+Started game 949 of 1000 (v7 vs v8)
+Finished game 948 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 336 - 300 - 311  [0.519] 947
+Started game 950 of 1000 (v8 vs v7)
+Finished game 947 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 336 - 301 - 311  [0.518] 948
+Started game 951 of 1000 (v7 vs v8)
+Finished game 949 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 336 - 302 - 311  [0.518] 949
+Started game 952 of 1000 (v8 vs v7)
+Finished game 951 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 336 - 302 - 312  [0.518] 950
+Started game 953 of 1000 (v7 vs v8)
+Finished game 950 (v8 vs v7): 1/2-1/2 {Draw by fifty moves rule}
+Score of v7 vs v8: 336 - 302 - 313  [0.518] 951
+Started game 954 of 1000 (v8 vs v7)
+Finished game 953 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 336 - 303 - 313  [0.517] 952
+Started game 955 of 1000 (v7 vs v8)
+Finished game 952 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 336 - 303 - 314  [0.517] 953
+Started game 956 of 1000 (v8 vs v7)
+Finished game 955 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 336 - 304 - 314  [0.517] 954
+Started game 957 of 1000 (v7 vs v8)
+Finished game 956 (v8 vs v7): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 336 - 304 - 315  [0.517] 955
+Started game 958 of 1000 (v8 vs v7)
+Finished game 954 (v8 vs v7): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 336 - 304 - 316  [0.517] 956
+Started game 959 of 1000 (v7 vs v8)
+Finished game 957 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 336 - 305 - 316  [0.516] 957
+Started game 960 of 1000 (v8 vs v7)
+Finished game 958 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 337 - 305 - 316  [0.517] 958
+Started game 961 of 1000 (v7 vs v8)
+Finished game 959 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 338 - 305 - 316  [0.517] 959
+Started game 962 of 1000 (v8 vs v7)
+Finished game 961 (v7 vs v8): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 338 - 305 - 317  [0.517] 960
+Started game 963 of 1000 (v7 vs v8)
+Finished game 960 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 338 - 306 - 317  [0.517] 961
+Started game 964 of 1000 (v8 vs v7)
+Finished game 962 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 338 - 306 - 318  [0.517] 962
+Started game 965 of 1000 (v7 vs v8)
+Finished game 963 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 339 - 306 - 318  [0.517] 963
+Started game 966 of 1000 (v8 vs v7)
+Finished game 964 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 339 - 306 - 319  [0.517] 964
+Started game 967 of 1000 (v7 vs v8)
+Finished game 965 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 339 - 307 - 319  [0.517] 965
+Started game 968 of 1000 (v8 vs v7)
+Finished game 966 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 340 - 307 - 319  [0.517] 966
+Started game 969 of 1000 (v7 vs v8)
+Finished game 967 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 340 - 307 - 320  [0.517] 967
+Started game 970 of 1000 (v8 vs v7)
+Finished game 968 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 340 - 307 - 321  [0.517] 968
+Started game 971 of 1000 (v7 vs v8)
+Finished game 970 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 340 - 308 - 321  [0.517] 969
+Started game 972 of 1000 (v8 vs v7)
+Finished game 969 (v7 vs v8): 0-1 {Black mates}
+Score of v7 vs v8: 340 - 309 - 321  [0.516] 970
+Started game 973 of 1000 (v7 vs v8)
+Finished game 971 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 341 - 309 - 321  [0.516] 971
+Started game 974 of 1000 (v8 vs v7)
+Finished game 972 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 341 - 309 - 322  [0.516] 972
+Started game 975 of 1000 (v7 vs v8)
+Finished game 973 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 342 - 309 - 322  [0.517] 973
+Started game 976 of 1000 (v8 vs v7)
+Finished game 974 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 342 - 309 - 323  [0.517] 974
+Started game 977 of 1000 (v7 vs v8)
+Finished game 975 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 343 - 309 - 323  [0.517] 975
+Started game 978 of 1000 (v8 vs v7)
+Finished game 976 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 344 - 309 - 323  [0.518] 976
+Started game 979 of 1000 (v7 vs v8)
+Finished game 977 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 344 - 310 - 323  [0.517] 977
+Started game 980 of 1000 (v8 vs v7)
+Finished game 978 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 345 - 310 - 323  [0.518] 978
+Started game 981 of 1000 (v7 vs v8)
+Finished game 980 (v8 vs v7): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 346 - 310 - 323  [0.518] 979
+Started game 982 of 1000 (v8 vs v7)
+Finished game 979 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 347 - 310 - 323  [0.519] 980
+Started game 983 of 1000 (v7 vs v8)
+Finished game 981 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 347 - 311 - 323  [0.518] 981
+Started game 984 of 1000 (v8 vs v7)
+Finished game 982 (v8 vs v7): 0-1 {Black mates}
+Score of v7 vs v8: 348 - 311 - 323  [0.519] 982
+Started game 985 of 1000 (v7 vs v8)
+Finished game 983 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 349 - 311 - 323  [0.519] 983
+Started game 986 of 1000 (v8 vs v7)
+Finished game 984 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 349 - 312 - 323  [0.519] 984
+Started game 987 of 1000 (v7 vs v8)
+Finished game 986 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 349 - 312 - 324  [0.519] 985
+Started game 988 of 1000 (v8 vs v7)
+Finished game 985 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 349 - 312 - 325  [0.519] 986
+Started game 989 of 1000 (v7 vs v8)
+Finished game 987 (v7 vs v8): 1/2-1/2 {Draw by adjudication}
+Score of v7 vs v8: 349 - 312 - 326  [0.519] 987
+Started game 990 of 1000 (v8 vs v7)
+Finished game 988 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 349 - 313 - 326  [0.518] 988
+Started game 991 of 1000 (v7 vs v8)
+Finished game 989 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 349 - 313 - 327  [0.518] 989
+Started game 992 of 1000 (v8 vs v7)
+Finished game 990 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 349 - 313 - 328  [0.518] 990
+Started game 993 of 1000 (v7 vs v8)
+Finished game 991 (v7 vs v8): 1-0 {White mates}
+Score of v7 vs v8: 350 - 313 - 328  [0.519] 991
+Started game 994 of 1000 (v8 vs v7)
+Finished game 992 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 350 - 314 - 328  [0.518] 992
+Started game 995 of 1000 (v7 vs v8)
+Finished game 993 (v7 vs v8): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 351 - 314 - 328  [0.519] 993
+Started game 996 of 1000 (v8 vs v7)
+Finished game 994 (v8 vs v7): 1-0 {White mates}
+Score of v7 vs v8: 351 - 315 - 328  [0.518] 994
+Started game 997 of 1000 (v7 vs v8)
+Finished game 996 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 351 - 316 - 328  [0.518] 995
+Started game 998 of 1000 (v8 vs v7)
+Finished game 995 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 351 - 317 - 328  [0.517] 996
+Started game 999 of 1000 (v7 vs v8)
+Finished game 997 (v7 vs v8): 1/2-1/2 {Draw by insufficient mating material}
+Score of v7 vs v8: 351 - 317 - 329  [0.517] 997
+Started game 1000 of 1000 (v8 vs v7)
+Finished game 998 (v8 vs v7): 1-0 {White wins by adjudication}
+Score of v7 vs v8: 351 - 318 - 329  [0.517] 998
+Finished game 999 (v7 vs v8): 0-1 {Black wins by adjudication}
+Score of v7 vs v8: 351 - 319 - 329  [0.516] 999
+Finished game 1000 (v8 vs v7): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v7 vs v8: 351 - 319 - 330  [0.516] 1000
+...      v7 playing White: 165 - 176 - 159  [0.489] 500
+...      v7 playing Black: 186 - 143 - 171  [0.543] 500
+...      White vs Black: 308 - 362 - 330  [0.473] 1000
+Elo difference: 11.1 +/- 17.6, LOS: 89.2 %, DrawRatio: 33.0 %
+SPRT: llr 0 (0.0%), lbound -inf, ubound inf
+
+Player: v7
+   "Draw by 3-fold repetition": 185
+   "Draw by adjudication": 51
+   "Draw by fifty moves rule": 34
+   "Draw by insufficient mating material": 56
+   "Draw by stalemate": 4
+   "Loss: Black mates": 11
+   "Loss: Black wins by adjudication": 165
+   "Loss: White mates": 15
+   "Loss: White wins by adjudication": 128
+   "Win: Black mates": 12
+   "Win: Black wins by adjudication": 174
+   "Win: White mates": 16
+   "Win: White wins by adjudication": 149
+Player: v8
+   "Draw by 3-fold repetition": 185
+   "Draw by adjudication": 51
+   "Draw by fifty moves rule": 34
+   "Draw by insufficient mating material": 56
+   "Draw by stalemate": 4
+   "Loss: Black mates": 12
+   "Loss: Black wins by adjudication": 174
+   "Loss: White mates": 16
+   "Loss: White wins by adjudication": 149
+   "Win: Black mates": 11
+   "Win: Black wins by adjudication": 165
+   "Win: White mates": 15
+   "Win: White wins by adjudication": 128
+Finished match

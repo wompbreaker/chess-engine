@@ -1,0 +1,83 @@
+{
+  "started": "2026-12-24T20:10:55+0100",
+  "engines": [
+    {
+      "name": "v5",
+      "sha256": "f8979327b7bbc81cad7e9864bce0f9ed850e90eac5f307e6eb37bc83a025cf57",
+      "build": {
+        "ref": "cpp-v3.5-v8.1",
+        "commit": "bff14ede9b832b87e4469c0857440eb1b0d71318",
+        "compiler": "GNU 15.2.0",
+        "build_type": "Release",
+        "sha256": "f8979327b7bbc81cad7e9864bce0f9ed850e90eac5f307e6eb37bc83a025cf57"
+      }
+    },
+    {
+      "name": "v6",
+      "sha256": "3b60944aac184d2429847789a82d945874b4372ad545c7e0a3dd4a708b87dfea",
+      "build": {
+        "ref": "cpp-v3.5-v8.1",
+        "commit": "bff14ede9b832b87e4469c0857440eb1b0d71318",
+        "compiler": "GNU 15.2.0",
+        "build_type": "Release",
+        "sha256": "3b60944aac184d2429847789a82d945874b4372ad545c7e0a3dd4a708b87dfea"
+      }
+    }
+  ],
+  "tools": {
+    "commit": "f48f959c83400f27f991f1fe7e585efb9b80908f",
+    "modified": false
+  },
+  "openings": {
+    "file": "openings.epd",
+    "sha256": "427267b8e9a85c885109526b2f09e544037d9b5ddae3206148bf45ad8a17a0b6"
+  },
+  "cutechess": "cutechess-cli 1.5.1",
+  "machine": {
+    "cpu": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz",
+    "threads": 4,
+    "system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43"
+  },
+  "command": [
+    "cutechess-cli",
+    "-engine",
+    "name=v5",
+    "cmd=/home/aleksa/chess-engine/engines/v5/chess-engine",
+    "proto=uci",
+    "-engine",
+    "name=v6",
+    "cmd=/home/aleksa/chess-engine/engines/v6/chess-engine",
+    "proto=uci",
+    "-each",
+    "proto=uci",
+    "option.Hash=16",
+    "tc=5+0.05",
+    "-tournament",
+    "round-robin",
+    "-games",
+    "2",
+    "-rounds",
+    "500",
+    "-repeat",
+    "-concurrency",
+    "3",
+    "-recover",
+    "-openings",
+    "file=data/openings.epd",
+    "format=epd",
+    "order=sequential",
+    "-srand",
+    "1",
+    "-maxmoves",
+    "200",
+    "-draw",
+    "movenumber=40",
+    "movecount=8",
+    "score=10",
+    "-resign",
+    "movecount=4",
+    "score=1000",
+    "-pgnout",
+    "tournaments/2026-12-24_201055_match_v5-vs-v6_tc5+0.05/games.pgn"
+  ]
+}
