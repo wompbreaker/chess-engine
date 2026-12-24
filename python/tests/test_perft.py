@@ -14,7 +14,7 @@ from engine.move import move_to_uci
 from engine.movegen import generate_legal
 from engine.perft import divide, perft
 
-DATA = Path(__file__).parent.parent / "data"
+DATA = Path(__file__).resolve().parents[2] / "data"
 
 #: Entries above this many nodes are deferred to the slow tier, to keep CI quick.
 FAST_NODE_BUDGET = 50_000

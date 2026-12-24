@@ -1,6 +1,6 @@
 """Charts of a finished tournament, drawn by tools/tournament.py.
 
-Needs matplotlib, which is in the ``dev`` dependency group.
+Needs matplotlib, which ``uv run`` provides.
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from matplotlib.axes import Axes
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.figure import Figure
 
-from engine.stats import MatchResult
+from stats import MatchResult
 
 if TYPE_CHECKING:
     from tournament import Step

@@ -27,7 +27,7 @@ from engine.selfplay import (
 )
 from engine.types import PAWN, QUEEN, STARTING_FEN
 
-DATA = Path(__file__).parent.parent / "data"
+DATA = Path(__file__).resolve().parents[2] / "data"
 
 
 @pytest.fixture

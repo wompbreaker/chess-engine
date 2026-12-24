@@ -8,12 +8,12 @@ the working tree's own build.
     python3 tools/tournament.py --versions v5 v6 v8.1 --games 40 --tc 5+0.05
     python3 tools/tournament.py --gauntlet v8.1 --depth 4         # v8.1 against the rest
     python3 tools/tournament.py --versions v6 v8.1 --sprt 0 5     # two engines, with SPRT
-    python3 tools/tournament.py make-openings                     # regenerate the openings
+    python3 tools/tournament.py make-openings --out <file>        # a new openings file
     python3 tools/tournament.py progression tournaments/*_match_* # chart a chain of matches
     python3 tools/tournament.py plot tournaments/<run>            # redraw a run's charts
 
 PGN and the cutechess log go to ``tournaments/<run>/``; the standings printed at the
-end are computed from the PGN with ``engine.stats``. They are also charted in
+end are computed from the PGN with ``stats.py``. They are also charted in
 ``plots.png``, which needs matplotlib (``uv run`` provides it).
 
 ``run.json`` records which commit and binary each engine was, and the exact command.
@@ -42,17 +42,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import chess
+
+from engines import ENGINES, RELEASES, binary_path, describe, sha256, tree_state
+from stats import MatchResult, score_to_elo
+from uci import UciProcess
+
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "tools"))
-
-from engines import ENGINES, RELEASES, binary_path, describe, sha256, tree_state  # noqa: E402
-
-from engine.board import Position  # noqa: E402
-from engine.eval import ClassicalEvaluator  # noqa: E402
-from engine.search import Searcher, SearchLimits  # noqa: E402
-from engine.selfplay import random_opening  # noqa: E402
-from engine.stats import MatchResult, score_to_elo  # noqa: E402
 
 OPENINGS = ROOT / "data" / "openings.epd"
 OUTPUT_ROOT = ROOT / "tournaments"
@@ -491,21 +487,39 @@ def progression_command(argv: list[str]) -> int:
 # --- Openings ---------------------------------------------------------------------------------
 
 
-def make_openings(count: int, plies: int, seed: int, margin: int) -> list[str]:
+def random_opening(rng: random.Random, plies: int) -> chess.Board | None:
+    """The position after ``plies`` random moves, or None if the game ended first."""
+    board = chess.Board()
+    for _ in range(plies):
+        moves = list(board.legal_moves)
+        if not moves:
+            return None
+        board.push(rng.choice(moves))
+    return None if board.is_game_over() else board
+
+
+def shallow_score(engine: UciProcess, fen: str, depth: int = 3) -> int | None:
+    """The engine's score in centipawns, or None for a forced mate."""
+    engine.send(f"position fen {fen}")
+    lines = engine.ask(f"go depth {depth}", lambda line: line.startswith("bestmove"))
+    tokens = [line for line in lines if line.startswith("info depth")][-1].split()
+    kind, value = tokens[tokens.index("score") + 1 :][:2]
+    return int(value) if kind == "cp" else None
+
+
+def make_openings(engine: UciProcess, count: int, plies: int, seed: int, margin: int) -> list[str]:
     """Random openings a shallow search considers roughly level, so games are fair."""
     rng = random.Random(seed)
     fens: list[str] = []
     seen = set()
     while len(fens) < count:
-        pos = Position()
-        for move in random_opening(rng, plies):
-            pos.make_move(move)
-        fen = pos.fen()
-        if fen in seen:
+        board = random_opening(rng, plies)
+        if board is None or board.fen() in seen:
             continue
+        fen = board.fen()
         seen.add(fen)
-        result = Searcher(ClassicalEvaluator(), hash_mb=1).search(pos, SearchLimits(depth=3))
-        if result.best_move and abs(result.score) <= margin:
+        score = shallow_score(engine, fen)
+        if score is not None and abs(score) <= margin:
             fens.append(fen)
     return fens
 
@@ -516,11 +530,17 @@ def openings_command(argv: list[str]) -> int:
     parser.add_argument("--plies", type=int, default=8)
     parser.add_argument("--seed", type=int, default=20261213)
     parser.add_argument("--margin", type=int, default=60, help="max |score| in cp")
+    parser.add_argument("--engine", type=Path, default=binary_path("dev"), help="a UCI engine")
+    parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
-    fens = make_openings(args.count, args.plies, args.seed, args.margin)
+    engine = UciProcess([str(args.engine)])
+    try:
+        fens = make_openings(engine, args.count, args.plies, args.seed, args.margin)
+    finally:
+        engine.close()
     # No header: cutechess reads every line, comments included, as an opening.
-    OPENINGS.write_text("".join(f"{fen}\n" for fen in fens), encoding="utf-8")
-    print(f"wrote {len(fens)} openings to {OPENINGS.relative_to(ROOT)}")
+    args.out.write_text("".join(f"{fen}\n" for fen in fens), encoding="utf-8")
+    print(f"wrote {len(fens)} openings to {args.out}")
     return 0
 
 

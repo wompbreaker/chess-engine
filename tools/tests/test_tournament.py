@@ -7,14 +7,11 @@ import sys
 import time
 from pathlib import Path
 
+import chess
 import pytest
 
-from engine.board import Position
-from engine.stats import MatchResult
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-
 import tournament
+from stats import MatchResult
 
 PGN = """[Event "?"]
 [White "v8.1"]
@@ -221,7 +218,7 @@ def test_every_line_of_the_openings_file_is_a_position():
     lines = tournament.OPENINGS.read_text(encoding="utf-8").splitlines()
     assert len(lines) == 600
     for line in lines:
-        assert Position(line).fen() == line
+        assert chess.Board(line).fen(en_passant="legal") == line
 
 
 def test_pair_interval_is_narrower_when_pairs_cancel_out():
