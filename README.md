@@ -498,7 +498,6 @@ search. That way no version hangs a tournament.
 ```bash
 uv run python tools/tournament.py --versions v5 v6 v8.1 --games 40 --tc 5+0.05
 uv run python tools/tournament.py --gauntlet v8.1 --depth 5
-uv run python tools/tournament.py --versions v8.1 --python-tags v8.1   # C++ vs Python
 ```
 
 Tournaments write PGN, the cutechess log and standings to `tournaments/<run>/`, where

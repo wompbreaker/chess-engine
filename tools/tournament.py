@@ -1,13 +1,13 @@
 """Play the engine versions against each other with cutechess-cli.
 
-Each tag from v3.5 to v8.1 has its own C++ binary (``make cpp-build``), so the whole
-history of the engine can play in one tournament and show how much each phase added.
+Engines are entered by name. ``tools/engines.py <tag>`` builds a release from git, so the
+whole history can play in one tournament and show how much each phase added. ``dev`` is
+the working tree's own build.
 
     python3 tools/tournament.py                                   # round robin, all versions
     python3 tools/tournament.py --versions v5 v6 v8.1 --games 40 --tc 5+0.05
     python3 tools/tournament.py --gauntlet v8.1 --depth 4         # v8.1 against the rest
     python3 tools/tournament.py --versions v6 v8.1 --sprt 0 5     # two engines, with SPRT
-    python3 tools/tournament.py --python-tags v8.1 --versions v8.1  # C++ vs Python, same tag
     python3 tools/tournament.py make-openings                     # regenerate the openings
     python3 tools/tournament.py progression tournaments/*_match_* # chart a chain of matches
     python3 tools/tournament.py plot tournaments/<run>            # redraw a run's charts
@@ -15,6 +15,8 @@ history of the engine can play in one tournament and show how much each phase ad
 PGN and the cutechess log go to ``tournaments/<run>/``; the standings printed at the
 end are computed from the PGN with ``engine.stats``. They are also charted in
 ``plots.png``, which needs matplotlib (``uv run`` provides it).
+
+``run.json`` records which commit and binary each engine was, and the exact command.
 
 A run is named ``<date>_<time>_<format>_<engines>_<limit>``, for example
 ``2026-12-14_153000_roundrobin_v3.5-to-v8.1_tc10+0.1``. The format is ``roundrobin``,
@@ -25,23 +27,26 @@ from __future__ import annotations
 
 import argparse
 import itertools
+import json
 import math
+import os
+import platform
 import random
 import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
 
-from version_parity import DEFAULT_ENGINE_DIR, VERSIONS, cpp_binary, extract_tag  # noqa: E402
+from engines import ENGINES, RELEASES, binary_path, describe, sha256, tree_state  # noqa: E402
 
 from engine.board import Position  # noqa: E402
 from engine.eval import ClassicalEvaluator  # noqa: E402
@@ -57,32 +62,21 @@ OUTPUT_ROOT = ROOT / "tournaments"
 class Entrant:
     name: str
     command: list[str]
-    directory: Path | None = None
 
     def cutechess_args(self) -> list[str]:
         args = ["-engine", f"name={self.name}", f"cmd={self.command[0]}", "proto=uci"]
-        args += [f"arg={arg}" for arg in self.command[1:]]
-        if self.directory is not None:
-            args.append(f"dir={self.directory}")
-        return args
+        return args + [f"arg={arg}" for arg in self.command[1:]]
 
 
-def cpp_entrants(versions: list[str], engine_dir: Path) -> list[Entrant]:
+def engine_entrants(names: list[str], engine_dir: Path) -> list[Entrant]:
     entrants = []
-    for version in versions:
-        path = cpp_binary(engine_dir, version)
+    for name in names:
+        path = binary_path(name, engine_dir)
         if not path.exists():
-            raise SystemExit(f"missing {path}; build the engines with `make cpp-build`")
-        entrants.append(Entrant(version, [str(path.resolve())]))
+            how = "`make build`" if name == "dev" else "`python3 tools/engines.py <tag>`"
+            raise SystemExit(f"missing {path}; build it with {how}")
+        entrants.append(Entrant(name, [str(path.resolve())]))
     return entrants
-
-
-def python_entrants(tags: list[str], cache: Path) -> list[Entrant]:
-    """The original Python engines. ``python -m engine`` run from a tag's ``src``."""
-    return [
-        Entrant(f"py-{tag}", [sys.executable, "-u", "-m", "engine"], extract_tag(tag, cache))
-        for tag in tags
-    ]
 
 
 def cutechess_command(args: argparse.Namespace, entrants: list[Entrant], out: Path) -> list[str]:
@@ -120,32 +114,60 @@ def cutechess_command(args: argparse.Namespace, entrants: list[Entrant], out: Pa
     return command
 
 
+def run_record(args: argparse.Namespace, names: list[str], command: list[str]) -> dict[str, Any]:
+    """Everything needed to say which builds played, and to play the run again."""
+    version = subprocess.run(
+        [args.cutechess, "--version"], capture_output=True, text=True, check=False
+    ).stdout.splitlines()
+    return {
+        "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "engines": [describe(name, args.engine_dir) for name in names],
+        "tools": tree_state(),
+        "openings": {"file": args.openings.name, "sha256": sha256(args.openings)},
+        "cutechess": version[0] if version else "unknown",
+        "machine": {"cpu": cpu_name(), "threads": os.cpu_count(), "system": platform.platform()},
+        "command": command,
+    }
+
+
+def cpu_name() -> str:
+    info = Path("/proc/cpuinfo")
+    if info.exists():
+        for line in info.read_text(encoding="utf-8").splitlines():
+            if line.startswith("model name"):
+                return line.split(":", 1)[1].strip()
+    return platform.processor() or platform.machine()
+
+
 # --- Run names --------------------------------------------------------------------------------
 
 
-def engine_group(versions: list[str], prefix: str = "") -> str:
+def release_key(name: str) -> tuple[int, str]:
+    """Sorts releases oldest first, then anything unreleased by name."""
+    return (RELEASES.index(name) if name in RELEASES else len(RELEASES)), name
+
+
+def engine_group(versions: list[str]) -> str:
     """``v5+v8``, or ``v3.5-to-v8.1`` for three or more consecutive releases."""
-    ordered = sorted(set(versions), key=VERSIONS.index)
+    ordered = sorted(set(versions), key=release_key)
     if not ordered:
         return ""
-    first, last = VERSIONS.index(ordered[0]), VERSIONS.index(ordered[-1])
-    if len(ordered) > 2 and last - first + 1 == len(ordered):
-        return f"{prefix}{ordered[0]}-to-{ordered[-1]}"
-    return "+".join(prefix + version for version in ordered)
+    first = release_key(ordered[0])[0]
+    if len(ordered) > 2 and tuple(ordered) == RELEASES[first : first + len(ordered)]:
+        return f"{ordered[0]}-to-{ordered[-1]}"
+    return "+".join(ordered)
 
 
 def run_name(args: argparse.Namespace, started: time.struct_time) -> str:
     """The directory name for a run: ``<date>_<time>_<format>_<engines>_<limit>``."""
     versions = [version for version in args.versions if version != args.gauntlet]
-    python = [f"py-{tag}" for tag in args.python_tags]
-    groups = [engine_group(versions), engine_group(args.python_tags, "py-")]
-    field = "+".join(group for group in groups if group)
+    field = engine_group(versions)
 
     if args.gauntlet:
         kind, engines = "gauntlet", f"{args.gauntlet}-vs-{field}"
-    elif len(versions) + len(python) == 2:
+    elif len(versions) == 2:
         # Keep the order given: SPRT measures the first engine against the second.
-        kind, engines = "match", "-vs-".join(versions + python)
+        kind, engines = "match", "-vs-".join(versions)
     else:
         kind, engines = "roundrobin", field
     if args.sprt is not None:
@@ -219,14 +241,8 @@ def classify_ending(comment: str) -> str:
 
 
 def release_order(names: set[str]) -> list[str]:
-    """Oldest version first, each tag's Python engine right after its C++ port."""
-
-    def key(name: str) -> tuple[int, bool, str]:
-        tag = name.removeprefix("py-")
-        index = VERSIONS.index(tag) if tag in VERSIONS else len(VERSIONS)
-        return index, name.startswith("py-"), name
-
-    return sorted(names, key=key)
+    """Oldest release first, unreleased engines last."""
+    return sorted(names, key=release_key)
 
 
 def standings(games: list[tuple[str, str, str]]) -> dict[str, MatchResult]:
@@ -512,18 +528,17 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--versions", nargs="+", default=list(VERSIONS), choices=VERSIONS)
     parser.add_argument(
-        "--python-tags",
-        nargs="*",
-        default=[],
-        choices=VERSIONS,
-        help="also enter these tags' original Python engines",
+        "--versions",
+        nargs="+",
+        default=list(RELEASES),
+        metavar="NAME",
+        help="engines under engines/, or 'dev' for the working tree's build",
     )
     parser.add_argument(
-        "--gauntlet", choices=VERSIONS, help="play this version against every other entrant only"
+        "--gauntlet", metavar="NAME", help="play this engine against every other entrant only"
     )
-    parser.add_argument("--engine-dir", type=Path, default=DEFAULT_ENGINE_DIR)
+    parser.add_argument("--engine-dir", type=Path, default=ENGINES)
     limit = parser.add_mutually_exclusive_group()
     limit.add_argument("--tc", default="10+0.1", help="time control, seconds+increment")
     limit.add_argument("--depth", type=int, help="fixed search depth instead of a clock")
@@ -543,14 +558,11 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
-def build_entrants(args: argparse.Namespace, out: Path) -> list[Entrant]:
+def build_entrants(args: argparse.Namespace) -> list[Entrant]:
     versions = [version for version in args.versions if version != args.gauntlet]
     if args.gauntlet:
         versions.insert(0, args.gauntlet)  # cutechess's gauntlet seed is the first engine
-    entrants = cpp_entrants(versions, args.engine_dir)
-    if args.python_tags:
-        cache = Path(tempfile.mkdtemp(prefix="ce-tags-")) if args.dry_run else out / "tags"
-        entrants += python_entrants(args.python_tags, cache)
+    entrants = engine_entrants(versions, args.engine_dir)
     if len(entrants) < 2:
         raise SystemExit("a tournament needs at least two entrants")
     if args.sprt is not None and len(entrants) != 2:
@@ -582,7 +594,8 @@ def main() -> int:
 
     args = parse_args(sys.argv[1:])
     out = OUTPUT_ROOT / run_name(args, time.localtime())
-    command = cutechess_command(args, build_entrants(args, out), out)
+    entrants = build_entrants(args)
+    command = cutechess_command(args, entrants, out)
     if args.dry_run:
         print(subprocess.list2cmdline(command))
         return 0
@@ -591,6 +604,8 @@ def main() -> int:
 
     out.mkdir(parents=True, exist_ok=True)
     print(f"writing to {out.relative_to(ROOT)}", flush=True)
+    record = run_record(args, [entrant.name for entrant in entrants], command)
+    (out / "run.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     status = run_cutechess(command, out, args.sprt is not None)
 
     pgn = out / "games.pgn"

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import sys
 import time
 from pathlib import Path
@@ -116,8 +117,8 @@ def test_read_endings():
 
 
 def test_release_order():
-    names = {"v8.1", "py-v5", "v3.5", "v5", "v8"}
-    assert tournament.release_order(names) == ["v3.5", "v5", "py-v5", "v8", "v8.1"]
+    names = {"v8.1", "dev", "v3.5", "v5", "v8"}
+    assert tournament.release_order(names) == ["v3.5", "v5", "v8", "v8.1", "dev"]
 
 
 def test_draw_plots(tmp_path):
@@ -135,7 +136,8 @@ def test_draw_plots(tmp_path):
         (["--versions", "v8.1", "v5", "v6"], "roundrobin_v5+v6+v8.1_tc10+0.1"),
         (["--gauntlet", "v8.1", "--depth", "5"], "gauntlet_v8.1-vs-v3.5-to-v8_depth5"),
         (["--versions", "v8.1", "v6", "--sprt", "0", "5"], "sprt_v8.1-vs-v6_tc10+0.1"),
-        (["--versions", "v8.1", "--python-tags", "v8.1"], "match_v8.1-vs-py-v8.1_tc10+0.1"),
+        (["--versions", "dev", "v8.1"], "match_dev-vs-v8.1_tc10+0.1"),
+        (["--versions", "dev", "v8", "v8.1"], "roundrobin_v8+v8.1+dev_tc10+0.1"),
         (["--versions", "v5", "v6", "--nodes", "5000"], "match_v5-vs-v6_nodes5000"),
         (["--versions", "v5", "v6", "--tc", "40/1:00"], "match_v5-vs-v6_tc40in1m00"),
     ],
@@ -144,6 +146,23 @@ def test_run_name(argv, expected):
     started = time.strptime("2026-12-14 15:30:00", "%Y-%m-%d %H:%M:%S")
     name = tournament.run_name(tournament.parse_args(argv), started)
     assert name == f"2026-12-14_153000_{expected}"
+
+
+def test_run_record_names_the_builds(tmp_path):
+    engine = tmp_path / "v8" / "chess-engine"
+    engine.parent.mkdir()
+    engine.write_bytes(b"binary")
+    engine.with_name("build.json").write_text('{"commit": "abc"}', encoding="utf-8")
+    argv = ["--engine-dir", str(tmp_path), "--cutechess", sys.executable]
+    record = tournament.run_record(tournament.parse_args(argv), ["v8"], ["cutechess-cli"])
+    assert record["engines"] == [
+        {
+            "name": "v8",
+            "sha256": hashlib.sha256(b"binary").hexdigest(),
+            "build": {"commit": "abc"},
+        }
+    ]
+    assert len(record["tools"]["commit"]) == 40
 
 
 # --- Progression --------------------------------------------------------------------------------
