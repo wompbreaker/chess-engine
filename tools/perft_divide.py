@@ -1,7 +1,6 @@
-#!/usr/bin/env python3
 """Perft divide, with automatic bisection against python-chess.
 
-Plain divide prints the node count per root move::
+Plain divide prints the engine's node count per root move::
 
     python3 tools/perft_divide.py --depth 4 --fen "<fen>"
 
@@ -15,32 +14,15 @@ wrong. That position and its move-set difference is almost always the bug::
 from __future__ import annotations
 
 import argparse
-import sys
-import time
 from pathlib import Path
 
 import chess
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
-
-from engine.board import Position
-from engine.move import move_to_uci
-from engine.movegen import generate_legal, move_from_uci
-from engine.perft import divide, perft
-from engine.types import STARTING_FEN
+from engines import binary_path
+from uci import UciProcess
 
 
-def reference_divide(fen: str, depth: int) -> dict[str, int]:
-    board = chess.Board(fen)
-    counts = {}
-    for move in board.legal_moves:
-        board.push(move)
-        counts[move.uci()] = reference_perft(board, depth - 1)
-        board.pop()
-    return counts
-
-
-def reference_perft(board, depth: int) -> int:
+def reference_perft(board: chess.Board, depth: int) -> int:
     if depth == 0:
         return 1
     if depth == 1:
@@ -53,62 +35,59 @@ def reference_perft(board, depth: int) -> int:
     return total
 
 
-def run_divide(fen: str, depth: int) -> None:
-    pos = Position(fen)
-    start = time.perf_counter()
-    counts = divide(pos, depth)
-    elapsed = time.perf_counter() - start
-    for uci in sorted(counts):
-        print(f"{uci}: {counts[uci]}")
-    total = sum(counts.values())
-    print(f"\nnodes {total}  moves {len(counts)}  time {elapsed:.2f}s", end="")
-    print(f"  nps {int(total / elapsed):,}" if elapsed > 0 else "")
+def reference_divide(fen: str, depth: int) -> dict[str, int]:
+    board = chess.Board(fen)
+    counts = {}
+    for move in board.legal_moves:
+        board.push(move)
+        counts[move.uci()] = reference_perft(board, depth - 1)
+        board.pop()
+    return counts
 
 
-def bisect(fen: str, depth: int, path: list[str]) -> bool:
+def bisect(engine: UciProcess, fen: str, depth: int, path: list[str]) -> bool:
     """Descend into the first mismatching move. Returns True if a mismatch was found."""
-    ours = divide(Position(fen), depth)
+    ours = engine.divide(fen, depth)
     theirs = reference_divide(fen, depth)
 
-    only_ours = sorted(set(ours) - set(theirs))
-    only_theirs = sorted(set(theirs) - set(ours))
-    if only_ours or only_theirs:
-        report(fen, path, only_ours, only_theirs)
+    extra = sorted(set(ours) - set(theirs))
+    missing = sorted(set(theirs) - set(ours))
+    if extra or missing:
+        report(fen, path, extra, missing)
         return True
 
     for uci in sorted(ours):
         if ours[uci] == theirs[uci]:
             continue
         print(f"{' '.join(path) or '(root)'}: {uci} gives {ours[uci]}, expected {theirs[uci]}")
-        if depth == 1:
+        board = chess.Board(fen)
+        board.push_uci(uci)
+        # If the child looks right on its own, the engine only goes wrong by playing the
+        # move, so the parent and this move are the shallowest description of the bug.
+        if depth == 1 or not bisect(engine, board.fen(), depth - 1, [*path, uci]):
             report(fen, [*path, uci], [], [])
-            return True
-        pos = Position(fen)
-        pos.make_move(move_from_uci(pos, uci))
-        return bisect(pos.fen(), depth - 1, [*path, uci])
-
+        return True
     return False
 
 
-def report(fen: str, path: list[str], only_ours: list[str], only_theirs: list[str]) -> None:
-    pos = Position(fen)
+def report(fen: str, path: list[str], extra: list[str], missing: list[str]) -> None:
     print("\n=== shallowest wrong position ===")
     print(f"path:  {' '.join(path) if path else '(root)'}")
     print(f"fen:   {fen}")
-    print(pos)
-    if only_ours:
-        print(f"\nwe generate these illegally: {' '.join(only_ours)}")
-    if only_theirs:
-        print(f"\nwe are missing these legal moves: {' '.join(only_theirs)}")
-    if not only_ours and not only_theirs:
-        print("\nmove sets agree here; the discrepancy is deeper in the tree")
-    print(f"\nour legal moves ({len(generate_legal(pos))}):")
-    print("  " + " ".join(sorted(move_to_uci(m) for m in generate_legal(pos))))
+    print(chess.Board(fen))
+    if extra:
+        print(f"\nillegal moves generated: {' '.join(extra)}")
+    if missing:
+        print(f"\nlegal moves missing: {' '.join(missing)}")
+    if not extra and not missing:
+        print("\nthe move sets agree here; look at how the last move is made or unmade")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fen", default=STARTING_FEN)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument("--fen", default=chess.STARTING_FEN)
     parser.add_argument("--depth", type=int, default=4)
     parser.add_argument(
         "--bisect",
@@ -116,22 +95,32 @@ def main() -> int:
         help="compare against python-chess and locate the shallowest wrong position",
     )
     parser.add_argument("--moves", nargs="*", default=[], help="UCI moves to play first")
+    parser.add_argument("--engine", type=Path, default=binary_path("dev"), help="a UCI engine")
     args = parser.parse_args()
+    if args.depth < 1:
+        parser.error("--depth must be at least 1")
 
-    pos = Position(args.fen)
+    board = chess.Board(args.fen)
     for uci in args.moves:
-        pos.make_move(move_from_uci(pos, uci))
-    fen = pos.fen()
+        board.push_uci(uci)
+    fen = board.fen()
 
-    if not args.bisect:
-        run_divide(fen, args.depth)
+    engine = UciProcess([str(args.engine)])
+    try:
+        if args.bisect:
+            print(f"comparing depth {args.depth} against python-chess ...")
+            if bisect(engine, fen, args.depth, []):
+                return 1
+        counts = engine.divide(fen, args.depth)
+        if args.bisect:
+            print(f"no mismatch: perft({args.depth}) = {sum(counts.values())}")
+            return 0
+        for uci, count in counts.items():
+            print(f"{uci}: {count}")
+        print(f"\nnodes {sum(counts.values())}  moves {len(counts)}")
         return 0
-
-    print(f"comparing depth {args.depth} against python-chess ...")
-    if bisect(fen, args.depth, []):
-        return 1
-    print(f"no mismatch: perft({args.depth}) = {perft(Position(fen), args.depth)}")
-    return 0
+    finally:
+        engine.close()
 
 
 if __name__ == "__main__":

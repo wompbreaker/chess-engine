@@ -1,0 +1,3041 @@
+Warning: Invalid FEN string: # 600 balanced openings 0 1
+Warning: The opening suite is incompatible with the current chess variant
+Warning: Invalid FEN string: # kept when a 0 1
+Warning: The opening suite is incompatible with the current chess variant
+Started game 1 of 1000 (v3.5 vs v4)
+Warning: Invalid FEN string: # `python3 tools/tournament.py make-openings 0 1
+Warning: The opening suite is incompatible with the current chess variant
+Started game 2 of 1000 (v4 vs v3.5)
+Started game 3 of 1000 (v3.5 vs v4)
+Finished game 1 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 0 - 1 - 0  [0.000] 1
+Started game 4 of 1000 (v4 vs v3.5)
+Finished game 2 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 1 - 1 - 0  [0.500] 2
+Started game 5 of 1000 (v3.5 vs v4)
+Finished game 4 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 1 - 2 - 0  [0.333] 3
+Started game 6 of 1000 (v4 vs v3.5)
+Finished game 5 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 1 - 2 - 1  [0.375] 4
+Started game 7 of 1000 (v3.5 vs v4)
+Finished game 6 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 1 - 2 - 2  [0.400] 5
+Started game 8 of 1000 (v4 vs v3.5)
+Finished game 3 (v3.5 vs v4): 1/2-1/2 {Draw by fifty moves rule}
+Score of v3.5 vs v4: 1 - 2 - 3  [0.417] 6
+Started game 9 of 1000 (v3.5 vs v4)
+Finished game 7 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 1 - 2 - 4  [0.429] 7
+Started game 10 of 1000 (v4 vs v3.5)
+Finished game 8 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 1 - 3 - 4  [0.375] 8
+Started game 11 of 1000 (v3.5 vs v4)
+Finished game 10 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 1 - 3 - 5  [0.389] 9
+Started game 12 of 1000 (v4 vs v3.5)
+Finished game 11 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 1 - 4 - 5  [0.350] 10
+Started game 13 of 1000 (v3.5 vs v4)
+Finished game 13 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 1 - 5 - 5  [0.318] 11
+Started game 14 of 1000 (v4 vs v3.5)
+Finished game 12 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 2 - 5 - 5  [0.375] 12
+Started game 15 of 1000 (v3.5 vs v4)
+Finished game 15 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 3 - 5 - 5  [0.423] 13
+Started game 16 of 1000 (v4 vs v3.5)
+Finished game 14 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 4 - 5 - 5  [0.464] 14
+Started game 17 of 1000 (v3.5 vs v4)
+Finished game 9 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 4 - 5 - 6  [0.467] 15
+Started game 18 of 1000 (v4 vs v3.5)
+Finished game 17 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 4 - 6 - 6  [0.438] 16
+Started game 19 of 1000 (v3.5 vs v4)
+Finished game 16 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 5 - 6 - 6  [0.471] 17
+Started game 20 of 1000 (v4 vs v3.5)
+Finished game 19 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 5 - 6 - 7  [0.472] 18
+Started game 21 of 1000 (v3.5 vs v4)
+Finished game 20 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 6 - 6 - 7  [0.500] 19
+Started game 22 of 1000 (v4 vs v3.5)
+Finished game 21 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 6 - 7 - 7  [0.475] 20
+Started game 23 of 1000 (v3.5 vs v4)
+Finished game 22 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 7 - 7 - 7  [0.500] 21
+Started game 24 of 1000 (v4 vs v3.5)
+Finished game 23 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 8 - 7 - 7  [0.523] 22
+Started game 25 of 1000 (v3.5 vs v4)
+Finished game 18 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 9 - 7 - 7  [0.543] 23
+Started game 26 of 1000 (v4 vs v3.5)
+Finished game 25 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 9 - 8 - 7  [0.521] 24
+Started game 27 of 1000 (v3.5 vs v4)
+Finished game 24 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 10 - 8 - 7  [0.540] 25
+Started game 28 of 1000 (v4 vs v3.5)
+Finished game 27 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 11 - 8 - 7  [0.558] 26
+Started game 29 of 1000 (v3.5 vs v4)
+Finished game 28 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 11 - 9 - 7  [0.537] 27
+Started game 30 of 1000 (v4 vs v3.5)
+Finished game 30 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 11 - 10 - 7  [0.518] 28
+Started game 31 of 1000 (v3.5 vs v4)
+Finished game 26 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 11 - 11 - 7  [0.500] 29
+Started game 32 of 1000 (v4 vs v3.5)
+Finished game 29 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 12 - 11 - 7  [0.517] 30
+Started game 33 of 1000 (v3.5 vs v4)
+Finished game 31 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 13 - 11 - 7  [0.532] 31
+Started game 34 of 1000 (v4 vs v3.5)
+Finished game 32 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 13 - 12 - 7  [0.516] 32
+Started game 35 of 1000 (v3.5 vs v4)
+Finished game 35 (v3.5 vs v4): 1-0 {White mates}
+Score of v3.5 vs v4: 14 - 12 - 7  [0.530] 33
+Started game 36 of 1000 (v4 vs v3.5)
+Finished game 33 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 14 - 12 - 8  [0.529] 34
+Started game 37 of 1000 (v3.5 vs v4)
+Finished game 34 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 14 - 12 - 9  [0.529] 35
+Started game 38 of 1000 (v4 vs v3.5)
+Finished game 36 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 15 - 12 - 9  [0.542] 36
+Started game 39 of 1000 (v3.5 vs v4)
+Finished game 38 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 16 - 12 - 9  [0.554] 37
+Started game 40 of 1000 (v4 vs v3.5)
+Finished game 39 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 17 - 12 - 9  [0.566] 38
+Started game 41 of 1000 (v3.5 vs v4)
+Finished game 40 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 17 - 13 - 9  [0.551] 39
+Started game 42 of 1000 (v4 vs v3.5)
+Finished game 42 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 18 - 13 - 9  [0.563] 40
+Started game 43 of 1000 (v3.5 vs v4)
+Finished game 43 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 19 - 13 - 9  [0.573] 41
+Started game 44 of 1000 (v4 vs v3.5)
+Finished game 37 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 19 - 13 - 10  [0.571] 42
+Started game 45 of 1000 (v3.5 vs v4)
+Finished game 41 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 19 - 13 - 11  [0.570] 43
+Started game 46 of 1000 (v4 vs v3.5)
+Finished game 45 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 19 - 14 - 11  [0.557] 44
+Started game 47 of 1000 (v3.5 vs v4)
+Finished game 44 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 19 - 14 - 12  [0.556] 45
+Started game 48 of 1000 (v4 vs v3.5)
+Finished game 47 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 20 - 14 - 12  [0.565] 46
+Started game 49 of 1000 (v3.5 vs v4)
+Finished game 46 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 20 - 14 - 13  [0.564] 47
+Started game 50 of 1000 (v4 vs v3.5)
+Finished game 49 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 20 - 15 - 13  [0.552] 48
+Started game 51 of 1000 (v3.5 vs v4)
+Finished game 48 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 20 - 16 - 13  [0.541] 49
+Started game 52 of 1000 (v4 vs v3.5)
+Finished game 52 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 20 - 17 - 13  [0.530] 50
+Started game 53 of 1000 (v3.5 vs v4)
+Finished game 50 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 20 - 17 - 14  [0.529] 51
+Started game 54 of 1000 (v4 vs v3.5)
+Finished game 53 (v3.5 vs v4): 0-1 {Black mates}
+Score of v3.5 vs v4: 20 - 18 - 14  [0.519] 52
+Started game 55 of 1000 (v3.5 vs v4)
+Finished game 51 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 20 - 19 - 14  [0.509] 53
+Started game 56 of 1000 (v4 vs v3.5)
+Finished game 56 (v4 vs v3.5): 0-1 {Black mates}
+Score of v3.5 vs v4: 21 - 19 - 14  [0.519] 54
+Started game 57 of 1000 (v3.5 vs v4)
+Finished game 55 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 21 - 20 - 14  [0.509] 55
+Started game 58 of 1000 (v4 vs v3.5)
+Finished game 54 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 22 - 20 - 14  [0.518] 56
+Started game 59 of 1000 (v3.5 vs v4)
+Finished game 57 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 22 - 21 - 14  [0.509] 57
+Started game 60 of 1000 (v4 vs v3.5)
+Finished game 58 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 22 - 21 - 15  [0.509] 58
+Started game 61 of 1000 (v3.5 vs v4)
+Finished game 60 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 23 - 21 - 15  [0.517] 59
+Started game 62 of 1000 (v4 vs v3.5)
+Finished game 59 (v3.5 vs v4): 0-1 {Black mates}
+Score of v3.5 vs v4: 23 - 22 - 15  [0.508] 60
+Started game 63 of 1000 (v3.5 vs v4)
+Finished game 62 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 23 - 23 - 15  [0.500] 61
+Started game 64 of 1000 (v4 vs v3.5)
+Finished game 61 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 23 - 24 - 15  [0.492] 62
+Started game 65 of 1000 (v3.5 vs v4)
+Finished game 63 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 23 - 25 - 15  [0.484] 63
+Started game 66 of 1000 (v4 vs v3.5)
+Finished game 64 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 23 - 25 - 16  [0.484] 64
+Started game 67 of 1000 (v3.5 vs v4)
+Finished game 65 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 23 - 26 - 16  [0.477] 65
+Started game 68 of 1000 (v4 vs v3.5)
+Finished game 66 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 23 - 27 - 16  [0.470] 66
+Started game 69 of 1000 (v3.5 vs v4)
+Finished game 69 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 24 - 27 - 16  [0.478] 67
+Started game 70 of 1000 (v4 vs v3.5)
+Finished game 67 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 24 - 27 - 17  [0.478] 68
+Started game 71 of 1000 (v3.5 vs v4)
+Finished game 68 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 25 - 27 - 17  [0.486] 69
+Started game 72 of 1000 (v4 vs v3.5)
+Finished game 71 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 26 - 27 - 17  [0.493] 70
+Started game 73 of 1000 (v3.5 vs v4)
+Finished game 70 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 26 - 28 - 17  [0.486] 71
+Started game 74 of 1000 (v4 vs v3.5)
+Finished game 72 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 27 - 28 - 17  [0.493] 72
+Started game 75 of 1000 (v3.5 vs v4)
+Finished game 73 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 28 - 28 - 17  [0.500] 73
+Started game 76 of 1000 (v4 vs v3.5)
+Finished game 75 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 29 - 28 - 17  [0.507] 74
+Started game 77 of 1000 (v3.5 vs v4)
+Finished game 76 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 30 - 28 - 17  [0.513] 75
+Started game 78 of 1000 (v4 vs v3.5)
+Finished game 77 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 31 - 28 - 17  [0.520] 76
+Started game 79 of 1000 (v3.5 vs v4)
+Finished game 74 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 31 - 29 - 17  [0.513] 77
+Started game 80 of 1000 (v4 vs v3.5)
+Finished game 79 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 31 - 29 - 18  [0.513] 78
+Started game 81 of 1000 (v3.5 vs v4)
+Finished game 81 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 32 - 29 - 18  [0.519] 79
+Started game 82 of 1000 (v4 vs v3.5)
+Finished game 80 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 32 - 30 - 18  [0.512] 80
+Started game 83 of 1000 (v3.5 vs v4)
+Finished game 83 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 33 - 30 - 18  [0.519] 81
+Started game 84 of 1000 (v4 vs v3.5)
+Finished game 82 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 34 - 30 - 18  [0.524] 82
+Started game 85 of 1000 (v3.5 vs v4)
+Finished game 84 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 35 - 30 - 18  [0.530] 83
+Started game 86 of 1000 (v4 vs v3.5)
+Finished game 78 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 35 - 30 - 19  [0.530] 84
+Started game 87 of 1000 (v3.5 vs v4)
+Finished game 86 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 36 - 30 - 19  [0.535] 85
+Started game 88 of 1000 (v4 vs v3.5)
+Finished game 85 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 37 - 30 - 19  [0.541] 86
+Started game 89 of 1000 (v3.5 vs v4)
+Finished game 87 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 37 - 31 - 19  [0.534] 87
+Started game 90 of 1000 (v4 vs v3.5)
+Finished game 88 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 37 - 31 - 20  [0.534] 88
+Started game 91 of 1000 (v3.5 vs v4)
+Finished game 90 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 37 - 32 - 20  [0.528] 89
+Started game 92 of 1000 (v4 vs v3.5)
+Finished game 92 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 38 - 32 - 20  [0.533] 90
+Started game 93 of 1000 (v3.5 vs v4)
+Finished game 89 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 39 - 32 - 20  [0.538] 91
+Started game 94 of 1000 (v4 vs v3.5)
+Finished game 91 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 39 - 33 - 20  [0.533] 92
+Started game 95 of 1000 (v3.5 vs v4)
+Finished game 93 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 40 - 33 - 20  [0.538] 93
+Started game 96 of 1000 (v4 vs v3.5)
+Finished game 96 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 40 - 34 - 20  [0.532] 94
+Started game 97 of 1000 (v3.5 vs v4)
+Finished game 95 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 40 - 35 - 20  [0.526] 95
+Started game 98 of 1000 (v4 vs v3.5)
+Finished game 98 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 40 - 36 - 20  [0.521] 96
+Started game 99 of 1000 (v3.5 vs v4)
+Finished game 97 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 40 - 37 - 20  [0.515] 97
+Started game 100 of 1000 (v4 vs v3.5)
+Finished game 94 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 40 - 37 - 21  [0.515] 98
+Started game 101 of 1000 (v3.5 vs v4)
+Finished game 99 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 41 - 37 - 21  [0.520] 99
+Started game 102 of 1000 (v4 vs v3.5)
+Finished game 100 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 41 - 38 - 21  [0.515] 100
+Started game 103 of 1000 (v3.5 vs v4)
+Finished game 102 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 42 - 38 - 21  [0.520] 101
+Started game 104 of 1000 (v4 vs v3.5)
+Finished game 101 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 42 - 39 - 21  [0.515] 102
+Started game 105 of 1000 (v3.5 vs v4)
+Finished game 103 (v3.5 vs v4): 1-0 {White mates}
+Score of v3.5 vs v4: 43 - 39 - 21  [0.519] 103
+Started game 106 of 1000 (v4 vs v3.5)
+Finished game 106 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 44 - 39 - 21  [0.524] 104
+Started game 107 of 1000 (v3.5 vs v4)
+Finished game 104 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 44 - 39 - 22  [0.524] 105
+Started game 108 of 1000 (v4 vs v3.5)
+Finished game 107 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 45 - 39 - 22  [0.528] 106
+Started game 109 of 1000 (v3.5 vs v4)
+Finished game 105 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 46 - 39 - 22  [0.533] 107
+Started game 110 of 1000 (v4 vs v3.5)
+Finished game 110 (v4 vs v3.5): 1-0 {White mates}
+Score of v3.5 vs v4: 46 - 40 - 22  [0.528] 108
+Started game 111 of 1000 (v3.5 vs v4)
+Finished game 109 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 46 - 40 - 23  [0.528] 109
+Started game 112 of 1000 (v4 vs v3.5)
+Finished game 112 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 47 - 40 - 23  [0.532] 110
+Started game 113 of 1000 (v3.5 vs v4)
+Finished game 111 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 47 - 40 - 24  [0.532] 111
+Started game 114 of 1000 (v4 vs v3.5)
+Finished game 113 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 47 - 41 - 24  [0.527] 112
+Started game 115 of 1000 (v3.5 vs v4)
+Finished game 108 (v4 vs v3.5): 1/2-1/2 {Draw by fifty moves rule}
+Score of v3.5 vs v4: 47 - 41 - 25  [0.527] 113
+Started game 116 of 1000 (v4 vs v3.5)
+Finished game 116 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 48 - 41 - 25  [0.531] 114
+Started game 117 of 1000 (v3.5 vs v4)
+Finished game 114 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 48 - 41 - 26  [0.530] 115
+Started game 118 of 1000 (v4 vs v3.5)
+Finished game 117 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 48 - 42 - 26  [0.526] 116
+Started game 119 of 1000 (v3.5 vs v4)
+Finished game 118 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 49 - 42 - 26  [0.530] 117
+Started game 120 of 1000 (v4 vs v3.5)
+Finished game 119 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 49 - 43 - 26  [0.525] 118
+Started game 121 of 1000 (v3.5 vs v4)
+Finished game 120 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 49 - 43 - 27  [0.525] 119
+Started game 122 of 1000 (v4 vs v3.5)
+Finished game 115 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 49 - 43 - 28  [0.525] 120
+Started game 123 of 1000 (v3.5 vs v4)
+Finished game 121 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 49 - 43 - 29  [0.525] 121
+Finished game 122 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 49 - 44 - 29  [0.520] 122
+Started game 124 of 1000 (v4 vs v3.5)
+Started game 125 of 1000 (v3.5 vs v4)
+Finished game 123 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 49 - 45 - 29  [0.516] 123
+Started game 126 of 1000 (v4 vs v3.5)
+Finished game 124 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 49 - 46 - 29  [0.512] 124
+Started game 127 of 1000 (v3.5 vs v4)
+Finished game 127 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 50 - 46 - 29  [0.516] 125
+Started game 128 of 1000 (v4 vs v3.5)
+Finished game 125 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 51 - 46 - 29  [0.520] 126
+Started game 129 of 1000 (v3.5 vs v4)
+Finished game 126 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 52 - 46 - 29  [0.524] 127
+Started game 130 of 1000 (v4 vs v3.5)
+Finished game 129 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 53 - 46 - 29  [0.527] 128
+Started game 131 of 1000 (v3.5 vs v4)
+Finished game 130 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 54 - 46 - 29  [0.531] 129
+Started game 132 of 1000 (v4 vs v3.5)
+Finished game 128 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 55 - 46 - 29  [0.535] 130
+Started game 133 of 1000 (v3.5 vs v4)
+Finished game 131 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 55 - 46 - 30  [0.534] 131
+Started game 134 of 1000 (v4 vs v3.5)
+Finished game 133 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 55 - 46 - 31  [0.534] 132
+Started game 135 of 1000 (v3.5 vs v4)
+Finished game 132 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 55 - 46 - 32  [0.534] 133
+Started game 136 of 1000 (v4 vs v3.5)
+Finished game 134 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 55 - 46 - 33  [0.534] 134
+Started game 137 of 1000 (v3.5 vs v4)
+Finished game 135 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 55 - 47 - 33  [0.530] 135
+Started game 138 of 1000 (v4 vs v3.5)
+Finished game 137 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 56 - 47 - 33  [0.533] 136
+Started game 139 of 1000 (v3.5 vs v4)
+Finished game 136 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 56 - 47 - 34  [0.533] 137
+Started game 140 of 1000 (v4 vs v3.5)
+Finished game 138 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 56 - 48 - 34  [0.529] 138
+Started game 141 of 1000 (v3.5 vs v4)
+Finished game 141 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 57 - 48 - 34  [0.532] 139
+Started game 142 of 1000 (v4 vs v3.5)
+Finished game 140 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 57 - 49 - 34  [0.529] 140
+Started game 143 of 1000 (v3.5 vs v4)
+Finished game 139 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 57 - 49 - 35  [0.528] 141
+Started game 144 of 1000 (v4 vs v3.5)
+Finished game 142 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 57 - 50 - 35  [0.525] 142
+Started game 145 of 1000 (v3.5 vs v4)
+Finished game 144 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 57 - 51 - 35  [0.521] 143
+Started game 146 of 1000 (v4 vs v3.5)
+Finished game 145 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 57 - 51 - 36  [0.521] 144
+Started game 147 of 1000 (v3.5 vs v4)
+Finished game 147 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 57 - 51 - 37  [0.521] 145
+Started game 148 of 1000 (v4 vs v3.5)
+Finished game 143 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 57 - 51 - 38  [0.521] 146
+Started game 149 of 1000 (v3.5 vs v4)
+Finished game 149 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 57 - 52 - 38  [0.517] 147
+Started game 150 of 1000 (v4 vs v3.5)
+Finished game 148 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 58 - 52 - 38  [0.520] 148
+Started game 151 of 1000 (v3.5 vs v4)
+Finished game 146 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 59 - 52 - 38  [0.523] 149
+Started game 152 of 1000 (v4 vs v3.5)
+Finished game 151 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 60 - 52 - 38  [0.527] 150
+Started game 153 of 1000 (v3.5 vs v4)
+Finished game 152 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 61 - 52 - 38  [0.530] 151
+Started game 154 of 1000 (v4 vs v3.5)
+Finished game 153 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 61 - 53 - 38  [0.526] 152
+Started game 155 of 1000 (v3.5 vs v4)
+Finished game 150 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 62 - 53 - 38  [0.529] 153
+Started game 156 of 1000 (v4 vs v3.5)
+Finished game 154 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 63 - 53 - 38  [0.532] 154
+Started game 157 of 1000 (v3.5 vs v4)
+Finished game 156 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 64 - 53 - 38  [0.535] 155
+Started game 158 of 1000 (v4 vs v3.5)
+Finished game 157 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 65 - 53 - 38  [0.538] 156
+Started game 159 of 1000 (v3.5 vs v4)
+Finished game 158 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 65 - 54 - 38  [0.535] 157
+Started game 160 of 1000 (v4 vs v3.5)
+Finished game 159 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 65 - 54 - 39  [0.535] 158
+Started game 161 of 1000 (v3.5 vs v4)
+Finished game 155 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 65 - 54 - 40  [0.535] 159
+Started game 162 of 1000 (v4 vs v3.5)
+Finished game 161 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 66 - 54 - 40  [0.537] 160
+Started game 163 of 1000 (v3.5 vs v4)
+Finished game 163 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 66 - 55 - 40  [0.534] 161
+Started game 164 of 1000 (v4 vs v3.5)
+Finished game 160 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 66 - 55 - 41  [0.534] 162
+Started game 165 of 1000 (v3.5 vs v4)
+Finished game 164 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 67 - 55 - 41  [0.537] 163
+Started game 166 of 1000 (v4 vs v3.5)
+Finished game 166 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 68 - 55 - 41  [0.540] 164
+Started game 167 of 1000 (v3.5 vs v4)
+Finished game 162 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 68 - 55 - 42  [0.539] 165
+Started game 168 of 1000 (v4 vs v3.5)
+Finished game 167 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 69 - 55 - 42  [0.542] 166
+Started game 169 of 1000 (v3.5 vs v4)
+Finished game 168 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 69 - 55 - 43  [0.542] 167
+Started game 170 of 1000 (v4 vs v3.5)
+Finished game 169 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 69 - 56 - 43  [0.539] 168
+Started game 171 of 1000 (v3.5 vs v4)
+Finished game 170 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 69 - 57 - 43  [0.536] 169
+Started game 172 of 1000 (v4 vs v3.5)
+Finished game 165 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 69 - 57 - 44  [0.535] 170
+Started game 173 of 1000 (v3.5 vs v4)
+Finished game 173 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 69 - 58 - 44  [0.532] 171
+Started game 174 of 1000 (v4 vs v3.5)
+Finished game 174 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 70 - 58 - 44  [0.535] 172
+Started game 175 of 1000 (v3.5 vs v4)
+Finished game 171 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 70 - 58 - 45  [0.535] 173
+Started game 176 of 1000 (v4 vs v3.5)
+Finished game 172 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 71 - 58 - 45  [0.537] 174
+Started game 177 of 1000 (v3.5 vs v4)
+Finished game 176 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 72 - 58 - 45  [0.540] 175
+Started game 178 of 1000 (v4 vs v3.5)
+Finished game 175 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 72 - 59 - 45  [0.537] 176
+Started game 179 of 1000 (v3.5 vs v4)
+Finished game 178 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 72 - 60 - 45  [0.534] 177
+Started game 180 of 1000 (v4 vs v3.5)
+Finished game 180 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 72 - 61 - 45  [0.531] 178
+Started game 181 of 1000 (v3.5 vs v4)
+Finished game 179 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 72 - 62 - 45  [0.528] 179
+Started game 182 of 1000 (v4 vs v3.5)
+Finished game 177 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 72 - 62 - 46  [0.528] 180
+Started game 183 of 1000 (v3.5 vs v4)
+Finished game 181 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 72 - 62 - 47  [0.528] 181
+Started game 184 of 1000 (v4 vs v3.5)
+Finished game 182 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 73 - 62 - 47  [0.530] 182
+Started game 185 of 1000 (v3.5 vs v4)
+Finished game 184 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 73 - 63 - 47  [0.527] 183
+Started game 186 of 1000 (v4 vs v3.5)
+Finished game 186 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 74 - 63 - 47  [0.530] 184
+Started game 187 of 1000 (v3.5 vs v4)
+Finished game 183 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 74 - 64 - 47  [0.527] 185
+Started game 188 of 1000 (v4 vs v3.5)
+Finished game 187 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 74 - 65 - 47  [0.524] 186
+Started game 189 of 1000 (v3.5 vs v4)
+Finished game 185 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 75 - 65 - 47  [0.527] 187
+Started game 190 of 1000 (v4 vs v3.5)
+Finished game 190 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 76 - 65 - 47  [0.529] 188
+Started game 191 of 1000 (v3.5 vs v4)
+Finished game 188 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 77 - 65 - 47  [0.532] 189
+Started game 192 of 1000 (v4 vs v3.5)
+Finished game 189 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 77 - 66 - 47  [0.529] 190
+Started game 193 of 1000 (v3.5 vs v4)
+Finished game 191 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 77 - 66 - 48  [0.529] 191
+Started game 194 of 1000 (v4 vs v3.5)
+Finished game 193 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 78 - 66 - 48  [0.531] 192
+Started game 195 of 1000 (v3.5 vs v4)
+Finished game 194 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 79 - 66 - 48  [0.534] 193
+Started game 196 of 1000 (v4 vs v3.5)
+Finished game 195 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 80 - 66 - 48  [0.536] 194
+Started game 197 of 1000 (v3.5 vs v4)
+Finished game 197 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 80 - 67 - 48  [0.533] 195
+Started game 198 of 1000 (v4 vs v3.5)
+Finished game 192 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 80 - 67 - 49  [0.533] 196
+Started game 199 of 1000 (v3.5 vs v4)
+Finished game 196 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 80 - 67 - 50  [0.533] 197
+Started game 200 of 1000 (v4 vs v3.5)
+Finished game 200 (v4 vs v3.5): 1-0 {White mates}
+Score of v3.5 vs v4: 80 - 68 - 50  [0.530] 198
+Started game 201 of 1000 (v3.5 vs v4)
+Finished game 198 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 80 - 68 - 51  [0.530] 199
+Started game 202 of 1000 (v4 vs v3.5)
+Finished game 201 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 81 - 68 - 51  [0.532] 200
+Started game 203 of 1000 (v3.5 vs v4)
+Finished game 202 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 82 - 68 - 51  [0.535] 201
+Started game 204 of 1000 (v4 vs v3.5)
+Finished game 199 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 83 - 68 - 51  [0.537] 202
+Started game 205 of 1000 (v3.5 vs v4)
+Finished game 203 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 83 - 69 - 51  [0.534] 203
+Started game 206 of 1000 (v4 vs v3.5)
+Finished game 206 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 83 - 70 - 51  [0.532] 204
+Started game 207 of 1000 (v3.5 vs v4)
+Finished game 204 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 84 - 70 - 51  [0.534] 205
+Started game 208 of 1000 (v4 vs v3.5)
+Finished game 205 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 84 - 71 - 51  [0.532] 206
+Started game 209 of 1000 (v3.5 vs v4)
+Finished game 208 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 84 - 71 - 52  [0.531] 207
+Started game 210 of 1000 (v4 vs v3.5)
+Finished game 207 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 84 - 71 - 53  [0.531] 208
+Started game 211 of 1000 (v3.5 vs v4)
+Finished game 210 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 85 - 71 - 53  [0.533] 209
+Started game 212 of 1000 (v4 vs v3.5)
+Finished game 211 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 86 - 71 - 53  [0.536] 210
+Started game 213 of 1000 (v3.5 vs v4)
+Finished game 212 (v4 vs v3.5): 1-0 {White mates}
+Score of v3.5 vs v4: 86 - 72 - 53  [0.533] 211
+Started game 214 of 1000 (v4 vs v3.5)
+Finished game 209 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 87 - 72 - 53  [0.535] 212
+Started game 215 of 1000 (v3.5 vs v4)
+Finished game 214 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 88 - 72 - 53  [0.538] 213
+Started game 216 of 1000 (v4 vs v3.5)
+Finished game 215 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 89 - 72 - 53  [0.540] 214
+Started game 217 of 1000 (v3.5 vs v4)
+Finished game 213 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 89 - 72 - 54  [0.540] 215
+Started game 218 of 1000 (v4 vs v3.5)
+Finished game 216 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 89 - 73 - 54  [0.537] 216
+Started game 219 of 1000 (v3.5 vs v4)
+Finished game 217 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 90 - 73 - 54  [0.539] 217
+Started game 220 of 1000 (v4 vs v3.5)
+Finished game 219 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 90 - 74 - 54  [0.537] 218
+Started game 221 of 1000 (v3.5 vs v4)
+Finished game 218 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 91 - 74 - 54  [0.539] 219
+Started game 222 of 1000 (v4 vs v3.5)
+Finished game 220 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 91 - 75 - 54  [0.536] 220
+Started game 223 of 1000 (v3.5 vs v4)
+Finished game 221 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 91 - 76 - 54  [0.534] 221
+Started game 224 of 1000 (v4 vs v3.5)
+Finished game 222 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 91 - 77 - 54  [0.532] 222
+Started game 225 of 1000 (v3.5 vs v4)
+Finished game 225 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 91 - 78 - 54  [0.529] 223
+Started game 226 of 1000 (v4 vs v3.5)
+Finished game 226 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 91 - 79 - 54  [0.527] 224
+Started game 227 of 1000 (v3.5 vs v4)
+Finished game 224 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 91 - 79 - 55  [0.527] 225
+Started game 228 of 1000 (v4 vs v3.5)
+Finished game 227 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 92 - 79 - 55  [0.529] 226
+Started game 229 of 1000 (v3.5 vs v4)
+Finished game 229 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 92 - 80 - 55  [0.526] 227
+Started game 230 of 1000 (v4 vs v3.5)
+Finished game 223 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 92 - 80 - 56  [0.526] 228
+Started game 231 of 1000 (v3.5 vs v4)
+Finished game 228 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 92 - 80 - 57  [0.526] 229
+Started game 232 of 1000 (v4 vs v3.5)
+Finished game 231 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 93 - 80 - 57  [0.528] 230
+Started game 233 of 1000 (v3.5 vs v4)
+Finished game 233 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 94 - 80 - 57  [0.530] 231
+Started game 234 of 1000 (v4 vs v3.5)
+Finished game 234 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 94 - 81 - 57  [0.528] 232
+Started game 235 of 1000 (v3.5 vs v4)
+Finished game 230 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 94 - 81 - 58  [0.528] 233
+Started game 236 of 1000 (v4 vs v3.5)
+Finished game 235 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 95 - 81 - 58  [0.530] 234
+Finished game 236 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 96 - 81 - 58  [0.532] 235
+Started game 237 of 1000 (v3.5 vs v4)
+Started game 238 of 1000 (v4 vs v3.5)
+Finished game 237 (v3.5 vs v4): 1-0 {White mates}
+Score of v3.5 vs v4: 97 - 81 - 58  [0.534] 236
+Started game 239 of 1000 (v3.5 vs v4)
+Finished game 232 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 97 - 81 - 59  [0.534] 237
+Started game 240 of 1000 (v4 vs v3.5)
+Finished game 239 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 98 - 81 - 59  [0.536] 238
+Started game 241 of 1000 (v3.5 vs v4)
+Finished game 241 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 98 - 82 - 59  [0.533] 239
+Started game 242 of 1000 (v4 vs v3.5)
+Finished game 240 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 98 - 83 - 59  [0.531] 240
+Started game 243 of 1000 (v3.5 vs v4)
+Finished game 242 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 98 - 84 - 59  [0.529] 241
+Started game 244 of 1000 (v4 vs v3.5)
+Finished game 243 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 98 - 84 - 60  [0.529] 242
+Started game 245 of 1000 (v3.5 vs v4)
+Finished game 244 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 99 - 84 - 60  [0.531] 243
+Started game 246 of 1000 (v4 vs v3.5)
+Finished game 245 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 99 - 84 - 61  [0.531] 244
+Started game 247 of 1000 (v3.5 vs v4)
+Finished game 238 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 99 - 84 - 62  [0.531] 245
+Started game 248 of 1000 (v4 vs v3.5)
+Finished game 246 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 99 - 84 - 63  [0.530] 246
+Started game 249 of 1000 (v3.5 vs v4)
+Finished game 248 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 99 - 84 - 64  [0.530] 247
+Started game 250 of 1000 (v4 vs v3.5)
+Finished game 249 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 100 - 84 - 64  [0.532] 248
+Started game 251 of 1000 (v3.5 vs v4)
+Finished game 250 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 101 - 84 - 64  [0.534] 249
+Started game 252 of 1000 (v4 vs v3.5)
+Finished game 251 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 102 - 84 - 64  [0.536] 250
+Started game 253 of 1000 (v3.5 vs v4)
+Finished game 252 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 102 - 85 - 64  [0.534] 251
+Started game 254 of 1000 (v4 vs v3.5)
+Finished game 254 (v4 vs v3.5): 0-1 {Black mates}
+Score of v3.5 vs v4: 103 - 85 - 64  [0.536] 252
+Started game 255 of 1000 (v3.5 vs v4)
+Finished game 247 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 103 - 85 - 65  [0.536] 253
+Finished game 253 (v3.5 vs v4): 1-0 {White mates}
+Score of v3.5 vs v4: 104 - 85 - 65  [0.537] 254
+Started game 256 of 1000 (v4 vs v3.5)
+Started game 257 of 1000 (v3.5 vs v4)
+Finished game 255 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 104 - 86 - 65  [0.535] 255
+Started game 258 of 1000 (v4 vs v3.5)
+Finished game 258 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 105 - 86 - 65  [0.537] 256
+Started game 259 of 1000 (v3.5 vs v4)
+Finished game 256 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 105 - 87 - 65  [0.535] 257
+Started game 260 of 1000 (v4 vs v3.5)
+Finished game 257 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 105 - 87 - 66  [0.535] 258
+Started game 261 of 1000 (v3.5 vs v4)
+Finished game 260 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 105 - 88 - 66  [0.533] 259
+Started game 262 of 1000 (v4 vs v3.5)
+Finished game 261 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 105 - 89 - 66  [0.531] 260
+Started game 263 of 1000 (v3.5 vs v4)
+Finished game 259 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 105 - 89 - 67  [0.531] 261
+Started game 264 of 1000 (v4 vs v3.5)
+Finished game 262 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 105 - 89 - 68  [0.531] 262
+Started game 265 of 1000 (v3.5 vs v4)
+Finished game 265 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 106 - 89 - 68  [0.532] 263
+Started game 266 of 1000 (v4 vs v3.5)
+Finished game 266 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 107 - 89 - 68  [0.534] 264
+Started game 267 of 1000 (v3.5 vs v4)
+Finished game 267 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 107 - 89 - 69  [0.534] 265
+Started game 268 of 1000 (v4 vs v3.5)
+Finished game 263 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 107 - 89 - 70  [0.534] 266
+Started game 269 of 1000 (v3.5 vs v4)
+Finished game 264 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 107 - 89 - 71  [0.534] 267
+Started game 270 of 1000 (v4 vs v3.5)
+Finished game 269 (v3.5 vs v4): 0-1 {Black mates}
+Score of v3.5 vs v4: 107 - 90 - 71  [0.532] 268
+Started game 271 of 1000 (v3.5 vs v4)
+Finished game 270 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 107 - 91 - 71  [0.530] 269
+Started game 272 of 1000 (v4 vs v3.5)
+Finished game 268 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 108 - 91 - 71  [0.531] 270
+Started game 273 of 1000 (v3.5 vs v4)
+Finished game 272 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 108 - 92 - 71  [0.530] 271
+Started game 274 of 1000 (v4 vs v3.5)
+Finished game 271 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 108 - 92 - 72  [0.529] 272
+Started game 275 of 1000 (v3.5 vs v4)
+Finished game 274 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 109 - 92 - 72  [0.531] 273
+Started game 276 of 1000 (v4 vs v3.5)
+Finished game 275 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 109 - 93 - 72  [0.529] 274
+Started game 277 of 1000 (v3.5 vs v4)
+Finished game 277 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 110 - 93 - 72  [0.531] 275
+Started game 278 of 1000 (v4 vs v3.5)
+Finished game 273 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 111 - 93 - 72  [0.533] 276
+Started game 279 of 1000 (v3.5 vs v4)
+Finished game 278 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 111 - 94 - 72  [0.531] 277
+Started game 280 of 1000 (v4 vs v3.5)
+Finished game 279 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 112 - 94 - 72  [0.532] 278
+Started game 281 of 1000 (v3.5 vs v4)
+Finished game 276 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 113 - 94 - 72  [0.534] 279
+Started game 282 of 1000 (v4 vs v3.5)
+Finished game 280 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 113 - 95 - 72  [0.532] 280
+Started game 283 of 1000 (v3.5 vs v4)
+Finished game 282 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 113 - 96 - 72  [0.530] 281
+Started game 284 of 1000 (v4 vs v3.5)
+Finished game 284 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 114 - 96 - 72  [0.532] 282
+Started game 285 of 1000 (v3.5 vs v4)
+Finished game 281 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 114 - 96 - 73  [0.532] 283
+Started game 286 of 1000 (v4 vs v3.5)
+Finished game 283 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 114 - 97 - 73  [0.530] 284
+Started game 287 of 1000 (v3.5 vs v4)
+Finished game 286 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 115 - 97 - 73  [0.532] 285
+Started game 288 of 1000 (v4 vs v3.5)
+Finished game 288 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 116 - 97 - 73  [0.533] 286
+Started game 289 of 1000 (v3.5 vs v4)
+Finished game 289 (v3.5 vs v4): 1-0 {White mates}
+Score of v3.5 vs v4: 117 - 97 - 73  [0.535] 287
+Started game 290 of 1000 (v4 vs v3.5)
+Finished game 285 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 118 - 97 - 73  [0.536] 288
+Started game 291 of 1000 (v3.5 vs v4)
+Finished game 290 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 118 - 98 - 73  [0.535] 289
+Started game 292 of 1000 (v4 vs v3.5)
+Finished game 287 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 119 - 98 - 73  [0.536] 290
+Started game 293 of 1000 (v3.5 vs v4)
+Finished game 292 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 120 - 98 - 73  [0.538] 291
+Started game 294 of 1000 (v4 vs v3.5)
+Finished game 291 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 121 - 98 - 73  [0.539] 292
+Finished game 294 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 122 - 98 - 73  [0.541] 293
+Started game 295 of 1000 (v3.5 vs v4)
+Started game 296 of 1000 (v4 vs v3.5)
+Finished game 293 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 122 - 99 - 73  [0.539] 294
+Started game 297 of 1000 (v3.5 vs v4)
+Finished game 295 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 122 - 100 - 73  [0.537] 295
+Started game 298 of 1000 (v4 vs v3.5)
+Finished game 298 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 123 - 100 - 73  [0.539] 296
+Started game 299 of 1000 (v3.5 vs v4)
+Finished game 297 (v3.5 vs v4): 0-1 {Black mates}
+Score of v3.5 vs v4: 123 - 101 - 73  [0.537] 297
+Started game 300 of 1000 (v4 vs v3.5)
+Finished game 296 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 123 - 101 - 74  [0.537] 298
+Started game 301 of 1000 (v3.5 vs v4)
+Finished game 299 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 124 - 101 - 74  [0.538] 299
+Started game 302 of 1000 (v4 vs v3.5)
+Finished game 300 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 125 - 101 - 74  [0.540] 300
+Started game 303 of 1000 (v3.5 vs v4)
+Finished game 302 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 125 - 102 - 74  [0.538] 301
+Started game 304 of 1000 (v4 vs v3.5)
+Finished game 303 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 125 - 103 - 74  [0.536] 302
+Started game 305 of 1000 (v3.5 vs v4)
+Finished game 305 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 125 - 104 - 74  [0.535] 303
+Started game 306 of 1000 (v4 vs v3.5)
+Finished game 304 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 125 - 104 - 75  [0.535] 304
+Started game 307 of 1000 (v3.5 vs v4)
+Finished game 301 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 125 - 104 - 76  [0.534] 305
+Started game 308 of 1000 (v4 vs v3.5)
+Finished game 306 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 125 - 105 - 76  [0.533] 306
+Started game 309 of 1000 (v3.5 vs v4)
+Finished game 307 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 126 - 105 - 76  [0.534] 307
+Started game 310 of 1000 (v4 vs v3.5)
+Finished game 309 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 127 - 105 - 76  [0.536] 308
+Started game 311 of 1000 (v3.5 vs v4)
+Finished game 311 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 127 - 105 - 77  [0.536] 309
+Started game 312 of 1000 (v4 vs v3.5)
+Finished game 310 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 127 - 105 - 78  [0.535] 310
+Started game 313 of 1000 (v3.5 vs v4)
+Finished game 308 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 128 - 105 - 78  [0.537] 311
+Started game 314 of 1000 (v4 vs v3.5)
+Finished game 313 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 128 - 106 - 78  [0.535] 312
+Started game 315 of 1000 (v3.5 vs v4)
+Finished game 312 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 129 - 106 - 78  [0.537] 313
+Started game 316 of 1000 (v4 vs v3.5)
+Finished game 315 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 130 - 106 - 78  [0.538] 314
+Started game 317 of 1000 (v3.5 vs v4)
+Finished game 316 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 131 - 106 - 78  [0.540] 315
+Started game 318 of 1000 (v4 vs v3.5)
+Finished game 317 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 131 - 107 - 78  [0.538] 316
+Started game 319 of 1000 (v3.5 vs v4)
+Finished game 318 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 131 - 108 - 78  [0.536] 317
+Started game 320 of 1000 (v4 vs v3.5)
+Finished game 314 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 131 - 108 - 79  [0.536] 318
+Started game 321 of 1000 (v3.5 vs v4)
+Finished game 320 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 132 - 108 - 79  [0.538] 319
+Started game 322 of 1000 (v4 vs v3.5)
+Finished game 321 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 133 - 108 - 79  [0.539] 320
+Started game 323 of 1000 (v3.5 vs v4)
+Finished game 319 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 133 - 109 - 79  [0.537] 321
+Started game 324 of 1000 (v4 vs v3.5)
+Finished game 324 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 133 - 110 - 79  [0.536] 322
+Started game 325 of 1000 (v3.5 vs v4)
+Finished game 322 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 133 - 111 - 79  [0.534] 323
+Started game 326 of 1000 (v4 vs v3.5)
+Finished game 326 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 134 - 111 - 79  [0.535] 324
+Started game 327 of 1000 (v3.5 vs v4)
+Finished game 327 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 135 - 111 - 79  [0.537] 325
+Started game 328 of 1000 (v4 vs v3.5)
+Finished game 328 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 136 - 111 - 79  [0.538] 326
+Started game 329 of 1000 (v3.5 vs v4)
+Finished game 323 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 136 - 111 - 80  [0.538] 327
+Started game 330 of 1000 (v4 vs v3.5)
+Finished game 330 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 136 - 111 - 81  [0.538] 328
+Started game 331 of 1000 (v3.5 vs v4)
+Finished game 325 (v3.5 vs v4): 1/2-1/2 {Draw by fifty moves rule}
+Score of v3.5 vs v4: 136 - 111 - 82  [0.538] 329
+Started game 332 of 1000 (v4 vs v3.5)
+Finished game 329 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 136 - 111 - 83  [0.538] 330
+Started game 333 of 1000 (v3.5 vs v4)
+Finished game 331 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 136 - 112 - 83  [0.536] 331
+Started game 334 of 1000 (v4 vs v3.5)
+Finished game 333 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 136 - 113 - 83  [0.535] 332
+Started game 335 of 1000 (v3.5 vs v4)
+Finished game 334 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 137 - 113 - 83  [0.536] 333
+Started game 336 of 1000 (v4 vs v3.5)
+Finished game 336 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 137 - 114 - 83  [0.534] 334
+Started game 337 of 1000 (v3.5 vs v4)
+Finished game 332 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 137 - 114 - 84  [0.534] 335
+Started game 338 of 1000 (v4 vs v3.5)
+Finished game 338 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 138 - 114 - 84  [0.536] 336
+Started game 339 of 1000 (v3.5 vs v4)
+Finished game 339 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 138 - 115 - 84  [0.534] 337
+Started game 340 of 1000 (v4 vs v3.5)
+Finished game 337 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 138 - 115 - 85  [0.534] 338
+Started game 341 of 1000 (v3.5 vs v4)
+Finished game 335 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 138 - 115 - 86  [0.534] 339
+Started game 342 of 1000 (v4 vs v3.5)
+Finished game 340 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 139 - 115 - 86  [0.535] 340
+Started game 343 of 1000 (v3.5 vs v4)
+Finished game 341 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 139 - 116 - 86  [0.534] 341
+Started game 344 of 1000 (v4 vs v3.5)
+Finished game 342 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 139 - 117 - 86  [0.532] 342
+Started game 345 of 1000 (v3.5 vs v4)
+Finished game 344 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 140 - 117 - 86  [0.534] 343
+Started game 346 of 1000 (v4 vs v3.5)
+Finished game 345 (v3.5 vs v4): 0-1 {Black mates}
+Score of v3.5 vs v4: 140 - 118 - 86  [0.532] 344
+Started game 347 of 1000 (v3.5 vs v4)
+Finished game 346 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 141 - 118 - 86  [0.533] 345
+Started game 348 of 1000 (v4 vs v3.5)
+Finished game 348 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 142 - 118 - 86  [0.535] 346
+Started game 349 of 1000 (v3.5 vs v4)
+Finished game 343 (v3.5 vs v4): 1/2-1/2 {Draw by fifty moves rule}
+Score of v3.5 vs v4: 142 - 118 - 87  [0.535] 347
+Started game 350 of 1000 (v4 vs v3.5)
+Finished game 349 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 142 - 119 - 87  [0.533] 348
+Started game 351 of 1000 (v3.5 vs v4)
+Finished game 347 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 142 - 119 - 88  [0.533] 349
+Started game 352 of 1000 (v4 vs v3.5)
+Finished game 350 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 142 - 120 - 88  [0.531] 350
+Started game 353 of 1000 (v3.5 vs v4)
+Finished game 352 (v4 vs v3.5): 1-0 {White mates}
+Score of v3.5 vs v4: 142 - 121 - 88  [0.530] 351
+Started game 354 of 1000 (v4 vs v3.5)
+Finished game 351 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 142 - 121 - 89  [0.530] 352
+Started game 355 of 1000 (v3.5 vs v4)
+Finished game 354 (v4 vs v3.5): 1-0 {White mates}
+Score of v3.5 vs v4: 142 - 122 - 89  [0.528] 353
+Started game 356 of 1000 (v4 vs v3.5)
+Finished game 355 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 143 - 122 - 89  [0.530] 354
+Started game 357 of 1000 (v3.5 vs v4)
+Finished game 353 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 143 - 122 - 90  [0.530] 355
+Started game 358 of 1000 (v4 vs v3.5)
+Finished game 357 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 143 - 123 - 90  [0.528] 356
+Started game 359 of 1000 (v3.5 vs v4)
+Finished game 359 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 144 - 123 - 90  [0.529] 357
+Started game 360 of 1000 (v4 vs v3.5)
+Finished game 358 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 145 - 123 - 90  [0.531] 358
+Started game 361 of 1000 (v3.5 vs v4)
+Finished game 356 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 145 - 123 - 91  [0.531] 359
+Started game 362 of 1000 (v4 vs v3.5)
+Finished game 361 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 145 - 123 - 92  [0.531] 360
+Started game 363 of 1000 (v3.5 vs v4)
+Finished game 362 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 145 - 124 - 92  [0.529] 361
+Started game 364 of 1000 (v4 vs v3.5)
+Finished game 364 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 145 - 124 - 93  [0.529] 362
+Started game 365 of 1000 (v3.5 vs v4)
+Finished game 360 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 145 - 124 - 94  [0.529] 363
+Started game 366 of 1000 (v4 vs v3.5)
+Finished game 365 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 145 - 125 - 94  [0.527] 364
+Started game 367 of 1000 (v3.5 vs v4)
+Finished game 366 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 145 - 126 - 94  [0.526] 365
+Started game 368 of 1000 (v4 vs v3.5)
+Finished game 367 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 146 - 126 - 94  [0.527] 366
+Started game 369 of 1000 (v3.5 vs v4)
+Finished game 368 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 147 - 126 - 94  [0.529] 367
+Started game 370 of 1000 (v4 vs v3.5)
+Finished game 369 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 148 - 126 - 94  [0.530] 368
+Started game 371 of 1000 (v3.5 vs v4)
+Finished game 363 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 149 - 126 - 94  [0.531] 369
+Started game 372 of 1000 (v4 vs v3.5)
+Finished game 371 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 149 - 127 - 94  [0.530] 370
+Started game 373 of 1000 (v3.5 vs v4)
+Finished game 372 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 149 - 127 - 95  [0.530] 371
+Started game 374 of 1000 (v4 vs v3.5)
+Finished game 373 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 150 - 127 - 95  [0.531] 372
+Started game 375 of 1000 (v3.5 vs v4)
+Finished game 375 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 151 - 127 - 95  [0.532] 373
+Started game 376 of 1000 (v4 vs v3.5)
+Finished game 370 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 152 - 127 - 95  [0.533] 374
+Started game 377 of 1000 (v3.5 vs v4)
+Finished game 374 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 153 - 127 - 95  [0.535] 375
+Started game 378 of 1000 (v4 vs v3.5)
+Finished game 376 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 154 - 127 - 95  [0.536] 376
+Started game 379 of 1000 (v3.5 vs v4)
+Finished game 377 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 154 - 128 - 95  [0.534] 377
+Started game 380 of 1000 (v4 vs v3.5)
+Finished game 378 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 155 - 128 - 95  [0.536] 378
+Started game 381 of 1000 (v3.5 vs v4)
+Finished game 380 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 156 - 128 - 95  [0.537] 379
+Started game 382 of 1000 (v4 vs v3.5)
+Finished game 379 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 156 - 129 - 95  [0.536] 380
+Started game 383 of 1000 (v3.5 vs v4)
+Finished game 382 (v4 vs v3.5): 1/2-1/2 {Draw by stalemate}
+Score of v3.5 vs v4: 156 - 129 - 96  [0.535] 381
+Started game 384 of 1000 (v4 vs v3.5)
+Finished game 381 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 156 - 129 - 97  [0.535] 382
+Started game 385 of 1000 (v3.5 vs v4)
+Finished game 384 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 157 - 129 - 97  [0.537] 383
+Started game 386 of 1000 (v4 vs v3.5)
+Finished game 385 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 158 - 129 - 97  [0.538] 384
+Started game 387 of 1000 (v3.5 vs v4)
+Finished game 383 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 158 - 129 - 98  [0.538] 385
+Started game 388 of 1000 (v4 vs v3.5)
+Finished game 387 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 158 - 129 - 99  [0.538] 386
+Started game 389 of 1000 (v3.5 vs v4)
+Finished game 386 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 159 - 129 - 99  [0.539] 387
+Started game 390 of 1000 (v4 vs v3.5)
+Finished game 388 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 159 - 130 - 99  [0.537] 388
+Started game 391 of 1000 (v3.5 vs v4)
+Finished game 390 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 159 - 131 - 99  [0.536] 389
+Started game 392 of 1000 (v4 vs v3.5)
+Finished game 389 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 159 - 132 - 99  [0.535] 390
+Started game 393 of 1000 (v3.5 vs v4)
+Finished game 391 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 159 - 133 - 99  [0.533] 391
+Started game 394 of 1000 (v4 vs v3.5)
+Finished game 394 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 159 - 134 - 99  [0.532] 392
+Started game 395 of 1000 (v3.5 vs v4)
+Finished game 392 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 159 - 135 - 99  [0.531] 393
+Started game 396 of 1000 (v4 vs v3.5)
+Finished game 393 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 159 - 135 - 100  [0.530] 394
+Started game 397 of 1000 (v3.5 vs v4)
+Finished game 396 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 160 - 135 - 100  [0.532] 395
+Started game 398 of 1000 (v4 vs v3.5)
+Finished game 395 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 160 - 135 - 101  [0.532] 396
+Started game 399 of 1000 (v3.5 vs v4)
+Finished game 399 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 160 - 136 - 101  [0.530] 397
+Started game 400 of 1000 (v4 vs v3.5)
+Finished game 397 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 160 - 136 - 102  [0.530] 398
+Started game 401 of 1000 (v3.5 vs v4)
+Finished game 400 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 161 - 136 - 102  [0.531] 399
+Started game 402 of 1000 (v4 vs v3.5)
+Finished game 401 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 161 - 137 - 102  [0.530] 400
+Started game 403 of 1000 (v3.5 vs v4)
+Finished game 402 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 162 - 137 - 102  [0.531] 401
+Started game 404 of 1000 (v4 vs v3.5)
+Finished game 403 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 162 - 138 - 102  [0.530] 402
+Started game 405 of 1000 (v3.5 vs v4)
+Finished game 405 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 163 - 138 - 102  [0.531] 403
+Started game 406 of 1000 (v4 vs v3.5)
+Finished game 398 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 163 - 138 - 103  [0.531] 404
+Started game 407 of 1000 (v3.5 vs v4)
+Finished game 406 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 163 - 139 - 103  [0.530] 405
+Started game 408 of 1000 (v4 vs v3.5)
+Finished game 408 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 163 - 140 - 103  [0.528] 406
+Started game 409 of 1000 (v3.5 vs v4)
+Finished game 407 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 163 - 140 - 104  [0.528] 407
+Started game 410 of 1000 (v4 vs v3.5)
+Finished game 410 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 164 - 140 - 104  [0.529] 408
+Started game 411 of 1000 (v3.5 vs v4)
+Finished game 404 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 164 - 140 - 105  [0.529] 409
+Started game 412 of 1000 (v4 vs v3.5)
+Finished game 412 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 164 - 141 - 105  [0.528] 410
+Started game 413 of 1000 (v3.5 vs v4)
+Finished game 411 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 165 - 141 - 105  [0.529] 411
+Started game 414 of 1000 (v4 vs v3.5)
+Finished game 409 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 165 - 142 - 105  [0.528] 412
+Started game 415 of 1000 (v3.5 vs v4)
+Finished game 414 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 166 - 142 - 105  [0.529] 413
+Finished game 415 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 166 - 143 - 105  [0.528] 414
+Started game 417 of 1000 (v3.5 vs v4)
+Started game 416 of 1000 (v4 vs v3.5)
+Finished game 413 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 166 - 144 - 105  [0.527] 415
+Started game 418 of 1000 (v4 vs v3.5)
+Finished game 417 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 166 - 145 - 105  [0.525] 416
+Started game 419 of 1000 (v3.5 vs v4)
+Finished game 416 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 167 - 145 - 105  [0.526] 417
+Started game 420 of 1000 (v4 vs v3.5)
+Finished game 419 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 167 - 146 - 105  [0.525] 418
+Started game 421 of 1000 (v3.5 vs v4)
+Finished game 420 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 168 - 146 - 105  [0.526] 419
+Started game 422 of 1000 (v4 vs v3.5)
+Finished game 418 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 168 - 146 - 106  [0.526] 420
+Started game 423 of 1000 (v3.5 vs v4)
+Finished game 423 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 168 - 147 - 106  [0.525] 421
+Started game 424 of 1000 (v4 vs v3.5)
+Finished game 422 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 168 - 147 - 107  [0.525] 422
+Started game 425 of 1000 (v3.5 vs v4)
+Finished game 425 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 168 - 148 - 107  [0.524] 423
+Started game 426 of 1000 (v4 vs v3.5)
+Finished game 421 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 168 - 148 - 108  [0.524] 424
+Started game 427 of 1000 (v3.5 vs v4)
+Finished game 424 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 168 - 149 - 108  [0.522] 425
+Started game 428 of 1000 (v4 vs v3.5)
+Finished game 426 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 168 - 150 - 108  [0.521] 426
+Started game 429 of 1000 (v3.5 vs v4)
+Finished game 429 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 168 - 151 - 108  [0.520] 427
+Started game 430 of 1000 (v4 vs v3.5)
+Finished game 428 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 168 - 152 - 108  [0.519] 428
+Started game 431 of 1000 (v3.5 vs v4)
+Finished game 427 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 168 - 152 - 109  [0.519] 429
+Started game 432 of 1000 (v4 vs v3.5)
+Finished game 431 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 168 - 153 - 109  [0.517] 430
+Started game 433 of 1000 (v3.5 vs v4)
+Finished game 432 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 168 - 154 - 109  [0.516] 431
+Started game 434 of 1000 (v4 vs v3.5)
+Finished game 433 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 168 - 154 - 110  [0.516] 432
+Started game 435 of 1000 (v3.5 vs v4)
+Finished game 434 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 168 - 155 - 110  [0.515] 433
+Started game 436 of 1000 (v4 vs v3.5)
+Finished game 435 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 169 - 155 - 110  [0.516] 434
+Started game 437 of 1000 (v3.5 vs v4)
+Finished game 430 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 169 - 155 - 111  [0.516] 435
+Started game 438 of 1000 (v4 vs v3.5)
+Finished game 436 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 169 - 156 - 111  [0.515] 436
+Started game 439 of 1000 (v3.5 vs v4)
+Finished game 438 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 169 - 157 - 111  [0.514] 437
+Started game 440 of 1000 (v4 vs v3.5)
+Finished game 439 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 169 - 158 - 111  [0.513] 438
+Started game 441 of 1000 (v3.5 vs v4)
+Finished game 437 (v3.5 vs v4): 1/2-1/2 {Draw by stalemate}
+Score of v3.5 vs v4: 169 - 158 - 112  [0.513] 439
+Started game 442 of 1000 (v4 vs v3.5)
+Finished game 440 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 169 - 159 - 112  [0.511] 440
+Started game 443 of 1000 (v3.5 vs v4)
+Finished game 442 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 169 - 160 - 112  [0.510] 441
+Started game 444 of 1000 (v4 vs v3.5)
+Finished game 444 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 169 - 161 - 112  [0.509] 442
+Started game 445 of 1000 (v3.5 vs v4)
+Finished game 441 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 170 - 161 - 112  [0.510] 443
+Started game 446 of 1000 (v4 vs v3.5)
+Finished game 443 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 170 - 162 - 112  [0.509] 444
+Started game 447 of 1000 (v3.5 vs v4)
+Finished game 446 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 170 - 163 - 112  [0.508] 445
+Started game 448 of 1000 (v4 vs v3.5)
+Finished game 448 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 171 - 163 - 112  [0.509] 446
+Started game 449 of 1000 (v3.5 vs v4)
+Finished game 447 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 171 - 164 - 112  [0.508] 447
+Started game 450 of 1000 (v4 vs v3.5)
+Finished game 445 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 171 - 165 - 112  [0.507] 448
+Started game 451 of 1000 (v3.5 vs v4)
+Finished game 450 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 171 - 166 - 112  [0.506] 449
+Started game 452 of 1000 (v4 vs v3.5)
+Finished game 451 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 172 - 166 - 112  [0.507] 450
+Started game 453 of 1000 (v3.5 vs v4)
+Finished game 453 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 173 - 166 - 112  [0.508] 451
+Started game 454 of 1000 (v4 vs v3.5)
+Finished game 452 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 173 - 166 - 113  [0.508] 452
+Started game 455 of 1000 (v3.5 vs v4)
+Finished game 449 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 173 - 166 - 114  [0.508] 453
+Started game 456 of 1000 (v4 vs v3.5)
+Finished game 456 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 174 - 166 - 114  [0.509] 454
+Started game 457 of 1000 (v3.5 vs v4)
+Finished game 454 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 175 - 166 - 114  [0.510] 455
+Started game 458 of 1000 (v4 vs v3.5)
+Finished game 457 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 176 - 166 - 114  [0.511] 456
+Started game 459 of 1000 (v3.5 vs v4)
+Finished game 459 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 177 - 166 - 114  [0.512] 457
+Started game 460 of 1000 (v4 vs v3.5)
+Finished game 455 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 177 - 166 - 115  [0.512] 458
+Started game 461 of 1000 (v3.5 vs v4)
+Finished game 460 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 178 - 166 - 115  [0.513] 459
+Started game 462 of 1000 (v4 vs v3.5)
+Finished game 458 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 179 - 166 - 115  [0.514] 460
+Started game 463 of 1000 (v3.5 vs v4)
+Finished game 463 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 179 - 167 - 115  [0.513] 461
+Started game 464 of 1000 (v4 vs v3.5)
+Finished game 462 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 180 - 167 - 115  [0.514] 462
+Started game 465 of 1000 (v3.5 vs v4)
+Finished game 465 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 181 - 167 - 115  [0.515] 463
+Started game 466 of 1000 (v4 vs v3.5)
+Finished game 461 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 182 - 167 - 115  [0.516] 464
+Started game 467 of 1000 (v3.5 vs v4)
+Finished game 467 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 182 - 168 - 115  [0.515] 465
+Started game 468 of 1000 (v4 vs v3.5)
+Finished game 466 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 182 - 169 - 115  [0.514] 466
+Started game 469 of 1000 (v3.5 vs v4)
+Finished game 464 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 182 - 170 - 115  [0.513] 467
+Started game 470 of 1000 (v4 vs v3.5)
+Finished game 470 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 183 - 170 - 115  [0.514] 468
+Started game 471 of 1000 (v3.5 vs v4)
+Finished game 469 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 183 - 171 - 115  [0.513] 469
+Started game 472 of 1000 (v4 vs v3.5)
+Finished game 468 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 183 - 172 - 115  [0.512] 470
+Started game 473 of 1000 (v3.5 vs v4)
+Finished game 472 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 184 - 172 - 115  [0.513] 471
+Started game 474 of 1000 (v4 vs v3.5)
+Finished game 474 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 185 - 172 - 115  [0.514] 472
+Started game 475 of 1000 (v3.5 vs v4)
+Finished game 473 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 185 - 173 - 115  [0.513] 473
+Started game 476 of 1000 (v4 vs v3.5)
+Finished game 471 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 186 - 173 - 115  [0.514] 474
+Started game 477 of 1000 (v3.5 vs v4)
+Finished game 476 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 187 - 173 - 115  [0.515] 475
+Started game 478 of 1000 (v4 vs v3.5)
+Finished game 477 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 188 - 173 - 115  [0.516] 476
+Started game 479 of 1000 (v3.5 vs v4)
+Finished game 478 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 188 - 174 - 115  [0.515] 477
+Started game 480 of 1000 (v4 vs v3.5)
+Finished game 475 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 188 - 175 - 115  [0.514] 478
+Started game 481 of 1000 (v3.5 vs v4)
+Finished game 480 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 188 - 176 - 115  [0.513] 479
+Started game 482 of 1000 (v4 vs v3.5)
+Finished game 482 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 189 - 176 - 115  [0.514] 480
+Started game 483 of 1000 (v3.5 vs v4)
+Finished game 479 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 189 - 176 - 116  [0.514] 481
+Started game 484 of 1000 (v4 vs v3.5)
+Finished game 483 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 189 - 177 - 116  [0.512] 482
+Started game 485 of 1000 (v3.5 vs v4)
+Finished game 484 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 190 - 177 - 116  [0.513] 483
+Started game 486 of 1000 (v4 vs v3.5)
+Finished game 485 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 190 - 178 - 116  [0.512] 484
+Started game 487 of 1000 (v3.5 vs v4)
+Finished game 481 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 190 - 178 - 117  [0.512] 485
+Started game 488 of 1000 (v4 vs v3.5)
+Finished game 486 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 191 - 178 - 117  [0.513] 486
+Started game 489 of 1000 (v3.5 vs v4)
+Finished game 488 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 191 - 179 - 117  [0.512] 487
+Started game 490 of 1000 (v4 vs v3.5)
+Finished game 489 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 192 - 179 - 117  [0.513] 488
+Started game 491 of 1000 (v3.5 vs v4)
+Finished game 490 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 192 - 180 - 117  [0.512] 489
+Started game 492 of 1000 (v4 vs v3.5)
+Finished game 487 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 192 - 181 - 117  [0.511] 490
+Started game 493 of 1000 (v3.5 vs v4)
+Finished game 491 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 193 - 181 - 117  [0.512] 491
+Started game 494 of 1000 (v4 vs v3.5)
+Finished game 493 (v3.5 vs v4): 0-1 {Black mates}
+Score of v3.5 vs v4: 193 - 182 - 117  [0.511] 492
+Started game 495 of 1000 (v3.5 vs v4)
+Finished game 492 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 193 - 182 - 118  [0.511] 493
+Started game 496 of 1000 (v4 vs v3.5)
+Finished game 494 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 193 - 183 - 118  [0.510] 494
+Started game 497 of 1000 (v3.5 vs v4)
+Finished game 496 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 194 - 183 - 118  [0.511] 495
+Started game 498 of 1000 (v4 vs v3.5)
+Finished game 497 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 194 - 184 - 118  [0.510] 496
+Started game 499 of 1000 (v3.5 vs v4)
+Finished game 498 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 194 - 185 - 118  [0.509] 497
+Started game 500 of 1000 (v4 vs v3.5)
+Finished game 495 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 194 - 185 - 119  [0.509] 498
+Started game 501 of 1000 (v3.5 vs v4)
+Finished game 500 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 194 - 185 - 120  [0.509] 499
+Started game 502 of 1000 (v4 vs v3.5)
+Finished game 501 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 194 - 186 - 120  [0.508] 500
+Started game 503 of 1000 (v3.5 vs v4)
+Finished game 502 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 195 - 186 - 120  [0.509] 501
+Started game 504 of 1000 (v4 vs v3.5)
+Finished game 499 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 195 - 186 - 121  [0.509] 502
+Started game 505 of 1000 (v3.5 vs v4)
+Finished game 504 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 195 - 186 - 122  [0.509] 503
+Started game 506 of 1000 (v4 vs v3.5)
+Finished game 505 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 196 - 186 - 122  [0.510] 504
+Started game 507 of 1000 (v3.5 vs v4)
+Finished game 503 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 196 - 186 - 123  [0.510] 505
+Started game 508 of 1000 (v4 vs v3.5)
+Finished game 507 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 197 - 186 - 123  [0.511] 506
+Started game 509 of 1000 (v3.5 vs v4)
+Finished game 506 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 197 - 187 - 123  [0.510] 507
+Started game 510 of 1000 (v4 vs v3.5)
+Finished game 510 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 197 - 188 - 123  [0.509] 508
+Started game 511 of 1000 (v3.5 vs v4)
+Finished game 509 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 198 - 188 - 123  [0.510] 509
+Started game 512 of 1000 (v4 vs v3.5)
+Finished game 511 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 198 - 189 - 123  [0.509] 510
+Started game 513 of 1000 (v3.5 vs v4)
+Finished game 513 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 198 - 190 - 123  [0.508] 511
+Started game 514 of 1000 (v4 vs v3.5)
+Finished game 514 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 198 - 191 - 123  [0.507] 512
+Started game 515 of 1000 (v3.5 vs v4)
+Finished game 512 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 198 - 191 - 124  [0.507] 513
+Started game 516 of 1000 (v4 vs v3.5)
+Finished game 515 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 198 - 192 - 124  [0.506] 514
+Started game 517 of 1000 (v3.5 vs v4)
+Finished game 516 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 198 - 193 - 124  [0.505] 515
+Started game 518 of 1000 (v4 vs v3.5)
+Finished game 508 (v4 vs v3.5): 1/2-1/2 {Draw by fifty moves rule}
+Score of v3.5 vs v4: 198 - 193 - 125  [0.505] 516
+Started game 519 of 1000 (v3.5 vs v4)
+Finished game 517 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 198 - 194 - 125  [0.504] 517
+Started game 520 of 1000 (v4 vs v3.5)
+Finished game 518 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 199 - 194 - 125  [0.505] 518
+Started game 521 of 1000 (v3.5 vs v4)
+Finished game 521 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 200 - 194 - 125  [0.506] 519
+Started game 522 of 1000 (v4 vs v3.5)
+Finished game 519 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 200 - 194 - 126  [0.506] 520
+Started game 523 of 1000 (v3.5 vs v4)
+Finished game 520 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 200 - 194 - 127  [0.506] 521
+Started game 524 of 1000 (v4 vs v3.5)
+Finished game 522 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 200 - 195 - 127  [0.505] 522
+Started game 525 of 1000 (v3.5 vs v4)
+Finished game 523 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 201 - 195 - 127  [0.506] 523
+Started game 526 of 1000 (v4 vs v3.5)
+Finished game 525 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 202 - 195 - 127  [0.507] 524
+Started game 527 of 1000 (v3.5 vs v4)
+Finished game 524 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 203 - 195 - 127  [0.508] 525
+Started game 528 of 1000 (v4 vs v3.5)
+Finished game 526 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 204 - 195 - 127  [0.509] 526
+Started game 529 of 1000 (v3.5 vs v4)
+Finished game 529 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 205 - 195 - 127  [0.509] 527
+Started game 530 of 1000 (v4 vs v3.5)
+Finished game 530 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 205 - 196 - 127  [0.509] 528
+Started game 531 of 1000 (v3.5 vs v4)
+Finished game 527 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 205 - 196 - 128  [0.509] 529
+Started game 532 of 1000 (v4 vs v3.5)
+Finished game 528 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 206 - 196 - 128  [0.509] 530
+Started game 533 of 1000 (v3.5 vs v4)
+Finished game 532 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 207 - 196 - 128  [0.510] 531
+Started game 534 of 1000 (v4 vs v3.5)
+Finished game 533 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 207 - 197 - 128  [0.509] 532
+Started game 535 of 1000 (v3.5 vs v4)
+Finished game 534 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 207 - 198 - 128  [0.508] 533
+Started game 536 of 1000 (v4 vs v3.5)
+Finished game 531 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 207 - 198 - 129  [0.508] 534
+Started game 537 of 1000 (v3.5 vs v4)
+Finished game 535 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 207 - 199 - 129  [0.507] 535
+Started game 538 of 1000 (v4 vs v3.5)
+Finished game 536 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 207 - 199 - 130  [0.507] 536
+Started game 539 of 1000 (v3.5 vs v4)
+Finished game 537 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 207 - 199 - 131  [0.507] 537
+Started game 540 of 1000 (v4 vs v3.5)
+Finished game 538 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 207 - 199 - 132  [0.507] 538
+Started game 541 of 1000 (v3.5 vs v4)
+Finished game 539 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 207 - 200 - 132  [0.506] 539
+Started game 542 of 1000 (v4 vs v3.5)
+Finished game 540 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 207 - 201 - 132  [0.506] 540
+Started game 543 of 1000 (v3.5 vs v4)
+Finished game 542 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 207 - 202 - 132  [0.505] 541
+Started game 544 of 1000 (v4 vs v3.5)
+Finished game 541 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 208 - 202 - 132  [0.506] 542
+Started game 545 of 1000 (v3.5 vs v4)
+Finished game 543 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 209 - 202 - 132  [0.506] 543
+Started game 546 of 1000 (v4 vs v3.5)
+Finished game 546 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 209 - 203 - 132  [0.506] 544
+Started game 547 of 1000 (v3.5 vs v4)
+Finished game 547 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 210 - 203 - 132  [0.506] 545
+Started game 548 of 1000 (v4 vs v3.5)
+Finished game 544 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 210 - 203 - 133  [0.506] 546
+Started game 549 of 1000 (v3.5 vs v4)
+Finished game 549 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 210 - 204 - 133  [0.505] 547
+Started game 550 of 1000 (v4 vs v3.5)
+Finished game 550 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 210 - 205 - 133  [0.505] 548
+Started game 551 of 1000 (v3.5 vs v4)
+Finished game 551 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 211 - 205 - 133  [0.505] 549
+Started game 552 of 1000 (v4 vs v3.5)
+Finished game 548 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 211 - 205 - 134  [0.505] 550
+Started game 553 of 1000 (v3.5 vs v4)
+Finished game 545 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 211 - 205 - 135  [0.505] 551
+Started game 554 of 1000 (v4 vs v3.5)
+Finished game 553 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 211 - 206 - 135  [0.505] 552
+Started game 555 of 1000 (v3.5 vs v4)
+Finished game 554 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 211 - 207 - 135  [0.504] 553
+Started game 556 of 1000 (v4 vs v3.5)
+Finished game 552 (v4 vs v3.5): 1-0 {White mates}
+Score of v3.5 vs v4: 211 - 208 - 135  [0.503] 554
+Started game 557 of 1000 (v3.5 vs v4)
+Finished game 556 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 211 - 208 - 136  [0.503] 555
+Started game 558 of 1000 (v4 vs v3.5)
+Finished game 555 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 212 - 208 - 136  [0.504] 556
+Started game 559 of 1000 (v3.5 vs v4)
+Finished game 557 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 212 - 208 - 137  [0.504] 557
+Started game 560 of 1000 (v4 vs v3.5)
+Finished game 558 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 212 - 208 - 138  [0.504] 558
+Started game 561 of 1000 (v3.5 vs v4)
+Finished game 560 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 212 - 209 - 138  [0.503] 559
+Started game 562 of 1000 (v4 vs v3.5)
+Finished game 559 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 212 - 209 - 139  [0.503] 560
+Started game 563 of 1000 (v3.5 vs v4)
+Finished game 563 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 213 - 209 - 139  [0.504] 561
+Started game 564 of 1000 (v4 vs v3.5)
+Finished game 561 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 213 - 210 - 139  [0.503] 562
+Started game 565 of 1000 (v3.5 vs v4)
+Finished game 565 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 214 - 210 - 139  [0.504] 563
+Started game 566 of 1000 (v4 vs v3.5)
+Finished game 562 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 214 - 211 - 139  [0.503] 564
+Started game 567 of 1000 (v3.5 vs v4)
+Finished game 566 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 214 - 211 - 140  [0.503] 565
+Started game 568 of 1000 (v4 vs v3.5)
+Finished game 567 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 214 - 212 - 140  [0.502] 566
+Started game 569 of 1000 (v3.5 vs v4)
+Finished game 568 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 215 - 212 - 140  [0.503] 567
+Started game 570 of 1000 (v4 vs v3.5)
+Finished game 569 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 215 - 213 - 140  [0.502] 568
+Started game 571 of 1000 (v3.5 vs v4)
+Finished game 570 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 215 - 214 - 140  [0.501] 569
+Started game 572 of 1000 (v4 vs v3.5)
+Finished game 572 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 215 - 214 - 141  [0.501] 570
+Started game 573 of 1000 (v3.5 vs v4)
+Finished game 571 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 215 - 215 - 141  [0.500] 571
+Started game 574 of 1000 (v4 vs v3.5)
+Finished game 564 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 215 - 215 - 142  [0.500] 572
+Started game 575 of 1000 (v3.5 vs v4)
+Finished game 574 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 215 - 216 - 142  [0.499] 573
+Started game 576 of 1000 (v4 vs v3.5)
+Finished game 573 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 216 - 216 - 142  [0.500] 574
+Started game 577 of 1000 (v3.5 vs v4)
+Finished game 575 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 216 - 216 - 143  [0.500] 575
+Started game 578 of 1000 (v4 vs v3.5)
+Finished game 577 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 217 - 216 - 143  [0.501] 576
+Started game 579 of 1000 (v3.5 vs v4)
+Finished game 578 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 217 - 217 - 143  [0.500] 577
+Started game 580 of 1000 (v4 vs v3.5)
+Finished game 579 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 217 - 218 - 143  [0.499] 578
+Started game 581 of 1000 (v3.5 vs v4)
+Finished game 580 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 217 - 219 - 143  [0.498] 579
+Started game 582 of 1000 (v4 vs v3.5)
+Finished game 576 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 217 - 219 - 144  [0.498] 580
+Finished game 582 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 217 - 220 - 144  [0.497] 581
+Started game 583 of 1000 (v3.5 vs v4)
+Started game 584 of 1000 (v4 vs v3.5)
+Finished game 581 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 218 - 220 - 144  [0.498] 582
+Started game 585 of 1000 (v3.5 vs v4)
+Finished game 584 (v4 vs v3.5): 0-1 {Black mates}
+Score of v3.5 vs v4: 219 - 220 - 144  [0.499] 583
+Started game 586 of 1000 (v4 vs v3.5)
+Finished game 585 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 219 - 221 - 144  [0.498] 584
+Started game 587 of 1000 (v3.5 vs v4)
+Finished game 586 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 220 - 221 - 144  [0.499] 585
+Started game 588 of 1000 (v4 vs v3.5)
+Finished game 587 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 221 - 221 - 144  [0.500] 586
+Started game 589 of 1000 (v3.5 vs v4)
+Finished game 583 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 221 - 222 - 144  [0.499] 587
+Started game 590 of 1000 (v4 vs v3.5)
+Finished game 588 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 221 - 223 - 144  [0.498] 588
+Started game 591 of 1000 (v3.5 vs v4)
+Finished game 589 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 221 - 224 - 144  [0.497] 589
+Started game 592 of 1000 (v4 vs v3.5)
+Finished game 591 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 221 - 225 - 144  [0.497] 590
+Started game 593 of 1000 (v3.5 vs v4)
+Finished game 593 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 222 - 225 - 144  [0.497] 591
+Started game 594 of 1000 (v4 vs v3.5)
+Finished game 590 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 222 - 225 - 145  [0.497] 592
+Started game 595 of 1000 (v3.5 vs v4)
+Finished game 595 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 222 - 226 - 145  [0.497] 593
+Started game 596 of 1000 (v4 vs v3.5)
+Finished game 594 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 222 - 226 - 146  [0.497] 594
+Started game 597 of 1000 (v3.5 vs v4)
+Finished game 592 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 222 - 226 - 147  [0.497] 595
+Started game 598 of 1000 (v4 vs v3.5)
+Finished game 596 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 223 - 226 - 147  [0.497] 596
+Started game 599 of 1000 (v3.5 vs v4)
+Finished game 598 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 223 - 227 - 147  [0.497] 597
+Started game 600 of 1000 (v4 vs v3.5)
+Finished game 599 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 224 - 227 - 147  [0.497] 598
+Started game 601 of 1000 (v3.5 vs v4)
+Finished game 597 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 224 - 228 - 147  [0.497] 599
+Started game 602 of 1000 (v4 vs v3.5)
+Finished game 602 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 224 - 229 - 147  [0.496] 600
+Started game 603 of 1000 (v3.5 vs v4)
+Finished game 600 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 224 - 229 - 148  [0.496] 601
+Started game 604 of 1000 (v4 vs v3.5)
+Finished game 604 (v4 vs v3.5): 1-0 {White mates}
+Score of v3.5 vs v4: 224 - 230 - 148  [0.495] 602
+Started game 605 of 1000 (v3.5 vs v4)
+Finished game 601 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 224 - 230 - 149  [0.495] 603
+Started game 606 of 1000 (v4 vs v3.5)
+Finished game 606 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 225 - 230 - 149  [0.496] 604
+Started game 607 of 1000 (v3.5 vs v4)
+Finished game 603 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 225 - 230 - 150  [0.496] 605
+Started game 608 of 1000 (v4 vs v3.5)
+Finished game 607 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 225 - 231 - 150  [0.495] 606
+Started game 609 of 1000 (v3.5 vs v4)
+Finished game 609 (v3.5 vs v4): 1-0 {White mates}
+Score of v3.5 vs v4: 226 - 231 - 150  [0.496] 607
+Started game 610 of 1000 (v4 vs v3.5)
+Finished game 608 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 226 - 232 - 150  [0.495] 608
+Started game 611 of 1000 (v3.5 vs v4)
+Finished game 605 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 226 - 232 - 151  [0.495] 609
+Started game 612 of 1000 (v4 vs v3.5)
+Finished game 610 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 226 - 233 - 151  [0.494] 610
+Started game 613 of 1000 (v3.5 vs v4)
+Finished game 611 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 226 - 233 - 152  [0.494] 611
+Finished game 612 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 226 - 234 - 152  [0.493] 612
+Started game 614 of 1000 (v4 vs v3.5)
+Started game 615 of 1000 (v3.5 vs v4)
+Finished game 613 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 227 - 234 - 152  [0.494] 613
+Started game 616 of 1000 (v4 vs v3.5)
+Finished game 614 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 228 - 234 - 152  [0.495] 614
+Started game 617 of 1000 (v3.5 vs v4)
+Finished game 615 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 228 - 234 - 153  [0.495] 615
+Started game 618 of 1000 (v4 vs v3.5)
+Finished game 617 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 228 - 235 - 153  [0.494] 616
+Started game 619 of 1000 (v3.5 vs v4)
+Finished game 619 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 229 - 235 - 153  [0.495] 617
+Started game 620 of 1000 (v4 vs v3.5)
+Finished game 618 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 229 - 235 - 154  [0.495] 618
+Started game 621 of 1000 (v3.5 vs v4)
+Finished game 620 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 229 - 236 - 154  [0.494] 619
+Started game 622 of 1000 (v4 vs v3.5)
+Finished game 622 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 229 - 237 - 154  [0.494] 620
+Finished game 621 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 229 - 237 - 155  [0.494] 621
+Started game 623 of 1000 (v3.5 vs v4)
+Started game 624 of 1000 (v4 vs v3.5)
+Finished game 616 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 229 - 237 - 156  [0.494] 622
+Started game 625 of 1000 (v3.5 vs v4)
+Finished game 624 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 230 - 237 - 156  [0.494] 623
+Started game 626 of 1000 (v4 vs v3.5)
+Finished game 625 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 230 - 238 - 156  [0.494] 624
+Started game 627 of 1000 (v3.5 vs v4)
+Finished game 623 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 230 - 238 - 157  [0.494] 625
+Started game 628 of 1000 (v4 vs v3.5)
+Finished game 626 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 231 - 238 - 157  [0.494] 626
+Started game 629 of 1000 (v3.5 vs v4)
+Finished game 628 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 231 - 239 - 157  [0.494] 627
+Started game 630 of 1000 (v4 vs v3.5)
+Finished game 629 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 231 - 240 - 157  [0.493] 628
+Started game 631 of 1000 (v3.5 vs v4)
+Finished game 630 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 231 - 241 - 157  [0.492] 629
+Started game 632 of 1000 (v4 vs v3.5)
+Finished game 627 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 231 - 241 - 158  [0.492] 630
+Started game 633 of 1000 (v3.5 vs v4)
+Finished game 632 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 231 - 242 - 158  [0.491] 631
+Started game 634 of 1000 (v4 vs v3.5)
+Finished game 633 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 231 - 243 - 158  [0.491] 632
+Started game 635 of 1000 (v3.5 vs v4)
+Finished game 634 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 232 - 243 - 158  [0.491] 633
+Started game 636 of 1000 (v4 vs v3.5)
+Finished game 631 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 232 - 243 - 159  [0.491] 634
+Started game 637 of 1000 (v3.5 vs v4)
+Finished game 635 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 232 - 244 - 159  [0.491] 635
+Started game 638 of 1000 (v4 vs v3.5)
+Finished game 637 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 232 - 245 - 159  [0.490] 636
+Started game 639 of 1000 (v3.5 vs v4)
+Finished game 638 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 232 - 246 - 159  [0.489] 637
+Started game 640 of 1000 (v4 vs v3.5)
+Finished game 640 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 233 - 246 - 159  [0.490] 638
+Started game 641 of 1000 (v3.5 vs v4)
+Finished game 636 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 233 - 246 - 160  [0.490] 639
+Started game 642 of 1000 (v4 vs v3.5)
+Finished game 642 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 234 - 246 - 160  [0.491] 640
+Started game 643 of 1000 (v3.5 vs v4)
+Finished game 643 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 235 - 246 - 160  [0.491] 641
+Started game 644 of 1000 (v4 vs v3.5)
+Finished game 644 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 236 - 246 - 160  [0.492] 642
+Started game 645 of 1000 (v3.5 vs v4)
+Finished game 641 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 236 - 246 - 161  [0.492] 643
+Started game 646 of 1000 (v4 vs v3.5)
+Finished game 645 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 236 - 247 - 161  [0.491] 644
+Started game 647 of 1000 (v3.5 vs v4)
+Finished game 639 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 236 - 247 - 162  [0.491] 645
+Started game 648 of 1000 (v4 vs v3.5)
+Finished game 646 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 236 - 248 - 162  [0.491] 646
+Started game 649 of 1000 (v3.5 vs v4)
+Finished game 648 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 236 - 249 - 162  [0.490] 647
+Started game 650 of 1000 (v4 vs v3.5)
+Finished game 650 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 236 - 250 - 162  [0.489] 648
+Started game 651 of 1000 (v3.5 vs v4)
+Finished game 647 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 237 - 250 - 162  [0.490] 649
+Started game 652 of 1000 (v4 vs v3.5)
+Finished game 649 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 238 - 250 - 162  [0.491] 650
+Started game 653 of 1000 (v3.5 vs v4)
+Finished game 653 (v3.5 vs v4): 0-1 {Black mates}
+Score of v3.5 vs v4: 238 - 251 - 162  [0.490] 651
+Started game 654 of 1000 (v4 vs v3.5)
+Finished game 652 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 239 - 251 - 162  [0.491] 652
+Started game 655 of 1000 (v3.5 vs v4)
+Finished game 654 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 240 - 251 - 162  [0.492] 653
+Started game 656 of 1000 (v4 vs v3.5)
+Finished game 656 (v4 vs v3.5): 1/2-1/2 {Draw by stalemate}
+Score of v3.5 vs v4: 240 - 251 - 163  [0.492] 654
+Started game 657 of 1000 (v3.5 vs v4)
+Finished game 655 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 240 - 251 - 164  [0.492] 655
+Started game 658 of 1000 (v4 vs v3.5)
+Finished game 657 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 241 - 251 - 164  [0.492] 656
+Started game 659 of 1000 (v3.5 vs v4)
+Finished game 651 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 241 - 251 - 165  [0.492] 657
+Started game 660 of 1000 (v4 vs v3.5)
+Finished game 660 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 241 - 252 - 165  [0.492] 658
+Started game 661 of 1000 (v3.5 vs v4)
+Finished game 659 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 242 - 252 - 165  [0.492] 659
+Started game 662 of 1000 (v4 vs v3.5)
+Finished game 662 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 242 - 253 - 165  [0.492] 660
+Started game 663 of 1000 (v3.5 vs v4)
+Finished game 661 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 243 - 253 - 165  [0.492] 661
+Started game 664 of 1000 (v4 vs v3.5)
+Finished game 663 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 243 - 253 - 166  [0.492] 662
+Started game 665 of 1000 (v3.5 vs v4)
+Finished game 664 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 244 - 253 - 166  [0.493] 663
+Started game 666 of 1000 (v4 vs v3.5)
+Finished game 666 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 244 - 254 - 166  [0.492] 664
+Started game 667 of 1000 (v3.5 vs v4)
+Finished game 658 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 244 - 254 - 167  [0.492] 665
+Started game 668 of 1000 (v4 vs v3.5)
+Finished game 665 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 244 - 254 - 168  [0.492] 666
+Started game 669 of 1000 (v3.5 vs v4)
+Finished game 667 (v3.5 vs v4): 1/2-1/2 {Draw by adjudication}
+Score of v3.5 vs v4: 244 - 254 - 169  [0.493] 667
+Started game 670 of 1000 (v4 vs v3.5)
+Finished game 668 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 244 - 254 - 170  [0.493] 668
+Started game 671 of 1000 (v3.5 vs v4)
+Finished game 669 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 245 - 254 - 170  [0.493] 669
+Started game 672 of 1000 (v4 vs v3.5)
+Finished game 671 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 246 - 254 - 170  [0.494] 670
+Started game 673 of 1000 (v3.5 vs v4)
+Finished game 670 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 246 - 255 - 170  [0.493] 671
+Started game 674 of 1000 (v4 vs v3.5)
+Finished game 672 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 246 - 256 - 170  [0.493] 672
+Started game 675 of 1000 (v3.5 vs v4)
+Finished game 674 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 246 - 257 - 170  [0.492] 673
+Started game 676 of 1000 (v4 vs v3.5)
+Finished game 675 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 247 - 257 - 170  [0.493] 674
+Started game 677 of 1000 (v3.5 vs v4)
+Finished game 673 (v3.5 vs v4): 1/2-1/2 {Draw by stalemate}
+Score of v3.5 vs v4: 247 - 257 - 171  [0.493] 675
+Started game 678 of 1000 (v4 vs v3.5)
+Finished game 678 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 247 - 257 - 172  [0.493] 676
+Started game 679 of 1000 (v3.5 vs v4)
+Finished game 676 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 248 - 257 - 172  [0.493] 677
+Started game 680 of 1000 (v4 vs v3.5)
+Finished game 677 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 248 - 257 - 173  [0.493] 678
+Started game 681 of 1000 (v3.5 vs v4)
+Finished game 679 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 248 - 258 - 173  [0.493] 679
+Started game 682 of 1000 (v4 vs v3.5)
+Finished game 680 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 248 - 258 - 174  [0.493] 680
+Started game 683 of 1000 (v3.5 vs v4)
+Finished game 681 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 249 - 258 - 174  [0.493] 681
+Started game 684 of 1000 (v4 vs v3.5)
+Finished game 682 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 249 - 258 - 175  [0.493] 682
+Started game 685 of 1000 (v3.5 vs v4)
+Finished game 685 (v3.5 vs v4): 0-1 {Black mates}
+Score of v3.5 vs v4: 249 - 259 - 175  [0.493] 683
+Started game 686 of 1000 (v4 vs v3.5)
+Finished game 684 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 249 - 259 - 176  [0.493] 684
+Started game 687 of 1000 (v3.5 vs v4)
+Finished game 683 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 250 - 259 - 176  [0.493] 685
+Started game 688 of 1000 (v4 vs v3.5)
+Finished game 687 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 250 - 260 - 176  [0.493] 686
+Started game 689 of 1000 (v3.5 vs v4)
+Finished game 688 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 250 - 260 - 177  [0.493] 687
+Started game 690 of 1000 (v4 vs v3.5)
+Finished game 686 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 250 - 260 - 178  [0.493] 688
+Started game 691 of 1000 (v3.5 vs v4)
+Finished game 691 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 250 - 261 - 178  [0.492] 689
+Started game 692 of 1000 (v4 vs v3.5)
+Finished game 689 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 251 - 261 - 178  [0.493] 690
+Started game 693 of 1000 (v3.5 vs v4)
+Finished game 692 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 252 - 261 - 178  [0.493] 691
+Started game 694 of 1000 (v4 vs v3.5)
+Finished game 693 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 253 - 261 - 178  [0.494] 692
+Started game 695 of 1000 (v3.5 vs v4)
+Finished game 690 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 254 - 261 - 178  [0.495] 693
+Started game 696 of 1000 (v4 vs v3.5)
+Finished game 695 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 254 - 261 - 179  [0.495] 694
+Started game 697 of 1000 (v3.5 vs v4)
+Finished game 696 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 255 - 261 - 179  [0.496] 695
+Started game 698 of 1000 (v4 vs v3.5)
+Finished game 697 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 255 - 262 - 179  [0.495] 696
+Started game 699 of 1000 (v3.5 vs v4)
+Finished game 698 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 256 - 262 - 179  [0.496] 697
+Started game 700 of 1000 (v4 vs v3.5)
+Finished game 694 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 256 - 262 - 180  [0.496] 698
+Started game 701 of 1000 (v3.5 vs v4)
+Finished game 700 (v4 vs v3.5): 1-0 {White mates}
+Score of v3.5 vs v4: 256 - 263 - 180  [0.495] 699
+Started game 702 of 1000 (v4 vs v3.5)
+Finished game 702 (v4 vs v3.5): 1/2-1/2 {Draw by stalemate}
+Score of v3.5 vs v4: 256 - 263 - 181  [0.495] 700
+Started game 703 of 1000 (v3.5 vs v4)
+Finished game 701 (v3.5 vs v4): 0-1 {Black mates}
+Score of v3.5 vs v4: 256 - 264 - 181  [0.494] 701
+Started game 704 of 1000 (v4 vs v3.5)
+Finished game 704 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 256 - 265 - 181  [0.494] 702
+Started game 705 of 1000 (v3.5 vs v4)
+Finished game 705 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 257 - 265 - 181  [0.494] 703
+Started game 706 of 1000 (v4 vs v3.5)
+Finished game 699 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 257 - 265 - 182  [0.494] 704
+Started game 707 of 1000 (v3.5 vs v4)
+Finished game 706 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 258 - 265 - 182  [0.495] 705
+Started game 708 of 1000 (v4 vs v3.5)
+Finished game 707 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 259 - 265 - 182  [0.496] 706
+Started game 709 of 1000 (v3.5 vs v4)
+Finished game 703 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 259 - 265 - 183  [0.496] 707
+Started game 710 of 1000 (v4 vs v3.5)
+Finished game 708 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 259 - 265 - 184  [0.496] 708
+Finished game 709 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 260 - 265 - 184  [0.496] 709
+Started game 711 of 1000 (v3.5 vs v4)
+Started game 712 of 1000 (v4 vs v3.5)
+Finished game 710 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 260 - 265 - 185  [0.496] 710
+Started game 713 of 1000 (v3.5 vs v4)
+Finished game 711 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 261 - 265 - 185  [0.497] 711
+Started game 714 of 1000 (v4 vs v3.5)
+Finished game 713 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 261 - 266 - 185  [0.496] 712
+Started game 715 of 1000 (v3.5 vs v4)
+Finished game 712 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 261 - 266 - 186  [0.496] 713
+Started game 716 of 1000 (v4 vs v3.5)
+Finished game 715 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 262 - 266 - 186  [0.497] 714
+Started game 717 of 1000 (v3.5 vs v4)
+Finished game 714 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 262 - 266 - 187  [0.497] 715
+Started game 718 of 1000 (v4 vs v3.5)
+Finished game 716 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 263 - 266 - 187  [0.498] 716
+Started game 719 of 1000 (v3.5 vs v4)
+Finished game 717 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 263 - 266 - 188  [0.498] 717
+Started game 720 of 1000 (v4 vs v3.5)
+Finished game 718 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 264 - 266 - 188  [0.499] 718
+Started game 721 of 1000 (v3.5 vs v4)
+Finished game 719 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 265 - 266 - 188  [0.499] 719
+Started game 722 of 1000 (v4 vs v3.5)
+Finished game 720 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 265 - 267 - 188  [0.499] 720
+Started game 723 of 1000 (v3.5 vs v4)
+Finished game 721 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 265 - 268 - 188  [0.498] 721
+Started game 724 of 1000 (v4 vs v3.5)
+Finished game 724 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 266 - 268 - 188  [0.499] 722
+Started game 725 of 1000 (v3.5 vs v4)
+Finished game 723 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 266 - 269 - 188  [0.498] 723
+Started game 726 of 1000 (v4 vs v3.5)
+Finished game 726 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 267 - 269 - 188  [0.499] 724
+Started game 727 of 1000 (v3.5 vs v4)
+Finished game 722 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 267 - 269 - 189  [0.499] 725
+Started game 728 of 1000 (v4 vs v3.5)
+Finished game 725 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 267 - 269 - 190  [0.499] 726
+Started game 729 of 1000 (v3.5 vs v4)
+Finished game 728 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 267 - 270 - 190  [0.498] 727
+Started game 730 of 1000 (v4 vs v3.5)
+Finished game 730 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 267 - 271 - 190  [0.497] 728
+Started game 731 of 1000 (v3.5 vs v4)
+Finished game 727 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 267 - 271 - 191  [0.497] 729
+Started game 732 of 1000 (v4 vs v3.5)
+Finished game 732 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 267 - 272 - 191  [0.497] 730
+Started game 733 of 1000 (v3.5 vs v4)
+Finished game 729 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 267 - 272 - 192  [0.497] 731
+Started game 734 of 1000 (v4 vs v3.5)
+Finished game 733 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 267 - 273 - 192  [0.496] 732
+Started game 735 of 1000 (v3.5 vs v4)
+Finished game 731 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 267 - 273 - 193  [0.496] 733
+Started game 736 of 1000 (v4 vs v3.5)
+Finished game 736 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 268 - 273 - 193  [0.497] 734
+Started game 737 of 1000 (v3.5 vs v4)
+Finished game 737 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 268 - 274 - 193  [0.496] 735
+Started game 738 of 1000 (v4 vs v3.5)
+Finished game 734 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 268 - 274 - 194  [0.496] 736
+Started game 739 of 1000 (v3.5 vs v4)
+Finished game 739 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 269 - 274 - 194  [0.497] 737
+Started game 740 of 1000 (v4 vs v3.5)
+Finished game 735 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 269 - 274 - 195  [0.497] 738
+Started game 741 of 1000 (v3.5 vs v4)
+Finished game 738 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 269 - 274 - 196  [0.497] 739
+Started game 742 of 1000 (v4 vs v3.5)
+Finished game 740 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 269 - 275 - 196  [0.496] 740
+Started game 743 of 1000 (v3.5 vs v4)
+Finished game 742 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 269 - 276 - 196  [0.495] 741
+Started game 744 of 1000 (v4 vs v3.5)
+Finished game 741 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 270 - 276 - 196  [0.496] 742
+Started game 745 of 1000 (v3.5 vs v4)
+Finished game 743 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 270 - 277 - 196  [0.495] 743
+Started game 746 of 1000 (v4 vs v3.5)
+Finished game 744 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 271 - 277 - 196  [0.496] 744
+Started game 747 of 1000 (v3.5 vs v4)
+Finished game 745 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 271 - 277 - 197  [0.496] 745
+Started game 748 of 1000 (v4 vs v3.5)
+Finished game 748 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 271 - 278 - 197  [0.495] 746
+Started game 749 of 1000 (v3.5 vs v4)
+Finished game 747 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 271 - 278 - 198  [0.495] 747
+Started game 750 of 1000 (v4 vs v3.5)
+Finished game 749 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 271 - 279 - 198  [0.495] 748
+Started game 751 of 1000 (v3.5 vs v4)
+Finished game 746 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 271 - 279 - 199  [0.495] 749
+Started game 752 of 1000 (v4 vs v3.5)
+Finished game 752 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 271 - 280 - 199  [0.494] 750
+Started game 753 of 1000 (v3.5 vs v4)
+Finished game 750 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 271 - 280 - 200  [0.494] 751
+Finished game 751 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 271 - 281 - 200  [0.493] 752
+Started game 755 of 1000 (v3.5 vs v4)
+Started game 754 of 1000 (v4 vs v3.5)
+Finished game 755 (v3.5 vs v4): 0-1 {Black mates}
+Score of v3.5 vs v4: 271 - 282 - 200  [0.493] 753
+Started game 756 of 1000 (v4 vs v3.5)
+Finished game 753 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 271 - 282 - 201  [0.493] 754
+Started game 757 of 1000 (v3.5 vs v4)
+Finished game 754 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 271 - 282 - 202  [0.493] 755
+Started game 758 of 1000 (v4 vs v3.5)
+Finished game 756 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 271 - 282 - 203  [0.493] 756
+Started game 759 of 1000 (v3.5 vs v4)
+Finished game 759 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 271 - 283 - 203  [0.492] 757
+Started game 760 of 1000 (v4 vs v3.5)
+Finished game 757 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 271 - 283 - 204  [0.492] 758
+Started game 761 of 1000 (v3.5 vs v4)
+Finished game 758 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 272 - 283 - 204  [0.493] 759
+Started game 762 of 1000 (v4 vs v3.5)
+Finished game 761 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 273 - 283 - 204  [0.493] 760
+Started game 763 of 1000 (v3.5 vs v4)
+Finished game 762 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 273 - 284 - 204  [0.493] 761
+Started game 764 of 1000 (v4 vs v3.5)
+Finished game 760 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 273 - 285 - 204  [0.492] 762
+Started game 765 of 1000 (v3.5 vs v4)
+Finished game 764 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 274 - 285 - 204  [0.493] 763
+Started game 766 of 1000 (v4 vs v3.5)
+Finished game 763 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 275 - 285 - 204  [0.493] 764
+Started game 767 of 1000 (v3.5 vs v4)
+Finished game 765 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 275 - 285 - 205  [0.493] 765
+Started game 768 of 1000 (v4 vs v3.5)
+Finished game 766 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 276 - 285 - 205  [0.494] 766
+Started game 769 of 1000 (v3.5 vs v4)
+Finished game 768 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 276 - 285 - 206  [0.494] 767
+Started game 770 of 1000 (v4 vs v3.5)
+Finished game 769 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 277 - 285 - 206  [0.495] 768
+Started game 771 of 1000 (v3.5 vs v4)
+Finished game 770 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 277 - 286 - 206  [0.494] 769
+Started game 772 of 1000 (v4 vs v3.5)
+Finished game 767 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 277 - 286 - 207  [0.494] 770
+Finished game 772 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 277 - 287 - 207  [0.494] 771
+Started game 773 of 1000 (v3.5 vs v4)
+Started game 774 of 1000 (v4 vs v3.5)
+Finished game 773 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 278 - 287 - 207  [0.494] 772
+Started game 775 of 1000 (v3.5 vs v4)
+Finished game 771 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 278 - 288 - 207  [0.494] 773
+Started game 776 of 1000 (v4 vs v3.5)
+Finished game 775 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 278 - 289 - 207  [0.493] 774
+Started game 777 of 1000 (v3.5 vs v4)
+Finished game 774 (v4 vs v3.5): 1/2-1/2 {Draw by stalemate}
+Score of v3.5 vs v4: 278 - 289 - 208  [0.493] 775
+Started game 778 of 1000 (v4 vs v3.5)
+Finished game 778 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 278 - 290 - 208  [0.492] 776
+Started game 779 of 1000 (v3.5 vs v4)
+Finished game 777 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 278 - 290 - 209  [0.492] 777
+Started game 780 of 1000 (v4 vs v3.5)
+Finished game 776 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 278 - 290 - 210  [0.492] 778
+Started game 781 of 1000 (v3.5 vs v4)
+Finished game 779 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 278 - 290 - 211  [0.492] 779
+Started game 782 of 1000 (v4 vs v3.5)
+Finished game 781 (v3.5 vs v4): 0-1 {Black mates}
+Score of v3.5 vs v4: 278 - 291 - 211  [0.492] 780
+Started game 783 of 1000 (v3.5 vs v4)
+Finished game 782 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 278 - 292 - 211  [0.491] 781
+Started game 784 of 1000 (v4 vs v3.5)
+Finished game 783 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 278 - 293 - 211  [0.490] 782
+Started game 785 of 1000 (v3.5 vs v4)
+Finished game 784 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 278 - 294 - 211  [0.490] 783
+Started game 786 of 1000 (v4 vs v3.5)
+Finished game 786 (v4 vs v3.5): 1-0 {White mates}
+Score of v3.5 vs v4: 278 - 295 - 211  [0.489] 784
+Started game 787 of 1000 (v3.5 vs v4)
+Finished game 780 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 278 - 295 - 212  [0.489] 785
+Started game 788 of 1000 (v4 vs v3.5)
+Finished game 785 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 278 - 295 - 213  [0.489] 786
+Started game 789 of 1000 (v3.5 vs v4)
+Finished game 789 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 279 - 295 - 213  [0.490] 787
+Started game 790 of 1000 (v4 vs v3.5)
+Finished game 790 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 279 - 296 - 213  [0.489] 788
+Started game 791 of 1000 (v3.5 vs v4)
+Finished game 788 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 279 - 296 - 214  [0.489] 789
+Finished game 791 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 279 - 297 - 214  [0.489] 790
+Started game 792 of 1000 (v4 vs v3.5)
+Started game 793 of 1000 (v3.5 vs v4)
+Finished game 787 (v3.5 vs v4): 1/2-1/2 {Draw by fifty moves rule}
+Score of v3.5 vs v4: 279 - 297 - 215  [0.489] 791
+Started game 794 of 1000 (v4 vs v3.5)
+Finished game 794 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 279 - 297 - 216  [0.489] 792
+Started game 795 of 1000 (v3.5 vs v4)
+Finished game 792 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 279 - 298 - 216  [0.488] 793
+Started game 796 of 1000 (v4 vs v3.5)
+Finished game 796 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 280 - 298 - 216  [0.489] 794
+Started game 797 of 1000 (v3.5 vs v4)
+Finished game 793 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 280 - 298 - 217  [0.489] 795
+Started game 798 of 1000 (v4 vs v3.5)
+Finished game 795 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 280 - 298 - 218  [0.489] 796
+Started game 799 of 1000 (v3.5 vs v4)
+Finished game 798 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 280 - 298 - 219  [0.489] 797
+Finished game 797 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 280 - 298 - 220  [0.489] 798
+Started game 800 of 1000 (v4 vs v3.5)
+Started game 801 of 1000 (v3.5 vs v4)
+Finished game 800 (v4 vs v3.5): 1-0 {White mates}
+Score of v3.5 vs v4: 280 - 299 - 220  [0.488] 799
+Started game 802 of 1000 (v4 vs v3.5)
+Finished game 801 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 281 - 299 - 220  [0.489] 800
+Started game 803 of 1000 (v3.5 vs v4)
+Finished game 802 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 281 - 300 - 220  [0.488] 801
+Started game 804 of 1000 (v4 vs v3.5)
+Finished game 799 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 281 - 300 - 221  [0.488] 802
+Started game 805 of 1000 (v3.5 vs v4)
+Finished game 803 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 281 - 301 - 221  [0.488] 803
+Started game 806 of 1000 (v4 vs v3.5)
+Finished game 804 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 282 - 301 - 221  [0.488] 804
+Started game 807 of 1000 (v3.5 vs v4)
+Finished game 805 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 283 - 301 - 221  [0.489] 805
+Started game 808 of 1000 (v4 vs v3.5)
+Finished game 806 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 283 - 302 - 221  [0.488] 806
+Started game 809 of 1000 (v3.5 vs v4)
+Finished game 808 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 283 - 303 - 221  [0.488] 807
+Started game 810 of 1000 (v4 vs v3.5)
+Finished game 809 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 284 - 303 - 221  [0.488] 808
+Started game 811 of 1000 (v3.5 vs v4)
+Finished game 810 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 284 - 304 - 221  [0.488] 809
+Started game 812 of 1000 (v4 vs v3.5)
+Finished game 807 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 285 - 304 - 221  [0.488] 810
+Started game 813 of 1000 (v3.5 vs v4)
+Finished game 812 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 285 - 305 - 221  [0.488] 811
+Started game 814 of 1000 (v4 vs v3.5)
+Finished game 811 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 285 - 305 - 222  [0.488] 812
+Started game 815 of 1000 (v3.5 vs v4)
+Finished game 815 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 286 - 305 - 222  [0.488] 813
+Started game 816 of 1000 (v4 vs v3.5)
+Finished game 816 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 286 - 306 - 222  [0.488] 814
+Started game 817 of 1000 (v3.5 vs v4)
+Finished game 817 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 287 - 306 - 222  [0.488] 815
+Started game 818 of 1000 (v4 vs v3.5)
+Finished game 814 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 287 - 306 - 223  [0.488] 816
+Started game 819 of 1000 (v3.5 vs v4)
+Finished game 818 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 288 - 306 - 223  [0.489] 817
+Started game 820 of 1000 (v4 vs v3.5)
+Finished game 820 (v4 vs v3.5): 1-0 {White mates}
+Score of v3.5 vs v4: 288 - 307 - 223  [0.488] 818
+Started game 821 of 1000 (v3.5 vs v4)
+Finished game 813 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 288 - 307 - 224  [0.488] 819
+Started game 822 of 1000 (v4 vs v3.5)
+Finished game 821 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 289 - 307 - 224  [0.489] 820
+Started game 823 of 1000 (v3.5 vs v4)
+Finished game 822 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 290 - 307 - 224  [0.490] 821
+Started game 824 of 1000 (v4 vs v3.5)
+Finished game 823 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 290 - 307 - 225  [0.490] 822
+Started game 825 of 1000 (v3.5 vs v4)
+Finished game 824 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 290 - 307 - 226  [0.490] 823
+Started game 826 of 1000 (v4 vs v3.5)
+Finished game 819 (v3.5 vs v4): 1/2-1/2 {Draw by fifty moves rule}
+Score of v3.5 vs v4: 290 - 307 - 227  [0.490] 824
+Started game 827 of 1000 (v3.5 vs v4)
+Finished game 826 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 291 - 307 - 227  [0.490] 825
+Started game 828 of 1000 (v4 vs v3.5)
+Finished game 825 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 291 - 308 - 227  [0.490] 826
+Started game 829 of 1000 (v3.5 vs v4)
+Finished game 827 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 292 - 308 - 227  [0.490] 827
+Started game 830 of 1000 (v4 vs v3.5)
+Finished game 830 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 292 - 309 - 227  [0.490] 828
+Finished game 829 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 292 - 310 - 227  [0.489] 829
+Started game 831 of 1000 (v3.5 vs v4)
+Started game 832 of 1000 (v4 vs v3.5)
+Finished game 828 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 292 - 310 - 228  [0.489] 830
+Started game 833 of 1000 (v3.5 vs v4)
+Finished game 832 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 292 - 310 - 229  [0.489] 831
+Started game 834 of 1000 (v4 vs v3.5)
+Finished game 831 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 293 - 310 - 229  [0.490] 832
+Started game 835 of 1000 (v3.5 vs v4)
+Finished game 833 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 293 - 311 - 229  [0.489] 833
+Started game 836 of 1000 (v4 vs v3.5)
+Finished game 834 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 294 - 311 - 229  [0.490] 834
+Started game 837 of 1000 (v3.5 vs v4)
+Finished game 835 (v3.5 vs v4): 1/2-1/2 {Draw by stalemate}
+Score of v3.5 vs v4: 294 - 311 - 230  [0.490] 835
+Started game 838 of 1000 (v4 vs v3.5)
+Finished game 837 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 294 - 312 - 230  [0.489] 836
+Started game 839 of 1000 (v3.5 vs v4)
+Finished game 836 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 294 - 313 - 230  [0.489] 837
+Started game 840 of 1000 (v4 vs v3.5)
+Finished game 838 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 295 - 313 - 230  [0.489] 838
+Started game 841 of 1000 (v3.5 vs v4)
+Finished game 840 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 295 - 314 - 230  [0.489] 839
+Started game 842 of 1000 (v4 vs v3.5)
+Finished game 841 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 296 - 314 - 230  [0.489] 840
+Started game 843 of 1000 (v3.5 vs v4)
+Finished game 839 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 296 - 314 - 231  [0.489] 841
+Started game 844 of 1000 (v4 vs v3.5)
+Finished game 842 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 296 - 314 - 232  [0.489] 842
+Started game 845 of 1000 (v3.5 vs v4)
+Finished game 844 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 296 - 315 - 232  [0.489] 843
+Started game 846 of 1000 (v4 vs v3.5)
+Finished game 846 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 297 - 315 - 232  [0.489] 844
+Started game 847 of 1000 (v3.5 vs v4)
+Finished game 845 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 297 - 315 - 233  [0.489] 845
+Started game 848 of 1000 (v4 vs v3.5)
+Finished game 848 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 298 - 315 - 233  [0.490] 846
+Started game 849 of 1000 (v3.5 vs v4)
+Finished game 843 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 298 - 315 - 234  [0.490] 847
+Started game 850 of 1000 (v4 vs v3.5)
+Finished game 847 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 298 - 315 - 235  [0.490] 848
+Started game 851 of 1000 (v3.5 vs v4)
+Finished game 850 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 299 - 315 - 235  [0.491] 849
+Started game 852 of 1000 (v4 vs v3.5)
+Finished game 852 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 299 - 316 - 235  [0.490] 850
+Started game 853 of 1000 (v3.5 vs v4)
+Finished game 851 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 299 - 317 - 235  [0.489] 851
+Started game 854 of 1000 (v4 vs v3.5)
+Finished game 854 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 300 - 317 - 235  [0.490] 852
+Started game 855 of 1000 (v3.5 vs v4)
+Finished game 853 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 300 - 318 - 235  [0.489] 853
+Started game 856 of 1000 (v4 vs v3.5)
+Finished game 849 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 300 - 318 - 236  [0.489] 854
+Started game 857 of 1000 (v3.5 vs v4)
+Finished game 855 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 301 - 318 - 236  [0.490] 855
+Started game 858 of 1000 (v4 vs v3.5)
+Finished game 856 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 302 - 318 - 236  [0.491] 856
+Finished game 857 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 302 - 319 - 236  [0.490] 857
+Started game 860 of 1000 (v4 vs v3.5)
+Started game 859 of 1000 (v3.5 vs v4)
+Finished game 860 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 302 - 320 - 236  [0.490] 858
+Started game 861 of 1000 (v3.5 vs v4)
+Finished game 859 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 302 - 321 - 236  [0.489] 859
+Started game 862 of 1000 (v4 vs v3.5)
+Finished game 861 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 303 - 321 - 236  [0.490] 860
+Started game 863 of 1000 (v3.5 vs v4)
+Finished game 858 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 303 - 321 - 237  [0.490] 861
+Started game 864 of 1000 (v4 vs v3.5)
+Finished game 862 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 304 - 321 - 237  [0.490] 862
+Started game 865 of 1000 (v3.5 vs v4)
+Finished game 863 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 304 - 321 - 238  [0.490] 863
+Started game 866 of 1000 (v4 vs v3.5)
+Finished game 866 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 304 - 322 - 238  [0.490] 864
+Started game 867 of 1000 (v3.5 vs v4)
+Finished game 864 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 304 - 322 - 239  [0.490] 865
+Started game 868 of 1000 (v4 vs v3.5)
+Finished game 867 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 304 - 323 - 239  [0.489] 866
+Started game 869 of 1000 (v3.5 vs v4)
+Finished game 865 (v3.5 vs v4): 1/2-1/2 {Draw by stalemate}
+Score of v3.5 vs v4: 304 - 323 - 240  [0.489] 867
+Started game 870 of 1000 (v4 vs v3.5)
+Finished game 868 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 304 - 324 - 240  [0.488] 868
+Started game 871 of 1000 (v3.5 vs v4)
+Finished game 870 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 305 - 324 - 240  [0.489] 869
+Started game 872 of 1000 (v4 vs v3.5)
+Finished game 871 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 305 - 325 - 240  [0.489] 870
+Started game 873 of 1000 (v3.5 vs v4)
+Finished game 872 (v4 vs v3.5): 1-0 {White mates}
+Score of v3.5 vs v4: 305 - 326 - 240  [0.488] 871
+Started game 874 of 1000 (v4 vs v3.5)
+Finished game 869 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 305 - 326 - 241  [0.488] 872
+Started game 875 of 1000 (v3.5 vs v4)
+Finished game 875 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 306 - 326 - 241  [0.489] 873
+Finished game 873 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 306 - 327 - 241  [0.488] 874
+Started game 877 of 1000 (v3.5 vs v4)
+Started game 876 of 1000 (v4 vs v3.5)
+Finished game 876 (v4 vs v3.5): 1-0 {White mates}
+Score of v3.5 vs v4: 306 - 328 - 241  [0.487] 875
+Started game 878 of 1000 (v4 vs v3.5)
+Finished game 878 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 307 - 328 - 241  [0.488] 876
+Started game 879 of 1000 (v3.5 vs v4)
+Finished game 877 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 307 - 328 - 242  [0.488] 877
+Started game 880 of 1000 (v4 vs v3.5)
+Finished game 874 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 307 - 328 - 243  [0.488] 878
+Started game 881 of 1000 (v3.5 vs v4)
+Finished game 880 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 307 - 328 - 244  [0.488] 879
+Started game 882 of 1000 (v4 vs v3.5)
+Finished game 881 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 308 - 328 - 244  [0.489] 880
+Started game 883 of 1000 (v3.5 vs v4)
+Finished game 879 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 308 - 328 - 245  [0.489] 881
+Started game 884 of 1000 (v4 vs v3.5)
+Finished game 882 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 308 - 329 - 245  [0.488] 882
+Started game 885 of 1000 (v3.5 vs v4)
+Finished game 883 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 308 - 329 - 246  [0.488] 883
+Started game 886 of 1000 (v4 vs v3.5)
+Finished game 884 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 308 - 329 - 247  [0.488] 884
+Started game 887 of 1000 (v3.5 vs v4)
+Finished game 885 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 309 - 329 - 247  [0.489] 885
+Started game 888 of 1000 (v4 vs v3.5)
+Finished game 886 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 310 - 329 - 247  [0.489] 886
+Started game 889 of 1000 (v3.5 vs v4)
+Finished game 889 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 310 - 330 - 247  [0.489] 887
+Started game 890 of 1000 (v4 vs v3.5)
+Finished game 887 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 310 - 331 - 247  [0.488] 888
+Started game 891 of 1000 (v3.5 vs v4)
+Finished game 888 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 310 - 331 - 248  [0.488] 889
+Started game 892 of 1000 (v4 vs v3.5)
+Finished game 890 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 311 - 331 - 248  [0.489] 890
+Started game 893 of 1000 (v3.5 vs v4)
+Finished game 892 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 312 - 331 - 248  [0.489] 891
+Started game 894 of 1000 (v4 vs v3.5)
+Finished game 894 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 312 - 332 - 248  [0.489] 892
+Started game 895 of 1000 (v3.5 vs v4)
+Finished game 895 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 313 - 332 - 248  [0.489] 893
+Started game 896 of 1000 (v4 vs v3.5)
+Finished game 893 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 313 - 332 - 249  [0.489] 894
+Started game 897 of 1000 (v3.5 vs v4)
+Finished game 891 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 313 - 332 - 250  [0.489] 895
+Started game 898 of 1000 (v4 vs v3.5)
+Finished game 896 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 313 - 332 - 251  [0.489] 896
+Started game 899 of 1000 (v3.5 vs v4)
+Finished game 899 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 314 - 332 - 251  [0.490] 897
+Started game 900 of 1000 (v4 vs v3.5)
+Finished game 897 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 314 - 332 - 252  [0.490] 898
+Started game 901 of 1000 (v3.5 vs v4)
+Finished game 898 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 314 - 332 - 253  [0.490] 899
+Started game 902 of 1000 (v4 vs v3.5)
+Finished game 901 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 314 - 332 - 254  [0.490] 900
+Started game 903 of 1000 (v3.5 vs v4)
+Finished game 900 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 315 - 332 - 254  [0.491] 901
+Started game 904 of 1000 (v4 vs v3.5)
+Finished game 903 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 315 - 332 - 255  [0.491] 902
+Started game 905 of 1000 (v3.5 vs v4)
+Finished game 904 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 315 - 333 - 255  [0.490] 903
+Started game 906 of 1000 (v4 vs v3.5)
+Finished game 906 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 315 - 333 - 256  [0.490] 904
+Started game 907 of 1000 (v3.5 vs v4)
+Finished game 902 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 315 - 333 - 257  [0.490] 905
+Started game 908 of 1000 (v4 vs v3.5)
+Finished game 907 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 316 - 333 - 257  [0.491] 906
+Started game 909 of 1000 (v3.5 vs v4)
+Finished game 908 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 317 - 333 - 257  [0.491] 907
+Started game 910 of 1000 (v4 vs v3.5)
+Finished game 909 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 318 - 333 - 257  [0.492] 908
+Started game 911 of 1000 (v3.5 vs v4)
+Finished game 905 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 318 - 333 - 258  [0.492] 909
+Started game 912 of 1000 (v4 vs v3.5)
+Finished game 911 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 319 - 333 - 258  [0.492] 910
+Started game 913 of 1000 (v3.5 vs v4)
+Finished game 912 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 320 - 333 - 258  [0.493] 911
+Started game 914 of 1000 (v4 vs v3.5)
+Finished game 913 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 321 - 333 - 258  [0.493] 912
+Started game 915 of 1000 (v3.5 vs v4)
+Finished game 914 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 322 - 333 - 258  [0.494] 913
+Started game 916 of 1000 (v4 vs v3.5)
+Finished game 915 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 323 - 333 - 258  [0.495] 914
+Started game 917 of 1000 (v3.5 vs v4)
+Finished game 916 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 324 - 333 - 258  [0.495] 915
+Started game 918 of 1000 (v4 vs v3.5)
+Finished game 918 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 325 - 333 - 258  [0.496] 916
+Started game 919 of 1000 (v3.5 vs v4)
+Finished game 917 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 325 - 333 - 259  [0.496] 917
+Started game 920 of 1000 (v4 vs v3.5)
+Finished game 920 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 325 - 334 - 259  [0.495] 918
+Started game 921 of 1000 (v3.5 vs v4)
+Finished game 919 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 325 - 335 - 259  [0.495] 919
+Started game 922 of 1000 (v4 vs v3.5)
+Finished game 910 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 325 - 335 - 260  [0.495] 920
+Started game 923 of 1000 (v3.5 vs v4)
+Finished game 923 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 326 - 335 - 260  [0.495] 921
+Finished game 921 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 326 - 336 - 260  [0.495] 922
+Started game 925 of 1000 (v3.5 vs v4)
+Started game 924 of 1000 (v4 vs v3.5)
+Finished game 924 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 326 - 337 - 260  [0.494] 923
+Started game 926 of 1000 (v4 vs v3.5)
+Finished game 922 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 326 - 337 - 261  [0.494] 924
+Started game 927 of 1000 (v3.5 vs v4)
+Finished game 926 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 326 - 337 - 262  [0.494] 925
+Started game 928 of 1000 (v4 vs v3.5)
+Finished game 928 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 326 - 338 - 262  [0.494] 926
+Started game 929 of 1000 (v3.5 vs v4)
+Finished game 925 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 326 - 338 - 263  [0.494] 927
+Started game 930 of 1000 (v4 vs v3.5)
+Finished game 927 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 327 - 338 - 263  [0.494] 928
+Started game 931 of 1000 (v3.5 vs v4)
+Finished game 929 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 327 - 339 - 263  [0.494] 929
+Started game 932 of 1000 (v4 vs v3.5)
+Finished game 932 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 327 - 340 - 263  [0.493] 930
+Started game 933 of 1000 (v3.5 vs v4)
+Finished game 930 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 327 - 340 - 264  [0.493] 931
+Started game 934 of 1000 (v4 vs v3.5)
+Finished game 934 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 327 - 341 - 264  [0.492] 932
+Started game 935 of 1000 (v3.5 vs v4)
+Finished game 933 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 327 - 341 - 265  [0.492] 933
+Started game 936 of 1000 (v4 vs v3.5)
+Finished game 931 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 327 - 341 - 266  [0.493] 934
+Started game 937 of 1000 (v3.5 vs v4)
+Finished game 935 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 327 - 341 - 267  [0.493] 935
+Started game 938 of 1000 (v4 vs v3.5)
+Finished game 938 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 327 - 342 - 267  [0.492] 936
+Started game 939 of 1000 (v3.5 vs v4)
+Finished game 939 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 327 - 343 - 267  [0.491] 937
+Started game 940 of 1000 (v4 vs v3.5)
+Finished game 936 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 327 - 343 - 268  [0.491] 938
+Started game 941 of 1000 (v3.5 vs v4)
+Finished game 937 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 328 - 343 - 268  [0.492] 939
+Started game 942 of 1000 (v4 vs v3.5)
+Finished game 940 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 328 - 344 - 268  [0.491] 940
+Started game 943 of 1000 (v3.5 vs v4)
+Finished game 941 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 329 - 344 - 268  [0.492] 941
+Started game 944 of 1000 (v4 vs v3.5)
+Finished game 942 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 330 - 344 - 268  [0.493] 942
+Started game 945 of 1000 (v3.5 vs v4)
+Finished game 943 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 331 - 344 - 268  [0.493] 943
+Started game 946 of 1000 (v4 vs v3.5)
+Finished game 945 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 332 - 344 - 268  [0.494] 944
+Started game 947 of 1000 (v3.5 vs v4)
+Finished game 944 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 332 - 345 - 268  [0.493] 945
+Started game 948 of 1000 (v4 vs v3.5)
+Finished game 947 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 332 - 345 - 269  [0.493] 946
+Started game 949 of 1000 (v3.5 vs v4)
+Finished game 948 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 332 - 345 - 270  [0.493] 947
+Started game 950 of 1000 (v4 vs v3.5)
+Finished game 950 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 333 - 345 - 270  [0.494] 948
+Started game 951 of 1000 (v3.5 vs v4)
+Finished game 949 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 333 - 345 - 271  [0.494] 949
+Started game 952 of 1000 (v4 vs v3.5)
+Finished game 946 (v4 vs v3.5): 1/2-1/2 {Draw by fifty moves rule}
+Score of v3.5 vs v4: 333 - 345 - 272  [0.494] 950
+Started game 953 of 1000 (v3.5 vs v4)
+Finished game 952 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 334 - 345 - 272  [0.494] 951
+Started game 954 of 1000 (v4 vs v3.5)
+Finished game 953 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 334 - 346 - 272  [0.494] 952
+Started game 955 of 1000 (v3.5 vs v4)
+Finished game 954 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 334 - 347 - 272  [0.493] 953
+Started game 956 of 1000 (v4 vs v3.5)
+Finished game 951 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 334 - 347 - 273  [0.493] 954
+Started game 957 of 1000 (v3.5 vs v4)
+Finished game 955 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 334 - 348 - 273  [0.493] 955
+Started game 958 of 1000 (v4 vs v3.5)
+Finished game 957 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 335 - 348 - 273  [0.493] 956
+Started game 959 of 1000 (v3.5 vs v4)
+Finished game 958 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 336 - 348 - 273  [0.494] 957
+Started game 960 of 1000 (v4 vs v3.5)
+Finished game 956 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 336 - 348 - 274  [0.494] 958
+Started game 961 of 1000 (v3.5 vs v4)
+Finished game 959 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 337 - 348 - 274  [0.494] 959
+Started game 962 of 1000 (v4 vs v3.5)
+Finished game 960 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 338 - 348 - 274  [0.495] 960
+Started game 963 of 1000 (v3.5 vs v4)
+Finished game 963 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 338 - 349 - 274  [0.494] 961
+Started game 964 of 1000 (v4 vs v3.5)
+Finished game 964 (v4 vs v3.5): 1-0 {White mates}
+Score of v3.5 vs v4: 338 - 350 - 274  [0.494] 962
+Started game 965 of 1000 (v3.5 vs v4)
+Finished game 962 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 339 - 350 - 274  [0.494] 963
+Started game 966 of 1000 (v4 vs v3.5)
+Finished game 961 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 339 - 350 - 275  [0.494] 964
+Started game 967 of 1000 (v3.5 vs v4)
+Finished game 966 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 339 - 351 - 275  [0.494] 965
+Started game 968 of 1000 (v4 vs v3.5)
+Finished game 967 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 339 - 352 - 275  [0.493] 966
+Started game 969 of 1000 (v3.5 vs v4)
+Finished game 965 (v3.5 vs v4): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 339 - 352 - 276  [0.493] 967
+Started game 970 of 1000 (v4 vs v3.5)
+Finished game 969 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 340 - 352 - 276  [0.494] 968
+Started game 971 of 1000 (v3.5 vs v4)
+Finished game 971 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 340 - 353 - 276  [0.493] 969
+Started game 972 of 1000 (v4 vs v3.5)
+Finished game 970 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 340 - 354 - 276  [0.493] 970
+Started game 973 of 1000 (v3.5 vs v4)
+Finished game 968 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 340 - 354 - 277  [0.493] 971
+Started game 974 of 1000 (v4 vs v3.5)
+Finished game 974 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 340 - 354 - 278  [0.493] 972
+Started game 975 of 1000 (v3.5 vs v4)
+Finished game 972 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 340 - 354 - 279  [0.493] 973
+Started game 976 of 1000 (v4 vs v3.5)
+Finished game 975 (v3.5 vs v4): 0-1 {Black mates}
+Score of v3.5 vs v4: 340 - 355 - 279  [0.492] 974
+Started game 977 of 1000 (v3.5 vs v4)
+Finished game 977 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 340 - 356 - 279  [0.492] 975
+Started game 978 of 1000 (v4 vs v3.5)
+Finished game 976 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 340 - 357 - 279  [0.491] 976
+Started game 979 of 1000 (v3.5 vs v4)
+Finished game 973 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 341 - 357 - 279  [0.492] 977
+Started game 980 of 1000 (v4 vs v3.5)
+Finished game 978 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 342 - 357 - 279  [0.492] 978
+Started game 981 of 1000 (v3.5 vs v4)
+Finished game 979 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 342 - 357 - 280  [0.492] 979
+Started game 982 of 1000 (v4 vs v3.5)
+Finished game 981 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 342 - 358 - 280  [0.492] 980
+Started game 983 of 1000 (v3.5 vs v4)
+Finished game 983 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 343 - 358 - 280  [0.492] 981
+Started game 984 of 1000 (v4 vs v3.5)
+Finished game 982 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 343 - 358 - 281  [0.492] 982
+Started game 985 of 1000 (v3.5 vs v4)
+Finished game 984 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 344 - 358 - 281  [0.493] 983
+Started game 986 of 1000 (v4 vs v3.5)
+Finished game 985 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 345 - 358 - 281  [0.493] 984
+Started game 987 of 1000 (v3.5 vs v4)
+Finished game 987 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 345 - 359 - 281  [0.493] 985
+Started game 988 of 1000 (v4 vs v3.5)
+Finished game 980 (v4 vs v3.5): 1/2-1/2 {Draw by 3-fold repetition}
+Score of v3.5 vs v4: 345 - 359 - 282  [0.493] 986
+Started game 989 of 1000 (v3.5 vs v4)
+Finished game 986 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 346 - 359 - 282  [0.493] 987
+Started game 990 of 1000 (v4 vs v3.5)
+Finished game 988 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 347 - 359 - 282  [0.494] 988
+Finished game 989 (v3.5 vs v4): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 348 - 359 - 282  [0.494] 989
+Started game 991 of 1000 (v3.5 vs v4)
+Started game 992 of 1000 (v4 vs v3.5)
+Finished game 990 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 348 - 360 - 282  [0.494] 990
+Started game 993 of 1000 (v3.5 vs v4)
+Finished game 991 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 348 - 361 - 282  [0.493] 991
+Started game 994 of 1000 (v4 vs v3.5)
+Finished game 994 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 348 - 362 - 282  [0.493] 992
+Started game 995 of 1000 (v3.5 vs v4)
+Finished game 995 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 348 - 363 - 282  [0.492] 993
+Started game 996 of 1000 (v4 vs v3.5)
+Finished game 996 (v4 vs v3.5): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 349 - 363 - 282  [0.493] 994
+Started game 997 of 1000 (v3.5 vs v4)
+Finished game 992 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 349 - 363 - 283  [0.493] 995
+Started game 998 of 1000 (v4 vs v3.5)
+Finished game 993 (v3.5 vs v4): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 349 - 363 - 284  [0.493] 996
+Started game 999 of 1000 (v3.5 vs v4)
+Finished game 999 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 349 - 364 - 284  [0.492] 997
+Started game 1000 of 1000 (v4 vs v3.5)
+Finished game 997 (v3.5 vs v4): 0-1 {Black wins by adjudication}
+Score of v3.5 vs v4: 349 - 365 - 284  [0.492] 998
+Finished game 998 (v4 vs v3.5): 1-0 {White wins by adjudication}
+Score of v3.5 vs v4: 349 - 366 - 284  [0.491] 999
+Finished game 1000 (v4 vs v3.5): 1/2-1/2 {Draw by insufficient mating material}
+Score of v3.5 vs v4: 349 - 366 - 285  [0.491] 1000
+...      v3.5 playing White: 170 - 178 - 152  [0.492] 500
+...      v3.5 playing Black: 179 - 188 - 133  [0.491] 500
+...      White vs Black: 358 - 357 - 285  [0.500] 1000
+Elo difference: -5.9 +/- 18.2, LOS: 26.2 %, DrawRatio: 28.5 %
+SPRT: llr 0 (0.0%), lbound -inf, ubound inf
+
+Player: v3.5
+   "Draw by 3-fold repetition": 124
+   "Draw by adjudication": 1
+   "Draw by fifty moves rule": 8
+   "Draw by insufficient mating material": 144
+   "Draw by stalemate": 8
+   "Loss: Black mates": 12
+   "Loss: Black wins by adjudication": 166
+   "Loss: White mates": 14
+   "Loss: White wins by adjudication": 174
+   "Win: Black mates": 3
+   "Win: Black wins by adjudication": 176
+   "Win: White mates": 6
+   "Win: White wins by adjudication": 164
+Player: v4
+   "Draw by 3-fold repetition": 124
+   "Draw by adjudication": 1
+   "Draw by fifty moves rule": 8
+   "Draw by insufficient mating material": 144
+   "Draw by stalemate": 8
+   "Loss: Black mates": 3
+   "Loss: Black wins by adjudication": 176
+   "Loss: White mates": 6
+   "Loss: White wins by adjudication": 164
+   "Win: Black mates": 12
+   "Win: Black wins by adjudication": 166
+   "Win: White mates": 14
+   "Win: White wins by adjudication": 174
+Finished match

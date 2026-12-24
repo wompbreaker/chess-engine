@@ -1,0 +1,50 @@
+// Transposition table: one 16-byte entry per slot, always a power of two of them.
+#pragma once
+
+#include <cstdint>
+#include <optional>
+#include <vector>
+
+#include "types.hpp"
+
+namespace ce {
+
+inline constexpr int TT_EXACT = 0;
+inline constexpr int TT_LOWER = 1;
+inline constexpr int TT_UPPER = 2;
+
+struct TTProbe {
+    int depth;
+    int score;
+    int bound;
+    Move move;
+};
+
+class TranspositionTable {
+public:
+    explicit TranspositionTable(int megabytes) { resize(megabytes); }
+
+    void resize(int megabytes);
+    void clear();
+    void new_search() { generation_ = (generation_ + 1) & GENERATION_MASK; }
+    std::optional<TTProbe> probe(Key key, int ply) const;
+    void store(Key key, int ply, int depth, int score, int bound, Move move);
+    int hashfull() const;
+    std::size_t entry_count() const { return entries_.size(); }
+
+private:
+    static constexpr std::uint32_t GENERATION_MASK = 0xFF;
+
+    struct Entry {
+        Key key = 0;
+        std::uint64_t data = 0;
+    };
+    static_assert(sizeof(Entry) == 16);
+
+    std::vector<Entry> entries_;
+    std::uint64_t mask_ = 0;
+    std::uint32_t generation_ = 0;
+    std::uint64_t entries_used_ = 0;
+};
+
+}  // namespace ce

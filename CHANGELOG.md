@@ -7,6 +7,180 @@ why it was needed, and how it was verified.
 
 ---
 
+## [Unreleased] — C++ only
+
+Development continues in C++ alone, for strength and speed rather than parity with Python.
+The engine still plays exactly as v8.1 did.
+
+### Changed
+- **One engine, at the top level.** `cpp/` became `src/` and `tests/`. The version switches,
+  the v5 searcher and the one-ply players are gone; v3.5 to v8.1 stay buildable from the tag
+  `cpp-v3.5-v8.1`.
+- **The Python engine moved to `python/`** and is frozen.
+- **Tables are ordinary C++.** They are no longer generated from Python. The weights are in
+  `src/eval/weights.hpp`, and late move reductions come from their formula.
+- **Input handling no longer imitates Python:** plainer error messages and strict decimal
+  numbers. A FEN with a negative or absurd move counter is rejected. `d` prints
+  `in check: yes` or `no`.
+- **`tools/` no longer needs the Python engine.** `epdsuite.py` and `perft_divide.py` drive
+  the engine over UCI, and `make-openings` uses python-chess to generate positions.
+- **CI is C++ only:** Ubuntu and Windows builds, ASan with UBSan, ThreadSanitizer, and
+  clang-format. The parity checks and all Python jobs are gone.
+
+### Added
+- **`tools/engines.py`** builds the engines of any tag or commit and records how.
+- **`run.json`** in every tournament run: commits, checksums, compiler, machine and command.
+- **`results/`** tracks the matches between versions.
+
+### Verified
+- 648 searches at depths 4 and 8, on positions from match games with their move histories and
+  on the mate suite, gave the same output as the v8.1 binary (scores, nodes and lines). Bench
+  is still 28,499 nodes, at the same speed.
+- All 31 C++ tests pass in the release, ASan with UBSan, and ThreadSanitizer builds, with no
+  compiler warnings. The mate suite is 24/24, and perft agrees with python-chess.
+- The Python engine passes all its tests from `python/`, including the slow ones.
+
+---
+
+## [cpp-v3.5-v8.1] — Phase 10: C++ port of every version
+
+Every playable tag, v3.5 to v8.1, is ported to C++ as its own UCI binary. All seven are
+built from one shared source tree in `cpp/`, so the versions can play each other and show
+what each phase was worth.
+
+### Added
+- **`cpp/`:** a CMake/C++20 build of `chess-engine-v3.5` ... `chess-engine-v8.1`. A shared
+  core (board, movegen, classical eval, the v5 and v6 searchers, TT, ordering, time
+  manager, UCI shell) sits behind per-version traits in `cpp/core/version.hpp`.
+- **`tools/gen_cpp_tables.py`:** emits the Zobrist keys, PSQTs, eval terms, mobility curves
+  and LMR table from the Python modules, because Python's RNG, rounding and `log` cannot be
+  re-derived bit for bit. A `--check` mode runs in pre-commit and CI.
+- **`tools/version_parity.py`** and `tests/test_cpp_parity.py`: extract each tag with
+  `git archive` and diff its Python engine against the matching binary. They compare perft,
+  `d`/`eval` along random games, bench, every `go depth` info line, and `go nodes` for v8.1.
+- **`tools/tournament.py`:** round robins, gauntlets and SPRT matches between versions
+  (and optionally the original Python engines) through cutechess-cli, with standings from
+  `engine.stats`. `data/openings.epd` holds 600 balanced openings, played in file order
+  with colours reversed, so a 1000-game match never repeats one. Each run's directory is
+  named for its date, format, engines and search limit.
+- **`tools/tournament_plot.py`:** `plots.png` after every tournament (Elo, wins/draws/losses,
+  head to head, how games ended), and `tournament.py plot <dir>` to redraw a run. matplotlib
+  joins the `dev` dependency group.
+- **`tournament.py progression <dirs>`:** chains two-engine matches (v4 vs v3.5, v5 vs v4,
+  ...) into a chart of each release's gain and the running total, with 95% intervals
+  scored by colour-reversed pairs, plus the same numbers as a Markdown table.
+- `tools/run_cpp.sh`, `epdsuite.py --engine`, Makefile targets (`cpp-build`, `cpp-test`,
+  `parity`, `tournament`, ...), and a CI job building and testing on Ubuntu (GCC) and
+  Windows (MSVC).
+
+### Behaviour per version
+- Each binary keeps its tag's chess behaviour, options and output formats. This includes
+  v6's per-iteration root regeneration against v7's persistent root list, v6–v8's 32-byte
+  TT sizing, and the one-ply versions' random tie-break (seedable through a hidden `Seed`
+  option).
+- The v8.1 protocol fixes apply to every version, so none can hang a tournament: a worker
+  thread, an always-working `stop`, `bestmove` held for `go infinite`, exact `go nodes`,
+  and unwinding after an aborted search.
+- With a single legal move, a clock-limited search (`wtime`/`btime`, `movetime`, or bare
+  `go`) stops after depth 1 instead of spending its budget, in every searching version
+  and in the Python engine. `go depth`, `go nodes`, `infinite` and pondering still run to
+  their limit. This is a deliberate difference from the Python tags, which do not have it;
+  the parity checks only use depth and node limits, so they do not cover it.
+- Malformed input cannot corrupt a binary: a castling right whose king or rook is not on
+  its home square is dropped when the FEN is read (the Python tags crash there), numbers
+  past int64 in `setoption`, `perft` and `bench` saturate (Hash still clamps to 1024, as in
+  Python), and the hidden `Seed` option stops a running search before re-seeding.
+
+### Verified
+- `make parity-full` passes for all seven versions.
+- GoogleTest passes in release and under ASan/UBSan (`make cpp-debug`), and under
+  ThreadSanitizer (the `tsan` CMake preset, see the README). Both sanitizer runs were done
+  locally; CI runs only the release build.
+- Speed on the bench positions: about 17k → 0.9–3M nodes per second in search, and
+  0.29M → 50M in perft.
+
+---
+
+## [v8.1] — Pre-port correctness fixes
+
+Fixes found in an architecture review and a follow-up code review, made in Python first
+so the C++ port starts from a known-good reference. Apart from exact node limits, none
+of them changes what the search concludes.
+
+### Fixed
+- **A `stop` or `ponderhit` sent straight after `go` could be lost.**
+  - The worker thread cleared the stop flag when its search began, so a `stop`, `quit`
+    or `go` arriving before that point was overwritten and a `go infinite` kept running.
+    `stop_search` then gave up after ten seconds and abandoned the live thread, leaving
+    two searches sharing one `Searcher`.
+  - `ponderhit` was delivered to the search's `TimeManager`, which the worker had not
+    created yet, so an early `ponderhit` left the search pondering forever.
+  - Each search now gets its own stop and ponderhit events, created on the main thread
+    before the worker starts. The time manager polls the ponderhit event. `stop_search`
+    joins without a timeout.
+- **An aborted search left the caller's position mid-tree.** A node or time limit
+  unwinds by exception, skipping every unmake on the way back to the root. Selfplay
+  searches the live game position, so a node-limited game raised `IndexError` or played
+  on from the wrong position. The search now takes back everything left on the board
+  before returning, through the same hooks as normal unmakes.
+- **Hitting a node or time limit set the caller's stop event**, so a caller reusing one
+  event got no search at all from every later call. Limits no longer touch the event.
+- **`go infinite` sent `bestmove` before `stop`** when it finished early: a forced mate,
+  no legal moves, or the depth cap. The protocol forbids this. The move is now held back
+  until `stop`, as it already was for `go ponder` until `ponderhit` or `stop`.
+- **`go nodes N` searched at least 2,048 nodes**, because the limit was only checked
+  alongside the clock. It is now checked at every node.
+- **`setoption name Hash` or `Clear Hash` during a search** swapped the transposition
+  table out from under the worker, which could crash it into `bestmove 0000`. Both
+  options now stop the running search first, as `position` and `ucinewgame` already did.
+- **The evaluator hooks were never called.** The search made and unmade moves without
+  calling `Evaluator.on_make` / `on_unmake`, so an incremental evaluator such as NNUE
+  would have silently drifted out of sync. Every make and unmake in the search, including
+  pseudo-legal moves taken back immediately and the unwinding after an abort, now goes
+  through paired helpers. Null moves are deliberately not reported, since they move no
+  pieces. `reset` is called at the start of every search.
+- **`eval` could use stale evaluator state.** It now resynchronises the evaluator with
+  the current position first, since `position` never touches it. During a search it
+  replies `info string eval unavailable during search` instead of sharing the evaluator
+  with the worker thread.
+
+### Changed
+- **The transposition table is packed into two `array('Q')` buffers**: the full key, and
+  one word holding depth, score, bound, move, generation and a valid bit.
+  - It used Python tuples before, which took several times the `Hash` setting, so a GUI
+    asking for 1 GB could exhaust memory.
+  - Memory now matches the setting at 16 bytes per entry, including the peak while
+    clearing or resizing: old buffers are released first and new ones are built without
+    a temporary copy.
+  - `store` asserts every field fits its slot; these are the widths the C++ struct needs.
+  - The replacement policy is unchanged. The generation counter now wraps at 256.
+- `Searcher.search` accepts optional `stop_event` and `ponderhit_event` arguments, which
+  it only reads. `Searcher.stopped` is now a property backed by the current stop event,
+  so existing callers are unaffected.
+- `UciEngine.stop_search` no longer takes a `timeout` argument.
+
+### Verification
+- The depth-4 benchmark is still exactly 28,499 nodes.
+- Every new behaviour test fails against the previous code:
+  - an immediate `stop`, `ponderhit` or second `go` (with the search start delayed to
+    widen the window)
+  - `go infinite` on a mate-in-one and on a stalemate holds `bestmove` until `stop`
+  - Hash and Clear Hash mid-search return a legal move
+  - a node- or time-aborted search returns the caller's position unchanged and leaves the
+    caller's stop event clear, and a node-limited selfplay game plays only legal moves
+  - small node limits are exact
+  - a mirror evaluator, driven only by the hooks, stays in sync through null moves,
+    quiescence, check evasions and an aborted search, and `eval` after `position`
+    resynchronises it
+  - TT rebuilds peak at the `Hash` setting, and out-of-range fields are rejected
+- The key-0 and extreme-field TT tests also pass on the old tuple table. They guard the
+  new packing rather than reproduce a bug. The test for a stop event set before the
+  search starts fails on the old code only because the argument did not exist.
+- Speed is unchanged within noise: seven interleaved benchmark runs gave a median of
+  14,964 nodes per second against 14,992 before.
+
+---
+
 ## [Phase 8] — Strength testing and tuning
 
 Infrastructure for answering the only question that really matters about a change: did

@@ -10,8 +10,11 @@ repos:
       - id: check-yaml
       - id: check-toml
       - id: end-of-file-fixer
+        exclude: ^results/
       - id: trailing-whitespace
+        exclude: ^results/
       - id: check-added-large-files
+        exclude: ^results/   # tournament PGNs kept as evidence
       - id: check-merge-conflict
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
@@ -20,6 +23,12 @@ repos:
       - id: ruff
         args: [--fix]
       - id: ruff-format
+
+  - repo: https://github.com/pre-commit/mirrors-clang-format
+    rev: v19.1.7
+    hooks:
+      - id: clang-format
+        types_or: [c++]
 
   - repo: https://github.com/compilerla/conventional-pre-commit
     rev: v4.5.0
@@ -39,7 +48,7 @@ repos:
         name: mypy
         entry: uv run mypy
         language: system
-        types: [python]
+        files: ^tools/.*\.py$
         pass_filenames: false
 
       - id: pytest

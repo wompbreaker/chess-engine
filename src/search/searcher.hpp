@@ -1,0 +1,70 @@
+// Iterative-deepening negamax with a transposition table, quiescence search, null-move
+// pruning and late move reductions.
+//
+// Node limits are exact, stop signals belong to one search, and an aborted search puts the
+// caller's position back as it was.
+#pragma once
+
+#include <array>
+#include <memory>
+#include <optional>
+#include <vector>
+
+#include "eval/evaluator.hpp"
+#include "movegen.hpp"
+#include "search/common.hpp"
+#include "search/ordering.hpp"
+#include "search/time_manager.hpp"
+#include "search/tt.hpp"
+
+namespace ce {
+
+class Searcher {
+public:
+    Searcher(Evaluator& evaluator, int hash_mb) : evaluator_(evaluator), tt_(hash_mb) {}
+
+    SearchResult search(Position& pos, const SearchLimits& limits,
+                        const IterationCallback& on_iteration, const SearchSignals& signals);
+    // `ucinewgame` and `Clear Hash`.
+    void new_game() {
+        tt_.clear();
+        ordering_.clear();
+    }
+    void resize_hash(int megabytes) { tt_.resize(megabytes); }
+    int hashfull() const { return tt_.hashfull(); }
+
+private:
+    int negamax(Position& pos, int depth, int alpha, int beta, int ply);
+    int quiescence(Position& pos, int alpha, int beta, int ply);
+    bool can_use_null_move(const Position& pos, int depth, int beta, int ply, bool is_pv,
+                           bool in_check) const;
+
+    void check_limits();
+    void unwind_to(Position& pos, std::size_t root_ply);
+    bool is_draw(const Position& pos) const;
+    void update_pv(int ply, Move move);
+    std::vector<Move> collect_pv() const;
+    std::vector<Move> legal_root_moves(Position& pos, const SearchLimits& limits);
+    void make(Position& pos, Move move) {
+        pos.make_move(move);
+        evaluator_.on_make(pos, move);
+    }
+    void unmake(Position& pos, Move move) {
+        pos.unmake_move();
+        evaluator_.on_unmake(pos, move);
+    }
+
+    Evaluator& evaluator_;
+    TranspositionTable tt_;
+    OrderingTables ordering_;
+    std::uint64_t nodes_ = 0;
+    int seldepth_ = 0;
+    std::optional<std::int64_t> max_nodes_;
+    std::shared_ptr<Event> stop_;
+    std::unique_ptr<TimeManager> time_;
+    std::vector<Move> root_moves_;
+    std::array<std::array<Move, MAX_PLY>, MAX_PLY + 1> pv_{};
+    std::array<int, MAX_PLY + 1> pv_length_{};
+};
+
+}  // namespace ce

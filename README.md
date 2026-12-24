@@ -2,10 +2,11 @@
 
 [![CI](https://github.com/wompbreaker/chess-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/wompbreaker/chess-engine/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Python](https://img.shields.io/badge/python-3.12%2B-blue)
+![C++20](https://img.shields.io/badge/C%2B%2B-20-blue)
 
-A UCI chess engine written from scratch in Python, built as a learning project,
-with a planned port to C++ once the design is proven correct.
+A UCI chess engine written from scratch in C++20, built as a learning project. It was
+developed version by version in Python first, then ported to C++, where all further work
+happens.
 
 The goal is **not** to produce a top-tier engine in one go. It is to build each
 component properly, understand why it works, and prove it correct before moving on. The
@@ -13,14 +14,11 @@ engine uses bitboards, a classical hand-written evaluation, and a minimax search
 alpha-beta pruning. The evaluation sits behind an interface so that a neural network
 (NNUE) can replace it later without touching the search.
 
-**Current state:** legal move generation is complete and verified by perft, a classical
-tapered evaluation is in place, and an alpha-beta search with a transposition table,
-enhanced move ordering, null-move pruning and late move reductions runs on a worker
-thread behind a complete UCI interface. It loads in any chess GUI, responds to `stop`
-promptly and supports pondering. It finds mates, wins hanging material and no longer
-hangs pieces in exchanges. The depth-4 benchmark uses 28,499 nodes, down from 225,394,
-about eight times fewer nodes. Self-play with SPRT, a forced-mate suite, a benchmark
-baseline and a Texel tuner measure whether a change actually helps.
+**Current state (v8.1):** legal move generation verified by perft, a classical tapered
+evaluation, and an alpha-beta search with a transposition table, enhanced move ordering,
+null-move pruning and late move reductions. The search runs on a worker thread behind a
+complete UCI interface, so it loads in any chess GUI, responds to `stop` promptly and
+supports pondering. The depth-4 benchmark uses 28,499 nodes.
 
 ---
 
@@ -32,6 +30,8 @@ baseline and a Texel tuner measure whether a change actually helps.
 - [Project layout](#project-layout)
 - [Prerequisites](#prerequisites)
 - [Development commands](#development-commands)
+- [Comparing versions](#comparing-versions)
+- [The Python engine](#the-python-engine)
 - [Testing strategy](#testing-strategy)
 - [Design decisions](#design-decisions)
 - [Glossary](#glossary)
@@ -42,12 +42,15 @@ baseline and a Texel tuner measure whether a change actually helps.
 
 ## Quick Start
 
-Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+Requires CMake 3.20+ and a C++20 compiler (GCC 13, Clang 16 and MSVC 2022 work).
 
 ```bash
 git clone https://github.com/wompbreaker/chess-engine.git
 cd chess-engine
-uv sync
+cmake --preset release
+cmake --build --preset release --parallel
+build/release/bin/chess-engine          # speaks UCI on stdin
+build/release/bin/chess-engine bench    # or: perft <depth>, d
 ```
 
 ### Install cutechess-cli
@@ -87,34 +90,12 @@ cutechess
 
 Add the engine:
 - Click Tools → Settings → Engines → Add
-- Name: `chess-engine-v4`
-- Command: `/path/to/chess-engine/tools/run_stub.sh`
+- Name: `chess-engine`
+- Command: `/path/to/chess-engine/build/release/bin/chess-engine`
 - Working Directory: `/path/to/chess-engine`
 - Protocol: `UCI`
 
 Then click "OK" and start a new game.
-
-### Selfplay
-
-To run the built-in selfplay match:
-
-```bash
-./tools/run_stub.sh selfplay
-```
-
-The match runs the two configured engines for one game. Override either engine's name,
-command, or protocol with `ENGINE1_NAME`, `ENGINE1_CMD`, `ENGINE1_PROTO` and the
-corresponding `ENGINE2_*` variables. For example:
-
-```bash
-ENGINE2_CMD=/path/to/other-engine ./tools/run_stub.sh selfplay
-```
-
-Both engines default to this project's `run_stub.sh` and use the UCI protocol. The PGN
-is saved to a timestamped `selfplay-YYYYMMDD-HHMMSS.pgn` file.
-
-To measure whether a change made the engine stronger, use the built-in match runner
-described under [Measuring a change](#measuring-a-change) instead.
 
 ---
 
@@ -143,7 +124,7 @@ bug is close to impossible.
 
 ## Roadmap and progress
 
-Progress is tracked on the [project board]("https://github.com/users/wompbreaker/projects/1/views/1").
+Progress is tracked on the [project board](https://github.com/users/wompbreaker/projects/1/views/1).
 
 | Phase | Description | Status |
 |-------|-------------|--------|
@@ -158,9 +139,12 @@ Progress is tracked on the [project board]("https://github.com/users/wompbreaker
 | 7 | Full UCI (threading, `stop`, pondering, options) | **Done** |
 | 8 | Strength testing and tuning (SPRT, Texel tuning) | **Done** |
 | 9 | NNUE seams (interface only, no neural network) | Not started |
-| 10 | C++ port | Not started |
+| 10 | C++ port, one binary per version | **Done** |
 
 ### Done so far
+
+Phases 0 to 8 were built in Python, so they mention Python tools. That engine now lives in
+[python/](python/README.md).
 
 **Phase 0 — Scaffolding.** `pyproject.toml` with a src-layout package, dev dependencies,
 GitHub Actions CI, a `Makefile`, `ruff` linting and `mypy --strict` type checking.
@@ -197,7 +181,8 @@ and draws by repetition, the fifty-move rule and insufficient material are detec
 A time manager converts UCI clock information into soft and hard deadlines.
 
 **Phase 6 — Search enhancements.** A transposition table with depth-preferred
-replacement and node-relative mate scores; move ordering by table move, promotions,
+replacement and node-relative mate scores, packed into fixed-size arrays so its memory
+use matches the `Hash` setting; move ordering by table move, promotions,
 winning captures, killers, history and losing captures, with static exchange evaluation;
 null-move pruning with a zugzwang guard; and late move reductions with full-depth
 re-searches when needed. The depth-4 benchmark uses 28,499 nodes, down from 225,394.
@@ -219,213 +204,237 @@ check` enforces, and a Texel tuner fits evaluation weights to self-play results.
 **Phase 9** defines the NNUE interface: incremental update hooks and a documented feature
 set, with no neural network behind it yet.
 
-**Phase 10** ports the whole thing to C++, where the Python engine serves as the
-behavioural specification.
+**Phase 10** ported every version, v3.5 to v8.1, to C++, so they could play each other
+and show what each phase was worth ([results](#results)). From here on there is one engine
+and the aim is strength and speed: magic bitboards, allocation-free move lists,
+profile-guided builds, and a tuner that fits the C++ evaluation. Each release gets a tag, so
+[tools/engines.py](#comparing-versions) can rebuild it as an opponent for the next.
 
 ---
 
 ## Project layout
 
 ```
-src/engine/
-  types.py       Colours, piece types, squares, castling constants, FEN characters
-  bitboard.py    64-bit set operations and precomputed geometry tables
-  zobrist.py     Fixed-seed random keys for position hashing
-  board.py       Position: bitboards + piece array, FEN, attacks, make/unmake
-  move.py        16-bit move encoding and UCI move strings
-  attacks.py     Precomputed leaper attacks, ray-scan slider attacks
-  movegen.py     Pseudo-legal generation, legality filtering, mate/stalemate
-  perft.py       Node counting and per-move divide
-  eval/
-    __init__.py  Evaluator protocol (the NNUE seam)
-    terms.py     Every tunable weight, plus the Weights set a tuner fits
-    psqt.py      Piece-square tables, generated from chess principles
-    classical.py Hand-written tapered evaluation
-  search/
-    searcher.py       Negamax, alpha-beta, iterative deepening, quiescence
-    tt.py             Transposition table
-    ordering.py       Static exchange evaluation, killers, history
-    time_manager.py   UCI limits and soft/hard time budgets
-  uci.py         Protocol loop, debug commands
-  epd.py         EPD test-suite parsing
-  stats.py       Elo estimates and SPRT
-  selfplay.py    Engine-versus-engine matches and labelled position collection
-  __main__.py    Entry point for `python -m engine`
+CMakeLists.txt, CMakePresets.json   Build; presets are release, debug (ASan, UBSan) and tsan
 
-tests/
-  test_bitboard.py   Bit operations and geometry tables
-  test_board.py      FEN round-trips, Zobrist consistency, piece placement
-  test_movegen.py    Attacks, generation, make/unmake, differential fuzzing
-  test_perft.py      The correctness gate, split into fast and slow tiers
-  test_eval.py       Colour symmetry, term direction, draw detection
-  test_search.py     Invariants, tactics, mates, limits
-  test_search_enhancements.py  Exchange evaluation, table bookkeeping, equivalence
-  test_uci.py        Protocol handling, in-process and over real pipes
-  test_uci_threading.py  Concurrency, stop, pondering, options
-  test_stats.py      Elo conversions and SPRT decisions
-  test_selfplay.py   EPD parsing, mate suite, match mechanics, weight sets
-  test_smoke.py      Package import smoke test
+src/
+  main.cpp         Entry point
+  types.hpp        Colours, piece types, squares, castling constants
+  bitboard.hpp     64-bit set operations and precomputed geometry tables
+  zobrist.hpp      Fixed random keys for position hashing
+  position.*       Bitboards + piece array, FEN, attacks, make/unmake
+  move.hpp         16-bit move encoding and UCI move strings
+  movegen.*        Pseudo-legal generation and legality filtering
+  perft.*          Node counting and per-move divide
+  text.*           String and number parsing helpers
+  eval/
+    evaluator.hpp  The interface the search depends on (the NNUE seam)
+    weights.hpp    Every evaluation weight and piece-square table
+    classical.*    Hand-written tapered evaluation
+  search/
+    searcher.*     Negamax, alpha-beta, iterative deepening, quiescence
+    tt.*           Transposition table
+    ordering.*     Static exchange evaluation, killers, history
+    time_manager.* UCI limits and soft/hard time budgets
+  uci/engine.*     Protocol loop, worker thread, debug commands
+
+tests/             GoogleTest unit tests
 
 data/
-  perft_*.epd        Perft positions with expected node counts
-  mates.epd          Forced-mate positions with their solutions
-  bench.json         Recorded benchmark baseline
+  perft_*.epd      Perft positions with expected node counts
+  mates.epd        Forced-mate positions with their solutions
+  openings.epd     600 balanced openings for tournaments
 
-tools/
-  perft_divide.py    Debugging tool: locates move generation bugs automatically
-  run_stub.sh        UCI launcher and self-play wrapper
-  bench.py           Fixed-depth node-count benchmark with a recorded baseline
-  epdsuite.py        Runs an EPD suite and reports the solve rate
-  selfplay.py        Self-play matches with Elo estimates and an SPRT verdict
-  tune.py            Texel tuning of evaluation weights
+tools/             Python tooling around the engine; drives it over UCI
+  engines.py       Builds engines from any tag or commit into engines/
+  tournament.py    Tournaments through cutechess-cli, standings, progression
+  tournament_plot.py  Charts of a finished tournament
+  stats.py         Elo estimates and SPRT
+  epdsuite.py, epd.py  Runs an EPD suite and reports the solve rate
+  perft_divide.py  Finds move generation bugs by bisecting against python-chess
+  uci.py           Talks to a UCI engine over pipes
+  tests/           Tests for the tooling
+
+results/           Tournament runs kept as evidence
+python/            The original Python engine, frozen
 ```
 
 ---
 
 ## Prerequisites
 
-### Required
-
-| Tool | Why |
+| Tool | Needed for |
 |------|-----|
-| **Python 3.12+** | Required by the package configuration; developed on Python 3.12. |
+| **CMake 3.20+ and a C++20 compiler** | The engine. GoogleTest is downloaded at configure time. |
+| **Python 3.12+ and [uv](https://docs.astral.sh/uv/)** | The tooling in `tools/` and the commit hooks. Not needed to build or test the engine. |
+| **[cutechess](#install-cutechess-cli)** | Tournaments, and playing against the engine by hand. |
 
-The engine itself has **zero runtime dependencies**. Everything in `src/engine/` is
-written from scratch using only the standard library. This is deliberate: the point is to
-understand the algorithms, not to call someone else's.
+The engine itself has **no dependencies** beyond the standard library. This is deliberate:
+the point is to understand the algorithms, not to call someone else's.
 
-### Development dependencies
-
-| Package | Why |
-|---------|-----|
-| **pytest** | Test runner. Parametrised tests make the perft suites data-driven. |
-| **pytest-timeout** | Stops a hung search or infinite loop from freezing CI. |
-| **python-chess** | **Test-only reference oracle.** A known-correct implementation to compare against. Never imported by engine code. See below. |
-| **ruff** | Fast linter and import sorter. Catches unused variables, shadowed names, and style drift. |
-| **mypy** | Static type checker, run in `--strict` mode. Bitboards, squares and pieces are all plain `int`s, so the type checker is the main defence against passing one where another is expected. |
-
-### Why `python-chess` is a test dependency only
+### Why `python-chess` is only a reference
 
 Move generation bugs are the single most common reason hobby engines fail, and they are
 very hard to find by inspection. Having a known-correct implementation to diff against
 turns "my perft count is wrong somewhere in millions of nodes" into "this exact position
-is missing this exact move".
-
-It is used to:
-
-- cross-check the full legal move list at every ply of randomly played games,
-- verify FEN output and attack bitboards,
-- power the auto-bisect in `tools/perft_divide.py`,
-- generate expected node counts for test data,
-- check that the mate suite's positions and solutions are legal.
-
-It is **never** imported by anything under `src/engine/`, so the engine remains entirely
-self-written.
-
-### Optional, for later phases
-
-| Tool | Used in | Why |
-|------|---------|-----|
-| **Cute Chess** | Now, and phase 8 | Play against the engine by hand; later run automated engine-vs-engine matches. |
-| **fastchess** | Phase 8 | Faster alternative for running thousands of self-play games with SPRT. |
-| **PyTorch** | Beyond phase 9 | Training an NNUE network, if the project goes that far. |
-| **CMake + a C++20 compiler** | Phase 10 | Building the ported engine. |
+is missing this exact move". `tools/perft_divide.py --bisect` does exactly that with
+python-chess, which the engine never uses.
 
 ---
 
 ## Development commands
 
 ```bash
-uv sync                                   # install dependencies
-uv run pre-commit install --install-hooks -t pre-commit -t commit-msg
-uv run pytest                             # tests
-uv run ruff check . && uv run ruff format --check .   # lint
-uv run mypy                               # type check
+make build         # release build
+make test          # unit tests
+make debug         # build and test under AddressSanitizer and UBSan
+make tsan          # build and test under ThreadSanitizer
+make bench         # fixed-depth node count and speed
+make tactics       # solve rate on the forced-mate suite
+make perft         # compare with python-chess and locate any bug
+make tournament    # the working tree against v8.1
+make check         # tests, and lint and tests for the Python tooling
+make hooks         # install the commit hooks
 ```
+
+CI builds and tests the engine on Ubuntu and Windows, runs both sanitizer builds and checks
+formatting. The Python tooling is only checked locally, by `make check` and the hooks.
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `test:`, ...).
-
-The same tasks, and a few more, are available as `make` targets:
-
-```bash
-make sync          # install dependencies
-make hooks         # install the pre-commit hooks
-make test          # fast test tier
-make test-slow     # deep perft and longer matches
-make lint          # ruff
-make typecheck     # mypy --strict
-make check         # lint, typecheck, test and bench-check
-
-make perft         # divide from the starting position
-make perft-bisect  # compare against python-chess and locate any bug
-make bench         # fixed-depth benchmark
-make bench-check   # fail if the benchmark moved from its baseline
-make tactics       # solve rate on the forced-mate suite
-make selfplay      # self-play match with an SPRT verdict
-```
 
 ### Measuring a change
 
 The order matters. Cheap checks first, games last.
 
 ```bash
-make bench-check    # seconds: did search behaviour change at all?
+make test           # seconds: is it correct, and did search behaviour change at all?
 make tactics        # seconds: are tactics still solved?
-make selfplay       # minutes: is it actually stronger?
+make tournament     # minutes: is it actually stronger?
 ```
 
-Only the last one answers the question that matters, and it is the only one that can
-say a change made things *worse*. `make selfplay` compares the engine with its own
-default weights, so to measure something else, run the match runner directly:
+A change that is only meant to be faster must leave the pinned node counts alone
+(`tests/test_search.cpp` and the bench total in `tests/test_uci.cpp`). A change to the
+search or evaluation will move them; update them in the same commit.
+
+Only games can say whether a change made the engine stronger or weaker:
 
 ```bash
-uv run python tools/selfplay.py --pairs 50 --sprt --challenger data/tuned.json
+uv run python tools/tournament.py --versions dev v8.1 --sprt 0 5 --games 4000 --tc 5+0.05
 ```
 
-If a change is meant to alter search behaviour, record the new benchmark baseline with
-`uv run python tools/bench.py --save`.
+---
 
-To tune the evaluation weights, record labelled positions, fit them, then validate the
-result with a match:
+
+## Comparing versions
+
+Only the current engine is on the main line. Older ones are rebuilt from git when they are
+needed, into `engines/<name>/`, with a record of the commit and compiler:
 
 ```bash
-uv run python tools/selfplay.py --pairs 40 --depth 2 --record data/positions.txt
-uv run python tools/tune.py data/positions.txt --out data/tuned.json
-uv run python tools/selfplay.py --pairs 50 --sprt --challenger data/tuned.json
+uv run python tools/engines.py cpp-v3.5-v8.1            # v3.5, v4, v5, v6, v7, v8 and v8.1
+uv run python tools/engines.py HEAD --name candidate    # any other commit
+uv run python tools/tournament.py --versions v5 v6 v8.1 --games 40 --tc 5+0.05
+uv run python tools/tournament.py --gauntlet dev --depth 5    # dev is build/release
 ```
 
-Tuning must always be validated by games: a weight set that lowers the tuner's error can
-still lose a match.
+The tag `cpp-v3.5-v8.1` holds the C++ ports of every Python version:
 
-For serious testing, use a real tournament manager:
+| Version | Plays by | bench (default depth) |
+|---------|----------|-----------------------|
+| v3.5 | best material after one ply, random among ties | perft 3: 199,466 |
+| v4 | best classical evaluation after one ply, random among ties | perft 3: 199,466 |
+| v5 | alpha-beta, quiescence, iterative deepening, time management | 225,394 |
+| v6 | + transposition table, SEE/killer/history ordering, null move, LMR | 28,499 |
+| v7 | v6 search plus a persistent root move list; worker thread, `ponder`, `searchmoves` | 28,499 |
+| v8 | same engine as v7 (v8 added the Python tuning tools) | 28,499 |
+| v8.1 | v7 plus the pre-port fixes and a 16-byte TT entry | 28,499 |
+
+Each port gives the same perft counts, evaluations, and fixed-depth nodes and moves as its
+Python tag. Two things differ on purpose: every port has v8.1's protocol handling, so none
+can hang a tournament, and from v5 on a clock-limited search stops after depth 1 when only
+one move is legal, which the Python tags do not do.
+
+Tournaments write PGN, the cutechess log and standings to `tournaments/<run>/`, where
+`<run>` is `<date>_<time>_<format>_<engines>_<limit>`, so a listing sorts by date and says
+what was played:
+
+```
+2026-12-14_153000_roundrobin_v3.5-to-v8.1_tc10+0.1
+2026-12-14_160500_gauntlet_v8.1-vs-v3.5-to-v8_depth5
+2026-12-14_171200_sprt_v6-vs-v8.1_tc10+0.1
+```
+
+`run.json` records each engine's commit and checksum, the compiler, the cutechess version, the
+machine and the exact command.
+
+When the games are over they also draw `plots.png` there: Elo against the field, wins,
+draws and losses, head-to-head scores, and how the games ended (mate, adjudication, draw
+by rule, or a time, crash or illegal-move forfeit). Pass `--no-plot` to skip it, or redraw
+an earlier run:
 
 ```bash
-cutechess-cli -engine cmd=./tools/run_stub.sh -engine cmd=/path/to/other \
-    -each proto=uci tc=10+0.1 -games 1000 -sprt elo0=0 elo1=5 alpha=0.05 beta=0.05
+uv run python tools/tournament.py plot tournaments/<run>
 ```
 
-Add an opening file with `-openings`, otherwise many games will repeat each other and
-the SPRT result will be misleading.
+### Measuring progress between releases
+
+To show what each release gained, play every version against the one before it. Pairs
+that are far apart score close to 100%, and the Elo from that score is almost meaningless.
+At 1000 games a match measures a step to about ±20 Elo (95%):
+
+```bash
+for pair in "v3.5 v4" "v4 v5" "v5 v6" "v6 v7" "v7 v8" "v8 v8.1"; do
+  uv run python tools/tournament.py --versions $pair --games 1000 --tc 5+0.05 --concurrency 3
+done
+uv run python tools/tournament.py progression tournaments/*_match_*
+```
+
+`progression` puts the matches in release order and refuses a chain with a gap. It writes
+`tournaments/progression.png`, with the gain of each release and the running total above
+the oldest, plus the same numbers as a Markdown table in `progression.md`. Intervals are
+scored by colour-reversed pairs (pentanomial), because the two games played from one
+opening are not independent. The total's interval widens along the chain, since the
+uncertainty of every step adds up.
+
+`tournaments/` is scratch space and not tracked. Copy a run worth keeping to `results/`.
+
+### Results
+
+Each release against the one before it, 1000 games at 5+0.05:
+
+| Step | Games | W / D / L | Draws | Elo | 95% interval | Total Elo |
+|---|---:|---:|---:|---:|---:|---:|
+| v4 vs v3.5 | 1000 | 349 / 298 / 353 | 30% | -1 | [-19, +16] | -1 ± 18 |
+| v5 vs v4 | 1000 | 1000 / 0 / 0 | 0% | +800 | [+800, +800] | +799 ± 18 |
+| v6 vs v5 | 1000 | 905 / 71 / 24 | 7% | +480 | [+446, +521] | +1278 ± 42 |
+| v7 vs v6 | 1000 | 357 / 307 / 336 | 31% | +7 | [-8, +22] | +1285 ± 44 |
+| v8 vs v7 | 1000 | 319 / 330 / 351 | 33% | -11 | [-26, +4] | +1274 ± 47 |
+| v8.1 vs v8 | 1000 | 350 / 283 / 367 | 28% | -6 | [-23, +12] | +1268 ± 50 |
+
+v5 won all 1000 games against v4, so +800 is the tools' cap rather than a measurement, and
+every later total includes it. The steps after v6 are too small for 1000 games to resolve.
+
+[results/](results/README.md) has the games, logs and charts, and says which build played
+each match.
+
+---
+
+## The Python engine
+
+[python/](python/README.md) holds the original implementation, frozen at v8.1. It is kept
+for reference and is not needed for anything else in the repository.
 
 ---
 
 ## Testing strategy
-
-The fast tier runs by default; the slow tier contains deeper perft cases and is run
-separately.
-
-```bash
-uv run pytest          # 474 fast tests
-uv run pytest -m slow  # 35 slow tests
-```
 
 Four kinds of test carry most of the weight:
 
 **Perft.** Counting leaf nodes in the move tree and comparing against published values.
 A single wrong, missing or extra move anywhere in the tree changes the count.
 
-**Differential testing.** Random games are played out, comparing the full legal move
-list, FEN and Zobrist key against python-chess at every ply.
+**Pinned node counts.** The search is deterministic at a fixed depth, so its node counts
+are recorded. Any unintended change to move ordering, pruning or evaluation shows up.
 
 **Invariant testing.** Incremental Zobrist keys must match a full recomputation;
 `make_move` followed by `unmake_move` must restore the position; bitboards and the
@@ -442,17 +451,14 @@ including en passant, castling through attacked squares, underpromotion and stal
 piece-on-square array provides fast lookups.
 
 **Plain `int` types, not enums.** Colours, piece types and squares are integer aliases.
-This avoids enum lookups in hot loops and maps directly onto the C++ port.
-
-**Masking every left shift.** Python integers are arbitrary-precision, so shifted bits
-past square 63 do not fall off the board. Every bitboard left shift is masked to 64 bits.
+They index tables directly.
 
 **Pseudo-legal generation plus filtering.** Generate moves by piece movement rules,
 then make each move and reject it if it leaves the king in check. This is slower than
 pin-aware generation but simpler to verify.
 
 **Make/unmake rather than copy-make.** Moves mutate the position and an undo stack
-restores it. This supports incremental evaluation updates and the planned C++ port.
+restores it. This supports incremental evaluation updates.
 
 **Classical ray-scan sliders first.** Sliding attacks use clear ray scans before any
 faster implementation replaces them behind the same interface.

@@ -1,40 +1,57 @@
-.PHONY: test test-slow perft perft-bisect bench bench-check tactics selfplay lint typecheck sync hooks check
+.PHONY: build test debug tsan bench tactics perft tournament format lint tools-test check hooks
 
-sync:
-	uv sync
+ENGINE := build/release/bin/chess-engine
 
-hooks:
-	uv run pre-commit install --install-hooks
+# --- The engine ---
 
-test:
-	uv run pytest
+build:
+	cmake --preset release
+	cmake --build --preset release --parallel
 
-test-slow:
-	uv run pytest -m slow
+test: build
+	ctest --preset release --parallel 4
 
-perft:
-	uv run python tools/perft_divide.py --depth 5
+# AddressSanitizer and UndefinedBehaviorSanitizer
+debug:
+	cmake --preset debug
+	cmake --build --preset debug --parallel
+	ctest --preset debug --parallel 4
 
-perft-bisect:
-	uv run python tools/perft_divide.py --depth 5 --bisect
+# ThreadSanitizer
+tsan:
+	cmake --preset tsan
+	cmake --build --preset tsan --parallel
+	ctest --preset tsan --parallel 4
 
-bench:
-	uv run python tools/bench.py
+bench: build
+	$(ENGINE) bench
 
-bench-check:
-	uv run python tools/bench.py --check
+# --- Python tooling (uv run) ---
 
-tactics:
+tactics: build
 	uv run python tools/epdsuite.py data/mates.epd --depth 4
 
-selfplay:
-	uv run python tools/selfplay.py --pairs 20 --depth 3 --sprt
+# Compare with python-chess and find the first wrong position
+perft: build
+	uv run python tools/perft_divide.py --depth 4 --bisect
+
+# The working tree against the last release: build that once with tools/engines.py
+tournament: build
+	uv run python tools/tournament.py --versions dev v8.1
+
+format:
+	uv run pre-commit run clang-format --all-files
+	uv run ruff format .
 
 lint:
 	uv run ruff check .
 	uv run ruff format --check .
-
-typecheck:
 	uv run mypy
 
-check: lint typecheck test bench-check
+tools-test:
+	uv run pytest
+
+check: test lint tools-test
+
+hooks:
+	uv run pre-commit install --install-hooks
