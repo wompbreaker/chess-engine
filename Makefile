@@ -1,76 +1,57 @@
-.PHONY: test test-slow perft perft-bisect bench bench-check tactics selfplay lint typecheck sync hooks check \
-	cpp-build cpp-debug cpp-test cpp-bench cpp-tactics gen-tables gen-tables-check parity parity-full tournament
+.PHONY: build test debug tsan bench tactics perft tournament format lint tools-test check hooks
 
-sync:
-	uv sync
+ENGINE := build/release/bin/chess-engine
 
-hooks:
-	uv run pre-commit install --install-hooks
+# --- The engine ---
 
-test:
-	uv run pytest
+build:
+	cmake --preset release
+	cmake --build --preset release --parallel
 
-test-slow:
-	uv run pytest -m slow
+test: build
+	ctest --preset release --parallel 4
 
-perft:
-	uv run python tools/perft_divide.py --depth 5
+# AddressSanitizer and UndefinedBehaviorSanitizer
+debug:
+	cmake --preset debug
+	cmake --build --preset debug --parallel
+	ctest --preset debug --parallel 4
 
-perft-bisect:
-	uv run python tools/perft_divide.py --depth 5 --bisect
+# ThreadSanitizer
+tsan:
+	cmake --preset tsan
+	cmake --build --preset tsan --parallel
+	ctest --preset tsan --parallel 4
 
-bench:
-	uv run python tools/bench.py
+bench: build
+	$(ENGINE) bench
 
-bench-check:
-	uv run python tools/bench.py --check
+# --- Python tooling (uv run) ---
 
-tactics:
+tactics: build
 	uv run python tools/epdsuite.py data/mates.epd --depth 4
 
-selfplay:
-	uv run python tools/selfplay.py --pairs 20 --depth 3 --sprt
+# Compare with python-chess and find the first wrong position
+perft: build
+	uv run python tools/perft_divide.py --depth 4 --bisect
+
+# The working tree against the last release: build that once with tools/engines.py
+tournament: build
+	uv run python tools/tournament.py --versions dev v8.1
+
+format:
+	uv run pre-commit run clang-format --all-files
+	uv run ruff format .
 
 lint:
 	uv run ruff check .
 	uv run ruff format --check .
-
-typecheck:
 	uv run mypy
 
-check: lint typecheck test bench-check
+tools-test:
+	uv run pytest
 
-# --- C++ engines (one binary per Python tag, see cpp/) ---------------------------
+check: test lint tools-test
 
-CPP_BIN := cpp/build/release/bin
-
-cpp-build:
-	cd cpp && cmake --preset release && cmake --build --preset release -j
-
-cpp-debug:
-	cd cpp && cmake --preset debug && cmake --build --preset debug -j && ctest --preset debug -j 4
-
-cpp-test: cpp-build
-	cd cpp && ctest --preset release -j 4
-	CHESS_ENGINE_CPP_DIR=$(CPP_BIN) uv run pytest tests/test_cpp_parity.py
-
-cpp-bench: cpp-build
-	@for v in v3.5 v4 v5 v6 v7 v8 v8.1; do echo "== $$v"; $(CPP_BIN)/chess-engine-$$v bench | tail -2; done
-
-cpp-tactics: cpp-build
-	uv run python tools/epdsuite.py data/mates.epd --depth 4 --engine $(CPP_BIN)/chess-engine-v8.1
-
-gen-tables:
-	uv run python tools/gen_cpp_tables.py
-
-gen-tables-check:
-	uv run python tools/gen_cpp_tables.py --check
-
-parity: cpp-build
-	uv run python tools/version_parity.py
-
-parity-full: cpp-build
-	uv run python tools/version_parity.py --full
-
-tournament: cpp-build
-	uv run python tools/tournament.py
+hooks:
+	uv run pre-commit install --install-hooks
