@@ -1,6 +1,8 @@
 #include <gtest/gtest.h>
 
 #include <fstream>
+#include <future>
+#include <limits>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -57,6 +59,23 @@ void check(const std::vector<PerftCase>& cases) {
 TEST(Perft, StandardPositions) { check(load_cases("perft_standard.epd", 5'000'000)); }
 
 TEST(Perft, EdgeCases) { check(load_cases("perft_edge_cases.epd", 5'000'000)); }
+
+// Billions of nodes, counted in parallel. Only `make perft-deep` runs this one, which is also
+// what the deep perft workflow calls.
+TEST(Perft, DISABLED_Deep) {
+    const auto cases = load_cases("perft_deep.epd", std::numeric_limits<std::uint64_t>::max());
+    ASSERT_FALSE(cases.empty());
+    std::vector<std::future<std::uint64_t>> counts;
+    for (const auto& c : cases) {
+        counts.push_back(std::async(std::launch::async, [&c] {
+            Position pos(c.fen);
+            return perft(pos, c.depth);
+        }));
+    }
+    for (std::size_t i = 0; i < cases.size(); ++i) {
+        EXPECT_EQ(counts[i].get(), cases[i].nodes) << cases[i].fen << " depth " << cases[i].depth;
+    }
+}
 
 TEST(Perft, DivideSumsToPerftAndSortsByMove) {
     Position pos;

@@ -33,12 +33,30 @@ jobs:
         include:
           - { os: ubuntu-latest, preset: release }
           - { os: windows-latest, preset: release }
+          - { os: ubuntu-latest, preset: clang }
           - { os: ubuntu-latest, preset: debug }  # ASan and UBSan
           - { os: ubuntu-latest, preset: tsan }
     runs-on: ${{ matrix.os }}
     name: ${{ matrix.preset }} (${{ matrix.os }})
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 200M
     steps:
       - uses: actions/checkout@v4
+      # Linux only: the Visual Studio generator ignores compiler launchers.
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends ccache
+          echo "CMAKE_CXX_COMPILER_LAUNCHER=ccache" >> "$GITHUB_ENV"
+      - if: runner.os == 'Linux'
+        uses: actions/cache@v6
+        with:
+          path: .ccache
+          key: ccache-${{ matrix.os }}-${{ matrix.preset }}-${{ github.sha }}
+          restore-keys: ccache-${{ matrix.os }}-${{ matrix.preset }}-
       - run: cmake --preset ${{ matrix.preset }}
       - run: cmake --build --preset ${{ matrix.preset }} --parallel 4
       - run: ctest --preset ${{ matrix.preset }} --parallel 4
+      - if: runner.os == 'Linux'
+        run: ccache --show-stats

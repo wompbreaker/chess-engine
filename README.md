@@ -215,7 +215,7 @@ profile-guided builds, and a tuner that fits the C++ evaluation. Each release ge
 ## Project layout
 
 ```
-CMakeLists.txt, CMakePresets.json   Build; presets are release, debug (ASan, UBSan) and tsan
+CMakeLists.txt, CMakePresets.json   Build; presets are release, clang, debug (ASan, UBSan) and tsan
 
 src/
   main.cpp         Entry point
@@ -289,6 +289,7 @@ make build         # release build
 make test          # unit tests
 make debug         # build and test under AddressSanitizer and UBSan
 make tsan          # build and test under ThreadSanitizer
+make perft-deep    # perft over billions of nodes; takes minutes
 make bench         # fixed-depth node count and speed
 make tactics       # solve rate on the forced-mate suite
 make perft         # compare with python-chess and locate any bug
@@ -297,8 +298,10 @@ make check         # tests, and lint and tests for the Python tooling
 make hooks         # install the commit hooks
 ```
 
-CI builds and tests the engine on Ubuntu and Windows, runs both sanitizer builds and checks
-formatting. The Python tooling is only checked locally, by `make check` and the hooks.
+CI builds and tests the engine on Ubuntu (GCC and Clang) and Windows, runs both sanitizer
+builds and checks formatting. A separate workflow runs `make perft-deep` every night, and on
+demand from the Actions tab. The Python tooling is only checked locally, by `make check` and
+the hooks.
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `test:`, ...).
 

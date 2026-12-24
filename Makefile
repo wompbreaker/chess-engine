@@ -1,4 +1,4 @@
-.PHONY: build test debug tsan bench tactics perft tournament format lint tools-test check hooks
+.PHONY: build test debug tsan perft-deep bench tactics perft tournament format lint tools-test check hooks
 
 ENGINE := build/release/bin/chess-engine
 
@@ -22,6 +22,10 @@ tsan:
 	cmake --preset tsan
 	cmake --build --preset tsan --parallel
 	ctest --preset tsan --parallel 4
+
+# Billions of nodes, a few minutes
+perft-deep: build
+	build/release/chess_core_tests --gtest_also_run_disabled_tests --gtest_filter=Perft.DISABLED_Deep
 
 bench: build
 	$(ENGINE) bench
