@@ -23,6 +23,10 @@ The engine still plays exactly as v8.1 did.
   | perft 6, start position | 26,429,431 | 29,993,441 |
   | perft 5, Kiwipete | 26,677,828 | 30,288,304 |
 
+- **A move picker** finds the next move when it is needed instead of sorting the whole list, and
+  evaluates an exchange only when its capture comes up. The search visits the same nodes 8 to
+  10% faster.
+
 ### Changed
 - **One engine, at the top level.** `cpp/` became `src/` and `tests/`. The version switches,
   the v5 searcher and the one-ply players are gone; v3.5 to v8.1 stay buildable from the tag

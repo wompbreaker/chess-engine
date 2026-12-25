@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <span>
 
 #include "eval/classical.hpp"
 
@@ -12,25 +13,6 @@ namespace {
 // Midgame values for capture ordering and delta pruning, with the king worth nothing.
 constexpr int VALUE[6] = {100, 320, 335, 500, 960, 0};
 constexpr int DELTA_MARGIN = 200;
-
-// A stable sort by descending score. Each move is scored once, before sorting.
-template <typename ScoreFn>
-void sort_moves(Move* moves, int count, ScoreFn&& score_of) {
-    std::array<int, 512> scores;
-    for (int i = 0; i < count; ++i) scores[i] = score_of(moves[i]);
-    for (int i = 1; i < count; ++i) {
-        const Move move = moves[i];
-        const int score = scores[i];
-        int j = i - 1;
-        while (j >= 0 && scores[j] < score) {
-            moves[j + 1] = moves[j];
-            scores[j + 1] = scores[j];
-            --j;
-        }
-        moves[j + 1] = move;
-        scores[j + 1] = score;
-    }
-}
 
 bool is_quiet(Move move) { return !(move_flags(move) & (CAPTURE_BIT | PROMOTION_BIT)); }
 
@@ -210,18 +192,17 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply) {
 
     ordering_.clear_killers(ply + 2);
     MoveList generated;
-    Move* moves;
-    int count;
+    std::span<const Move> moves;
     if (ply == 0) {
-        // Sorted in place, so each iteration starts from the previous one's order.
-        moves = root_moves_.data();
-        count = static_cast<int>(root_moves_.size());
+        // Kept sorted, so each iteration starts from the previous one's order.
+        MovePicker sorted(pos, ordering_, root_moves_, ply, tt_move);
+        for (Move& move : root_moves_) move = sorted.next();
+        moves = root_moves_;
     } else {
         generate_pseudo_legal(pos, generated);
-        moves = generated.begin();
-        count = generated.size;
+        moves = generated;
     }
-    sort_moves(moves, count, [&](Move move) { return ordering_.score(pos, move, ply, tt_move); });
+    MovePicker picker(pos, ordering_, moves, ply, tt_move);
 
     int best = -INF;
     Move best_move = MOVE_NONE;
@@ -229,8 +210,7 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply) {
     int quiets_tried = 0;
     const int original_alpha = alpha;
 
-    for (int i = 0; i < count; ++i) {
-        const Move move = moves[i];
+    for (Move move = picker.next(); move != MOVE_NONE; move = picker.next()) {
         make(pos, move);
         if (pos.is_attacked_by(pos.king_square(us), us ^ 1)) {
             unmake(pos, move);
@@ -313,11 +293,12 @@ int Searcher::quiescence(Position& pos, int alpha, int beta, int ply) {
         alpha = std::max(alpha, best);
         generate_pseudo_legal_captures(pos, moves);
     }
-    sort_moves(moves.begin(), moves.size,
-               [&](Move move) { return ordering_.score(pos, move, ply, MOVE_NONE); });
+    MovePicker picker(pos, ordering_, moves, ply, MOVE_NONE);
+    // Out of check, the loop below drops losing captures itself, after a cheaper test.
+    const auto next = [&] { return in_check ? picker.next() : picker.next_unchecked(); };
 
     int legal = 0;
-    for (const Move move : moves) {
+    for (Move move = next(); move != MOVE_NONE; move = next()) {
         if (!in_check && !(move_flags(move) & PROMOTION_BIT)) {
             const int flags = move_flags(move);
             const int gain =

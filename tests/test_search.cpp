@@ -1,6 +1,8 @@
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <chrono>
+#include <vector>
 
 #include "eval/classical.hpp"
 #include "search/searcher.hpp"
@@ -43,6 +45,58 @@ TEST(Search, DepthThreeNodeCountsAreUnchanged) {
         EXPECT_EQ(move_to_uci(result.best_move), c.move) << c.fen;
         EXPECT_EQ(result.nodes, c.nodes) << c.fen;
     }
+}
+
+// The picker has to give the order of a stable sort, with losing captures at the end.
+TEST(MovePicker, MatchesAStableSort) {
+    const char* const fens[] = {
+        STARTING_FEN,
+        "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+        "r2q1rk1/pP1p2pp/Q4n2/bbp1p3/Np6/1B3NBn/pPPP1PPP/R3K2R b KQ - 0 1",
+        "rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8",
+        "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10",
+        "4k3/8/8/3q4/4P3/8/8/4K3 b - - 0 1",
+    };
+    constexpr int PLY = 3;
+    int losing_captures = 0;
+    for (const char* fen : fens) {
+        const Position pos(fen);
+        MoveList generated;
+        generate_pseudo_legal(pos, generated);
+
+        // Two killers, some history, and a table move from the middle of the list.
+        OrderingTables ordering;
+        int seen = 0;
+        for (const Move move : generated) {
+            const bool quiet = !(move_flags(move) & (CAPTURE_BIT | PROMOTION_BIT));
+            if (quiet && ++seen % 3 == 0) ordering.record_cutoff(pos, move, 1 + seen % 5, PLY);
+        }
+        const Move tt_move = generated.moves[generated.size / 2];
+
+        struct Expected {
+            Move move;
+            bool loses_material;
+            int score;
+        };
+        std::vector<Expected> expected;
+        for (const Move move : generated) {
+            const MoveScore score = ordering.score(pos, move, PLY, tt_move);
+            const bool loses = score.check_exchange && see(pos, move) < 0;
+            losing_captures += loses;
+            expected.push_back({move, loses, score.value});
+        }
+        std::ranges::stable_sort(expected, [](const Expected& a, const Expected& b) {
+            if (a.loses_material != b.loses_material) return b.loses_material;
+            return a.score > b.score;
+        });
+
+        MovePicker picker(pos, ordering, generated, PLY, tt_move);
+        for (const Expected& e : expected) {
+            ASSERT_EQ(move_to_uci(picker.next()), move_to_uci(e.move)) << fen;
+        }
+        EXPECT_EQ(picker.next(), MOVE_NONE);
+    }
+    EXPECT_GT(losing_captures, 5);
 }
 
 TEST(Search, FindsMateInOne) {

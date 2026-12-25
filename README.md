@@ -235,7 +235,7 @@ src/
   search/
     searcher.*     Negamax, alpha-beta, iterative deepening, quiescence
     tt.*           Transposition table
-    ordering.*     Static exchange evaluation, killers, history
+    ordering.*     Static exchange evaluation, killers, history, move picker
     time_manager.* UCI limits and soft/hard time budgets
   uci/engine.*     Protocol loop, worker thread, debug commands
 
