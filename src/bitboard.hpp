@@ -1,6 +1,7 @@
 // Bitboard primitives and geometry tables.
 //
-// Sliders use a classical ray scan. A faster scheme can replace them behind these signatures.
+// Slider attacks are looked up with magic bitboards. The ray scan that they replaced fills the
+// tables and checks them in the tests.
 #pragma once
 
 #include <array>
@@ -134,6 +135,8 @@ constexpr Tables build_tables() {
 
 inline constexpr Tables TABLES = detail::build_tables();
 
+namespace ray_scan {
+
 inline Bitboard ray_attacks(int direction, Square square, Bitboard occupied) {
     Bitboard attacks = TABLES.ray[direction][square];
     const Bitboard blockers = attacks & occupied;
@@ -155,6 +158,36 @@ inline Bitboard rook_attacks(Square square, Bitboard occupied) {
 inline Bitboard bishop_attacks(Square square, Bitboard occupied) {
     return ray_attacks(NORTH_EAST, square, occupied) | ray_attacks(SOUTH_EAST, square, occupied) |
            ray_attacks(SOUTH_WEST, square, occupied) | ray_attacks(NORTH_WEST, square, occupied);
+}
+
+}  // namespace ray_scan
+
+struct Magic {
+    Bitboard mask;  // the squares where a blocker matters
+    Bitboard factor;
+    const Bitboard* attacks;
+    int shift;
+
+    Bitboard lookup(Bitboard occupied) const {
+        return attacks[((occupied & mask) * factor) >> shift];
+    }
+};
+
+struct MagicTables {
+    MagicTables();
+    std::array<Magic, SQUARE_NB> bishop;
+    std::array<Magic, SQUARE_NB> rook;
+};
+
+// Filled before main starts, so no other global may need slider attacks to initialise.
+extern const MagicTables MAGICS;
+
+inline Bitboard rook_attacks(Square square, Bitboard occupied) {
+    return MAGICS.rook[square].lookup(occupied);
+}
+
+inline Bitboard bishop_attacks(Square square, Bitboard occupied) {
+    return MAGICS.bishop[square].lookup(occupied);
 }
 
 inline Bitboard queen_attacks(Square square, Bitboard occupied) {

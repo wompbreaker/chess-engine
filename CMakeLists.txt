@@ -46,6 +46,7 @@ find_package(Threads REQUIRED)
 
 add_library(chess_core STATIC
   src/text.cpp
+  src/magic.cpp
   src/position.cpp
   src/movegen.cpp
   src/perft.cpp
