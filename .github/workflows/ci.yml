@@ -16,7 +16,7 @@ jobs:
   format:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: jidicula/clang-format-action@v4.19.0
         with:
           clang-format-version: "19"  # the major version in .pre-commit-config.yaml
@@ -42,7 +42,7 @@ jobs:
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       CCACHE_MAXSIZE: 200M
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Linux only: the Visual Studio generator ignores compiler launchers.
       - if: runner.os == 'Linux'
         run: |
