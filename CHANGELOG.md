@@ -30,6 +30,7 @@ The engine still plays exactly as v8.1 did.
   material and piece-square total as moves are made. `unmake_move` restores that total and the
   keys instead of recomputing them. The search visits the same nodes about 20% faster, and perft
   runs 18% faster.
+- **Huge memory pages** for the transposition table on Linux: 1 to 3% faster.
 
 ### Changed
 - **One engine, at the top level.** `cpp/` became `src/` and `tests/`. The version switches,

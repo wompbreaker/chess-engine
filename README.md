@@ -235,6 +235,7 @@ src/
   search/
     searcher.*     Negamax, alpha-beta, iterative deepening, quiescence
     tt.*           Transposition table
+    huge_pages.hpp Allocator that gives it huge memory pages on Linux
     ordering.*     Static exchange evaluation, killers, history, move picker
     time_manager.* UCI limits and soft/hard time budgets
   uci/engine.*     Protocol loop, worker thread, debug commands
