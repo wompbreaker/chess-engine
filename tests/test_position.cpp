@@ -26,6 +26,61 @@ TEST(Position, KeysMatchRecomputation) {
     EXPECT_EQ(pawn_key, start.pawn_key());
 }
 
+// Plays random games and checks everything make_move and unmake_move keep up to date. The
+// second start position is there for its promotions, castling and en passant.
+TEST(Position, RandomGamesKeepStateInStep) {
+    std::mt19937 rng(11);
+    int promotions = 0;
+    int castles = 0;
+    int en_passants = 0;
+    for (int game = 0; game < 200; ++game) {
+        Position pos(game % 2 ? "r3k2r/P1P2pP1/8/3pP3/3Pp3/8/p1p2Pp1/R3K2R w KQkq d6 0 1"
+                              : STARTING_FEN);
+        const auto check = [&](const std::string& fen) {
+            const Position fresh(fen);
+            ASSERT_EQ(pos.compute_keys(), std::pair(pos.key(), pos.pawn_key())) << fen;
+            ASSERT_TRUE(pos.placement() == fresh.placement()) << fen;
+            ASSERT_EQ(pos.phase(), fresh.phase()) << fen;
+            Bitboard all = 0;
+            for (Color color : {WHITE, BLACK}) {
+                Bitboard side = 0;
+                for (PieceType type = PAWN; type < PIECE_TYPE_NB; ++type) {
+                    ASSERT_EQ(pos.pieces(color, type), fresh.pieces(color, type)) << fen;
+                    side |= pos.pieces(color, type);
+                }
+                ASSERT_EQ(pos.occupied(color), side) << fen;
+                all |= side;
+            }
+            ASSERT_EQ(pos.occupied_all(), all) << fen;
+        };
+        std::vector<std::string> fens{pos.fen()};
+        for (int ply = 0; ply < 60; ++ply) {
+            const auto moves = generate_legal(pos);
+            if (moves.empty()) break;
+            Move move = moves[rng() % moves.size()];
+            for (const Move candidate : moves) {  // rare, so taken half the time it is possible
+                if (move_flags(candidate) == EP_CAPTURE && rng() % 2) move = candidate;
+            }
+            const int flags = move_flags(move);
+            promotions += (flags & PROMOTION_BIT) != 0;
+            castles += flags == KING_CASTLE || flags == QUEEN_CASTLE;
+            en_passants += flags == EP_CAPTURE;
+            pos.make_move(move);
+            fens.push_back(pos.fen());
+            check(fens.back());
+        }
+        while (fens.size() > 1) {
+            pos.unmake_move();
+            fens.pop_back();
+            ASSERT_EQ(pos.fen(), fens.back());
+            check(fens.back());
+        }
+    }
+    EXPECT_GT(promotions, 20);
+    EXPECT_GT(castles, 5);
+    EXPECT_GT(en_passants, 5);
+}
+
 TEST(Position, EnPassantSquareKeptOnlyWhenCapturable) {
     EXPECT_EQ(Position("rnbqkbnr/pppp1ppp/8/8/4p3/8/PPPPPPPP/RNBQKBNR b KQkq e3 0 1").ep_square(),
               NO_SQUARE);

@@ -9,6 +9,7 @@
 
 #include "bitboard.hpp"
 #include "move.hpp"
+#include "score.hpp"
 #include "types.hpp"
 
 namespace ce {
@@ -26,6 +27,8 @@ struct UndoInfo {
     std::int64_t halfmove_clock;
     Key key;
     Key pawn_key;
+    Score placement;
+    int phase;
 };
 
 class Position {
@@ -48,6 +51,10 @@ public:
     std::int64_t fullmove_number() const { return fullmove_number_; }
     Key key() const { return key_; }
     Key pawn_key() const { return pawn_key_; }
+    // Material and piece-square total of the evaluation, White minus Black.
+    Score placement() const { return placement_; }
+    // Phase weight of all pieces. More than weights::TOTAL_PHASE after some promotions.
+    int phase() const { return phase_; }
     const std::vector<UndoInfo>& history() const { return history_; }
 
     Square king_square(Color color) const { return lsb(pieces_[color][KING]); }
@@ -69,6 +76,10 @@ private:
     void put_piece(Piece piece, Square square);
     void remove_piece(Square square);
     void move_piece(Square origin, Square target);
+    // Only the bitboards and the board array, for unmake_move: it restores the rest from the
+    // undo stack.
+    void toggle_piece(Piece piece, Bitboard squares);
+    void unmove_piece(Square origin, Square target);
     bool en_passant_is_legal(Square ep, Square victim) const;
     void parse_placement(const std::string& placement, const std::string& fen);
 
@@ -83,6 +94,8 @@ private:
     std::int64_t fullmove_number_ = 1;
     Key key_ = 0;
     Key pawn_key_ = 0;
+    Score placement_;
+    int phase_ = 0;
     std::vector<UndoInfo> history_;
 };
 

@@ -14,6 +14,13 @@ constexpr int BAD_CAPTURE = -(1 << 22);
 // Keeps the history table from saturating and drowning out newer information.
 constexpr int HISTORY_MAX = 1 << 20;
 
+// A picker entry: score, reversed index, whether to check the exchange, move.
+constexpr int ENTRY_SCORE_SHIFT = 32;
+constexpr int ENTRY_INDEX_SHIFT = 17;
+constexpr std::uint64_t ENTRY_CHECK_EXCHANGE = 1 << 16;
+constexpr std::uint64_t ENTRY_MOVE_MASK = 0xFFFF;
+constexpr int ENTRY_SCORE_OFFSET = 1 << 30;  // keeps scores positive
+
 // Cheapest piece of ``side`` still able to capture on ``target``, recomputed against the
 // current occupancy so x-ray attackers are picked up.
 bool least_valuable_attacker(const Position& pos, Square target, Color side, Bitboard occupied,
@@ -97,27 +104,64 @@ void OrderingTables::record_cutoff(const Position& pos, Move move, int depth, in
     }
 }
 
-int OrderingTables::score(const Position& pos, Move move, int ply, Move tt_move) const {
-    if (move == tt_move) return TT_MOVE_SCORE;
+MoveScore OrderingTables::score(const Position& pos, Move move, int ply, Move tt_move) const {
+    if (move == tt_move) return {TT_MOVE_SCORE};
 
     const int flags = move_flags(move);
-    if (flags & PROMOTION_BIT) return PROMOTION_SCORE + SEE_VALUE[KNIGHT + (flags & 3)];
+    if (flags & PROMOTION_BIT) return {PROMOTION_SCORE + SEE_VALUE[KNIGHT + (flags & 3)]};
 
     if (flags & CAPTURE_BIT) {
-        if (flags == EP_CAPTURE) return GOOD_CAPTURE + SEE_VALUE[PAWN] * 16;
+        if (flags == EP_CAPTURE) return {GOOD_CAPTURE + SEE_VALUE[PAWN] * 16};
         const int victim = SEE_VALUE[type_of(pos.piece_on(move_target(move)))];
         const int attacker = SEE_VALUE[type_of(pos.piece_on(move_origin(move)))];
-        const int order = victim * 16 - attacker;
-        // Only pay for an exchange evaluation when the capture looks unfavourable.
-        if (victim >= attacker || see(pos, move) >= 0) return GOOD_CAPTURE + order;
-        return BAD_CAPTURE + order;
+        return {GOOD_CAPTURE + victim * 16 - attacker, victim < attacker};
     }
 
     if (ply < MAX_KILLER_PLY) {
-        if (move == killers_[ply][0]) return KILLER + 1;
-        if (move == killers_[ply][1]) return KILLER;
+        if (move == killers_[ply][0]) return {KILLER + 1};
+        if (move == killers_[ply][1]) return {KILLER};
     }
-    return history_[pos.side_to_move()][move_origin(move) * 64 + move_target(move)];
+    return {history_[pos.side_to_move()][move_origin(move) * 64 + move_target(move)]};
+}
+
+MovePicker::MovePicker(const Position& pos, const OrderingTables& ordering,
+                       std::span<const Move> moves, int ply, Move tt_move)
+    : pos_(pos) {
+    for (const Move move : moves) {
+        const MoveScore score = ordering.score(pos, move, ply, tt_move);
+        const auto high = static_cast<std::uint64_t>(score.value + ENTRY_SCORE_OFFSET);
+        const auto index = static_cast<std::uint64_t>(MoveList::CAPACITY - 1 - count_);
+        entries_[count_++] = (high << ENTRY_SCORE_SHIFT) | (index << ENTRY_INDEX_SHIFT) |
+                             (score.check_exchange ? ENTRY_CHECK_EXCHANGE : 0) | move;
+    }
+}
+
+std::uint64_t MovePicker::take_best() {
+    int best = 0;
+    std::uint64_t top = entries_[0];
+    for (int i = 1; i < count_; ++i) {
+        const std::uint64_t entry = entries_[i];
+        best = entry > top ? i : best;
+        top = entry > top ? entry : top;
+    }
+    entries_[best] = entries_[--count_];
+    return top;
+}
+
+Move MovePicker::next() {
+    while (count_ > 0) {
+        const std::uint64_t entry = take_best();
+        const Move move = static_cast<Move>(entry & ENTRY_MOVE_MASK);
+        if (!(entry & ENTRY_CHECK_EXCHANGE) || see(pos_, move) >= 0) return move;
+        // It loses material: put it back behind everything else.
+        constexpr auto DEMOTION = static_cast<std::uint64_t>(GOOD_CAPTURE - BAD_CAPTURE);
+        entries_[count_++] = (entry - (DEMOTION << ENTRY_SCORE_SHIFT)) & ~ENTRY_CHECK_EXCHANGE;
+    }
+    return MOVE_NONE;
+}
+
+Move MovePicker::next_unchecked() {
+    return count_ > 0 ? static_cast<Move>(take_best() & ENTRY_MOVE_MASK) : MOVE_NONE;
 }
 
 }  // namespace ce

@@ -13,7 +13,9 @@
 namespace ce {
 
 struct MoveList {
-    std::array<Move, 512> moves;
+    static constexpr int CAPACITY = 512;
+
+    std::array<Move, CAPACITY> moves;
     int size = 0;
 
     void push(Move move) { moves[size++] = move; }

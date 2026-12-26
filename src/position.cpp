@@ -2,6 +2,7 @@
 
 #include <cstdio>
 
+#include "eval/weights.hpp"
 #include "text.hpp"
 #include "zobrist.hpp"
 
@@ -70,49 +71,55 @@ void Position::clear() {
     fullmove_number_ = 1;
     key_ = 0;
     pawn_key_ = 0;
+    placement_ = {};
+    phase_ = 0;
     history_.clear();
 }
 
-void Position::put_piece(Piece piece, Square square) {
+void Position::toggle_piece(Piece piece, Bitboard squares) {
     const Color color = color_of(piece);
-    const PieceType type = type_of(piece);
-    const Bitboard bb = square_bb(square);
-    pieces_[color][type] |= bb;
-    occupied_[color] |= bb;
-    occupied_all_ |= bb;
+    pieces_[color][type_of(piece)] ^= squares;
+    occupied_[color] ^= squares;
+    occupied_all_ ^= squares;
+}
+
+void Position::unmove_piece(Square origin, Square target) {
+    const Piece piece = board_[target];
+    toggle_piece(piece, square_bb(origin) | square_bb(target));
+    board_[target] = NO_PIECE;
+    board_[origin] = piece;
+}
+
+void Position::put_piece(Piece piece, Square square) {
+    toggle_piece(piece, square_bb(square));
     board_[square] = piece;
     const Key key = zobrist::PIECE_SQUARE[piece][square];
     key_ ^= key;
-    if (type == PAWN) pawn_key_ ^= key;
+    if (type_of(piece) == PAWN) pawn_key_ ^= key;
+    placement_ += weights::PLACEMENT[piece][square];
+    phase_ += weights::PHASE_WEIGHT[type_of(piece)];
 }
 
 void Position::remove_piece(Square square) {
     const Piece piece = board_[square];
-    const Color color = color_of(piece);
-    const PieceType type = type_of(piece);
-    const Bitboard bb = square_bb(square);
-    pieces_[color][type] ^= bb;
-    occupied_[color] ^= bb;
-    occupied_all_ ^= bb;
+    toggle_piece(piece, square_bb(square));
     board_[square] = NO_PIECE;
     const Key key = zobrist::PIECE_SQUARE[piece][square];
     key_ ^= key;
-    if (type == PAWN) pawn_key_ ^= key;
+    if (type_of(piece) == PAWN) pawn_key_ ^= key;
+    placement_ -= weights::PLACEMENT[piece][square];
+    phase_ -= weights::PHASE_WEIGHT[type_of(piece)];
 }
 
 void Position::move_piece(Square origin, Square target) {
     const Piece piece = board_[origin];
-    const Color color = color_of(piece);
-    const PieceType type = type_of(piece);
-    const Bitboard bb = square_bb(origin) | square_bb(target);
-    pieces_[color][type] ^= bb;
-    occupied_[color] ^= bb;
-    occupied_all_ ^= bb;
+    toggle_piece(piece, square_bb(origin) | square_bb(target));
     board_[origin] = NO_PIECE;
     board_[target] = piece;
     const Key key = zobrist::PIECE_SQUARE[piece][origin] ^ zobrist::PIECE_SQUARE[piece][target];
     key_ ^= key;
-    if (type == PAWN) pawn_key_ ^= key;
+    if (type_of(piece) == PAWN) pawn_key_ ^= key;
+    placement_ += weights::PLACEMENT[piece][target] - weights::PLACEMENT[piece][origin];
 }
 
 Bitboard Position::attackers_to(Square square, Bitboard occupied) const {
@@ -180,8 +187,8 @@ void Position::make_move(Move move) {
         captured = board_[target];
     }
 
-    history_.push_back(
-        {move, captured, castling_rights_, ep_square_, halfmove_clock_, key_, pawn_key_});
+    history_.push_back({move, captured, castling_rights_, ep_square_, halfmove_clock_, key_,
+                        pawn_key_, placement_, phase_});
 
     if (ep_square_ != NO_SQUARE) {
         key_ ^= zobrist::EN_PASSANT[ep_square_ & 7];
@@ -240,35 +247,36 @@ void Position::unmake_move() {
     if (us == BLACK) --fullmove_number_;
 
     if (flags & PROMOTION_BIT) {
-        remove_piece(target);
-        put_piece(us * PIECE_TYPE_NB + PAWN, target);
+        const Piece pawn = make_piece(us, PAWN);
+        toggle_piece(board_[target], square_bb(target));
+        toggle_piece(pawn, square_bb(target));
+        board_[target] = pawn;
     } else if (flags == KING_CASTLE) {
-        move_piece(target - 1, target + 1);
+        unmove_piece(target + 1, target - 1);
     } else if (flags == QUEEN_CASTLE) {
-        move_piece(target + 1, target - 2);
+        unmove_piece(target - 2, target + 1);
     }
 
-    move_piece(target, origin);
+    unmove_piece(origin, target);
 
     if (undo.captured != NO_PIECE) {
-        if (flags == EP_CAPTURE) {
-            put_piece(undo.captured, us == WHITE ? target - 8 : target + 8);
-        } else {
-            put_piece(undo.captured, target);
-        }
+        const Square square = flags != EP_CAPTURE ? target : us == WHITE ? target - 8 : target + 8;
+        toggle_piece(undo.captured, square_bb(square));
+        board_[square] = undo.captured;
     }
 
     castling_rights_ = undo.castling_rights;
     ep_square_ = undo.ep_square;
     halfmove_clock_ = undo.halfmove_clock;
-    // Restored wholesale, so the piece updates above need not be key-exact.
     key_ = undo.key;
     pawn_key_ = undo.pawn_key;
+    placement_ = undo.placement;
+    phase_ = undo.phase;
 }
 
 void Position::make_null_move() {
-    history_.push_back(
-        {MOVE_NONE, NO_PIECE, castling_rights_, ep_square_, halfmove_clock_, key_, pawn_key_});
+    history_.push_back({MOVE_NONE, NO_PIECE, castling_rights_, ep_square_, halfmove_clock_, key_,
+                        pawn_key_, placement_, phase_});
     if (ep_square_ != NO_SQUARE) {
         key_ ^= zobrist::EN_PASSANT[ep_square_ & 7];
         ep_square_ = NO_SQUARE;

@@ -37,6 +37,24 @@ std::string mirror(const std::string& fen) {
 
 }  // namespace
 
+// Every weight pair fits in one integer, so the halves must not leak into each other.
+TEST(Eval, PackedScoreKeepsItsHalvesApart) {
+    const int values[] = {-100'000, -961, -1, 0, 1, 14, 960, 100'000};
+    for (const int mg : values) {
+        for (const int eg : values) {
+            const Score score(mg, eg);
+            EXPECT_EQ(score.mg(), mg);
+            EXPECT_EQ(score.eg(), eg);
+            const Score sum = score + Score(-7, 3);
+            EXPECT_EQ(sum.mg(), mg - 7);
+            EXPECT_EQ(sum.eg(), eg + 3);
+            const Score difference = Score(5, -2) - score;
+            EXPECT_EQ(difference.mg(), 5 - mg);
+            EXPECT_EQ(difference.eg(), -2 - eg);
+        }
+    }
+}
+
 TEST(Eval, ReferenceScores) {
     ClassicalEvaluator evaluator;
     const std::pair<const char*, int> cases[] = {
