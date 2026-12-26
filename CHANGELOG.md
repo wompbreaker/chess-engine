@@ -31,6 +31,8 @@ The engine still plays exactly as v8.1 did.
   keys instead of recomputing them. The search visits the same nodes about 20% faster, and perft
   runs 18% faster.
 - **Huge memory pages** for the transposition table on Linux: 1 to 3% faster.
+- **Builds target `x86-64-v3`** on x86, which is about 9% faster and needs a CPU with AVX2 and
+  BMI2. The new CMake option `CE_ARCH` selects another CPU and replaces `CE_NATIVE`.
 
 ### Changed
 - **One engine, at the top level.** `cpp/` became `src/` and `tests/`. The version switches,

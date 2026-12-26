@@ -12,7 +12,12 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 option(CE_BUILD_TESTS "Build the GoogleTest suite" ON)
-option(CE_NATIVE "Optimise for the build machine's CPU (-march=native)" OFF)
+# x86-64-v3 has POPCNT, BMI2 and AVX2: Intel since 2013 (Haswell), AMD since 2015 (Excavator).
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$")
+  set(CE_DEFAULT_ARCH x86-64-v3)
+endif()
+set(CE_ARCH "${CE_DEFAULT_ARCH}" CACHE STRING
+    "CPU to build for, as in -march (native, x86-64, ...); empty for the compiler's default")
 option(CE_SANITIZE "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 option(CE_TSAN "Build with ThreadSanitizer (cannot be combined with CE_SANITIZE)" OFF)
 if(CE_SANITIZE AND CE_TSAN)
@@ -23,11 +28,14 @@ add_library(ce_warnings INTERFACE)
 if(MSVC)
   # The geometry tables are built at compile time; raise MSVC's constexpr step budget.
   target_compile_options(ce_warnings INTERFACE /W4 /permissive- /EHsc /utf-8 /constexpr:steps10000000)
+  if(CE_ARCH STREQUAL "x86-64-v3")
+    target_compile_options(ce_warnings INTERFACE /arch:AVX2)  # MSVC's name for the same level
+  endif()
 else()
   target_compile_options(ce_warnings INTERFACE -Wall -Wextra -Wpedantic -Wshadow -Wconversion
                                                -Wno-sign-conversion)
-  if(CE_NATIVE)
-    target_compile_options(ce_warnings INTERFACE -march=native)
+  if(CE_ARCH)
+    target_compile_options(ce_warnings INTERFACE -march=${CE_ARCH})
   endif()
   if(CE_SANITIZE)
     target_compile_options(ce_warnings INTERFACE -fsanitize=address,undefined -fno-omit-frame-pointer)
