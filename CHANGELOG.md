@@ -51,6 +51,9 @@ The engine still plays exactly as v8.1 did.
 
 ### Added
 - **`tools/engines.py`** builds the engines of any tag or commit and records how.
+- **7500 openings for SPRTs** in `data/openings_sprt.epd`, scored at depth 8. An SPRT now uses
+  them by default and refuses to play more games than they allow. `make-openings` can search
+  deeper, run several engines at once and leave out the openings of another file.
 - **`run.json`** in every tournament run: commits, checksums, compiler, machine and command.
 - **`results/`** tracks the matches between versions.
 - **A Clang build in CI**, with a `clang` preset to run it locally. The tests are now linked

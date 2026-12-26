@@ -38,6 +38,8 @@ import subprocess
 import sys
 import time
 from collections import defaultdict
+from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -51,6 +53,9 @@ from uci import UciProcess
 ROOT = Path(__file__).resolve().parent.parent
 
 OPENINGS = ROOT / "data" / "openings.epd"
+# An SPRT can need thousands of games, and has its own openings so that the ones used to
+# measure a release stay unseen while it is being developed.
+SPRT_OPENINGS = ROOT / "data" / "openings_sprt.epd"
 OUTPUT_ROOT = ROOT / "tournaments"
 
 
@@ -498,8 +503,9 @@ def random_opening(rng: random.Random, plies: int) -> chess.Board | None:
     return None if board.is_game_over() else board
 
 
-def shallow_score(engine: UciProcess, fen: str, depth: int = 3) -> int | None:
+def shallow_score(engine: UciProcess, fen: str, depth: int) -> int | None:
     """The engine's score in centipawns, or None for a forced mate."""
+    engine.send("ucinewgame")  # so that the score does not depend on earlier positions
     engine.send(f"position fen {fen}")
     lines = engine.ask(f"go depth {depth}", lambda line: line.startswith("bestmove"))
     tokens = [line for line in lines if line.startswith("info depth")][-1].split()
@@ -507,21 +513,37 @@ def shallow_score(engine: UciProcess, fen: str, depth: int = 3) -> int | None:
     return int(value) if kind == "cp" else None
 
 
-def make_openings(engine: UciProcess, count: int, plies: int, seed: int, margin: int) -> list[str]:
-    """Random openings a shallow search considers roughly level, so games are fair."""
-    rng = random.Random(seed)
-    fens: list[str] = []
-    seen = set()
-    while len(fens) < count:
+def distinct_openings(rng: random.Random, plies: int, exclude: set[str]) -> Iterator[str]:
+    """Endless random openings. ``exclude`` holds positions to skip, without move counters."""
+    seen = set(exclude)
+    while True:
         board = random_opening(rng, plies)
-        if board is None or board.fen() in seen:
-            continue
-        fen = board.fen()
-        seen.add(fen)
-        score = shallow_score(engine, fen)
-        if score is not None and abs(score) <= margin:
-            fens.append(fen)
-    return fens
+        if board is not None and board.epd() not in seen:
+            seen.add(board.epd())
+            yield board.fen()
+
+
+def make_openings(
+    engines: list[UciProcess], candidates: Iterator[str], count: int, depth: int, margin: int
+) -> list[str]:
+    """The first ``count`` candidates that a search considers roughly level, so games are fair.
+
+    The result does not depend on the number of engines.
+    """
+
+    def scores(worker: int, batch: list[str]) -> list[int | None]:
+        return [shallow_score(engines[worker], fen, depth) for fen in batch[worker :: len(engines)]]
+
+    fens: list[str] = []
+    with ThreadPoolExecutor(len(engines)) as pool:
+        while len(fens) < count:
+            batch = list(itertools.islice(candidates, 200))
+            shares = list(pool.map(scores, range(len(engines)), itertools.repeat(batch)))
+            for index, fen in enumerate(batch):
+                score = shares[index % len(engines)][index // len(engines)]
+                if score is not None and abs(score) <= margin:
+                    fens.append(fen)
+    return fens[:count]
 
 
 def openings_command(argv: list[str]) -> int:
@@ -530,14 +552,23 @@ def openings_command(argv: list[str]) -> int:
     parser.add_argument("--plies", type=int, default=8)
     parser.add_argument("--seed", type=int, default=20261213)
     parser.add_argument("--margin", type=int, default=60, help="max |score| in cp")
+    parser.add_argument("--depth", type=int, default=3, help="search depth for the score")
+    parser.add_argument("--concurrency", type=int, default=1, help="engines to run at once")
+    parser.add_argument("--exclude", type=Path, help="an openings file to have none in common with")
     parser.add_argument("--engine", type=Path, default=binary_path("dev"), help="a UCI engine")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
-    engine = UciProcess([str(args.engine)])
+    exclude = set()
+    if args.exclude:
+        lines = args.exclude.read_text(encoding="utf-8").splitlines()
+        exclude = {chess.Board(line).epd() for line in lines}
+    candidates = distinct_openings(random.Random(args.seed), args.plies, exclude)
+    engines = [UciProcess([str(args.engine)]) for _ in range(args.concurrency)]
     try:
-        fens = make_openings(engine, args.count, args.plies, args.seed, args.margin)
+        fens = make_openings(engines, candidates, args.count, args.depth, args.margin)
     finally:
-        engine.close()
+        for engine in engines:
+            engine.close()
     # No header: cutechess reads every line, comments included, as an opening.
     args.out.write_text("".join(f"{fen}\n" for fen in fens), encoding="utf-8")
     print(f"wrote {len(fens)} openings to {args.out}")
@@ -566,7 +597,11 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--games", type=int, default=20, help="games per pairing")
     parser.add_argument("--concurrency", type=int, default=2)
     parser.add_argument("--hash", type=int, default=16)
-    parser.add_argument("--openings", type=Path, default=OPENINGS)
+    parser.add_argument(
+        "--openings",
+        type=Path,
+        help=f"default: {OPENINGS.name}, or {SPRT_OPENINGS.name} with --sprt",
+    )
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--max-moves", type=int, default=200)
     parser.add_argument("--no-adjudicate", dest="adjudicate", action="store_false")
@@ -575,7 +610,15 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--cutechess", default="cutechess-cli")
     parser.add_argument("--no-plot", dest="plot", action="store_false", help="skip plots.png")
     parser.add_argument("--dry-run", action="store_true", help="print the command only")
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.openings is None:
+        args.openings = OPENINGS if args.sprt is None else SPRT_OPENINGS
+    if args.sprt is not None:
+        # A repeated opening is not new evidence, but the SPRT would count it as such.
+        most = 2 * len(args.openings.read_text(encoding="utf-8").splitlines())
+        if args.games > most:
+            parser.error(f"{args.openings.name} has openings for {most} games")
+    return args
 
 
 def build_entrants(args: argparse.Namespace) -> list[Entrant]:
