@@ -1,3 +1,8 @@
+/**
+ * @file test_bitboard.cpp
+ * @brief Tests of slider attacks and the geometry tables.
+ */
+
 #include <gtest/gtest.h>
 
 #include <random>

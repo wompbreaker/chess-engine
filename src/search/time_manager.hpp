@@ -1,4 +1,7 @@
-// UCI search limits and soft/hard time budgets.
+/**
+ * @file time_manager.hpp
+ * @brief UCI search limits and soft/hard time budgets.
+ */
 #pragma once
 
 #include <chrono>

@@ -1,3 +1,8 @@
+/**
+ * @file movegen.cpp
+ * @brief Pseudo-legal move generation, castling and the legality filter.
+ */
+
 #include "movegen.hpp"
 
 #include <utility>

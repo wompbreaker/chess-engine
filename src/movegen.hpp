@@ -1,7 +1,10 @@
-// Pseudo-legal move generation plus a legality filter.
-//
-// Move ordering is a stable sort, so ties keep generation order: changing the order here
-// changes search node counts.
+/**
+ * @file movegen.hpp
+ * @brief Pseudo-legal move generation plus a legality filter.
+ *
+ * Move ordering is a stable sort, so ties keep generation order: changing the order here
+ * changes search node counts.
+ */
 #pragma once
 
 #include <array>

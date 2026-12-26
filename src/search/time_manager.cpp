@@ -1,3 +1,8 @@
+/**
+ * @file time_manager.cpp
+ * @brief Parsing of `go` arguments and the time budget of a search.
+ */
+
 #include "search/time_manager.hpp"
 
 #include <algorithm>

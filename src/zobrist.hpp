@@ -1,4 +1,7 @@
-// Zobrist keys: fixed random numbers, so hashes are the same on every platform and run.
+/**
+ * @file zobrist.hpp
+ * @brief Zobrist keys: fixed random numbers, so hashes are the same on every platform and run.
+ */
 #pragma once
 
 #include <cstdint>

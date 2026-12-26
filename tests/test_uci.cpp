@@ -1,3 +1,8 @@
+/**
+ * @file test_uci.cpp
+ * @brief Tests of the UCI protocol.
+ */
+
 #include <gtest/gtest.h>
 
 #include <chrono>

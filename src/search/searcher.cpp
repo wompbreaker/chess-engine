@@ -1,3 +1,8 @@
+/**
+ * @file searcher.cpp
+ * @brief The search: iterative deepening, negamax and quiescence.
+ */
+
 #include "search/searcher.hpp"
 
 #include <algorithm>

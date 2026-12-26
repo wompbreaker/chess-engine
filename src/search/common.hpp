@@ -1,4 +1,7 @@
-// Shared search types and helpers.
+/**
+ * @file common.hpp
+ * @brief Shared search types and helpers.
+ */
 #pragma once
 
 #include <atomic>

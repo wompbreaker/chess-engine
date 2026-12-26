@@ -1,3 +1,8 @@
+/**
+ * @file tt.cpp
+ * @brief Packing, replacement and mate score adjustment of table entries.
+ */
+
 #include "search/tt.hpp"
 
 #include <algorithm>

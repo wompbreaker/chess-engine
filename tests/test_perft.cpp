@@ -1,3 +1,8 @@
+/**
+ * @file test_perft.cpp
+ * @brief Move generation checked against known perft counts.
+ */
+
 #include <gtest/gtest.h>
 
 #include <fstream>

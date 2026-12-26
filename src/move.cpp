@@ -1,3 +1,8 @@
+/**
+ * @file move.cpp
+ * @brief UCI move strings.
+ */
+
 #include "move.hpp"
 
 namespace ce

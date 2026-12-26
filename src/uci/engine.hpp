@@ -1,8 +1,11 @@
-// The UCI protocol shell.
-//
-// The search runs on a worker thread, so `stop` and `quit` always work. `bestmove` is held
-// back for infinite and ponder searches until `stop` or `ponderhit`, and a `stop` sent
-// before the worker starts is never lost.
+/**
+ * @file engine.hpp
+ * @brief The UCI protocol shell.
+ *
+ * The search runs on a worker thread, so `stop` and `quit` always work. `bestmove` is held
+ * back for infinite and ponder searches until `stop` or `ponderhit`, and a `stop` sent
+ * before the worker starts is never lost.
+ */
 #pragma once
 
 #include <atomic>

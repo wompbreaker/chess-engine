@@ -1,9 +1,13 @@
-// Fills the magic bitboard tables that rook_attacks and bishop_attacks look up.
-//
-// Multiplying the blockers on a slider's lines by the square's magic number moves them into the
-// top bits, which index a table of attacks. Blocker sets may share an index only if they give
-// the same attacks. The numbers were found by trying sparse random ones until that held, and
-// are constants so that starting the engine only has to fill the tables.
+/**
+ * @file magic.cpp
+ * @brief Fills the magic bitboard tables that rook_attacks and bishop_attacks look up.
+ *
+ * Multiplying the blockers on a slider's lines by the square's magic number moves them into the
+ * top bits, which index a table of attacks. Blocker sets may share an index only if they give
+ * the same attacks. The numbers were found by trying sparse random ones until that held, and
+ * are constants so that starting the engine only has to fill the tables.
+ */
+
 #include <array>
 #include <cstddef>
 

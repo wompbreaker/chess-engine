@@ -1,7 +1,10 @@
-// Bitboard primitives and geometry tables.
-//
-// Slider attacks are looked up with magic bitboards. The ray scan that they replaced fills the
-// tables and checks them in the tests.
+/**
+ * @file bitboard.hpp
+ * @brief Bitboard primitives and geometry tables.
+ *
+ * Slider attacks are looked up with magic bitboards. The ray scan that they replaced fills the
+ * tables and checks them in the tests.
+ */
 #pragma once
 
 #include <array>

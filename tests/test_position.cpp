@@ -1,3 +1,8 @@
+/**
+ * @file test_position.cpp
+ * @brief Tests of FEN handling, make/unmake and position keys.
+ */
+
 #include <gtest/gtest.h>
 
 #include <random>

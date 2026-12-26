@@ -1,4 +1,7 @@
-// Small string helpers for the UCI protocol and FEN parsing.
+/**
+ * @file text.hpp
+ * @brief Small string helpers for the UCI protocol and FEN parsing.
+ */
 #pragma once
 
 #include <cstdint>

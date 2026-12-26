@@ -1,4 +1,7 @@
-// An allocator for large tables that are read at random.
+/**
+ * @file huge_pages.hpp
+ * @brief An allocator for large tables that are read at random.
+ */
 #pragma once
 
 #include <cstddef>

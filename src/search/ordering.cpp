@@ -1,3 +1,8 @@
+/**
+ * @file ordering.cpp
+ * @brief Static exchange evaluation, move scoring and the move picker.
+ */
+
 #include "search/ordering.hpp"
 
 #include <algorithm>

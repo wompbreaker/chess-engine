@@ -1,4 +1,7 @@
-// The board: bitboards plus a redundant piece-on-square array.
+/**
+ * @file position.hpp
+ * @brief The board: bitboards plus a redundant piece-on-square array.
+ */
 #pragma once
 
 #include <array>

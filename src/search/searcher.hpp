@@ -1,8 +1,11 @@
-// Iterative-deepening negamax with a transposition table, quiescence search, null-move
-// pruning and late move reductions.
-//
-// Node limits are exact, stop signals belong to one search, and an aborted search puts the
-// caller's position back as it was.
+/**
+ * @file searcher.hpp
+ * @brief Iterative-deepening negamax with a transposition table, quiescence search, null-move
+ * pruning and late move reductions.
+ *
+ * Node limits are exact, stop signals belong to one search, and an aborted search puts the
+ * caller's position back as it was.
+ */
 #pragma once
 
 #include <array>

@@ -1,3 +1,8 @@
+/**
+ * @file test_search.cpp
+ * @brief Tests of the search, its limits and stop signals, and the move picker.
+ */
+
 #include <gtest/gtest.h>
 
 #include <algorithm>

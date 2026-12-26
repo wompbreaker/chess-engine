@@ -1,5 +1,9 @@
-// 16-bit move encoding:
-//   bits 0-5 origin, bits 6-11 target, bits 12-15 flags.
+/**
+ * @file move.hpp
+ * @brief The 16-bit move encoding.
+ *
+ * Bits 0-5 origin, bits 6-11 target, bits 12-15 flags.
+ */
 #pragma once
 
 #include <string>

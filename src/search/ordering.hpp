@@ -1,4 +1,7 @@
-// Move ordering: static exchange evaluation, killers, history and the move picker.
+/**
+ * @file ordering.hpp
+ * @brief Move ordering: static exchange evaluation, killers, history and the move picker.
+ */
 #pragma once
 
 #include <array>

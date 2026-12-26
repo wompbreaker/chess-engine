@@ -1,3 +1,8 @@
+/**
+ * @file perft.cpp
+ * @brief Leaf-node counting, in total and per root move.
+ */
+
 #include "perft.hpp"
 
 #include "movegen.hpp"

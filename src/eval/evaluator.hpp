@@ -1,5 +1,9 @@
-// The interface the search depends on.
-// Scores are centipawns from the side to move's point of view.
+/**
+ * @file evaluator.hpp
+ * @brief The interface the search depends on.
+ *
+ * Scores are centipawns from the side to move's point of view.
+ */
 #pragma once
 
 #include "position.hpp"

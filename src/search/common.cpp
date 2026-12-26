@@ -1,3 +1,8 @@
+/**
+ * @file common.cpp
+ * @brief Mate distances, the waitable event and repetition detection.
+ */
+
 #include "search/common.hpp"
 
 #include <algorithm>

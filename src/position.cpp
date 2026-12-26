@@ -1,3 +1,8 @@
+/**
+ * @file position.cpp
+ * @brief FEN parsing and printing, attack queries, and making and unmaking moves.
+ */
+
 #include "position.hpp"
 
 #include <cstdio>

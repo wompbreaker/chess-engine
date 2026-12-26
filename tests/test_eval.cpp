@@ -1,3 +1,8 @@
+/**
+ * @file test_eval.cpp
+ * @brief Tests of the classical evaluation.
+ */
+
 #include <gtest/gtest.h>
 
 #include <cctype>

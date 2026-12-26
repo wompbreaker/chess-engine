@@ -1,3 +1,8 @@
+/**
+ * @file engine.cpp
+ * @brief UCI command handling, the search thread and the command line.
+ */
+
 #include "uci/engine.hpp"
 
 #include <algorithm>

@@ -1,3 +1,8 @@
+/**
+ * @file classical.cpp
+ * @brief Mobility, pawn structure, king safety and the tapered total.
+ */
+
 #include "eval/classical.hpp"
 
 #include <algorithm>

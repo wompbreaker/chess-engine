@@ -1,7 +1,10 @@
-// Core types and constants.
-//
-// Squares are LERF (A1 = 0, H8 = 63). Colours, piece types, pieces and squares are plain
-// integers, so they index tables directly.
+/**
+ * @file types.hpp
+ * @brief Core types and constants.
+ *
+ * Squares are LERF (A1 = 0, H8 = 63). Colours, piece types, pieces and squares are plain
+ * integers, so they index tables directly.
+ */
 #pragma once
 
 #include <cstdint>
