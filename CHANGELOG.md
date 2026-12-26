@@ -10,7 +10,14 @@ why it was needed, and how it was verified.
 ## [Unreleased] — C++ only
 
 Development continues in C++ alone, for strength and speed rather than parity with Python.
-The engine plays as v8.1 did except for the fix below.
+The engine plays as v8.1 did except for the search change and the fix below.
+
+### Stronger search
+- **Reverse futility pruning.** With at most six plies left, a node outside the principal
+  variation is cut off when its static evaluation beats beta by 80 centipawns for each ply
+  left. It is not used in check or against mate scores. Bench goes from 28,499 to 19,045 nodes
+  at the default depth and from 2,529,702 to 1,255,422 at depth 10. One of the 24 mates in the
+  mate suite now needs depth 6 instead of 4. The effect on strength has not been measured.
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same
