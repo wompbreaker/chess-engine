@@ -221,6 +221,7 @@ src/
   main.cpp         Entry point
   types.hpp        Colours, piece types, squares, castling constants
   bitboard.hpp     64-bit set operations and precomputed geometry tables
+  magic.cpp        Magic numbers and lookup tables for slider attacks
   zobrist.hpp      Fixed random keys for position hashing
   position.*       Bitboards + piece array, FEN, attacks, make/unmake
   move.hpp         16-bit move encoding and UCI move strings
@@ -463,8 +464,9 @@ pin-aware generation but simpler to verify.
 **Make/unmake rather than copy-make.** Moves mutate the position and an undo stack
 restores it. This supports incremental evaluation updates.
 
-**Classical ray-scan sliders first.** Sliding attacks use clear ray scans before any
-faster implementation replaces them behind the same interface.
+**Magic bitboards checked by a ray scan.** Sliding attacks are table lookups. The simple ray
+scan they replaced still fills the tables, and the tests compare the two on every square. The
+magic numbers are constants, so starting the engine does not have to search for them.
 
 **Legal en passant state.** An en passant square is recorded only when the capture is
 legal, preventing equivalent positions from receiving different transposition keys.
@@ -504,8 +506,8 @@ and pawn captures.
 **Ray attack** — The squares extending from a slider in one direction, up to and
 including the first blocker.
 
-**Magic bitboards** — A multiplication-and-lookup technique planned to replace the
-current ray scans for sliding-piece attacks.
+**Magic bitboards** — A technique that finds a slider's attacks with one multiplication and
+one table lookup, instead of scanning along each ray.
 
 **Pseudo-legal move** — A move that follows piece movement rules but may leave its own
 king in check.
