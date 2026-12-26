@@ -1,6 +1,10 @@
-// Transposition table: one 16-byte entry per slot, always a power of two of them.
+/**
+ * @file tt.hpp
+ * @brief Transposition table: one 16-byte entry per slot, always a power of two of them.
+ */
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <vector>

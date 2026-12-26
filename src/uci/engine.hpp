@@ -1,10 +1,15 @@
-// The UCI protocol shell.
-//
-// The search runs on a worker thread, so `stop` and `quit` always work. `bestmove` is held
-// back for infinite and ponder searches until `stop` or `ponderhit`, and a `stop` sent
-// before the worker starts is never lost.
+/**
+ * @file engine.hpp
+ * @brief The UCI protocol shell.
+ *
+ * The search runs on a worker thread, so `stop` and `quit` always work. `bestmove` is held
+ * back for infinite and ponder searches until `stop` or `ponderhit`, and a `stop` sent
+ * before the worker starts is never lost.
+ */
 #pragma once
 
+#include <atomic>
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <mutex>
@@ -48,6 +53,8 @@ private:
     void cmd_ponderhit();
     void cmd_eval();
 
+    // Fills limits.searchmoves from the move strings that are legal here.
+    void resolve_searchmoves(SearchLimits& limits);
     void run_search(Position pos, SearchLimits limits, SearchSignals signals);
     void report(const SearchResult& result);
     void emit_bestmove(const SearchResult& result);

@@ -55,10 +55,12 @@ find_package(Threads REQUIRED)
 add_library(chess_core STATIC
   src/text.cpp
   src/magic.cpp
+  src/move.cpp
   src/position.cpp
   src/movegen.cpp
   src/perft.cpp
   src/eval/classical.cpp
+  src/search/common.cpp
   src/search/time_manager.cpp
   src/search/tt.cpp
   src/search/ordering.cpp

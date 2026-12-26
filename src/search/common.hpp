@@ -1,4 +1,7 @@
-// Shared search types and helpers.
+/**
+ * @file common.hpp
+ * @brief Shared search types and helpers.
+ */
 #pragma once
 
 #include <atomic>
@@ -7,7 +10,6 @@
 #include <functional>
 #include <memory>
 #include <mutex>
-#include <stdexcept>
 #include <vector>
 
 #include "position.hpp"
@@ -26,13 +28,8 @@ inline bool is_mate_score(int score)
     return score >= MATE_IN_MAX_PLY || score <= -MATE_IN_MAX_PLY;
 }
 
-// Signed mate distance in moves, as UCI's ``score mate`` expects.
-inline int mate_distance_in_moves(int score)
-{
-    const int plies = MATE - (score < 0 ? -score : score);
-    const int moves = (plies + 1) / 2;
-    return score > 0 ? moves : -moves;
-}
+// Signed mate distance in moves, as UCI's `score mate` expects.
+int mate_distance_in_moves(int score);
 
 struct SearchResult
 {
@@ -49,25 +46,10 @@ struct SearchResult
 class Event
 {
 public:
-    void set()
-    {
-        {
-            std::lock_guard lock(mutex_);
-            flag_.store(true, std::memory_order_release);
-        }
-        cv_.notify_all();
-    }
-    void clear()
-    {
-        std::lock_guard lock(mutex_);
-        flag_.store(false, std::memory_order_release);
-    }
+    void set();
+    void clear();
     bool is_set() const { return flag_.load(std::memory_order_acquire); }
-    void wait()
-    {
-        std::unique_lock lock(mutex_);
-        cv_.wait(lock, [this] { return flag_.load(std::memory_order_acquire); });
-    }
+    void wait();
 
 private:
     std::atomic<bool> flag_{false};
@@ -91,19 +73,6 @@ struct SearchAborted
 using IterationCallback = std::function<void(const SearchResult&)>;
 
 // A single repetition counts as a draw inside the search.
-inline bool is_repetition(const Position& pos)
-{
-    const auto& history = pos.history();
-    const std::int64_t length = static_cast<std::int64_t>(history.size());
-    const std::int64_t oldest = std::max<std::int64_t>(0, length - pos.halfmove_clock());
-    for (std::int64_t index = length - 2; index >= oldest; index -= 2)
-    {
-        if (history[static_cast<std::size_t>(index)].key == pos.key())
-        {
-            return true;
-        }
-    }
-    return false;
-}
+bool is_repetition(const Position& pos);
 
 }  // namespace ce

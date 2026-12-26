@@ -1,10 +1,14 @@
-// The board: bitboards plus a redundant piece-on-square array.
+/**
+ * @file position.hpp
+ * @brief The board: bitboards plus a redundant piece-on-square array.
+ */
 #pragma once
 
 #include <array>
 #include <cstdint>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "bitboard.hpp"
@@ -66,6 +70,12 @@ public:
     Bitboard attackers_to(Square square, Bitboard occupied) const;
     bool is_attacked_by(Square square, Color color) const;
     bool in_check() const { return is_attacked_by(king_square(side_to_move_), side_to_move_ ^ 1); }
+
+    // After make_move: the side that just moved left its king attacked, so the move was illegal.
+    bool left_king_in_check() const
+    {
+        return is_attacked_by(king_square(side_to_move_ ^ 1), side_to_move_);
+    }
 
     void make_move(Move move);
     void unmake_move();

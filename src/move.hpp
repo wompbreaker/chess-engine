@@ -1,5 +1,9 @@
-// 16-bit move encoding:
-//   bits 0-5 origin, bits 6-11 target, bits 12-15 flags.
+/**
+ * @file move.hpp
+ * @brief The 16-bit move encoding.
+ *
+ * Bits 0-5 origin, bits 6-11 target, bits 12-15 flags.
+ */
 #pragma once
 
 #include <string>
@@ -31,18 +35,7 @@ constexpr Square move_origin(Move move) { return move & 0x3F; }
 constexpr Square move_target(Move move) { return (move >> 6) & 0x3F; }
 constexpr int move_flags(Move move) { return move >> 12; }
 
-inline std::string move_to_uci(Move move)
-{
-    if (move == MOVE_NONE)
-    {
-        return "0000";
-    }
-    std::string text = square_name(move_origin(move)) + square_name(move_target(move));
-    if (move_flags(move) & PROMOTION_BIT)
-    {
-        text += "nbrq"[move_flags(move) & 3];
-    }
-    return text;
-}
+// Long algebraic notation, e.g. e2e4 or e7e8q; 0000 for MOVE_NONE.
+std::string move_to_uci(Move move);
 
 }  // namespace ce

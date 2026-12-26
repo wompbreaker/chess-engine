@@ -1,4 +1,7 @@
-// Perft: leaf-node counts.
+/**
+ * @file perft.hpp
+ * @brief Perft: leaf-node counts.
+ */
 #pragma once
 
 #include <cstdint>

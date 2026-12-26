@@ -1,3 +1,8 @@
+/**
+ * @file engine.cpp
+ * @brief UCI command handling, the search thread and the command line.
+ */
+
 #include "uci/engine.hpp"
 
 #include <algorithm>
@@ -5,6 +10,8 @@
 #include <cstdio>
 #include <iostream>
 #include <limits>
+#include <unordered_map>
+#include <utility>
 
 #include "movegen.hpp"
 #include "perft.hpp"
@@ -92,7 +99,7 @@ std::string strip(const std::string& text)
     return text.substr(begin, end - begin);
 }
 
-// A non-negative number, or ``fallback`` when ``args`` does not start with one.
+// A non-negative number, or `fallback` when `args` does not start with one.
 int depth_argument(const std::vector<std::string>& args, int fallback)
 {
     const auto value = args.empty() ? std::nullopt : text::parse_int(args[0]);
@@ -151,62 +158,32 @@ bool UciEngine::handle(const std::string& line)
         return false;
     }
 
-    if (command == "uci")
-    {
-        cmd_uci();
-    }
-    else if (command == "isready")
-    {
+    using Args = std::vector<std::string>;
+    using Handler = void (*)(UciEngine&, const Args&);
+    static const std::unordered_map<std::string, Handler> HANDLERS = {
+        {"uci", [](UciEngine& engine, const Args&) { engine.cmd_uci(); }},
         // Must answer even mid-search, which is why the search runs elsewhere.
-        write("readyok");
-    }
-    else if (command == "ucinewgame")
+        {"isready", [](UciEngine& engine, const Args&) { engine.write("readyok"); }},
+        {"ucinewgame", [](UciEngine& engine, const Args&) { engine.cmd_ucinewgame(); }},
+        {"setoption", [](UciEngine& engine, const Args& a) { engine.cmd_setoption(a); }},
+        {"debug", [](UciEngine&, const Args&) {}},  // accepted and ignored
+        {"position", [](UciEngine& engine, const Args& a) { engine.cmd_position(a); }},
+        {"go", [](UciEngine& engine, const Args& a) { engine.cmd_go(a); }},
+        {"stop", [](UciEngine& engine, const Args&) { engine.stop_search(); }},
+        {"ponderhit", [](UciEngine& engine, const Args&) { engine.cmd_ponderhit(); }},
+        {"d", [](UciEngine& engine, const Args&) { engine.cmd_display(); }},
+        {"eval", [](UciEngine& engine, const Args&) { engine.cmd_eval(); }},
+        {"perft", [](UciEngine& engine, const Args& a) { engine.cmd_perft(a); }},
+        {"bench", [](UciEngine& engine, const Args& a) { engine.cmd_bench(a); }},
+    };
+    const auto handler = HANDLERS.find(command);
+    if (handler == HANDLERS.end())
     {
-        cmd_ucinewgame();
-    }
-    else if (command == "setoption")
-    {
-        cmd_setoption(args);
-    }
-    else if (command == "debug")
-    {
-        // Accepted and ignored.
-    }
-    else if (command == "position")
-    {
-        cmd_position(args);
-    }
-    else if (command == "go")
-    {
-        cmd_go(args);
-    }
-    else if (command == "stop")
-    {
-        stop_search();
-    }
-    else if (command == "ponderhit")
-    {
-        cmd_ponderhit();
-    }
-    else if (command == "d")
-    {
-        cmd_display();
-    }
-    else if (command == "eval")
-    {
-        cmd_eval();
-    }
-    else if (command == "perft")
-    {
-        cmd_perft(args);
-    }
-    else if (command == "bench")
-    {
-        cmd_bench(args);
+        write("info string unknown command: " + strip(line));
     }
     else
     {
-        write("info string unknown command: " + strip(line));
+        handler->second(*this, args);
     }
     return true;
 }
@@ -237,19 +214,11 @@ void UciEngine::cmd_setoption(const std::vector<std::string>& args)
     {
         return;
     }
+    // Without a `value`, index_of gives the end: the name takes the rest and the value is empty.
     const std::size_t name_at = index_of(args, "name");
-    std::string name;
-    std::string value;
-    if (contains(args, "value"))
-    {
-        const std::size_t value_at = index_of(args, "value");
-        name = text::lower(text::join(slice(args, name_at + 1, value_at), " "));
-        value = text::join(slice(args, value_at + 1), " ");
-    }
-    else
-    {
-        name = text::lower(text::join(slice(args, name_at + 1), " "));
-    }
+    const std::size_t value_at = index_of(args, "value");
+    const std::string name = text::lower(text::join(slice(args, name_at + 1, value_at), " "));
+    const std::string value = text::join(slice(args, value_at + 1), " ");
 
     const auto number = text::parse_int(value);
     if (name == "move overhead" && number && *number >= 0)
@@ -290,17 +259,9 @@ void UciEngine::cmd_position(const std::vector<std::string>& args)
     }
     else if (args[0] == "fen")
     {
-        std::vector<std::string> fen_tokens;
-        for (std::size_t index = 1; index < args.size(); ++index)
-        {
-            if (args[index] == "moves")
-            {
-                rest = slice(args, index);
-                break;
-            }
-            fen_tokens.push_back(args[index]);
-        }
-        fen = text::join(fen_tokens, " ");
+        const std::size_t moves_at = index_of(args, "moves");
+        fen = text::join(slice(args, 1, moves_at), " ");
+        rest = slice(args, moves_at);
     }
     else
     {
@@ -311,26 +272,39 @@ void UciEngine::cmd_position(const std::vector<std::string>& args)
     try
     {
         pos_ = Position(fen);
+        if (!rest.empty() && rest[0] == "moves")
+        {
+            for (const auto& move : slice(rest, 1))
+            {
+                pos_.make_move(move_from_uci(pos_, move));
+            }
+        }
     }
     catch (const FenError& error)
     {
+        // The moves before an illegal one stay on the board.
         write(std::string("info string ") + error.what());
+    }
+}
+
+void UciEngine::resolve_searchmoves(SearchLimits& limits)
+{
+    if (limits.searchmoves_uci.empty())
+    {
         return;
     }
-
-    if (!rest.empty() && rest[0] == "moves")
+    const std::vector<Move> legal = generate_legal(pos_);
+    for (const auto& uci : limits.searchmoves_uci)
     {
-        for (std::size_t index = 1; index < rest.size(); ++index)
+        const auto found = std::find_if(legal.begin(), legal.end(),
+                                        [&](Move move) { return move_to_uci(move) == uci; });
+        if (found != legal.end())
         {
-            try
-            {
-                pos_.make_move(move_from_uci(pos_, rest[index]));
-            }
-            catch (const FenError& error)
-            {
-                write(std::string("info string ") + error.what());
-                return;
-            }
+            limits.searchmoves.push_back(*found);
+        }
+        else
+        {
+            write("info string ignoring unknown searchmove " + uci);
         }
     }
 }
@@ -345,23 +319,7 @@ void UciEngine::cmd_go(const std::vector<std::string>& args)
 
     stop_search();
     SearchLimits limits = SearchLimits::parse(args, move_overhead_);
-    if (!limits.searchmoves_uci.empty())
-    {
-        std::vector<Move> legal = generate_legal(pos_);
-        for (const auto& uci : limits.searchmoves_uci)
-        {
-            const auto found = std::find_if(legal.begin(), legal.end(),
-                                            [&](Move move) { return move_to_uci(move) == uci; });
-            if (found != legal.end())
-            {
-                limits.searchmoves.push_back(*found);
-            }
-            else
-            {
-                write("info string ignoring unknown searchmove " + uci);
-            }
-        }
-    }
+    resolve_searchmoves(limits);
 
     release_bestmove_.clear();
     signals_ = SearchSignals{};
@@ -458,7 +416,7 @@ void UciEngine::cmd_display()
     while (start <= board.size())
     {
         const std::size_t end = board.find('\n', start);
-        write(board.substr(start, end == std::string::npos ? std::string::npos : end - start));
+        write(board.substr(start, end - start));
         if (end == std::string::npos)
         {
             break;

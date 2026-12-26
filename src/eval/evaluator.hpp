@@ -1,5 +1,9 @@
-// The interface the search depends on.
-// Scores are centipawns from the side to move's point of view.
+/**
+ * @file evaluator.hpp
+ * @brief The interface the search depends on.
+ *
+ * Scores are centipawns from the side to move's point of view.
+ */
 #pragma once
 
 #include "position.hpp"
@@ -12,7 +16,7 @@ class Evaluator
 public:
     virtual ~Evaluator() = default;
     virtual int evaluate(const Position& pos) = 0;
-    // Discard any cached state and resynchronise with ``pos``.
+    // Discard any cached state and resynchronise with `pos`.
     virtual void reset(const Position& pos) = 0;
     virtual void on_make(const Position&, Move) {}
     virtual void on_unmake(const Position&, Move) {}

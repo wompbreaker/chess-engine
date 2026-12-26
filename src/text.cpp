@@ -1,3 +1,8 @@
+/**
+ * @file text.cpp
+ * @brief String splitting, joining and number parsing.
+ */
+
 #include "text.hpp"
 
 #include <cctype>

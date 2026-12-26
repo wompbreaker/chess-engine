@@ -1,3 +1,7 @@
+/**
+ * @file score.hpp
+ * @brief A packed (midgame, endgame) score.
+ */
 #pragma once
 
 #include <cstdint>

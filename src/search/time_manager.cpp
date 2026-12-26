@@ -1,8 +1,14 @@
+/**
+ * @file time_manager.cpp
+ * @brief Parsing of `go` arguments and the time budget of a search.
+ */
+
 #include "search/time_manager.hpp"
 
 #include <algorithm>
 #include <limits>
 #include <set>
+#include <utility>
 
 #include "text.hpp"
 
@@ -18,7 +24,7 @@ const std::set<std::string> KEYWORDS = {"searchmoves", "ponder", "wtime",     "b
                                         "winc",        "binc",   "movestogo", "depth",
                                         "nodes",       "mate",   "movetime",  "infinite"};
 
-// ``max(1, time - overhead)``. Move Overhead is never negative (see setoption), so this cannot
+// `max(1, time - overhead)`. Move Overhead is never negative (see setoption), so this cannot
 // overflow even when the overhead saturated to int64.
 std::int64_t after_overhead(std::int64_t time, std::int64_t overhead)
 {

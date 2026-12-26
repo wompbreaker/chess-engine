@@ -1,7 +1,10 @@
-// Bitboard primitives and geometry tables.
-//
-// Slider attacks are looked up with magic bitboards. The ray scan that they replaced fills the
-// tables and checks them in the tests.
+/**
+ * @file bitboard.hpp
+ * @brief Bitboard primitives and geometry tables.
+ *
+ * Slider attacks are looked up with magic bitboards. The ray scan that they replaced fills the
+ * tables and checks them in the tests.
+ */
 #pragma once
 
 #include <array>
@@ -73,15 +76,15 @@ namespace detail
 constexpr Bitboard step_table_entry(Square square, const int (*steps)[2])
 {
     Bitboard bb = 0;
-    const int file = square & 7;
-    const int rank = square >> 3;
+    const int file = file_of(square);
+    const int rank = rank_of(square);
     for (int i = 0; i < 8; ++i)
     {
         const int to_file = file + steps[i][0];
         const int to_rank = rank + steps[i][1];
         if (to_file >= 0 && to_file < 8 && to_rank >= 0 && to_rank < 8)
         {
-            bb |= Bitboard{1} << (to_rank * 8 + to_file);
+            bb |= square_bb(make_square(to_file, to_rank));
         }
     }
     return bb;
@@ -99,11 +102,11 @@ constexpr Tables build_tables()
         for (Square square = 0; square < SQUARE_NB; ++square)
         {
             Bitboard bb = 0;
-            int file = (square & 7) + direction_steps[direction][0];
-            int rank = (square >> 3) + direction_steps[direction][1];
+            int file = file_of(square) + direction_steps[direction][0];
+            int rank = rank_of(square) + direction_steps[direction][1];
             while (file >= 0 && file < 8 && rank >= 0 && rank < 8)
             {
-                bb |= Bitboard{1} << (rank * 8 + file);
+                bb |= square_bb(make_square(file, rank));
                 file += direction_steps[direction][0];
                 rank += direction_steps[direction][1];
             }
@@ -141,8 +144,8 @@ constexpr Tables build_tables()
     }
     for (Square square = 0; square < SQUARE_NB; ++square)
     {
-        const int rank = square >> 3;
-        const int file = square & 7;
+        const int rank = rank_of(square);
+        const int file = file_of(square);
         Bitboard white_ahead = 0;
         for (int r = rank + 1; r < 8; ++r)
         {
@@ -169,35 +172,12 @@ constexpr Tables build_tables()
 
 inline constexpr Tables TABLES = detail::build_tables();
 
+// Slider attacks found by walking the rays: slow, but simple enough to trust.
 namespace ray_scan
 {
 
-inline Bitboard ray_attacks(int direction, Square square, Bitboard occupied)
-{
-    Bitboard attacks = TABLES.ray[direction][square];
-    const Bitboard blockers = attacks & occupied;
-    if (blockers)
-    {
-        // Towards higher indices the nearest blocker is the lowest set bit, and vice versa.
-        const bool positive = direction == NORTH || direction == NORTH_EAST || direction == EAST ||
-                              direction == NORTH_WEST;
-        const Square nearest = positive ? lsb(blockers) : msb(blockers);
-        attacks &= ~TABLES.ray[direction][nearest];
-    }
-    return attacks;
-}
-
-inline Bitboard rook_attacks(Square square, Bitboard occupied)
-{
-    return ray_attacks(NORTH, square, occupied) | ray_attacks(EAST, square, occupied) |
-           ray_attacks(SOUTH, square, occupied) | ray_attacks(WEST, square, occupied);
-}
-
-inline Bitboard bishop_attacks(Square square, Bitboard occupied)
-{
-    return ray_attacks(NORTH_EAST, square, occupied) | ray_attacks(SOUTH_EAST, square, occupied) |
-           ray_attacks(SOUTH_WEST, square, occupied) | ray_attacks(NORTH_WEST, square, occupied);
-}
+Bitboard rook_attacks(Square square, Bitboard occupied);
+Bitboard bishop_attacks(Square square, Bitboard occupied);
 
 }  // namespace ray_scan
 
@@ -237,6 +217,12 @@ inline Bitboard bishop_attacks(Square square, Bitboard occupied)
 inline Bitboard queen_attacks(Square square, Bitboard occupied)
 {
     return rook_attacks(square, occupied) | bishop_attacks(square, occupied);
+}
+
+// The squares in front of a side's pawns, occupied or not.
+inline Bitboard pawn_pushes_bb(Color color, Bitboard pawns)
+{
+    return color == WHITE ? north(pawns) : south(pawns);
 }
 
 inline Bitboard pawn_attacks_bb(Color color, Bitboard pawns)

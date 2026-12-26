@@ -1,4 +1,7 @@
-// Move ordering: static exchange evaluation, killers, history and the move picker.
+/**
+ * @file ordering.hpp
+ * @brief Move ordering: static exchange evaluation, killers, history and the move picker.
+ */
 #pragma once
 
 #include <array>
@@ -43,7 +46,7 @@ public:
 
 private:
     std::array<std::array<Move, 2>, MAX_KILLER_PLY> killers_{};
-    std::array<std::array<int, 4096>, 2> history_{};
+    std::array<std::array<int, SQUARE_NB * SQUARE_NB>, COLOR_NB> history_{};
 };
 
 // Hands out moves from best to worst, finding each one only when it is asked for: most nodes

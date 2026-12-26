@@ -1,9 +1,16 @@
-// Fills the magic bitboard tables that rook_attacks and bishop_attacks look up.
-//
-// Multiplying the blockers on a slider's lines by the square's magic number moves them into the
-// top bits, which index a table of attacks. Blocker sets may share an index only if they give
-// the same attacks. The numbers were found by trying sparse random ones until that held, and
-// are constants so that starting the engine only has to fill the tables.
+/**
+ * @file magic.cpp
+ * @brief Fills the magic bitboard tables that rook_attacks and bishop_attacks look up.
+ *
+ * Multiplying the blockers on a slider's lines by the square's magic number moves them into the
+ * top bits, which index a table of attacks. Blocker sets may share an index only if they give
+ * the same attacks. The numbers were found by trying sparse random ones until that held, and
+ * are constants so that starting the engine only has to fill the tables.
+ */
+
+#include <array>
+#include <cstddef>
+
 #include "bitboard.hpp"
 
 namespace ce
@@ -50,6 +57,21 @@ constexpr Bitboard ROOK_MAGIC[SQUARE_NB] = {
     0x8002002004100802ULL, 0x30010002084C0007ULL, 0x0888221800813004ULL, 0x4000002840840112ULL,
 };
 
+Bitboard ray_attacks(int direction, Square square, Bitboard occupied)
+{
+    Bitboard attacks = TABLES.ray[direction][square];
+    const Bitboard blockers = attacks & occupied;
+    if (blockers)
+    {
+        // Towards higher indices the nearest blocker is the lowest set bit, and vice versa.
+        const bool positive = direction == NORTH || direction == NORTH_EAST || direction == EAST ||
+                              direction == NORTH_WEST;
+        const Square nearest = positive ? lsb(blockers) : msb(blockers);
+        attacks &= ~TABLES.ray[direction][nearest];
+    }
+    return attacks;
+}
+
 // One entry per blocker set, summed over all squares.
 Bitboard bishop_table[5248];
 Bitboard rook_table[102400];
@@ -62,8 +84,8 @@ void fill(std::array<Magic, SQUARE_NB>& magics, const Bitboard (&factors)[SQUARE
     for (Square square = 0; square < SQUARE_NB; ++square)
     {
         // A piece on the last square of a line blocks nothing, so it is left out.
-        const Bitboard edges = ((rank_bb(0) | rank_bb(7)) & ~rank_bb(square >> 3)) |
-                               ((FILE_A_BB | FILE_H_BB) & ~file_bb(square & 7));
+        const Bitboard edges = ((rank_bb(0) | rank_bb(7)) & ~rank_bb(rank_of(square))) |
+                               ((FILE_A_BB | FILE_H_BB) & ~file_bb(file_of(square)));
         const Bitboard mask = scan(square, 0) & ~edges;
         const int bits = popcount(mask);
         magics[square] = {mask, factors[square], table, 64 - bits};
@@ -79,6 +101,23 @@ void fill(std::array<Magic, SQUARE_NB>& magics, const Bitboard (&factors)[SQUARE
 }
 
 }  // namespace
+
+namespace ray_scan
+{
+
+Bitboard rook_attacks(Square square, Bitboard occupied)
+{
+    return ray_attacks(NORTH, square, occupied) | ray_attacks(EAST, square, occupied) |
+           ray_attacks(SOUTH, square, occupied) | ray_attacks(WEST, square, occupied);
+}
+
+Bitboard bishop_attacks(Square square, Bitboard occupied)
+{
+    return ray_attacks(NORTH_EAST, square, occupied) | ray_attacks(SOUTH_EAST, square, occupied) |
+           ray_attacks(SOUTH_WEST, square, occupied) | ray_attacks(NORTH_WEST, square, occupied);
+}
+
+}  // namespace ray_scan
 
 MagicTables::MagicTables()
 {

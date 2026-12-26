@@ -1,8 +1,16 @@
+/**
+ * @file searcher.cpp
+ * @brief The search: iterative deepening, negamax and quiescence.
+ */
+
 #include "search/searcher.hpp"
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
+#include <cstdlib>
 #include <span>
+#include <utility>
 
 #include "eval/classical.hpp"
 
@@ -32,6 +40,52 @@ const auto REDUCTION = []
     }
     return table;
 }();
+
+int late_move_reduction(int depth, int quiets_tried, bool is_pv)
+{
+    int reduction = REDUCTION[std::min(depth, 63)][std::min(quiets_tried, 63)];
+    if (is_pv)
+    {
+        reduction -= 1;
+    }
+    return std::max(0, std::min(reduction, depth - 2));
+}
+
+// Whether a stored result already answers a search of this depth and window.
+bool is_tt_cutoff(const TTProbe& entry, int depth, int alpha, int beta)
+{
+    if (entry.depth < depth)
+    {
+        return false;
+    }
+    return entry.bound == TT_EXACT || (entry.bound == TT_LOWER && entry.score >= beta) ||
+           (entry.bound == TT_UPPER && entry.score <= alpha);
+}
+
+int bound_of(int score, int alpha, int beta)
+{
+    if (score >= beta)
+    {
+        return TT_LOWER;
+    }
+    return score > alpha ? TT_EXACT : TT_UPPER;
+}
+
+// Whether a capture can still matter to quiescence search, where `best` is the score so far.
+bool is_worth_searching(const Position& pos, Move move, int best, int alpha)
+{
+    const int gain = move_flags(move) == EP_CAPTURE
+                         ? VALUE[PAWN]
+                         : VALUE[type_of(pos.piece_on(move_target(move)))];
+    // Delta pruning: even winning this material would not reach alpha.
+    if (best + gain + DELTA_MARGIN < alpha)
+    {
+        return false;
+    }
+    // Captures that lose material on the exchange only make quiescence explode.
+    const int attacker = VALUE[type_of(pos.piece_on(move_origin(move)))];
+    return gain >= attacker || see(pos, move) >= 0;
+}
 
 }  // namespace
 
@@ -105,19 +159,7 @@ std::vector<Move> Searcher::collect_pv() const
 
 std::vector<Move> Searcher::legal_root_moves(Position& pos, const SearchLimits& limits)
 {
-    const Color us = pos.side_to_move();
-    MoveList pseudo;
-    generate_pseudo_legal(pos, pseudo);
-    std::vector<Move> moves;
-    for (const Move move : pseudo)
-    {
-        make(pos, move);
-        if (!pos.is_attacked_by(pos.king_square(us), us ^ 1))
-        {
-            moves.push_back(move);
-        }
-        unmake(pos, move);
-    }
+    std::vector<Move> moves = generate_legal(pos);
     if (!limits.searchmoves.empty())
     {
         std::vector<Move> allowed;
@@ -223,6 +265,24 @@ bool Searcher::can_use_null_move(const Position& pos, int depth, int beta, int p
             pos.pieces(us, QUEEN)) != 0;
 }
 
+int Searcher::null_move_score(Position& pos, int depth, int beta, int ply)
+{
+    const int reduction = 2 + depth / 6;
+    pos.make_null_move();
+    const int score = -negamax(pos, depth - 1 - reduction, -beta, -beta + 1, ply + 1);
+    pos.unmake_null_move();
+    return score;
+}
+
+void Searcher::sort_root_moves(const Position& pos, Move tt_move)
+{
+    MovePicker sorted(pos, ordering_, root_moves_, 0, tt_move);
+    for (Move& move : root_moves_)
+    {
+        move = sorted.next();
+    }
+}
+
 int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
 {
     pv_length_[ply] = 0;
@@ -256,32 +316,17 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
     {
         tt_move = entry->move;
         // A PV node needs an exact value, or the PV itself becomes unreliable.
-        if (!is_pv && ply > 0 && entry->depth >= depth)
+        if (!is_pv && ply > 0 && is_tt_cutoff(*entry, depth, alpha, beta))
         {
-            if (entry->bound == TT_EXACT)
-            {
-                return entry->score;
-            }
-            if (entry->bound == TT_LOWER && entry->score >= beta)
-            {
-                return entry->score;
-            }
-            if (entry->bound == TT_UPPER && entry->score <= alpha)
-            {
-                return entry->score;
-            }
+            return entry->score;
         }
     }
 
-    const Color us = pos.side_to_move();
     const bool in_check = pos.in_check();
 
     if (can_use_null_move(pos, depth, beta, ply, is_pv, in_check))
     {
-        const int reduction = 2 + depth / 6;
-        pos.make_null_move();
-        const int score = -negamax(pos, depth - 1 - reduction, -beta, -beta + 1, ply + 1);
-        pos.unmake_null_move();
+        const int score = null_move_score(pos, depth, beta, ply);
         if (score >= beta)
         {
             return is_mate_score(score) ? beta : score;
@@ -293,12 +338,7 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
     std::span<const Move> moves;
     if (ply == 0)
     {
-        // Kept sorted, so each iteration starts from the previous one's order.
-        MovePicker sorted(pos, ordering_, root_moves_, ply, tt_move);
-        for (Move& move : root_moves_)
-        {
-            move = sorted.next();
-        }
+        sort_root_moves(pos, tt_move);
         moves = root_moves_;
     }
     else
@@ -317,7 +357,7 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
     for (Move move = picker.next(); move != MOVE_NONE; move = picker.next())
     {
         make(pos, move);
-        if (pos.is_attacked_by(pos.king_square(us), us ^ 1))
+        if (pos.left_king_in_check())
         {
             unmake(pos, move);
             continue;
@@ -332,16 +372,8 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
         }
         else
         {
-            int reduction = 0;
-            if (quiet && depth >= 3 && !in_check && quiets_tried >= 3)
-            {
-                reduction = REDUCTION[std::min(depth, 63)][std::min(quiets_tried, 63)];
-                if (is_pv)
-                {
-                    reduction -= 1;
-                }
-                reduction = std::max(0, std::min(reduction, depth - 2));
-            }
+            const bool reduce = quiet && depth >= 3 && !in_check && quiets_tried >= 3;
+            const int reduction = reduce ? late_move_reduction(depth, quiets_tried, is_pv) : 0;
             // Null window first: most moves only need to be shown to be no better.
             score = -negamax(pos, depth - 1 - reduction, -alpha - 1, -alpha, ply + 1);
             if (reduction && score > alpha)
@@ -385,20 +417,7 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
         return in_check ? -MATE + ply : DRAW;
     }
 
-    int bound;
-    if (best >= beta)
-    {
-        bound = TT_LOWER;
-    }
-    else if (alpha > original_alpha)
-    {
-        bound = TT_EXACT;
-    }
-    else
-    {
-        bound = TT_UPPER;
-    }
-    tt_.store(pos.key(), ply, depth, best, bound, best_move);
+    tt_.store(pos.key(), ply, depth, best, bound_of(best, original_alpha, beta), best_move);
     return best;
 }
 
@@ -417,7 +436,6 @@ int Searcher::quiescence(Position& pos, int alpha, int beta, int ply)
         return evaluator_.evaluate(pos);
     }
 
-    const Color us = pos.side_to_move();
     const bool in_check = pos.in_check();
 
     int best;
@@ -445,25 +463,13 @@ int Searcher::quiescence(Position& pos, int alpha, int beta, int ply)
     int legal = 0;
     for (Move move = next(); move != MOVE_NONE; move = next())
     {
-        if (!in_check && !(move_flags(move) & PROMOTION_BIT))
+        const bool promotes = move_flags(move) & PROMOTION_BIT;
+        if (!in_check && !promotes && !is_worth_searching(pos, move, best, alpha))
         {
-            const int flags = move_flags(move);
-            const int gain =
-                flags == EP_CAPTURE ? VALUE[PAWN] : VALUE[type_of(pos.piece_on(move_target(move)))];
-            // Delta pruning: even winning this material would not reach alpha.
-            if (best + gain + DELTA_MARGIN < alpha)
-            {
-                continue;
-            }
-            // Captures that lose material on the exchange only make quiescence explode.
-            const int attacker = VALUE[type_of(pos.piece_on(move_origin(move)))];
-            if (!(gain >= attacker || see(pos, move) >= 0))
-            {
-                continue;
-            }
+            continue;
         }
         make(pos, move);
-        if (pos.is_attacked_by(pos.king_square(us), us ^ 1))
+        if (pos.left_king_in_check())
         {
             unmake(pos, move);
             continue;

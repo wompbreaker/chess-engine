@@ -1,4 +1,7 @@
-// Every weight the classical evaluation uses, as (midgame, endgame) centipawns.
+/**
+ * @file weights.hpp
+ * @brief Every weight the classical evaluation uses, as (midgame, endgame) centipawns.
+ */
 #pragma once
 
 #include <array>

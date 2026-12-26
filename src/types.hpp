@@ -1,10 +1,12 @@
-// Core types and constants.
-//
-// Squares are LERF (A1 = 0, H8 = 63). Colours, piece types, pieces and squares are plain
-// integers, so they index tables directly.
+/**
+ * @file types.hpp
+ * @brief Core types and constants.
+ *
+ * Squares are LERF (A1 = 0, H8 = 63). Colours, piece types, pieces and squares are plain
+ * integers, so they index tables directly.
+ */
 #pragma once
 
-#include <array>
 #include <cstdint>
 #include <string>
 #include <string_view>
@@ -57,23 +59,12 @@ constexpr Piece make_piece(Color color, PieceType type) { return color * PIECE_T
 constexpr Color color_of(Piece piece) { return piece / PIECE_TYPE_NB; }
 constexpr PieceType type_of(Piece piece) { return piece % PIECE_TYPE_NB; }
 
+constexpr Square make_square(int file, int rank) { return rank * 8 + file; }
 constexpr int file_of(Square square) { return square & 7; }
 constexpr int rank_of(Square square) { return square >> 3; }
-constexpr int relative_rank(Color color, Square square) { return (square >> 3) ^ (color * 7); }
-
-// Rights surviving a move that touches each square, as an AND mask.
-inline constexpr std::array<int, SQUARE_NB> CASTLING_MASK = []
-{
-    std::array<int, SQUARE_NB> mask{};
-    mask.fill(ANY_CASTLING);
-    mask[E1] &= ~(WHITE_OO | WHITE_OOO);
-    mask[E8] &= ~(BLACK_OO | BLACK_OOO);
-    mask[H1] &= ~WHITE_OO;
-    mask[A1] &= ~WHITE_OOO;
-    mask[H8] &= ~BLACK_OO;
-    mask[A8] &= ~BLACK_OOO;
-    return mask;
-}();
+constexpr int relative_rank(Color color, Square square) { return rank_of(square) ^ (color * 7); }
+// The step from a square to the one in front of it, as that side's pawns move.
+constexpr int pawn_push(Color color) { return color == WHITE ? 8 : -8; }
 
 std::string square_name(Square square);
 std::string castling_rights_to_string(int rights);

@@ -1,3 +1,8 @@
+/**
+ * @file classical.cpp
+ * @brief Mobility, pawn structure, king safety and the tapered total.
+ */
+
 #include "eval/classical.hpp"
 
 #include <algorithm>
@@ -26,13 +31,14 @@ bool is_outpost(const Position& pos, Color us, Square square, Bitboard our_pawn_
     {
         return false;
     }
-    const Bitboard ahead = TABLES.forward_ranks[us][square] & TABLES.adjacent_files[square & 7];
+    const Bitboard ahead =
+        TABLES.forward_ranks[us][square] & TABLES.adjacent_files[file_of(square)];
     return !(ahead & pos.pieces(us ^ 1, PAWN));
 }
 
 Score rook_file(const Position& pos, Color us, Square square)
 {
-    const Bitboard file = file_bb(square & 7);
+    const Bitboard file = file_bb(file_of(square));
     if (!(file & pos.pieces(us, PAWN)))
     {
         if (!(file & pos.pieces(us ^ 1, PAWN)))
@@ -118,14 +124,14 @@ Score pawns_for(const Position& pos, Color us)
     const Bitboard their_pawns = pos.pieces(them, PAWN);
     const Bitboard their_pawn_attacks = pawn_attacks_bb(them, their_pawns);
     const Bitboard our_pawn_attacks = pawn_attacks_bb(us, pawns);
-    const int forward = us == WHITE ? 8 : -8;
+    const int forward = pawn_push(us);
 
     Score total;
     Bitboard bb = pawns;
     while (bb)
     {
         const Square square = pop_lsb(bb);
-        const Bitboard adjacent = TABLES.adjacent_files[square & 7];
+        const Bitboard adjacent = TABLES.adjacent_files[file_of(square)];
 
         if (!(pawns & adjacent))
         {
@@ -163,7 +169,7 @@ int pawn_shield(const Position& pos, Color us, Square king)
 {
     const Bitboard pawns = pos.pieces(us, PAWN);
     const Bitboard their_pawns = pos.pieces(us ^ 1, PAWN);
-    const int king_file = king & 7;
+    const int king_file = file_of(king);
     const int king_rank = relative_rank(us, king);
 
     int midgame = 0;

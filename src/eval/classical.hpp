@@ -1,7 +1,9 @@
-// Classical tapered evaluation.
+/**
+ * @file classical.hpp
+ * @brief Classical tapered evaluation.
+ */
 #pragma once
 
-#include <array>
 #include <vector>
 
 #include "eval/evaluator.hpp"

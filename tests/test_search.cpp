@@ -1,3 +1,8 @@
+/**
+ * @file test_search.cpp
+ * @brief Tests of the search, its limits and stop signals, and the move picker.
+ */
+
 #include <gtest/gtest.h>
 
 #include <algorithm>
@@ -83,7 +88,7 @@ TEST(MovePicker, MatchesAStableSort)
                 ordering.record_cutoff(pos, move, 1 + seen % 5, PLY);
             }
         }
-        const Move tt_move = generated.moves[generated.size / 2];
+        const Move tt_move = generated[generated.size() / 2];
 
         struct Expected
         {

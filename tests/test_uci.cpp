@@ -1,3 +1,8 @@
+/**
+ * @file test_uci.cpp
+ * @brief Tests of the UCI protocol.
+ */
+
 #include <gtest/gtest.h>
 
 #include <chrono>
@@ -38,7 +43,7 @@ public:
         }
         return false;
     }
-    // Wait (bounded) for a line starting with ``prefix``.
+    // Wait (bounded) for a line starting with `prefix`.
     bool wait_for(const std::string& prefix, std::chrono::milliseconds timeout)
     {
         const auto deadline = std::chrono::steady_clock::now() + timeout;

@@ -1,11 +1,16 @@
-// Iterative-deepening negamax with a transposition table, quiescence search, null-move
-// pruning and late move reductions.
-//
-// Node limits are exact, stop signals belong to one search, and an aborted search puts the
-// caller's position back as it was.
+/**
+ * @file searcher.hpp
+ * @brief Iterative-deepening negamax with a transposition table, quiescence search, null-move
+ * pruning and late move reductions.
+ *
+ * Node limits are exact, stop signals belong to one search, and an aborted search puts the
+ * caller's position back as it was.
+ */
 #pragma once
 
 #include <array>
+#include <cstddef>
+#include <cstdint>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -41,6 +46,11 @@ private:
     int quiescence(Position& pos, int alpha, int beta, int ply);
     bool can_use_null_move(const Position& pos, int depth, int beta, int ply, bool is_pv,
                            bool in_check) const;
+
+    // The score when the side to move passes, from a reduced search.
+    int null_move_score(Position& pos, int depth, int beta, int ply);
+    // Root moves stay sorted, so each iteration starts from the previous one's order.
+    void sort_root_moves(const Position& pos, Move tt_move);
 
     void check_limits();
     void unwind_to(Position& pos, std::size_t root_ply);
