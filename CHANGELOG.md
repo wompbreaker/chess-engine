@@ -10,7 +10,14 @@ why it was needed, and how it was verified.
 ## [Unreleased] — C++ only
 
 Development continues in C++ alone, for strength and speed rather than parity with Python.
-The engine still plays exactly as v8.1 did.
+The engine plays as v8.1 did except for the fix below.
+
+### Fixed
+- **Null-move pruning no longer passes twice in a row.** The second pass brought back the same
+  position, which counts as a repetition, so the opponent could answer any pass with a draw
+  score. In a depth 10 bench, none of the 292 null moves with beta above 0 and at least seven
+  plies left caused a cutoff. Bench at the default depth is still 28,499 nodes; at depth 10 it
+  goes from 2,517,954 to 2,529,702. The effect on strength has not been measured.
 
 ### Faster
 - **Magic bitboards** replace the ray scans for bishops, rooks and queens (#49). The search

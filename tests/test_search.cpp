@@ -195,3 +195,40 @@ TEST(Search, DrawsByHistoryAreSeen)
     const auto fifty = search("7k/8/8/8/8/1q6/8/K7 w - - 99 80", depth(3));
     EXPECT_EQ(fifty.score, DRAW);
 }
+
+// Two passes in a row give back the same position. That counts as a repetition, so the second
+// pass could refute the first with a draw score whenever beta is above 0.
+TEST(Search, NeverPassesTwiceInARow)
+{
+    class PassWatcher final : public Evaluator
+    {
+    public:
+        int evaluate(const Position& pos) override
+        {
+            const auto& history = pos.history();
+            for (std::size_t i = 0; i < history.size(); ++i)
+            {
+                const bool pass = history[i].move == MOVE_NONE;
+                passes += pass;
+                double_passes += pass && i > 0 && history[i - 1].move == MOVE_NONE;
+            }
+            return classical_.evaluate(pos);
+        }
+        void reset(const Position& pos) override { classical_.reset(pos); }
+
+        std::uint64_t passes = 0;
+        std::uint64_t double_passes = 0;
+
+    private:
+        ClassicalEvaluator classical_;
+    };
+
+    // Double pushes here allow en passant. A pass gives that right up, so passing twice is not
+    // a repetition and the search goes on to positions that the evaluator sees.
+    PassWatcher evaluator;
+    Searcher searcher(evaluator, 16);
+    Position pos("r3k2r/pp1p1ppp/8/4P3/2pP1p2/8/PPP1P1PP/R3K2R w KQkq - 0 1");
+    searcher.search(pos, depth(9), {}, SearchSignals{});
+    EXPECT_GT(evaluator.passes, 0u);
+    EXPECT_EQ(evaluator.double_passes, 0u);
+}
