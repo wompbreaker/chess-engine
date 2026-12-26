@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import random
 import sys
 import time
 from pathlib import Path
@@ -12,6 +13,7 @@ import pytest
 
 import tournament
 from stats import MatchResult
+from uci import UciProcess
 
 PGN = """[Event "?"]
 [White "v8.1"]
@@ -213,12 +215,61 @@ def test_read_pairs_matches_an_opening_split_over_two_rounds():
     assert tournament.read_pairs(pgn, "v5") == [1.5]
 
 
-def test_every_line_of_the_openings_file_is_a_position():
+@pytest.mark.parametrize(
+    ("path", "count"), [(tournament.OPENINGS, 600), (tournament.SPRT_OPENINGS, 7500)]
+)
+def test_every_line_of_an_openings_file_is_a_position(path, count):
     # cutechess takes each line as an opening, so a comment would shift the colour pairs.
-    lines = tournament.OPENINGS.read_text(encoding="utf-8").splitlines()
-    assert len(lines) == 600
+    lines = path.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == count
     for line in lines:
         assert chess.Board(line).fen(en_passant="legal") == line
+
+
+def test_openings_are_distinct_and_the_files_share_none():
+    files = [tournament.OPENINGS, tournament.SPRT_OPENINGS]
+    lines = [line for path in files for line in path.read_text(encoding="utf-8").splitlines()]
+    assert len({chess.Board(line).epd() for line in lines}) == len(lines)
+
+
+def test_an_sprt_uses_its_own_openings_and_never_repeats_one():
+    match = tournament.parse_args(["--versions", "a", "b"])
+    assert match.openings == tournament.OPENINGS
+    sprt = tournament.parse_args(["--versions", "a", "b", "--sprt", "0", "10", "--games", "15000"])
+    assert sprt.openings == tournament.SPRT_OPENINGS
+    with pytest.raises(SystemExit):
+        tournament.parse_args(["--versions", "a", "b", "--sprt", "0", "10", "--games", "15002"])
+
+
+class FakeEngine(UciProcess):
+    """Scores a position by its length, so some are accepted and some are not."""
+
+    def __init__(self):  # starts no process
+        self.fen = ""
+
+    def send(self, line):
+        if line.startswith("position fen "):
+            self.fen = line.removeprefix("position fen ")
+
+    def ask(self, command, done):
+        return [f"info depth 1 score cp {len(self.fen) - 60} nodes 1", "bestmove a2a3"]
+
+
+def test_openings_do_not_depend_on_the_number_of_engines():
+    def openings(engines):
+        candidates = tournament.distinct_openings(random.Random(3), 8, set())
+        return tournament.make_openings(
+            [FakeEngine() for _ in range(engines)], candidates, count=250, depth=1, margin=3
+        )
+
+    assert openings(1) == openings(3)
+    assert all(abs(len(fen) - 60) <= 3 for fen in openings(3))
+
+
+def test_excluded_openings_are_skipped():
+    first = next(tournament.distinct_openings(random.Random(3), 8, set()))
+    again = tournament.distinct_openings(random.Random(3), 8, {chess.Board(first).epd()})
+    assert next(again) != first
 
 
 def test_pair_interval_is_narrower_when_pairs_cancel_out():

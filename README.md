@@ -250,7 +250,8 @@ tests/             GoogleTest unit tests
 data/
   perft_*.epd      Perft positions with expected node counts
   mates.epd        Forced-mate positions with their solutions
-  openings.epd     600 balanced openings for tournaments
+  openings.epd     600 balanced openings for matches between releases
+  openings_sprt.epd  7500 more, none in common, for SPRTs during development
 
 tools/             Python tooling around the engine; drives it over UCI
   engines.py       Builds engines from any tag or commit into engines/
@@ -330,6 +331,15 @@ Only games can say whether a change made the engine stronger or weaker:
 
 ```bash
 uv run python tools/tournament.py --versions dev v8.1 --sprt 0 5 --games 4000 --tc 5+0.05
+```
+
+An SPRT plays the openings in `data/openings_sprt.epd`, so that a release is measured on
+openings that did not influence its development. Each opening is played once per colour, which
+allows 15,000 games. The file was made with:
+
+```bash
+uv run python tools/tournament.py make-openings --count 7500 --depth 8 --seed 20261226 \
+  --concurrency 4 --exclude data/openings.epd --out data/openings_sprt.epd
 ```
 
 ---
