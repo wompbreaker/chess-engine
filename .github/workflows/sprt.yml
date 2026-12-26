@@ -125,7 +125,7 @@ jobs:
       - name: Combine
         run: |
           set -o pipefail
-          uv run --no-dev python tools/tournament.py combine shards/games-*/ \
+          uv run --no-dev python tools/tournament.py combine shards/games-*/*/ \
             --sprt "$ELO0" "$ELO1" --games "$GAMES" --out combined | tee report.txt
           { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
