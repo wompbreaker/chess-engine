@@ -9,6 +9,12 @@
       "cacheVariables": {"CMAKE_BUILD_TYPE": "Release"}
     },
     {
+      "name": "clang",
+      "displayName": "Release with Clang",
+      "binaryDir": "${sourceDir}/build/clang",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Release", "CMAKE_CXX_COMPILER": "clang++"}
+    },
+    {
       "name": "debug",
       "displayName": "Debug with sanitizers",
       "binaryDir": "${sourceDir}/build/debug",
@@ -23,11 +29,14 @@
   ],
   "buildPresets": [
     {"name": "release", "configurePreset": "release", "configuration": "Release"},
+    {"name": "clang", "configurePreset": "clang", "configuration": "Release"},
     {"name": "debug", "configurePreset": "debug", "configuration": "Debug"},
     {"name": "tsan", "configurePreset": "tsan", "configuration": "RelWithDebInfo"}
   ],
   "testPresets": [
     {"name": "release", "configurePreset": "release", "configuration": "Release",
+     "output": {"outputOnFailure": true}},
+    {"name": "clang", "configurePreset": "clang", "configuration": "Release",
      "output": {"outputOnFailure": true}},
     {"name": "debug", "configurePreset": "debug", "configuration": "Debug",
      "output": {"outputOnFailure": true}},

@@ -99,6 +99,10 @@ if(CE_BUILD_TESTS)
   target_link_libraries(chess_core_tests PRIVATE chess_core GTest::gtest_main)
   target_compile_definitions(chess_core_tests PRIVATE
     CE_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/data")
+  # Clang can only link the core's LTO objects into a target that uses LTO itself.
+  if(CE_IPO_SUPPORTED AND NOT CE_SANITIZE AND NOT CE_TSAN)
+    set_property(TARGET chess_core_tests PROPERTY INTERPROCEDURAL_OPTIMIZATION_RELEASE ON)
+  endif()
   include(GoogleTest)
   gtest_discover_tests(chess_core_tests DISCOVERY_TIMEOUT 60)
 endif()

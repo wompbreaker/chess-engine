@@ -31,6 +31,11 @@ The engine still plays exactly as v8.1 did.
 - **`tools/engines.py`** builds the engines of any tag or commit and records how.
 - **`run.json`** in every tournament run: commits, checksums, compiler, machine and command.
 - **`results/`** tracks the matches between versions.
+- **A Clang build in CI**, with a `clang` preset to run it locally. The tests are now linked
+  with link-time optimisation like the engine, which Clang needs.
+- **A nightly deep perft** (`make perft-deep`) of 5.4 billion nodes, from
+  `data/perft_deep.epd`. It can also be started by hand.
+- **Compiler caching in CI** for the Linux jobs.
 
 ### Verified
 - 648 searches at depths 4 and 8, on positions from match games with their move histories and
