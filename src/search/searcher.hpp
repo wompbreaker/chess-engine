@@ -44,6 +44,11 @@ private:
     bool can_use_null_move(const Position& pos, int depth, int beta, int ply, bool is_pv,
                            bool in_check) const;
 
+    // The score when the side to move passes, from a reduced search.
+    int null_move_score(Position& pos, int depth, int beta, int ply);
+    // Root moves stay sorted, so each iteration starts from the previous one's order.
+    void sort_root_moves(const Position& pos, Move tt_move);
+
     void check_limits();
     void unwind_to(Position& pos, std::size_t root_ply);
     bool is_draw(const Position& pos) const;

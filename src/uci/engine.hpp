@@ -50,6 +50,8 @@ private:
     void cmd_ponderhit();
     void cmd_eval();
 
+    // Fills limits.searchmoves from the move strings that are legal here.
+    void resolve_searchmoves(SearchLimits& limits);
     void run_search(Position pos, SearchLimits limits, SearchSignals signals);
     void report(const SearchResult& result);
     void emit_bestmove(const SearchResult& result);
