@@ -1,0 +1,3 @@
+Checks: '-*,readability-isolate-declaration'
+WarningsAsErrors: '*'
+HeaderFilterRegex: '/(src|tests)/'

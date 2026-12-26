@@ -44,6 +44,13 @@ repos:
 
   - repo: local
     hooks:
+      # Uses the system clang-tidy and the compile commands of `cmake --preset release`.
+      - id: clang-tidy
+        name: clang-tidy
+        entry: clang-tidy -p build/release --quiet
+        language: system
+        types_or: [c++]
+
       - id: mypy
         name: mypy
         entry: uv run mypy

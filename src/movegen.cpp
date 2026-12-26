@@ -33,8 +33,11 @@ void generate_pawn_captures_and_promotions(const Position& pos, MoveList& moves,
                                            Bitboard pawns, Bitboard them_bb)
 {
     const Bitboard empty = ~pos.occupied_all();
-    int back_left, back_right;
-    Bitboard left_caps, right_caps, pushed;
+    int back_left;
+    int back_right;
+    Bitboard left_caps;
+    Bitboard right_caps;
+    Bitboard pushed;
     if (us == WHITE)
     {
         back_left = -7;

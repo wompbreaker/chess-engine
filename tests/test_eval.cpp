@@ -27,7 +27,12 @@ char swap_case(char c)
 std::string mirror(const std::string& fen)
 {
     std::stringstream fields(fen);
-    std::string placement, side, castling, ep, halfmove, fullmove;
+    std::string placement;
+    std::string side;
+    std::string castling;
+    std::string ep;
+    std::string halfmove;
+    std::string fullmove;
     fields >> placement >> side >> castling >> ep >> halfmove >> fullmove;
     std::vector<std::string> ranks;
     std::stringstream rows(placement);

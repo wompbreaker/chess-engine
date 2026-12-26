@@ -276,6 +276,7 @@ python/            The original Python engine, frozen
 |------|-----|
 | **CMake 3.20+ and a C++20 compiler** | The engine. GoogleTest is downloaded at configure time. |
 | **Python 3.12+ and [uv](https://docs.astral.sh/uv/)** | The tooling in `tools/` and the commit hooks. Not needed to build or test the engine. |
+| **clang-tidy** | The commit hooks. Run `cmake --preset release` first: it reads that build's compile commands. |
 | **[cutechess](#install-cutechess-cli)** | Tournaments, and playing against the engine by hand. |
 
 The engine itself has **no dependencies** beyond the standard library. This is deliberate:
