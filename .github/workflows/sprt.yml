@@ -1,0 +1,135 @@
+name: SPRT
+
+# Plays a candidate against a base on ten runners and applies the SPRT to all games together.
+# A pull request that changes the match tooling plays a short match, only to show that it works.
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Commit to test
+        required: true
+      base:
+        description: Commit to beat
+        required: true
+      games:
+        description: Total games, a multiple of 20 and at most 15000
+        default: "15000"
+      tc:
+        description: Time control, seconds+increment
+        default: "2+0.02"
+      elo0:
+        description: SPRT lower bound
+        default: "0"
+      elo1:
+        description: SPRT upper bound
+        default: "10"
+  pull_request:
+    paths:
+      - .github/workflows/sprt.yml
+      - tools/engines.py
+      - tools/stats.py
+      - tools/tournament.py
+
+permissions:
+  contents: read
+
+env:
+  CANDIDATE: ${{ inputs.candidate || github.sha }}
+  BASE: ${{ inputs.base || github.event.pull_request.base.sha }}
+  GAMES: ${{ inputs.games || '40' }}
+  TC: ${{ inputs.tc || '1+0.01' }}
+  ELO0: ${{ inputs.elo0 || '0' }}
+  ELO1: ${{ inputs.elo1 || '10' }}
+  SHARDS: 10
+
+jobs:
+  build:
+    name: build engines
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the engines are built from any commit
+      - name: Check the number of games
+        run: |
+          openings=$(wc -l < data/openings_sprt.epd)
+          if (( GAMES < 1 || GAMES % (2 * SHARDS) != 0 || GAMES / 2 > openings )); then
+            echo "::error::games must be a multiple of $((2 * SHARDS)), at most $((2 * openings))"
+            exit 1
+          fi
+      - run: python3 tools/engines.py "$BASE" --name base
+      - run: python3 tools/engines.py "$CANDIDATE" --name candidate
+      - uses: actions/upload-artifact@v7
+        with:
+          name: engines
+          path: engines/
+
+  play:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    name: play (${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      SHARD: ${{ matrix.shard }}
+      CUTECHESS_URL: https://github.com/cutechess/cutechess/releases/download/v1.5.1/Cute_Chess-1.5.1-x86_64.AppImage
+      CUTECHESS_SHA256: d9448693e45bd57f1aeb32c46e94466894cd7cc5b6937effd285a02e871387b5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/download-artifact@v8
+        with:
+          name: engines
+          path: engines/
+      - name: Install cutechess-cli
+        run: |
+          mkdir "$RUNNER_TEMP/cutechess" && cd "$RUNNER_TEMP/cutechess"
+          curl --fail --silent --show-error --location --retry 3 --output app "$CUTECHESS_URL"
+          echo "$CUTECHESS_SHA256  app" | sha256sum --check
+          chmod +x app
+          ./app --appimage-extract > /dev/null
+          squashfs-root/usr/bin/cutechess-cli --version
+      - name: Play
+        run: |
+          chmod +x engines/*/chess-engine  # artifacts do not keep the executable bit
+          pairs=$((GAMES / 2 / SHARDS))
+          openings="$RUNNER_TEMP/openings_sprt_$SHARD.epd"
+          sed -n "$((SHARD * pairs + 1)),$(((SHARD + 1) * pairs))p" \
+            data/openings_sprt.epd > "$openings"
+          # Two games at once leave half of the runner's four threads free.
+          uv run --no-dev python tools/tournament.py --versions candidate base \
+            --games $((GAMES / SHARDS)) --tc "$TC" --concurrency 2 --openings "$openings" \
+            --cutechess "$RUNNER_TEMP/cutechess/squashfs-root/usr/bin/cutechess-cli" --no-plot
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: games-${{ matrix.shard }}
+          path: tournaments/*_match_*/
+
+  result:
+    needs: play
+    if: ${{ !cancelled() && needs.play.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: games-*
+          path: shards/
+      - name: Combine
+        run: |
+          set -o pipefail
+          uv run --no-dev python tools/tournament.py combine shards/games-*/ \
+            --sprt "$ELO0" "$ELO1" --games "$GAMES" --out combined | tee report.txt
+          { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: result
+          path: combined/

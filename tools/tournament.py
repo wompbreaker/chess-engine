@@ -11,6 +11,7 @@ the working tree's own build.
     python3 tools/tournament.py make-openings --out <file>        # a new openings file
     python3 tools/tournament.py progression tournaments/*_match_* # chart a chain of matches
     python3 tools/tournament.py plot tournaments/<run>            # redraw a run's charts
+    python3 tools/tournament.py combine <runs> --sprt 0 10 --out <dir>  # join parts of a match
 
 PGN and the cutechess log go to ``tournaments/<run>/``; the standings printed at the
 end are computed from the PGN with ``stats.py``. They are also charted in
@@ -47,7 +48,7 @@ from typing import Any
 import chess
 
 from engines import ENGINES, RELEASES, binary_path, describe, sha256, tree_state
-from stats import MatchResult, score_to_elo
+from stats import MatchResult, score_to_elo, sprt_bounds, sprt_llr, sprt_verdict
 from uci import UciProcess
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -575,6 +576,66 @@ def openings_command(argv: list[str]) -> int:
     return 0
 
 
+def combine_runs(directories: list[Path]) -> tuple[list[dict[str, Any]], str]:
+    """The run records and all games of one match that was played in several parts."""
+    records = []
+    games = []
+    for directory in directories:
+        records.append(json.loads((directory / "run.json").read_text(encoding="utf-8")))
+        games.append((directory / "games.pgn").read_text(encoding="utf-8").strip() + "\n")
+    builds = {tuple((e["name"], e["sha256"]) for e in record["engines"]) for record in records}
+    if len(builds) != 1:
+        raise SystemExit("the runs were not played by the same engines")
+    if len(records[0]["engines"]) != 2:
+        raise SystemExit("only two-engine matches can be combined")
+    return records, "\n".join(games)
+
+
+def format_sprt(result: MatchResult, elo0: float, elo1: float) -> str:
+    lower, upper = sprt_bounds()
+    return (
+        f"SPRT [{elo0:g}, {elo1:g}]: {sprt_verdict(result, elo0, elo1)}, "
+        f"LLR {sprt_llr(result, elo0, elo1):.2f} ({lower:.2f}, {upper:.2f})"
+    )
+
+
+def combine_command(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(
+        prog="tournament.py combine",
+        description="Join runs of the same two engines on different openings into one match.",
+    )
+    parser.add_argument("directories", type=Path, nargs="+", help="the runs to join")
+    parser.add_argument("--sprt", nargs=2, type=float, required=True, metavar=("ELO0", "ELO1"))
+    parser.add_argument("--games", type=int, help="fail unless this many games were finished")
+    parser.add_argument("--out", type=Path, required=True, help="a new directory")
+    args = parser.parse_args(argv)
+
+    records, pgn = combine_runs(args.directories)
+    games = read_results(pgn)
+    candidate = records[0]["engines"][0]["name"]
+    result = standings(games).get(candidate, MatchResult())
+    forfeits = sum(ending == "forfeit" for *_, ending in read_endings(pgn))
+    report = "\n".join(
+        [
+            format_report(games),
+            "",
+            f"{candidate}: {result}",
+            format_sprt(result, *args.sprt),
+            f"forfeits: {forfeits}",
+        ]
+    )
+    args.out.mkdir(parents=True)
+    (args.out / "games.pgn").write_text(pgn, encoding="utf-8")
+    record = {"sprt": args.sprt, "parts": records}
+    (args.out / "run.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    (args.out / "standings.txt").write_text(report + "\n", encoding="utf-8")
+    print(report)
+    if args.games is not None and len(games) != args.games:
+        print(f"incomplete: {len(games)} of {args.games} games")
+        return 1
+    return 0
+
+
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -654,6 +715,8 @@ def main() -> int:
         return plot_command(sys.argv[2:])
     if len(sys.argv) > 1 and sys.argv[1] == "progression":
         return progression_command(sys.argv[2:])
+    if len(sys.argv) > 1 and sys.argv[1] == "combine":
+        return combine_command(sys.argv[2:])
 
     args = parse_args(sys.argv[1:])
     out = OUTPUT_ROOT / run_name(args, time.localtime())

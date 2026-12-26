@@ -343,6 +343,16 @@ uv run python tools/tournament.py make-openings --count 7500 --depth 8 --seed 20
   --concurrency 4 --exclude data/openings.epd --out data/openings_sprt.epd
 ```
 
+The `SPRT` workflow on GitHub plays the same test without using your own computer. It builds
+both engines from their commits and splits the openings over ten runners:
+
+```bash
+gh workflow run sprt.yml -f candidate=<commit> -f base=<commit>
+```
+
+It always plays all games and applies the SPRT formula once at the end, so it does not stop
+early. The `result` artifact has the games, the standings and the run record of every part.
+
 ---
 
 
