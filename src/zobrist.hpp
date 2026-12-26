@@ -3,7 +3,8 @@
 
 #include <cstdint>
 
-namespace ce::zobrist {
+namespace ce::zobrist
+{
 
 inline constexpr std::uint64_t PIECE_SQUARE[13][64] = {
     {0x86559E9A01A2BD7BULL, 0xBFF85F7C0D6DEDABULL, 0xADB03DBE18EEAAADULL, 0x43649E90C31F54C0ULL,

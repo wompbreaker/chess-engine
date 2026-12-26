@@ -4,9 +4,11 @@
 
 #include "position.hpp"
 
-namespace ce {
+namespace ce
+{
 
-class Evaluator {
+class Evaluator
+{
 public:
     virtual ~Evaluator() = default;
     virtual int evaluate(const Position& pos) = 0;

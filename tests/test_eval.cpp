@@ -9,28 +9,42 @@
 
 using namespace ce;
 
-namespace {
+namespace
+{
 
 // The same position with colours swapped and the board flipped vertically.
-std::string mirror(const std::string& fen) {
+std::string mirror(const std::string& fen)
+{
     std::stringstream fields(fen);
     std::string placement, side, castling, ep, halfmove, fullmove;
     fields >> placement >> side >> castling >> ep >> halfmove >> fullmove;
     std::vector<std::string> ranks;
     std::stringstream rows(placement);
-    for (std::string row; std::getline(rows, row, '/');) ranks.insert(ranks.begin(), row);
+    for (std::string row; std::getline(rows, row, '/');)
+    {
+        ranks.insert(ranks.begin(), row);
+    }
     std::string flipped;
-    for (std::size_t i = 0; i < ranks.size(); ++i) {
+    for (std::size_t i = 0; i < ranks.size(); ++i)
+    {
         for (char& c : ranks[i])
+        {
             c = std::isupper(c) ? char(std::tolower(c)) : char(std::toupper(c));
+        }
         flipped += (i ? "/" : "") + ranks[i];
     }
     std::string rights;
-    for (const char c : std::string("kqKQ")) {
+    for (const char c : std::string("kqKQ"))
+    {
         if (castling.find(c) != std::string::npos)
+        {
             rights += c == 'k' ? 'K' : c == 'q' ? 'Q' : c == 'K' ? 'k' : 'q';
+        }
     }
-    if (ep != "-") ep[1] = ep[1] == '3' ? '6' : '3';
+    if (ep != "-")
+    {
+        ep[1] = ep[1] == '3' ? '6' : '3';
+    }
     return flipped + (side == "w" ? " b " : " w ") + (rights.empty() ? "-" : rights) + " " + ep +
            " " + halfmove + " " + fullmove;
 }
@@ -38,10 +52,13 @@ std::string mirror(const std::string& fen) {
 }  // namespace
 
 // Every weight pair fits in one integer, so the halves must not leak into each other.
-TEST(Eval, PackedScoreKeepsItsHalvesApart) {
+TEST(Eval, PackedScoreKeepsItsHalvesApart)
+{
     const int values[] = {-100'000, -961, -1, 0, 1, 14, 960, 100'000};
-    for (const int mg : values) {
-        for (const int eg : values) {
+    for (const int mg : values)
+    {
+        for (const int eg : values)
+        {
             const Score score(mg, eg);
             EXPECT_EQ(score.mg(), mg);
             EXPECT_EQ(score.eg(), eg);
@@ -55,7 +72,8 @@ TEST(Eval, PackedScoreKeepsItsHalvesApart) {
     }
 }
 
-TEST(Eval, ReferenceScores) {
+TEST(Eval, ReferenceScores)
+{
     ClassicalEvaluator evaluator;
     const std::pair<const char*, int> cases[] = {
         {STARTING_FEN, 14},
@@ -66,17 +84,25 @@ TEST(Eval, ReferenceScores) {
         {"r1bqk2r/ppp2ppp/2n2n2/3pp3/1bPP4/2N1PN2/PP3PPP/R1BQKB1R w KQkq - 0 6", -9},
     };
     for (const auto& [fen, score] : cases)
+    {
         EXPECT_EQ(evaluator.evaluate(Position(fen)), score) << fen;
+    }
 }
 
-TEST(Eval, ColourMirrorScoresIdentically) {
+TEST(Eval, ColourMirrorScoresIdentically)
+{
     ClassicalEvaluator evaluator;
     std::mt19937 rng(7);
-    for (int game = 0; game < 40; ++game) {
+    for (int game = 0; game < 40; ++game)
+    {
         Position pos;
-        for (int ply = 0; ply < 80; ++ply) {
+        for (int ply = 0; ply < 80; ++ply)
+        {
             const auto moves = generate_legal(pos);
-            if (moves.empty()) break;
+            if (moves.empty())
+            {
+                break;
+            }
             pos.make_move(moves[rng() % moves.size()]);
             const Position mirrored(mirror(pos.fen()));
             ASSERT_EQ(evaluator.evaluate(pos), evaluator.evaluate(mirrored)) << pos.fen();

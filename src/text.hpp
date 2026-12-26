@@ -7,7 +7,8 @@
 #include <string_view>
 #include <vector>
 
-namespace ce::text {
+namespace ce::text
+{
 
 // Split on runs of whitespace, dropping empty parts.
 std::vector<std::string> split(std::string_view text);

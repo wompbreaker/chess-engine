@@ -7,7 +7,8 @@
 
 #include "position.hpp"
 
-namespace ce {
+namespace ce
+{
 
 std::uint64_t perft(Position& pos, int depth);
 // Node counts per legal root move, keyed (and so sorted) by UCI string.

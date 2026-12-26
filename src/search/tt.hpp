@@ -8,20 +8,23 @@
 #include "search/huge_pages.hpp"
 #include "types.hpp"
 
-namespace ce {
+namespace ce
+{
 
 inline constexpr int TT_EXACT = 0;
 inline constexpr int TT_LOWER = 1;
 inline constexpr int TT_UPPER = 2;
 
-struct TTProbe {
+struct TTProbe
+{
     int depth;
     int score;
     int bound;
     Move move;
 };
 
-class TranspositionTable {
+class TranspositionTable
+{
 public:
     explicit TranspositionTable(int megabytes) { resize(megabytes); }
 
@@ -36,7 +39,8 @@ public:
 private:
     static constexpr std::uint32_t GENERATION_MASK = 0xFF;
 
-    struct Entry {
+    struct Entry
+    {
         Key key = 0;
         std::uint64_t data = 0;
     };

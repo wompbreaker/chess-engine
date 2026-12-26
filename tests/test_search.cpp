@@ -9,16 +9,19 @@
 
 using namespace ce;
 
-namespace {
+namespace
+{
 
-SearchResult search(const std::string& fen, SearchLimits limits) {
+SearchResult search(const std::string& fen, SearchLimits limits)
+{
     ClassicalEvaluator evaluator;
     Searcher searcher(evaluator, 16);
     Position pos(fen);
     return searcher.search(pos, limits, {}, SearchSignals{});
 }
 
-SearchLimits depth(int d) {
+SearchLimits depth(int d)
+{
     SearchLimits limits;
     limits.depth = d;
     return limits;
@@ -28,8 +31,10 @@ SearchLimits depth(int d) {
 
 // A change that is only meant to be faster must leave these alone. Update them, and the
 // bench total in test_uci.cpp, only with a change that is meant to alter the search.
-TEST(Search, DepthThreeNodeCountsAreUnchanged) {
-    struct Case {
+TEST(Search, DepthThreeNodeCountsAreUnchanged)
+{
+    struct Case
+    {
         const char* fen;
         const char* move;
         std::uint64_t nodes;
@@ -40,7 +45,8 @@ TEST(Search, DepthThreeNodeCountsAreUnchanged) {
         {"8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1", "b4f4", 500},
         {"r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10", "c3d5", 1518},
     };
-    for (const auto& c : cases) {
+    for (const auto& c : cases)
+    {
         const auto result = search(c.fen, depth(3));
         EXPECT_EQ(move_to_uci(result.best_move), c.move) << c.fen;
         EXPECT_EQ(result.nodes, c.nodes) << c.fen;
@@ -48,7 +54,8 @@ TEST(Search, DepthThreeNodeCountsAreUnchanged) {
 }
 
 // The picker has to give the order of a stable sort, with losing captures at the end.
-TEST(MovePicker, MatchesAStableSort) {
+TEST(MovePicker, MatchesAStableSort)
+{
     const char* const fens[] = {
         STARTING_FEN,
         "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
@@ -59,7 +66,8 @@ TEST(MovePicker, MatchesAStableSort) {
     };
     constexpr int PLY = 3;
     int losing_captures = 0;
-    for (const char* fen : fens) {
+    for (const char* fen : fens)
+    {
         const Position pos(fen);
         MoveList generated;
         generate_pseudo_legal(pos, generated);
@@ -67,31 +75,43 @@ TEST(MovePicker, MatchesAStableSort) {
         // Two killers, some history, and a table move from the middle of the list.
         OrderingTables ordering;
         int seen = 0;
-        for (const Move move : generated) {
+        for (const Move move : generated)
+        {
             const bool quiet = !(move_flags(move) & (CAPTURE_BIT | PROMOTION_BIT));
-            if (quiet && ++seen % 3 == 0) ordering.record_cutoff(pos, move, 1 + seen % 5, PLY);
+            if (quiet && ++seen % 3 == 0)
+            {
+                ordering.record_cutoff(pos, move, 1 + seen % 5, PLY);
+            }
         }
         const Move tt_move = generated.moves[generated.size / 2];
 
-        struct Expected {
+        struct Expected
+        {
             Move move;
             bool loses_material;
             int score;
         };
         std::vector<Expected> expected;
-        for (const Move move : generated) {
+        for (const Move move : generated)
+        {
             const MoveScore score = ordering.score(pos, move, PLY, tt_move);
             const bool loses = score.check_exchange && see(pos, move) < 0;
             losing_captures += loses;
             expected.push_back({move, loses, score.value});
         }
-        std::ranges::stable_sort(expected, [](const Expected& a, const Expected& b) {
-            if (a.loses_material != b.loses_material) return b.loses_material;
-            return a.score > b.score;
-        });
+        std::ranges::stable_sort(expected,
+                                 [](const Expected& a, const Expected& b)
+                                 {
+                                     if (a.loses_material != b.loses_material)
+                                     {
+                                         return b.loses_material;
+                                     }
+                                     return a.score > b.score;
+                                 });
 
         MovePicker picker(pos, ordering, generated, PLY, tt_move);
-        for (const Expected& e : expected) {
+        for (const Expected& e : expected)
+        {
             ASSERT_EQ(move_to_uci(picker.next()), move_to_uci(e.move)) << fen;
         }
         EXPECT_EQ(picker.next(), MOVE_NONE);
@@ -99,7 +119,8 @@ TEST(MovePicker, MatchesAStableSort) {
     EXPECT_GT(losing_captures, 5);
 }
 
-TEST(Search, FindsMateInOne) {
+TEST(Search, FindsMateInOne)
+{
     // Scholar's-mate pattern: Qxf7# is mate in one, so the search must report mate 1.
     const auto result =
         search("r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4", depth(4));
@@ -108,7 +129,8 @@ TEST(Search, FindsMateInOne) {
     EXPECT_EQ(mate_distance_in_moves(result.score), 1);
 }
 
-TEST(Search, NodeLimitIsExactAndPositionIsRestored) {
+TEST(Search, NodeLimitIsExactAndPositionIsRestored)
+{
     ClassicalEvaluator evaluator;
     Searcher searcher(evaluator, 16);
     Position pos("r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1");
@@ -122,7 +144,8 @@ TEST(Search, NodeLimitIsExactAndPositionIsRestored) {
     EXPECT_TRUE(pos.history().empty());
 }
 
-TEST(Search, StopSignalSetBeforeStartStillStops) {
+TEST(Search, StopSignalSetBeforeStartStillStops)
+{
     SearchSignals signals;
     signals.stop->set();
     ClassicalEvaluator evaluator;
@@ -135,7 +158,8 @@ TEST(Search, StopSignalSetBeforeStartStillStops) {
     EXPECT_NE(result.best_move, MOVE_NONE);
 }
 
-TEST(Search, NoLegalMovesReportsMateOrStalemate) {
+TEST(Search, NoLegalMovesReportsMateOrStalemate)
+{
     const auto mated = search("7k/6Q1/6K1/8/8/8/8/8 b - - 0 1", depth(3));
     EXPECT_EQ(mated.best_move, MOVE_NONE);
     EXPECT_EQ(mated.score, -MATE);
@@ -144,7 +168,8 @@ TEST(Search, NoLegalMovesReportsMateOrStalemate) {
     EXPECT_EQ(stalemate.score, DRAW);
 }
 
-TEST(Search, SingleLegalMoveStopsAfterDepthOneOnTheClock) {
+TEST(Search, SingleLegalMoveStopsAfterDepthOneOnTheClock)
+{
     // White is in check from the rook and Kg2 is the only legal move.
     const std::string fen = "7k/8/8/8/8/8/7P/r6K w - - 0 1";
     SearchLimits timed;
@@ -159,7 +184,8 @@ TEST(Search, SingleLegalMoveStopsAfterDepthOneOnTheClock) {
     EXPECT_EQ(search(fen, depth(4)).depth, 4);
 }
 
-TEST(Search, DrawsByHistoryAreSeen) {
+TEST(Search, DrawsByHistoryAreSeen)
+{
     // Black is a queen up, but the fifty-move rule ends the game after any quiet move.
     const auto fifty = search("7k/8/8/8/8/1q6/8/K7 w - - 99 80", depth(3));
     EXPECT_EQ(fifty.score, DRAW);

@@ -17,16 +17,19 @@
 #include "search/time_manager.hpp"
 #include "search/tt.hpp"
 
-namespace ce {
+namespace ce
+{
 
-class Searcher {
+class Searcher
+{
 public:
     Searcher(Evaluator& evaluator, int hash_mb) : evaluator_(evaluator), tt_(hash_mb) {}
 
     SearchResult search(Position& pos, const SearchLimits& limits,
                         const IterationCallback& on_iteration, const SearchSignals& signals);
     // `ucinewgame` and `Clear Hash`.
-    void new_game() {
+    void new_game()
+    {
         tt_.clear();
         ordering_.clear();
     }
@@ -45,11 +48,13 @@ private:
     void update_pv(int ply, Move move);
     std::vector<Move> collect_pv() const;
     std::vector<Move> legal_root_moves(Position& pos, const SearchLimits& limits);
-    void make(Position& pos, Move move) {
+    void make(Position& pos, Move move)
+    {
         pos.make_move(move);
         evaluator_.on_make(pos, move);
     }
-    void unmake(Position& pos, Move move) {
+    void unmake(Position& pos, Move move)
+    {
         pos.unmake_move();
         evaluator_.on_unmake(pos, move);
     }
