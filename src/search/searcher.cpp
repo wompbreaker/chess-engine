@@ -260,6 +260,11 @@ bool Searcher::can_use_null_move(const Position& pos, int depth, int beta, int p
     {
         return false;
     }
+    // Two passes repeat the position, so the opponent could refute any pass with a draw.
+    if (pos.history().back().move == MOVE_NONE)
+    {
+        return false;
+    }
     const Color us = pos.side_to_move();
     return (pos.pieces(us, KNIGHT) | pos.pieces(us, BISHOP) | pos.pieces(us, ROOK) |
             pos.pieces(us, QUEEN)) != 0;
