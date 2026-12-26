@@ -56,9 +56,12 @@ constexpr Piece make_piece(Color color, PieceType type) { return color * PIECE_T
 constexpr Color color_of(Piece piece) { return piece / PIECE_TYPE_NB; }
 constexpr PieceType type_of(Piece piece) { return piece % PIECE_TYPE_NB; }
 
+constexpr Square make_square(int file, int rank) { return rank * 8 + file; }
 constexpr int file_of(Square square) { return square & 7; }
 constexpr int rank_of(Square square) { return square >> 3; }
-constexpr int relative_rank(Color color, Square square) { return (square >> 3) ^ (color * 7); }
+constexpr int relative_rank(Color color, Square square) { return rank_of(square) ^ (color * 7); }
+// The step from a square to the one in front of it, as that side's pawns move.
+constexpr int pawn_push(Color color) { return color == WHITE ? 8 : -8; }
 
 std::string square_name(Square square);
 std::string castling_rights_to_string(int rights);

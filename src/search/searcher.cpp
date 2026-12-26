@@ -2,7 +2,10 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
+#include <cstdlib>
 #include <span>
+#include <utility>
 
 #include "eval/classical.hpp"
 
@@ -105,19 +108,7 @@ std::vector<Move> Searcher::collect_pv() const
 
 std::vector<Move> Searcher::legal_root_moves(Position& pos, const SearchLimits& limits)
 {
-    const Color us = pos.side_to_move();
-    MoveList pseudo;
-    generate_pseudo_legal(pos, pseudo);
-    std::vector<Move> moves;
-    for (const Move move : pseudo)
-    {
-        make(pos, move);
-        if (!pos.is_attacked_by(pos.king_square(us), us ^ 1))
-        {
-            moves.push_back(move);
-        }
-        unmake(pos, move);
-    }
+    std::vector<Move> moves = generate_legal(pos);
     if (!limits.searchmoves.empty())
     {
         std::vector<Move> allowed;
@@ -273,7 +264,6 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
         }
     }
 
-    const Color us = pos.side_to_move();
     const bool in_check = pos.in_check();
 
     if (can_use_null_move(pos, depth, beta, ply, is_pv, in_check))
@@ -317,7 +307,7 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
     for (Move move = picker.next(); move != MOVE_NONE; move = picker.next())
     {
         make(pos, move);
-        if (pos.is_attacked_by(pos.king_square(us), us ^ 1))
+        if (pos.left_king_in_check())
         {
             unmake(pos, move);
             continue;
@@ -417,7 +407,6 @@ int Searcher::quiescence(Position& pos, int alpha, int beta, int ply)
         return evaluator_.evaluate(pos);
     }
 
-    const Color us = pos.side_to_move();
     const bool in_check = pos.in_check();
 
     int best;
@@ -463,7 +452,7 @@ int Searcher::quiescence(Position& pos, int alpha, int beta, int ply)
             }
         }
         make(pos, move);
-        if (pos.is_attacked_by(pos.king_square(us), us ^ 1))
+        if (pos.left_king_in_check())
         {
             unmake(pos, move);
             continue;

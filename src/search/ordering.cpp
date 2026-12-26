@@ -23,7 +23,9 @@ constexpr std::uint64_t ENTRY_CHECK_EXCHANGE = 1 << 16;
 constexpr std::uint64_t ENTRY_MOVE_MASK = 0xFFFF;
 constexpr int ENTRY_SCORE_OFFSET = 1 << 30;  // keeps scores positive
 
-// Cheapest piece of ``side`` still able to capture on ``target``, recomputed against the
+int history_index(Move move) { return move_origin(move) * SQUARE_NB + move_target(move); }
+
+// Cheapest piece of `side` still able to capture on `target`, recomputed against the
 // current occupancy so x-ray attackers are picked up.
 bool least_valuable_attacker(const Position& pos, Square target, Color side, Bitboard occupied,
                              Square& square, PieceType& type)
@@ -75,7 +77,7 @@ int see(const Position& pos, Move move)
     if (move_flags(move) == EP_CAPTURE)
     {
         captured_value = SEE_VALUE[PAWN];
-        occupied ^= square_bb(pos.side_to_move() == WHITE ? target - 8 : target + 8);
+        occupied ^= square_bb(target - pawn_push(pos.side_to_move()));
     }
     else
     {
@@ -138,7 +140,7 @@ void OrderingTables::record_cutoff(const Position& pos, Move move, int depth, in
         }
     }
     auto& table = history_[pos.side_to_move()];
-    const int index = move_origin(move) * 64 + move_target(move);
+    const int index = history_index(move);
     table[index] += depth * depth;
     if (table[index] > HISTORY_MAX)
     {
@@ -184,7 +186,7 @@ MoveScore OrderingTables::score(const Position& pos, Move move, int ply, Move tt
             return {KILLER};
         }
     }
-    return {history_[pos.side_to_move()][move_origin(move) * 64 + move_target(move)]};
+    return {history_[pos.side_to_move()][history_index(move)]};
 }
 
 MovePicker::MovePicker(const Position& pos, const OrderingTables& ordering,

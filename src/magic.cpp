@@ -4,6 +4,9 @@
 // top bits, which index a table of attacks. Blocker sets may share an index only if they give
 // the same attacks. The numbers were found by trying sparse random ones until that held, and
 // are constants so that starting the engine only has to fill the tables.
+#include <array>
+#include <cstddef>
+
 #include "bitboard.hpp"
 
 namespace ce
@@ -77,8 +80,8 @@ void fill(std::array<Magic, SQUARE_NB>& magics, const Bitboard (&factors)[SQUARE
     for (Square square = 0; square < SQUARE_NB; ++square)
     {
         // A piece on the last square of a line blocks nothing, so it is left out.
-        const Bitboard edges = ((rank_bb(0) | rank_bb(7)) & ~rank_bb(square >> 3)) |
-                               ((FILE_A_BB | FILE_H_BB) & ~file_bb(square & 7));
+        const Bitboard edges = ((rank_bb(0) | rank_bb(7)) & ~rank_bb(rank_of(square))) |
+                               ((FILE_A_BB | FILE_H_BB) & ~file_bb(file_of(square)));
         const Bitboard mask = scan(square, 0) & ~edges;
         const int bits = popcount(mask);
         magics[square] = {mask, factors[square], table, 64 - bits};

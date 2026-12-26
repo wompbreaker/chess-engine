@@ -5,6 +5,7 @@
 #include <cstdio>
 #include <iostream>
 #include <limits>
+#include <utility>
 
 #include "movegen.hpp"
 #include "perft.hpp"
@@ -92,7 +93,7 @@ std::string strip(const std::string& text)
     return text.substr(begin, end - begin);
 }
 
-// A non-negative number, or ``fallback`` when ``args`` does not start with one.
+// A non-negative number, or `fallback` when `args` does not start with one.
 int depth_argument(const std::vector<std::string>& args, int fallback)
 {
     const auto value = args.empty() ? std::nullopt : text::parse_int(args[0]);
@@ -458,7 +459,7 @@ void UciEngine::cmd_display()
     while (start <= board.size())
     {
         const std::size_t end = board.find('\n', start);
-        write(board.substr(start, end == std::string::npos ? std::string::npos : end - start));
+        write(board.substr(start, end - start));
         if (end == std::string::npos)
         {
             break;

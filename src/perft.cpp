@@ -11,14 +11,13 @@ std::uint64_t perft(Position& pos, int depth)
     {
         return 1;
     }
-    const Color us = pos.side_to_move();
     MoveList moves;
     generate_pseudo_legal(pos, moves);
     std::uint64_t total = 0;
     for (const Move move : moves)
     {
         pos.make_move(move);
-        if (!pos.is_attacked_by(pos.king_square(us), us ^ 1))
+        if (!pos.left_king_in_check())
         {
             total += depth == 1 ? 1 : perft(pos, depth - 1);
         }
@@ -34,16 +33,10 @@ std::map<std::string, std::uint64_t> divide(Position& pos, int depth)
     {
         return counts;
     }
-    const Color us = pos.side_to_move();
-    MoveList moves;
-    generate_pseudo_legal(pos, moves);
-    for (const Move move : moves)
+    for (const Move move : generate_legal(pos))
     {
         pos.make_move(move);
-        if (!pos.is_attacked_by(pos.king_square(us), us ^ 1))
-        {
-            counts[move_to_uci(move)] = depth == 1 ? 1 : perft(pos, depth - 1);
-        }
+        counts[move_to_uci(move)] = perft(pos, depth - 1);
         pos.unmake_move();
     }
     return counts;

@@ -1,13 +1,14 @@
 #include "search/common.hpp"
 
 #include <algorithm>
+#include <cstdlib>
 
 namespace ce
 {
 
 int mate_distance_in_moves(int score)
 {
-    const int plies = MATE - (score < 0 ? -score : score);
+    const int plies = MATE - std::abs(score);
     const int moves = (plies + 1) / 2;
     return score > 0 ? moves : -moves;
 }

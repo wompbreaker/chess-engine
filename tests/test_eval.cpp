@@ -12,6 +12,12 @@ using namespace ce;
 namespace
 {
 
+char swap_case(char c)
+{
+    const auto letter = static_cast<unsigned char>(c);
+    return static_cast<char>(std::isupper(letter) ? std::tolower(letter) : std::toupper(letter));
+}
+
 // The same position with colours swapped and the board flipped vertically.
 std::string mirror(const std::string& fen)
 {
@@ -29,7 +35,7 @@ std::string mirror(const std::string& fen)
     {
         for (char& c : ranks[i])
         {
-            c = std::isupper(c) ? char(std::tolower(c)) : char(std::toupper(c));
+            c = swap_case(c);
         }
         flipped += (i ? "/" : "") + ranks[i];
     }
@@ -38,7 +44,7 @@ std::string mirror(const std::string& fen)
     {
         if (castling.find(c) != std::string::npos)
         {
-            rights += c == 'k' ? 'K' : c == 'q' ? 'Q' : c == 'K' ? 'k' : 'q';
+            rights += swap_case(c);
         }
     }
     if (ep != "-")

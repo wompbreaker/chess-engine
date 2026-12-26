@@ -1,7 +1,6 @@
 // Classical tapered evaluation.
 #pragma once
 
-#include <array>
 #include <vector>
 
 #include "eval/evaluator.hpp"

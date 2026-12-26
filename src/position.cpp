@@ -1,6 +1,7 @@
 #include "position.hpp"
 
 #include <cstdio>
+#include <string_view>
 
 #include "eval/weights.hpp"
 #include "text.hpp"
@@ -57,7 +58,7 @@ Square square_from_name(const std::string& name)
     {
         throw FenError("invalid square name " + quoted(name));
     }
-    return (name[1] - '1') * 8 + (name[0] - 'a');
+    return make_square(name[0] - 'a', name[1] - '1');
 }
 
 std::int64_t move_counter(const std::string& text)
@@ -80,7 +81,7 @@ std::string square_name(Square square)
     {
         return "-";
     }
-    return {static_cast<char>('a' + (square & 7)), static_cast<char>('1' + (square >> 3))};
+    return {static_cast<char>('a' + file_of(square)), static_cast<char>('1' + rank_of(square))};
 }
 
 std::string castling_rights_to_string(int rights)
@@ -278,7 +279,7 @@ void Position::make_move(Move move)
     Square captured_square = NO_SQUARE;
     if (flags == EP_CAPTURE)
     {
-        captured_square = us == WHITE ? target - 8 : target + 8;
+        captured_square = target - pawn_push(us);
         captured = board_[captured_square];
     }
     else if (flags & CAPTURE_BIT)
@@ -292,7 +293,7 @@ void Position::make_move(Move move)
 
     if (ep_square_ != NO_SQUARE)
     {
-        key_ ^= zobrist::EN_PASSANT[ep_square_ & 7];
+        key_ ^= zobrist::EN_PASSANT[file_of(ep_square_)];
         ep_square_ = NO_SQUARE;
     }
 
@@ -347,7 +348,7 @@ void Position::make_move(Move move)
         if (en_passant_is_legal(ep, target))
         {
             ep_square_ = ep;
-            key_ ^= zobrist::EN_PASSANT[ep & 7];
+            key_ ^= zobrist::EN_PASSANT[file_of(ep)];
         }
     }
 }
@@ -388,7 +389,7 @@ void Position::unmake_move()
 
     if (undo.captured != NO_PIECE)
     {
-        const Square square = flags != EP_CAPTURE ? target : us == WHITE ? target - 8 : target + 8;
+        const Square square = flags == EP_CAPTURE ? target - pawn_push(us) : target;
         toggle_piece(undo.captured, square_bb(square));
         board_[square] = undo.captured;
     }
@@ -408,7 +409,7 @@ void Position::make_null_move()
                         pawn_key_, placement_, phase_});
     if (ep_square_ != NO_SQUARE)
     {
-        key_ ^= zobrist::EN_PASSANT[ep_square_ & 7];
+        key_ ^= zobrist::EN_PASSANT[file_of(ep_square_)];
         ep_square_ = NO_SQUARE;
     }
     ++halfmove_clock_;
@@ -457,7 +458,7 @@ std::pair<Key, Key> Position::compute_keys() const
     key ^= zobrist::CASTLING[castling_rights_];
     if (ep_square_ != NO_SQUARE)
     {
-        key ^= zobrist::EN_PASSANT[ep_square_ & 7];
+        key ^= zobrist::EN_PASSANT[file_of(ep_square_)];
     }
     if (side_to_move_ == BLACK)
     {
@@ -503,7 +504,7 @@ void Position::parse_placement(const std::string& placement, const std::string& 
                 throw FenError("FEN rank " + std::to_string(rank + 1) +
                                " overflows: " + quoted(fen));
             }
-            put_piece(static_cast<Piece>(index), rank * 8 + file);
+            put_piece(static_cast<Piece>(index), make_square(file, rank));
             ++file;
         }
     }
@@ -567,14 +568,14 @@ void Position::set_fen(const std::string& fen)
     }
     // A position where the side that just moved is still in check is unreachable, and
     // would let move generation capture a king.
-    if (is_attacked_by(king_square(side_to_move_ ^ 1), side_to_move_))
+    if (left_king_in_check())
     {
         throw FenError("side not to move is left in check: " + quoted(fen));
     }
 
     if (ep_square_ != NO_SQUARE)
     {
-        const Square victim = side_to_move_ == WHITE ? ep_square_ - 8 : ep_square_ + 8;
+        const Square victim = ep_square_ - pawn_push(side_to_move_);
         if (!en_passant_is_legal(ep_square_, victim))
         {
             ep_square_ = NO_SQUARE;
@@ -587,7 +588,7 @@ void Position::set_fen(const std::string& fen)
     key_ ^= zobrist::CASTLING[castling_rights_];
     if (ep_square_ != NO_SQUARE)
     {
-        key_ ^= zobrist::EN_PASSANT[ep_square_ & 7];
+        key_ ^= zobrist::EN_PASSANT[file_of(ep_square_)];
     }
     if (side_to_move_ == BLACK)
     {
@@ -603,7 +604,7 @@ std::string Position::fen() const
         int empty = 0;
         for (int file = 0; file < 8; ++file)
         {
-            const Piece piece = board_[rank * 8 + file];
+            const Piece piece = board_[make_square(file, rank)];
             if (piece == NO_PIECE)
             {
                 ++empty;
@@ -639,7 +640,7 @@ std::string Position::to_string() const
         for (int file = 0; file < 8; ++file)
         {
             out += ' ';
-            out += PIECE_TO_CHAR[board_[rank * 8 + file]];
+            out += PIECE_TO_CHAR[board_[make_square(file, rank)]];
         }
         out += '\n';
     }

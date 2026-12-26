@@ -5,6 +5,8 @@
 // before the worker starts is never lost.
 #pragma once
 
+#include <atomic>
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <mutex>

@@ -1,5 +1,7 @@
 #include "movegen.hpp"
 
+#include <utility>
+
 namespace ce
 {
 
@@ -77,19 +79,19 @@ void generate_pawn_captures_and_promotions(const Position& pos, MoveList& moves,
     while (promotions)
     {
         const Square target = pop_lsb(promotions);
-        add_promotions(moves, target + (us == WHITE ? -8 : 8), target, false);
+        add_promotions(moves, target - pawn_push(us), target, false);
     }
 }
 
 void generate_pawn_quiet_moves(const Position& pos, MoveList& moves, Color us, Bitboard pawns)
 {
     const Bitboard empty = ~pos.occupied_all();
-    const Bitboard pushed = (us == WHITE ? north(pawns) : south(pawns)) & empty;
-    const int back = us == WHITE ? -8 : 8;
+    const Bitboard pushed = pawn_pushes_bb(us, pawns) & empty;
+    const int back = -pawn_push(us);
 
     Bitboard quiet_pushes = pushed & ~PROMOTION_RANK[us];
     const Bitboard stepped = pushed & DOUBLE_PUSH_RANK[us];
-    Bitboard doubles = (us == WHITE ? north(stepped) : south(stepped)) & empty;
+    Bitboard doubles = pawn_pushes_bb(us, stepped) & empty;
 
     while (quiet_pushes)
     {
@@ -198,7 +200,7 @@ void generate_castling(const Position& pos, MoveList& moves)
 
 void generate_pseudo_legal(const Position& pos, MoveList& moves)
 {
-    moves.size = 0;
+    moves.clear();
     generate_pawn_moves(pos, moves, false);
     generate_piece_moves(pos, moves, ~pos.occupied(pos.side_to_move()));
     generate_castling(pos, moves);
@@ -206,45 +208,26 @@ void generate_pseudo_legal(const Position& pos, MoveList& moves)
 
 void generate_pseudo_legal_captures(const Position& pos, MoveList& moves)
 {
-    moves.size = 0;
+    moves.clear();
     generate_pawn_moves(pos, moves, true);
     generate_piece_moves(pos, moves, pos.occupied(pos.side_to_move() ^ 1));
 }
 
 std::vector<Move> generate_legal(Position& pos)
 {
-    const Color us = pos.side_to_move();
     MoveList pseudo;
     generate_pseudo_legal(pos, pseudo);
     std::vector<Move> legal;
     for (const Move move : pseudo)
     {
         pos.make_move(move);
-        if (!pos.is_attacked_by(pos.king_square(us), us ^ 1))
+        if (!pos.left_king_in_check())
         {
             legal.push_back(move);
         }
         pos.unmake_move();
     }
     return legal;
-}
-
-bool has_legal_moves(Position& pos)
-{
-    const Color us = pos.side_to_move();
-    MoveList pseudo;
-    generate_pseudo_legal(pos, pseudo);
-    for (const Move move : pseudo)
-    {
-        pos.make_move(move);
-        const bool safe = !pos.is_attacked_by(pos.king_square(us), us ^ 1);
-        pos.unmake_move();
-        if (safe)
-        {
-            return true;
-        }
-    }
-    return false;
 }
 
 Move move_from_uci(Position& pos, const std::string& text)
