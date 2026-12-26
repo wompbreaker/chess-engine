@@ -53,6 +53,11 @@ build/release/bin/chess-engine          # speaks UCI on stdin
 build/release/bin/chess-engine bench    # or: perft <depth>, d
 ```
 
+On x86 the build targets `x86-64-v3`, which needs a CPU with AVX2 and BMI2: Intel since 2013
+(Haswell), AMD since 2015 (Excavator). On an older one the engine stops with an illegal
+instruction. Configure with `-DCE_ARCH=x86-64` to build for any 64-bit x86 CPU, about 9% slower,
+or with `-DCE_ARCH=native` for exactly the CPU of this machine.
+
 ### Install cutechess-cli
 
 You can install cutechess-cli on Ubuntu by building it from source with CMake and Qt6.
@@ -235,6 +240,7 @@ src/
   search/
     searcher.*     Negamax, alpha-beta, iterative deepening, quiescence
     tt.*           Transposition table
+    huge_pages.hpp Allocator that gives it huge memory pages on Linux
     ordering.*     Static exchange evaluation, killers, history, move picker
     time_manager.* UCI limits and soft/hard time budgets
   uci/engine.*     Protocol loop, worker thread, debug commands

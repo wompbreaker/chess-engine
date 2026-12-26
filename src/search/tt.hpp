@@ -5,6 +5,7 @@
 #include <optional>
 #include <vector>
 
+#include "search/huge_pages.hpp"
 #include "types.hpp"
 
 namespace ce {
@@ -41,7 +42,7 @@ private:
     };
     static_assert(sizeof(Entry) == 16);
 
-    std::vector<Entry> entries_;
+    std::vector<Entry, HugePageAllocator<Entry>> entries_;
     std::uint64_t mask_ = 0;
     std::uint32_t generation_ = 0;
     std::uint64_t entries_used_ = 0;
