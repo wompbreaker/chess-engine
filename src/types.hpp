@@ -4,7 +4,6 @@
 // integers, so they index tables directly.
 #pragma once
 
-#include <array>
 #include <cstdint>
 #include <string>
 #include <string_view>
@@ -60,20 +59,6 @@ constexpr PieceType type_of(Piece piece) { return piece % PIECE_TYPE_NB; }
 constexpr int file_of(Square square) { return square & 7; }
 constexpr int rank_of(Square square) { return square >> 3; }
 constexpr int relative_rank(Color color, Square square) { return (square >> 3) ^ (color * 7); }
-
-// Rights surviving a move that touches each square, as an AND mask.
-inline constexpr std::array<int, SQUARE_NB> CASTLING_MASK = []
-{
-    std::array<int, SQUARE_NB> mask{};
-    mask.fill(ANY_CASTLING);
-    mask[E1] &= ~(WHITE_OO | WHITE_OOO);
-    mask[E8] &= ~(BLACK_OO | BLACK_OOO);
-    mask[H1] &= ~WHITE_OO;
-    mask[A1] &= ~WHITE_OOO;
-    mask[H8] &= ~BLACK_OO;
-    mask[A8] &= ~BLACK_OOO;
-    return mask;
-}();
 
 std::string square_name(Square square);
 std::string castling_rights_to_string(int rights);

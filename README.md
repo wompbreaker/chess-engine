@@ -229,7 +229,7 @@ src/
   magic.cpp        Magic numbers and lookup tables for slider attacks
   zobrist.hpp      Fixed random keys for position hashing
   position.*       Bitboards + piece array, FEN, attacks, make/unmake
-  move.hpp         16-bit move encoding and UCI move strings
+  move.*           16-bit move encoding and UCI move strings
   movegen.*        Pseudo-legal generation and legality filtering
   perft.*          Node counting and per-move divide
   text.*           String and number parsing helpers
@@ -238,6 +238,7 @@ src/
     weights.hpp    Every evaluation weight and piece-square table
     classical.*    Hand-written tapered evaluation
   search/
+    common.*       Shared search types, mate scores, repetition, stop events
     searcher.*     Negamax, alpha-beta, iterative deepening, quiescence
     tt.*           Transposition table
     huge_pages.hpp Allocator that gives it huge memory pages on Linux

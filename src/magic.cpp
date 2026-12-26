@@ -50,6 +50,21 @@ constexpr Bitboard ROOK_MAGIC[SQUARE_NB] = {
     0x8002002004100802ULL, 0x30010002084C0007ULL, 0x0888221800813004ULL, 0x4000002840840112ULL,
 };
 
+Bitboard ray_attacks(int direction, Square square, Bitboard occupied)
+{
+    Bitboard attacks = TABLES.ray[direction][square];
+    const Bitboard blockers = attacks & occupied;
+    if (blockers)
+    {
+        // Towards higher indices the nearest blocker is the lowest set bit, and vice versa.
+        const bool positive = direction == NORTH || direction == NORTH_EAST || direction == EAST ||
+                              direction == NORTH_WEST;
+        const Square nearest = positive ? lsb(blockers) : msb(blockers);
+        attacks &= ~TABLES.ray[direction][nearest];
+    }
+    return attacks;
+}
+
 // One entry per blocker set, summed over all squares.
 Bitboard bishop_table[5248];
 Bitboard rook_table[102400];
@@ -79,6 +94,23 @@ void fill(std::array<Magic, SQUARE_NB>& magics, const Bitboard (&factors)[SQUARE
 }
 
 }  // namespace
+
+namespace ray_scan
+{
+
+Bitboard rook_attacks(Square square, Bitboard occupied)
+{
+    return ray_attacks(NORTH, square, occupied) | ray_attacks(EAST, square, occupied) |
+           ray_attacks(SOUTH, square, occupied) | ray_attacks(WEST, square, occupied);
+}
+
+Bitboard bishop_attacks(Square square, Bitboard occupied)
+{
+    return ray_attacks(NORTH_EAST, square, occupied) | ray_attacks(SOUTH_EAST, square, occupied) |
+           ray_attacks(SOUTH_WEST, square, occupied) | ray_attacks(NORTH_WEST, square, occupied);
+}
+
+}  // namespace ray_scan
 
 MagicTables::MagicTables()
 {

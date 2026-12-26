@@ -169,35 +169,12 @@ constexpr Tables build_tables()
 
 inline constexpr Tables TABLES = detail::build_tables();
 
+// Slider attacks found by walking the rays: slow, but simple enough to trust.
 namespace ray_scan
 {
 
-inline Bitboard ray_attacks(int direction, Square square, Bitboard occupied)
-{
-    Bitboard attacks = TABLES.ray[direction][square];
-    const Bitboard blockers = attacks & occupied;
-    if (blockers)
-    {
-        // Towards higher indices the nearest blocker is the lowest set bit, and vice versa.
-        const bool positive = direction == NORTH || direction == NORTH_EAST || direction == EAST ||
-                              direction == NORTH_WEST;
-        const Square nearest = positive ? lsb(blockers) : msb(blockers);
-        attacks &= ~TABLES.ray[direction][nearest];
-    }
-    return attacks;
-}
-
-inline Bitboard rook_attacks(Square square, Bitboard occupied)
-{
-    return ray_attacks(NORTH, square, occupied) | ray_attacks(EAST, square, occupied) |
-           ray_attacks(SOUTH, square, occupied) | ray_attacks(WEST, square, occupied);
-}
-
-inline Bitboard bishop_attacks(Square square, Bitboard occupied)
-{
-    return ray_attacks(NORTH_EAST, square, occupied) | ray_attacks(SOUTH_EAST, square, occupied) |
-           ray_attacks(SOUTH_WEST, square, occupied) | ray_attacks(NORTH_WEST, square, occupied);
-}
+Bitboard rook_attacks(Square square, Bitboard occupied);
+Bitboard bishop_attacks(Square square, Bitboard occupied);
 
 }  // namespace ray_scan
 
