@@ -10,9 +10,11 @@
 
 #include "position.hpp"
 
-namespace ce {
+namespace ce
+{
 
-struct MoveList {
+struct MoveList
+{
     static constexpr int CAPACITY = 512;
 
     std::array<Move, CAPACITY> moves;

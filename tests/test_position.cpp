@@ -8,18 +8,21 @@
 
 using namespace ce;
 
-TEST(Position, FenRoundTrips) {
+TEST(Position, FenRoundTrips)
+{
     for (const char* fen : {
              STARTING_FEN,
              "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
              "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
              "rnbqkbnr/ppp1p1pp/8/3pPp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3",
-         }) {
+         })
+    {
         EXPECT_EQ(Position(fen).fen(), fen);
     }
 }
 
-TEST(Position, KeysMatchRecomputation) {
+TEST(Position, KeysMatchRecomputation)
+{
     const Position start;
     const auto [key, pawn_key] = start.compute_keys();
     EXPECT_EQ(key, start.key());
@@ -28,23 +31,28 @@ TEST(Position, KeysMatchRecomputation) {
 
 // Plays random games and checks everything make_move and unmake_move keep up to date. The
 // second start position is there for its promotions, castling and en passant.
-TEST(Position, RandomGamesKeepStateInStep) {
+TEST(Position, RandomGamesKeepStateInStep)
+{
     std::mt19937 rng(11);
     int promotions = 0;
     int castles = 0;
     int en_passants = 0;
-    for (int game = 0; game < 200; ++game) {
+    for (int game = 0; game < 200; ++game)
+    {
         Position pos(game % 2 ? "r3k2r/P1P2pP1/8/3pP3/3Pp3/8/p1p2Pp1/R3K2R w KQkq d6 0 1"
                               : STARTING_FEN);
-        const auto check = [&](const std::string& fen) {
+        const auto check = [&](const std::string& fen)
+        {
             const Position fresh(fen);
             ASSERT_EQ(pos.compute_keys(), std::pair(pos.key(), pos.pawn_key())) << fen;
             ASSERT_TRUE(pos.placement() == fresh.placement()) << fen;
             ASSERT_EQ(pos.phase(), fresh.phase()) << fen;
             Bitboard all = 0;
-            for (Color color : {WHITE, BLACK}) {
+            for (Color color : {WHITE, BLACK})
+            {
                 Bitboard side = 0;
-                for (PieceType type = PAWN; type < PIECE_TYPE_NB; ++type) {
+                for (PieceType type = PAWN; type < PIECE_TYPE_NB; ++type)
+                {
                     ASSERT_EQ(pos.pieces(color, type), fresh.pieces(color, type)) << fen;
                     side |= pos.pieces(color, type);
                 }
@@ -54,12 +62,20 @@ TEST(Position, RandomGamesKeepStateInStep) {
             ASSERT_EQ(pos.occupied_all(), all) << fen;
         };
         std::vector<std::string> fens{pos.fen()};
-        for (int ply = 0; ply < 60; ++ply) {
+        for (int ply = 0; ply < 60; ++ply)
+        {
             const auto moves = generate_legal(pos);
-            if (moves.empty()) break;
+            if (moves.empty())
+            {
+                break;
+            }
             Move move = moves[rng() % moves.size()];
-            for (const Move candidate : moves) {  // rare, so taken half the time it is possible
-                if (move_flags(candidate) == EP_CAPTURE && rng() % 2) move = candidate;
+            for (const Move candidate : moves)
+            {  // rare, so taken half the time it is possible
+                if (move_flags(candidate) == EP_CAPTURE && rng() % 2)
+                {
+                    move = candidate;
+                }
             }
             const int flags = move_flags(move);
             promotions += (flags & PROMOTION_BIT) != 0;
@@ -69,7 +85,8 @@ TEST(Position, RandomGamesKeepStateInStep) {
             fens.push_back(pos.fen());
             check(fens.back());
         }
-        while (fens.size() > 1) {
+        while (fens.size() > 1)
+        {
             pos.unmake_move();
             fens.pop_back();
             ASSERT_EQ(pos.fen(), fens.back());
@@ -81,7 +98,8 @@ TEST(Position, RandomGamesKeepStateInStep) {
     EXPECT_GT(en_passants, 5);
 }
 
-TEST(Position, EnPassantSquareKeptOnlyWhenCapturable) {
+TEST(Position, EnPassantSquareKeptOnlyWhenCapturable)
+{
     EXPECT_EQ(Position("rnbqkbnr/pppp1ppp/8/8/4p3/8/PPPPPPPP/RNBQKBNR b KQkq e3 0 1").ep_square(),
               NO_SQUARE);
     Position pos;
@@ -89,7 +107,8 @@ TEST(Position, EnPassantSquareKeptOnlyWhenCapturable) {
     EXPECT_EQ(pos.ep_square(), NO_SQUARE);
 }
 
-TEST(Position, RejectsInvalidFen) {
+TEST(Position, RejectsInvalidFen)
+{
     for (const char* fen : {
              "8/8 w",                                 // too few fields
              "8/8/8/8/8/8/8/8 w - -",                 // no kings
@@ -101,12 +120,14 @@ TEST(Position, RejectsInvalidFen) {
              "4k3/8/8/8/8/8/8/4K2 w - -",             // seven files
              "4k3/8/8/8/8/8/4K3 w - -",               // seven ranks
              "4k3/8/8/8/4R3/8/8/4K3 w - -",           // Black is in check on White's move
-         }) {
+         })
+    {
         EXPECT_THROW(Position{fen}, FenError) << fen;
     }
 }
 
-TEST(Position, CastlingRightsNeedKingAndRookOnHomeSquares) {
+TEST(Position, CastlingRightsNeedKingAndRookOnHomeSquares)
+{
     // A right whose rook (or king) is missing would make move generation index past
     // the board; set_fen drops it, and the key must still match a recomputation.
     const std::pair<const char*, const char*> cases[] = {
@@ -115,7 +136,8 @@ TEST(Position, CastlingRightsNeedKingAndRookOnHomeSquares) {
         {"r3k2r/8/8/8/8/8/8/3K3R w KQkq - 0 1", "kq"},
         {"4k3/8/8/8/8/8/8/R3K2r w KQ - 0 1", "Q"},
     };
-    for (const auto& [fen, rights] : cases) {
+    for (const auto& [fen, rights] : cases)
+    {
         Position pos(fen);
         EXPECT_EQ(castling_rights_to_string(pos.castling_rights()), rights) << fen;
         const auto [key, pawn_key] = pos.compute_keys();
@@ -124,20 +146,28 @@ TEST(Position, CastlingRightsNeedKingAndRookOnHomeSquares) {
 
     Position pos("4k3/8/8/8/8/8/8/4K3 w K - 0 1");
     EXPECT_EQ(pos.castling_rights(), 0);
-    for (const Move move : generate_legal(pos)) {
+    for (const Move move : generate_legal(pos))
+    {
         EXPECT_NE(move_flags(move), KING_CASTLE) << move_to_uci(move);
         EXPECT_NE(move_flags(move), QUEEN_CASTLE) << move_to_uci(move);
     }
 }
 
-TEST(Position, MakeUnmakeRestoresEverythingAlongRandomGames) {
+TEST(Position, MakeUnmakeRestoresEverythingAlongRandomGames)
+{
     std::mt19937 rng(12345);
-    for (int game = 0; game < 50; ++game) {
+    for (int game = 0; game < 50; ++game)
+    {
         Position pos;
-        for (int ply = 0; ply < 120; ++ply) {
+        for (int ply = 0; ply < 120; ++ply)
+        {
             const auto moves = generate_legal(pos);
-            if (moves.empty()) break;
-            for (const Move move : moves) {
+            if (moves.empty())
+            {
+                break;
+            }
+            for (const Move move : moves)
+            {
                 const std::string before = pos.fen();
                 const Key key = pos.key();
                 pos.make_move(move);

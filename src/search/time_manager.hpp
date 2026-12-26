@@ -9,11 +9,13 @@
 
 #include "search/common.hpp"
 
-namespace ce {
+namespace ce
+{
 
 inline constexpr int MAX_DEPTH = 64;
 
-struct SearchLimits {
+struct SearchLimits
+{
     std::optional<std::int64_t> depth;
     std::optional<std::int64_t> nodes;
     std::optional<std::int64_t> movetime;
@@ -32,7 +34,8 @@ struct SearchLimits {
     static SearchLimits parse(const std::vector<std::string>& tokens, std::int64_t move_overhead);
 };
 
-class TimeManager {
+class TimeManager
+{
 public:
     TimeManager(const SearchLimits& limits, Color side_to_move, std::shared_ptr<Event> ponderhit);
 

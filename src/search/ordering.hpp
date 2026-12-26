@@ -8,28 +8,35 @@
 #include "movegen.hpp"
 #include "position.hpp"
 
-namespace ce {
+namespace ce
+{
 
 // Midgame values for exchange arithmetic, with the king effectively priceless.
 inline constexpr int SEE_VALUE[6] = {100, 320, 335, 500, 960, 20000};
 
 int see(const Position& pos, Move move);
 
-struct MoveScore {
+struct MoveScore
+{
     int value;
     // The capture looks unfavourable. If see() confirms that, it belongs after the quiet moves.
     bool check_exchange = false;
 };
 
-class OrderingTables {
+class OrderingTables
+{
 public:
     static constexpr int MAX_KILLER_PLY = 130;
 
     OrderingTables() { clear(); }
 
     void clear();
-    void clear_killers(int ply) {
-        if (ply < MAX_KILLER_PLY) killers_[ply] = {MOVE_NONE, MOVE_NONE};
+    void clear_killers(int ply)
+    {
+        if (ply < MAX_KILLER_PLY)
+        {
+            killers_[ply] = {MOVE_NONE, MOVE_NONE};
+        }
     }
     void record_cutoff(const Position& pos, Move move, int depth, int ply);
     MoveScore score(const Position& pos, Move move, int ply, Move tt_move) const;
@@ -45,7 +52,8 @@ private:
 // Every move is scored up front, because searching one changes the killers and the history.
 // Exchanges depend only on the position, so they wait until a capture's turn comes. The
 // position must be the same at every call.
-class MovePicker {
+class MovePicker
+{
 public:
     MovePicker(const Position& pos, const OrderingTables& ordering, std::span<const Move> moves,
                int ply, Move tt_move);

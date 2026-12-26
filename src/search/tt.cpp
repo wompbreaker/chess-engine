@@ -6,9 +6,11 @@
 
 #include "search/common.hpp"
 
-namespace ce {
+namespace ce
+{
 
-namespace {
+namespace
+{
 
 constexpr std::uint64_t MOVE_MASK = 0xFFFF;
 constexpr int SCORE_SHIFT = 16;
@@ -19,15 +21,29 @@ constexpr int GENERATION_SHIFT = 42;
 constexpr std::uint64_t VALID = std::uint64_t{1} << 63;
 
 // Mate scores are stored relative to the node, not the root.
-int to_tt_score(int score, int ply) {
-    if (score >= MATE_IN_MAX_PLY) return score + ply;
-    if (score <= -MATE_IN_MAX_PLY) return score - ply;
+int to_tt_score(int score, int ply)
+{
+    if (score >= MATE_IN_MAX_PLY)
+    {
+        return score + ply;
+    }
+    if (score <= -MATE_IN_MAX_PLY)
+    {
+        return score - ply;
+    }
     return score;
 }
 
-int from_tt_score(int score, int ply) {
-    if (score >= MATE_IN_MAX_PLY) return score - ply;
-    if (score <= -MATE_IN_MAX_PLY) return score + ply;
+int from_tt_score(int score, int ply)
+{
+    if (score >= MATE_IN_MAX_PLY)
+    {
+        return score - ply;
+    }
+    if (score <= -MATE_IN_MAX_PLY)
+    {
+        return score + ply;
+    }
     return score;
 }
 
@@ -35,7 +51,8 @@ int depth_of(std::uint64_t data) { return static_cast<int>((data >> DEPTH_SHIFT)
 
 }  // namespace
 
-void TranspositionTable::resize(int megabytes) {
+void TranspositionTable::resize(int megabytes)
+{
     const std::uint64_t bytes = static_cast<std::uint64_t>(megabytes) * 1024 * 1024;
     const std::uint64_t count = std::max<std::uint64_t>(1024, bytes / sizeof(Entry));
     const std::uint64_t size = std::bit_floor(count);
@@ -47,36 +64,53 @@ void TranspositionTable::resize(int megabytes) {
     generation_ = 0;
 }
 
-void TranspositionTable::clear() {
+void TranspositionTable::clear()
+{
     std::fill(entries_.begin(), entries_.end(), Entry{});
     generation_ = 0;
     entries_used_ = 0;
 }
 
-std::optional<TTProbe> TranspositionTable::probe(Key key, int ply) const {
+std::optional<TTProbe> TranspositionTable::probe(Key key, int ply) const
+{
     const Entry& entry = entries_[key & mask_];
-    if (!entry.data || entry.key != key) return std::nullopt;
+    if (!entry.data || entry.key != key)
+    {
+        return std::nullopt;
+    }
     const int score = static_cast<int>((entry.data >> SCORE_SHIFT) & 0xFFFF) - SCORE_OFFSET;
     return TTProbe{depth_of(entry.data), from_tt_score(score, ply),
                    static_cast<int>((entry.data >> BOUND_SHIFT) & 0x3),
                    static_cast<Move>(entry.data & MOVE_MASK)};
 }
 
-void TranspositionTable::store(Key key, int ply, int depth, int score, int bound, Move move) {
+void TranspositionTable::store(Key key, int ply, int depth, int score, int bound, Move move)
+{
     const int stored_score = to_tt_score(score, ply);
     assert(depth >= 0 && depth <= 0xFF);
     assert(stored_score >= -SCORE_OFFSET && stored_score < SCORE_OFFSET);
     Entry& entry = entries_[key & mask_];
     const std::uint64_t existing = entry.data;
 
-    if (!existing) {
+    if (!existing)
+    {
         ++entries_used_;
-    } else if (entry.key == key) {
+    }
+    else if (entry.key == key)
+    {
         // A move is worth keeping even when the new search found none.
-        if (move == MOVE_NONE) move = static_cast<Move>(existing & MOVE_MASK);
-        if (depth < depth_of(existing) && bound != TT_EXACT) return;
-    } else if (((existing >> GENERATION_SHIFT) & GENERATION_MASK) == generation_ &&
-               depth_of(existing) > depth) {
+        if (move == MOVE_NONE)
+        {
+            move = static_cast<Move>(existing & MOVE_MASK);
+        }
+        if (depth < depth_of(existing) && bound != TT_EXACT)
+        {
+            return;
+        }
+    }
+    else if (((existing >> GENERATION_SHIFT) & GENERATION_MASK) == generation_ &&
+             depth_of(existing) > depth)
+    {
         return;  // a deeper entry from this same search is worth more than this one
     }
 
@@ -87,7 +121,8 @@ void TranspositionTable::store(Key key, int ply, int depth, int score, int bound
                  (static_cast<std::uint64_t>(stored_score + SCORE_OFFSET) << SCORE_SHIFT) | move;
 }
 
-int TranspositionTable::hashfull() const {
+int TranspositionTable::hashfull() const
+{
     return static_cast<int>(std::min<std::uint64_t>(1000, entries_used_ * 1000 / entries_.size()));
 }
 

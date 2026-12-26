@@ -8,31 +8,46 @@
 
 using namespace ce;
 
-namespace {
+namespace
+{
 
-class Capture {
+class Capture
+{
 public:
-    UciEngine::Writer writer() {
-        return [this](const std::string& line) {
+    UciEngine::Writer writer()
+    {
+        return [this](const std::string& line)
+        {
             std::lock_guard lock(mutex_);
             lines_.push_back(line);
         };
     }
-    std::vector<std::string> lines() {
+    std::vector<std::string> lines()
+    {
         std::lock_guard lock(mutex_);
         return lines_;
     }
-    bool has_prefix(const std::string& prefix) {
-        for (const auto& line : lines()) {
-            if (line.rfind(prefix, 0) == 0) return true;
+    bool has_prefix(const std::string& prefix)
+    {
+        for (const auto& line : lines())
+        {
+            if (line.rfind(prefix, 0) == 0)
+            {
+                return true;
+            }
         }
         return false;
     }
     // Wait (bounded) for a line starting with ``prefix``.
-    bool wait_for(const std::string& prefix, std::chrono::milliseconds timeout) {
+    bool wait_for(const std::string& prefix, std::chrono::milliseconds timeout)
+    {
         const auto deadline = std::chrono::steady_clock::now() + timeout;
-        while (std::chrono::steady_clock::now() < deadline) {
-            if (has_prefix(prefix)) return true;
+        while (std::chrono::steady_clock::now() < deadline)
+        {
+            if (has_prefix(prefix))
+            {
+                return true;
+            }
             std::this_thread::sleep_for(std::chrono::milliseconds(5));
         }
         return has_prefix(prefix);
@@ -45,7 +60,8 @@ private:
 
 }  // namespace
 
-TEST(Uci, HandshakeListsTheOptions) {
+TEST(Uci, HandshakeListsTheOptions)
+{
     Capture out;
     UciEngine engine(out.writer());
     engine.handle("uci");
@@ -55,7 +71,8 @@ TEST(Uci, HandshakeListsTheOptions) {
     EXPECT_EQ(out.lines().back(), "uciok");
 }
 
-TEST(Uci, IllegalMoveIsReported) {
+TEST(Uci, IllegalMoveIsReported)
+{
     Capture out;
     UciEngine engine(out.writer());
     engine.handle("position startpos moves e2e4 e7e5 e1e3");
@@ -66,7 +83,8 @@ TEST(Uci, IllegalMoveIsReported) {
               "'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2'");
 }
 
-TEST(Uci, DisplayAndEvalFormats) {
+TEST(Uci, DisplayAndEvalFormats)
+{
     Capture out;
     UciEngine engine(out.writer());
     engine.handle("position startpos moves e2e4");
@@ -82,14 +100,16 @@ TEST(Uci, DisplayAndEvalFormats) {
 }
 
 // The fixed-depth node count: see DepthThreeNodeCountsAreUnchanged in test_search.cpp.
-TEST(Uci, BenchNodeCountIsUnchanged) {
+TEST(Uci, BenchNodeCountIsUnchanged)
+{
     Capture out;
     UciEngine engine(out.writer());
     engine.handle("bench");
     EXPECT_TRUE(out.has_prefix("bench depth 4 nodes 28499 ")) << out.lines().at(4);
 }
 
-TEST(Uci, InfiniteSearchHoldsBestmoveUntilStop) {
+TEST(Uci, InfiniteSearchHoldsBestmoveUntilStop)
+{
     Capture out;
     UciEngine engine(out.writer());
     engine.handle("position fen 7k/8/6K1/8/8/8/8/6Q1 w - - 0 1");
@@ -102,7 +122,8 @@ TEST(Uci, InfiniteSearchHoldsBestmoveUntilStop) {
     EXPECT_TRUE(out.has_prefix("bestmove"));
 }
 
-TEST(Uci, StopEndsSearchAtOnce) {
+TEST(Uci, StopEndsSearchAtOnce)
+{
     Capture out;
     UciEngine engine(out.writer());
     engine.handle("go infinite");
@@ -112,7 +133,8 @@ TEST(Uci, StopEndsSearchAtOnce) {
     EXPECT_TRUE(out.has_prefix("bestmove "));
 }
 
-TEST(Uci, PonderHoldsBestmoveUntilPonderhit) {
+TEST(Uci, PonderHoldsBestmoveUntilPonderhit)
+{
     Capture out;
     UciEngine engine(out.writer());
     engine.handle("position startpos moves e2e4");
@@ -122,7 +144,8 @@ TEST(Uci, PonderHoldsBestmoveUntilPonderhit) {
     EXPECT_TRUE(out.wait_for("bestmove ", std::chrono::seconds(10)));
 }
 
-TEST(Uci, MovetimeIsHonoured) {
+TEST(Uci, MovetimeIsHonoured)
+{
     Capture out;
     UciEngine engine(out.writer());
     const auto start = std::chrono::steady_clock::now();
@@ -134,7 +157,8 @@ TEST(Uci, MovetimeIsHonoured) {
     EXPECT_LT(elapsed, std::chrono::seconds(5));
 }
 
-TEST(Uci, SearchmovesRestrictsTheRoot) {
+TEST(Uci, SearchmovesRestrictsTheRoot)
+{
     Capture out;
     UciEngine engine(out.writer());
     engine.handle("go depth 3 searchmoves a2a3");
@@ -142,7 +166,8 @@ TEST(Uci, SearchmovesRestrictsTheRoot) {
     EXPECT_EQ(out.lines().back().rfind("bestmove a2a3", 0), 0u);
 }
 
-TEST(Uci, NumbersPastInt64Saturate) {
+TEST(Uci, NumbersPastInt64Saturate)
+{
     Capture out;
     UciEngine engine(out.writer());
     engine.handle("setoption name Hash value 99999999999999999999");

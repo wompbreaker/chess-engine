@@ -6,7 +6,8 @@
 #include "score.hpp"
 #include "types.hpp"
 
-namespace ce::weights {
+namespace ce::weights
+{
 
 // Piece-square tables from White's point of view: a1 to h1 first, a8 to h8 last.
 // clang-format off
@@ -87,10 +88,13 @@ inline constexpr int TOTAL_PHASE = 24;
 
 // Material plus piece-square value by [piece][square], from White's point of view. Position
 // keeps the running total of these as moves are made.
-inline constexpr auto PLACEMENT = [] {
+inline constexpr auto PLACEMENT = []
+{
     std::array<std::array<Score, SQUARE_NB>, PIECE_NB> table{};
-    for (PieceType type = PAWN; type < PIECE_TYPE_NB; ++type) {
-        for (Square square = 0; square < SQUARE_NB; ++square) {
+    for (PieceType type = PAWN; type < PIECE_TYPE_NB; ++type)
+    {
+        for (Square square = 0; square < SQUARE_NB; ++square)
+        {
             table[make_piece(WHITE, type)][square] = PIECE_VALUE[type] + PSQT[type][square];
             table[make_piece(BLACK, type)][square] -= PIECE_VALUE[type] + PSQT[type][square ^ 56];
         }

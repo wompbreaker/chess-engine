@@ -12,14 +12,17 @@
 #include "score.hpp"
 #include "types.hpp"
 
-namespace ce {
+namespace ce
+{
 
 // Raised for a malformed or impossible FEN, and for illegal moves in move_from_uci.
-struct FenError : std::invalid_argument {
+struct FenError : std::invalid_argument
+{
     using std::invalid_argument::invalid_argument;
 };
 
-struct UndoInfo {
+struct UndoInfo
+{
     Move move;
     Piece captured;
     int castling_rights;
@@ -31,7 +34,8 @@ struct UndoInfo {
     int phase;
 };
 
-class Position {
+class Position
+{
 public:
     Position() { set_fen(STARTING_FEN); }
     explicit Position(const std::string& fen) { set_fen(fen); }

@@ -6,9 +6,11 @@
 
 #include "eval/classical.hpp"
 
-namespace ce {
+namespace ce
+{
 
-namespace {
+namespace
+{
 
 // Midgame values for capture ordering and delta pruning, with the king worth nothing.
 constexpr int VALUE[6] = {100, 320, 335, 500, 960, 0};
@@ -17,10 +19,13 @@ constexpr int DELTA_MARGIN = 200;
 bool is_quiet(Move move) { return !(move_flags(move) & (CAPTURE_BIT | PROMOTION_BIT)); }
 
 // Late move reductions by [depth][quiet moves already tried].
-const auto REDUCTION = [] {
+const auto REDUCTION = []
+{
     std::array<std::array<std::uint8_t, 64>, 64> table{};
-    for (int depth = 1; depth < 64; ++depth) {
-        for (int tried = 1; tried < 64; ++tried) {
+    for (int depth = 1; depth < 64; ++depth)
+    {
+        for (int tried = 1; tried < 64; ++tried)
+        {
             table[depth][tried] =
                 static_cast<std::uint8_t>(0.75 + std::log(depth) * std::log(tried) / 2.25);
         }
@@ -30,69 +35,111 @@ const auto REDUCTION = [] {
 
 }  // namespace
 
-void Searcher::check_limits() {
+void Searcher::check_limits()
+{
     // The node limit is a cheap compare, so it is exact. The clock is checked rarely.
-    if (max_nodes_ && static_cast<std::int64_t>(nodes_) >= *max_nodes_) throw SearchAborted{};
-    if (nodes_ & 2047) return;
-    if (stop_->is_set()) throw SearchAborted{};
-    if (time_->should_stop()) throw SearchAborted{};
+    if (max_nodes_ && static_cast<std::int64_t>(nodes_) >= *max_nodes_)
+    {
+        throw SearchAborted{};
+    }
+    if (nodes_ & 2047)
+    {
+        return;
+    }
+    if (stop_->is_set())
+    {
+        throw SearchAborted{};
+    }
+    if (time_->should_stop())
+    {
+        throw SearchAborted{};
+    }
 }
 
-void Searcher::unwind_to(Position& pos, std::size_t root_ply) {
-    while (pos.history().size() > root_ply) {
+void Searcher::unwind_to(Position& pos, std::size_t root_ply)
+{
+    while (pos.history().size() > root_ply)
+    {
         const Move move = pos.history().back().move;
-        if (move == MOVE_NONE) {
+        if (move == MOVE_NONE)
+        {
             pos.unmake_null_move();
-        } else {
+        }
+        else
+        {
             unmake(pos, move);
         }
     }
 }
 
-bool Searcher::is_draw(const Position& pos) const {
-    if (pos.halfmove_clock() >= 100) return true;
-    if (is_insufficient_material(pos)) return true;
+bool Searcher::is_draw(const Position& pos) const
+{
+    if (pos.halfmove_clock() >= 100)
+    {
+        return true;
+    }
+    if (is_insufficient_material(pos))
+    {
+        return true;
+    }
     return is_repetition(pos);
 }
 
-void Searcher::update_pv(int ply, Move move) {
+void Searcher::update_pv(int ply, Move move)
+{
     auto& row = pv_[ply];
     row[0] = move;
     const int length = std::min(pv_length_[ply + 1], MAX_PLY - 1);
     const auto& child = pv_[ply + 1];
-    for (int index = 0; index < length; ++index) row[index + 1] = child[index];
+    for (int index = 0; index < length; ++index)
+    {
+        row[index + 1] = child[index];
+    }
     pv_length_[ply] = length + 1;
 }
 
-std::vector<Move> Searcher::collect_pv() const {
+std::vector<Move> Searcher::collect_pv() const
+{
     return {pv_[0].begin(), pv_[0].begin() + pv_length_[0]};
 }
 
-std::vector<Move> Searcher::legal_root_moves(Position& pos, const SearchLimits& limits) {
+std::vector<Move> Searcher::legal_root_moves(Position& pos, const SearchLimits& limits)
+{
     const Color us = pos.side_to_move();
     MoveList pseudo;
     generate_pseudo_legal(pos, pseudo);
     std::vector<Move> moves;
-    for (const Move move : pseudo) {
+    for (const Move move : pseudo)
+    {
         make(pos, move);
-        if (!pos.is_attacked_by(pos.king_square(us), us ^ 1)) moves.push_back(move);
+        if (!pos.is_attacked_by(pos.king_square(us), us ^ 1))
+        {
+            moves.push_back(move);
+        }
         unmake(pos, move);
     }
-    if (!limits.searchmoves.empty()) {
+    if (!limits.searchmoves.empty())
+    {
         std::vector<Move> allowed;
-        for (const Move move : moves) {
+        for (const Move move : moves)
+        {
             if (std::find(limits.searchmoves.begin(), limits.searchmoves.end(), move) !=
-                limits.searchmoves.end()) {
+                limits.searchmoves.end())
+            {
                 allowed.push_back(move);
             }
         }
-        if (!allowed.empty()) moves = std::move(allowed);
+        if (!allowed.empty())
+        {
+            moves = std::move(allowed);
+        }
     }
     return moves;
 }
 
 SearchResult Searcher::search(Position& pos, const SearchLimits& limits,
-                              const IterationCallback& on_iteration, const SearchSignals& signals) {
+                              const IterationCallback& on_iteration, const SearchSignals& signals)
+{
     stop_ = signals.stop;
     nodes_ = 0;
     max_nodes_ = limits.nodes;
@@ -103,24 +150,33 @@ SearchResult Searcher::search(Position& pos, const SearchLimits& limits,
 
     SearchResult result;
     root_moves_ = legal_root_moves(pos, limits);
-    if (root_moves_.empty()) {
+    if (root_moves_.empty())
+    {
         result.score = pos.in_check() ? -MATE : DRAW;
         return result;
     }
     result.best_move = root_moves_[0];
 
-    for (int depth = 1; depth < MAX_PLY; ++depth) {
-        if (stop_->is_set() || !time_->should_start_iteration(depth)) break;
+    for (int depth = 1; depth < MAX_PLY; ++depth)
+    {
+        if (stop_->is_set() || !time_->should_start_iteration(depth))
+        {
+            break;
+        }
         seldepth_ = 0;
         int score;
-        try {
+        try
+        {
             score = negamax(pos, depth, -INF, INF, 0);
-        } catch (const SearchAborted&) {
+        }
+        catch (const SearchAborted&)
+        {
             unwind_to(pos, root_ply);
             break;
         }
         auto pv = collect_pv();
-        if (!pv.empty()) {
+        if (!pv.empty())
+        {
             result.best_move = pv[0];
             result.pv = pv;
         }
@@ -129,12 +185,21 @@ SearchResult Searcher::search(Position& pos, const SearchLimits& limits,
         result.seldepth = seldepth_;
         result.nodes = nodes_;
         result.time = time_->elapsed();
-        if (on_iteration) on_iteration(result);
+        if (on_iteration)
+        {
+            on_iteration(result);
+        }
 
         // A forced mate is already proven; searching deeper cannot improve on it.
-        if (is_mate_score(score) && depth >= MATE - std::abs(score)) break;
+        if (is_mate_score(score) && depth >= MATE - std::abs(score))
+        {
+            break;
+        }
         // One legal move: depth 1 gives a score and a ponder move; save the clock.
-        if (root_moves_.size() == 1 && time_->has_deadline()) break;
+        if (root_moves_.size() == 1 && time_->has_deadline())
+        {
+            break;
+        }
     }
     result.nodes = nodes_;
     result.time = time_->elapsed();
@@ -142,63 +207,102 @@ SearchResult Searcher::search(Position& pos, const SearchLimits& limits,
 }
 
 bool Searcher::can_use_null_move(const Position& pos, int depth, int beta, int ply, bool is_pv,
-                                 bool in_check) const {
+                                 bool in_check) const
+{
     // Passing is unsound in zugzwang, so a side with only pawns and king never passes.
-    if (is_pv || in_check || depth < 3 || ply == 0) return false;
-    if (is_mate_score(beta)) return false;
+    if (is_pv || in_check || depth < 3 || ply == 0)
+    {
+        return false;
+    }
+    if (is_mate_score(beta))
+    {
+        return false;
+    }
     const Color us = pos.side_to_move();
     return (pos.pieces(us, KNIGHT) | pos.pieces(us, BISHOP) | pos.pieces(us, ROOK) |
             pos.pieces(us, QUEEN)) != 0;
 }
 
-int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply) {
+int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
+{
     pv_length_[ply] = 0;
     const bool is_pv = beta - alpha > 1;
 
-    if (ply > 0) {
-        if (is_draw(pos)) return DRAW;
+    if (ply > 0)
+    {
+        if (is_draw(pos))
+        {
+            return DRAW;
+        }
         // Mate distance pruning.
         alpha = std::max(alpha, -MATE + ply);
         beta = std::min(beta, MATE - ply - 1);
-        if (alpha >= beta) return alpha;
+        if (alpha >= beta)
+        {
+            return alpha;
+        }
     }
 
-    if (depth <= 0 || ply >= MAX_PLY - 1) return quiescence(pos, alpha, beta, ply);
+    if (depth <= 0 || ply >= MAX_PLY - 1)
+    {
+        return quiescence(pos, alpha, beta, ply);
+    }
 
     check_limits();
     ++nodes_;
 
     Move tt_move = MOVE_NONE;
-    if (const auto entry = tt_.probe(pos.key(), ply)) {
+    if (const auto entry = tt_.probe(pos.key(), ply))
+    {
         tt_move = entry->move;
         // A PV node needs an exact value, or the PV itself becomes unreliable.
-        if (!is_pv && ply > 0 && entry->depth >= depth) {
-            if (entry->bound == TT_EXACT) return entry->score;
-            if (entry->bound == TT_LOWER && entry->score >= beta) return entry->score;
-            if (entry->bound == TT_UPPER && entry->score <= alpha) return entry->score;
+        if (!is_pv && ply > 0 && entry->depth >= depth)
+        {
+            if (entry->bound == TT_EXACT)
+            {
+                return entry->score;
+            }
+            if (entry->bound == TT_LOWER && entry->score >= beta)
+            {
+                return entry->score;
+            }
+            if (entry->bound == TT_UPPER && entry->score <= alpha)
+            {
+                return entry->score;
+            }
         }
     }
 
     const Color us = pos.side_to_move();
     const bool in_check = pos.in_check();
 
-    if (can_use_null_move(pos, depth, beta, ply, is_pv, in_check)) {
+    if (can_use_null_move(pos, depth, beta, ply, is_pv, in_check))
+    {
         const int reduction = 2 + depth / 6;
         pos.make_null_move();
         const int score = -negamax(pos, depth - 1 - reduction, -beta, -beta + 1, ply + 1);
         pos.unmake_null_move();
-        if (score >= beta) return is_mate_score(score) ? beta : score;
+        if (score >= beta)
+        {
+            return is_mate_score(score) ? beta : score;
+        }
     }
 
     ordering_.clear_killers(ply + 2);
     MoveList generated;
     std::span<const Move> moves;
-    if (ply == 0) {
+    if (ply == 0)
+    {
         // Kept sorted, so each iteration starts from the previous one's order.
         MovePicker sorted(pos, ordering_, root_moves_, ply, tt_move);
-        for (Move& move : root_moves_) move = sorted.next();
+        for (Move& move : root_moves_)
+        {
+            move = sorted.next();
+        }
         moves = root_moves_;
-    } else {
+    }
+    else
+    {
         generate_pseudo_legal(pos, generated);
         moves = generated;
     }
@@ -210,9 +314,11 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply) {
     int quiets_tried = 0;
     const int original_alpha = alpha;
 
-    for (Move move = picker.next(); move != MOVE_NONE; move = picker.next()) {
+    for (Move move = picker.next(); move != MOVE_NONE; move = picker.next())
+    {
         make(pos, move);
-        if (pos.is_attacked_by(pos.king_square(us), us ^ 1)) {
+        if (pos.is_attacked_by(pos.king_square(us), us ^ 1))
+        {
             unmake(pos, move);
             continue;
         }
@@ -220,76 +326,115 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply) {
         const bool quiet = is_quiet(move);
 
         int score;
-        if (legal == 1) {
+        if (legal == 1)
+        {
             score = -negamax(pos, depth - 1, -beta, -alpha, ply + 1);
-        } else {
+        }
+        else
+        {
             int reduction = 0;
-            if (quiet && depth >= 3 && !in_check && quiets_tried >= 3) {
+            if (quiet && depth >= 3 && !in_check && quiets_tried >= 3)
+            {
                 reduction = REDUCTION[std::min(depth, 63)][std::min(quiets_tried, 63)];
-                if (is_pv) reduction -= 1;
+                if (is_pv)
+                {
+                    reduction -= 1;
+                }
                 reduction = std::max(0, std::min(reduction, depth - 2));
             }
             // Null window first: most moves only need to be shown to be no better.
             score = -negamax(pos, depth - 1 - reduction, -alpha - 1, -alpha, ply + 1);
-            if (reduction && score > alpha) {
+            if (reduction && score > alpha)
+            {
                 score = -negamax(pos, depth - 1, -alpha - 1, -alpha, ply + 1);
             }
-            if (alpha < score && score < beta) {
+            if (alpha < score && score < beta)
+            {
                 score = -negamax(pos, depth - 1, -beta, -alpha, ply + 1);
             }
         }
 
         unmake(pos, move);
-        if (quiet) ++quiets_tried;
+        if (quiet)
+        {
+            ++quiets_tried;
+        }
 
-        if (score > best) {
+        if (score > best)
+        {
             best = score;
             best_move = move;
-            if (score > alpha) {
+            if (score > alpha)
+            {
                 alpha = score;
                 update_pv(ply, move);
-                if (alpha >= beta) {
-                    if (quiet) ordering_.record_cutoff(pos, move, depth, ply);
+                if (alpha >= beta)
+                {
+                    if (quiet)
+                    {
+                        ordering_.record_cutoff(pos, move, depth, ply);
+                    }
                     break;
                 }
             }
         }
     }
 
-    if (legal == 0) return in_check ? -MATE + ply : DRAW;
+    if (legal == 0)
+    {
+        return in_check ? -MATE + ply : DRAW;
+    }
 
     int bound;
-    if (best >= beta) {
+    if (best >= beta)
+    {
         bound = TT_LOWER;
-    } else if (alpha > original_alpha) {
+    }
+    else if (alpha > original_alpha)
+    {
         bound = TT_EXACT;
-    } else {
+    }
+    else
+    {
         bound = TT_UPPER;
     }
     tt_.store(pos.key(), ply, depth, best, bound, best_move);
     return best;
 }
 
-int Searcher::quiescence(Position& pos, int alpha, int beta, int ply) {
+int Searcher::quiescence(Position& pos, int alpha, int beta, int ply)
+{
     check_limits();
     ++nodes_;
     seldepth_ = std::max(seldepth_, ply);
 
-    if (ply > 0 && is_draw(pos)) return DRAW;
-    if (ply >= MAX_PLY - 1) return evaluator_.evaluate(pos);
+    if (ply > 0 && is_draw(pos))
+    {
+        return DRAW;
+    }
+    if (ply >= MAX_PLY - 1)
+    {
+        return evaluator_.evaluate(pos);
+    }
 
     const Color us = pos.side_to_move();
     const bool in_check = pos.in_check();
 
     int best;
     MoveList moves;
-    if (in_check) {
+    if (in_check)
+    {
         // Every evasion must be searched; standing pat would ignore the check.
         best = -INF;
         generate_pseudo_legal(pos, moves);
-    } else {
+    }
+    else
+    {
         best = evaluator_.evaluate(pos);
-        if (best >= beta) return best;
+        if (best >= beta)
+        {
+            return best;
+        }
         alpha = std::max(alpha, best);
         generate_pseudo_legal_captures(pos, moves);
     }
@@ -298,19 +443,28 @@ int Searcher::quiescence(Position& pos, int alpha, int beta, int ply) {
     const auto next = [&] { return in_check ? picker.next() : picker.next_unchecked(); };
 
     int legal = 0;
-    for (Move move = next(); move != MOVE_NONE; move = next()) {
-        if (!in_check && !(move_flags(move) & PROMOTION_BIT)) {
+    for (Move move = next(); move != MOVE_NONE; move = next())
+    {
+        if (!in_check && !(move_flags(move) & PROMOTION_BIT))
+        {
             const int flags = move_flags(move);
             const int gain =
                 flags == EP_CAPTURE ? VALUE[PAWN] : VALUE[type_of(pos.piece_on(move_target(move)))];
             // Delta pruning: even winning this material would not reach alpha.
-            if (best + gain + DELTA_MARGIN < alpha) continue;
+            if (best + gain + DELTA_MARGIN < alpha)
+            {
+                continue;
+            }
             // Captures that lose material on the exchange only make quiescence explode.
             const int attacker = VALUE[type_of(pos.piece_on(move_origin(move)))];
-            if (!(gain >= attacker || see(pos, move) >= 0)) continue;
+            if (!(gain >= attacker || see(pos, move) >= 0))
+            {
+                continue;
+            }
         }
         make(pos, move);
-        if (pos.is_attacked_by(pos.king_square(us), us ^ 1)) {
+        if (pos.is_attacked_by(pos.king_square(us), us ^ 1))
+        {
             unmake(pos, move);
             continue;
         }
@@ -318,16 +472,24 @@ int Searcher::quiescence(Position& pos, int alpha, int beta, int ply) {
         const int score = -quiescence(pos, -beta, -alpha, ply + 1);
         unmake(pos, move);
 
-        if (score > best) {
+        if (score > best)
+        {
             best = score;
-            if (score > alpha) {
+            if (score > alpha)
+            {
                 alpha = score;
-                if (alpha >= beta) break;
+                if (alpha >= beta)
+                {
+                    break;
+                }
             }
         }
     }
 
-    if (in_check && legal == 0) return -MATE + ply;
+    if (in_check && legal == 0)
+    {
+        return -MATE + ply;
+    }
     return best;
 }
 

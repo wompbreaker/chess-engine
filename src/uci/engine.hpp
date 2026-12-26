@@ -15,9 +15,11 @@
 #include "eval/classical.hpp"
 #include "search/searcher.hpp"
 
-namespace ce {
+namespace ce
+{
 
-class UciEngine {
+class UciEngine
+{
 public:
     using Writer = std::function<void(const std::string&)>;
 

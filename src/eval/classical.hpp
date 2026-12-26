@@ -7,11 +7,13 @@
 #include "eval/evaluator.hpp"
 #include "score.hpp"
 
-namespace ce {
+namespace ce
+{
 
 bool is_insufficient_material(const Position& pos);
 
-class ClassicalEvaluator final : public Evaluator {
+class ClassicalEvaluator final : public Evaluator
+{
 public:
     ClassicalEvaluator();
 
@@ -19,7 +21,8 @@ public:
     void reset(const Position&) override;
 
 private:
-    struct PawnEntry {
+    struct PawnEntry
+    {
         Key key = 0;
         Score score;
         bool valid = false;

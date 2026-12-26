@@ -9,7 +9,8 @@
 #include <string>
 #include <string_view>
 
-namespace ce {
+namespace ce
+{
 
 using Bitboard = std::uint64_t;
 using Key = std::uint64_t;
@@ -61,7 +62,8 @@ constexpr int rank_of(Square square) { return square >> 3; }
 constexpr int relative_rank(Color color, Square square) { return (square >> 3) ^ (color * 7); }
 
 // Rights surviving a move that touches each square, as an AND mask.
-inline constexpr std::array<int, SQUARE_NB> CASTLING_MASK = [] {
+inline constexpr std::array<int, SQUARE_NB> CASTLING_MASK = []
+{
     std::array<int, SQUARE_NB> mask{};
     mask.fill(ANY_CASTLING);
     mask[E1] &= ~(WHITE_OO | WHITE_OOO);

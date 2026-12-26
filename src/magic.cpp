@@ -6,9 +6,11 @@
 // are constants so that starting the engine only has to fill the tables.
 #include "bitboard.hpp"
 
-namespace ce {
+namespace ce
+{
 
-namespace {
+namespace
+{
 
 constexpr Bitboard BISHOP_MAGIC[SQUARE_NB] = {
     0x10102002004A1420ULL, 0x8020040400584008ULL, 0x10510800811201C8ULL, 0x5204042080000088ULL,
@@ -55,8 +57,10 @@ Bitboard rook_table[102400];
 using AttackFunction = Bitboard (*)(Square, Bitboard);
 
 void fill(std::array<Magic, SQUARE_NB>& magics, const Bitboard (&factors)[SQUARE_NB],
-          Bitboard* table, AttackFunction scan) {
-    for (Square square = 0; square < SQUARE_NB; ++square) {
+          Bitboard* table, AttackFunction scan)
+{
+    for (Square square = 0; square < SQUARE_NB; ++square)
+    {
         // A piece on the last square of a line blocks nothing, so it is left out.
         const Bitboard edges = ((rank_bb(0) | rank_bb(7)) & ~rank_bb(square >> 3)) |
                                ((FILE_A_BB | FILE_H_BB) & ~file_bb(square & 7));
@@ -65,7 +69,8 @@ void fill(std::array<Magic, SQUARE_NB>& magics, const Bitboard (&factors)[SQUARE
         magics[square] = {mask, factors[square], table, 64 - bits};
 
         Bitboard blockers = 0;
-        do {
+        do
+        {
             table[(blockers * factors[square]) >> (64 - bits)] = scan(square, blockers);
             blockers = (blockers - mask) & mask;  // the next subset of the mask
         } while (blockers);
@@ -75,7 +80,8 @@ void fill(std::array<Magic, SQUARE_NB>& magics, const Bitboard (&factors)[SQUARE
 
 }  // namespace
 
-MagicTables::MagicTables() {
+MagicTables::MagicTables()
+{
     fill(bishop, BISHOP_MAGIC, bishop_table, ray_scan::bishop_attacks);
     fill(rook, ROOK_MAGIC, rook_table, ray_scan::rook_attacks);
 }
