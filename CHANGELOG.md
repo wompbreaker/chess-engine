@@ -26,6 +26,10 @@ The engine still plays exactly as v8.1 did.
 - **A move picker** finds the next move when it is needed instead of sorting the whole list, and
   evaluates an exchange only when its capture comes up. The search visits the same nodes 8 to
   10% faster.
+- **Evaluation** looks up each piece's attacks once instead of twice, and `Position` keeps the
+  material and piece-square total as moves are made. `unmake_move` restores that total and the
+  keys instead of recomputing them. The search visits the same nodes about 20% faster, and perft
+  runs 18% faster.
 
 ### Changed
 - **One engine, at the top level.** `cpp/` became `src/` and `tests/`. The version switches,

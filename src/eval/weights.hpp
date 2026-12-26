@@ -1,7 +1,10 @@
 // Every weight the classical evaluation uses, as (midgame, endgame) centipawns.
 #pragma once
 
+#include <array>
+
 #include "score.hpp"
+#include "types.hpp"
 
 namespace ce::weights {
 
@@ -81,6 +84,20 @@ inline constexpr Score PIECE_VALUE[6] = {{100, 115}, {320, 300}, {335, 320},
                                          {500, 545}, {960, 960}, {0, 0}};
 inline constexpr int PHASE_WEIGHT[6] = {0, 1, 1, 2, 4, 0};
 inline constexpr int TOTAL_PHASE = 24;
+
+// Material plus piece-square value by [piece][square], from White's point of view. Position
+// keeps the running total of these as moves are made.
+inline constexpr auto PLACEMENT = [] {
+    std::array<std::array<Score, SQUARE_NB>, PIECE_NB> table{};
+    for (PieceType type = PAWN; type < PIECE_TYPE_NB; ++type) {
+        for (Square square = 0; square < SQUARE_NB; ++square) {
+            table[make_piece(WHITE, type)][square] = PIECE_VALUE[type] + PSQT[type][square];
+            table[make_piece(BLACK, type)][square] -= PIECE_VALUE[type] + PSQT[type][square ^ 56];
+        }
+    }
+    return table;
+}();
+
 inline constexpr Score ISOLATED_PAWN = {-14, -18};
 inline constexpr Score DOUBLED_PAWN = {-10, -24};
 inline constexpr Score BACKWARD_PAWN = {-8, -12};

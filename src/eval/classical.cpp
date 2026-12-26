@@ -30,10 +30,10 @@ Score rook_file(const Position& pos, Color us, Square square) {
     return {};
 }
 
-// What one side's pieces are worth, and how hard they press the enemy king.
+// Mobility and piece bonuses for one side, and how hard it presses the enemy king. Material and
+// piece-square values are not included: Position keeps those.
 struct PieceTerms {
     Score score;
-    int phase = 0;
     int king_attackers = 0;
     int king_attack_weight = 0;
 };
@@ -43,14 +43,10 @@ void evaluate_type(const Position& pos, Color us, Bitboard mobility_area, Bitboa
                    const Score (&mobility)[N], PieceTerms& terms) {
     const Bitboard occupied = pos.occupied_all();
     const Bitboard king_zone = TABLES.king_zone[pos.king_square(us ^ 1)];
-    const int flip = us == WHITE ? 0 : 56;
 
     Bitboard bb = pos.pieces(us, TYPE);
     while (bb) {
         const Square square = pop_lsb(bb);
-        terms.phase += weights::PHASE_WEIGHT[TYPE];
-        terms.score += weights::PIECE_VALUE[TYPE] + weights::PSQT[TYPE][square ^ flip];
-
         const Bitboard attacks = attacks_of(TYPE, square, occupied);
         const auto count = static_cast<std::size_t>(popcount(attacks & mobility_area));
         terms.score += mobility[std::min(count, N - 1)];
@@ -73,19 +69,12 @@ void evaluate_type(const Position& pos, Color us, Bitboard mobility_area, Bitboa
 
 PieceTerms evaluate_pieces(const Position& pos, Color us) {
     const Color them = us ^ 1;
-    const int flip = us == WHITE ? 0 : 56;
     // Squares attacked by enemy pawns are not real mobility.
     const Bitboard their_pawn_attacks = pawn_attacks_bb(them, pos.pieces(them, PAWN));
     const Bitboard area = ~(pos.occupied(us) | their_pawn_attacks);
     const Bitboard our_pawn_attacks = pawn_attacks_bb(us, pos.pieces(us, PAWN));
 
     PieceTerms terms;
-    for (PieceType type : {PAWN, KING}) {
-        Bitboard bb = pos.pieces(us, type);
-        while (bb) {
-            terms.score += weights::PIECE_VALUE[type] + weights::PSQT[type][pop_lsb(bb) ^ flip];
-        }
-    }
     evaluate_type<KNIGHT>(pos, us, area, our_pawn_attacks, weights::KNIGHT_MOBILITY, terms);
     evaluate_type<BISHOP>(pos, us, area, our_pawn_attacks, weights::BISHOP_MOBILITY, terms);
     evaluate_type<ROOK>(pos, us, area, our_pawn_attacks, weights::ROOK_MOBILITY, terms);
@@ -220,12 +209,12 @@ int ClassicalEvaluator::evaluate(const Position& pos) {
 
     const PieceTerms white = evaluate_pieces(pos, WHITE);
     const PieceTerms black = evaluate_pieces(pos, BLACK);
-    const Score total = white.score - black.score + pawn_structure(pos);
+    const Score total = pos.placement() + white.score - black.score + pawn_structure(pos);
 
     const int white_king = pawn_shield(pos, WHITE, pos.king_square(WHITE)) + king_danger(black);
     const int black_king = pawn_shield(pos, BLACK, pos.king_square(BLACK)) + king_danger(white);
 
-    const int phase = std::min(white.phase + black.phase, weights::TOTAL_PHASE);
+    const int phase = std::min(pos.phase(), weights::TOTAL_PHASE);
     const int score = taper(total.mg() + white_king - black_king, total.eg(), phase);
     return (pos.side_to_move() == WHITE ? score : -score) + weights::TEMPO;
 }
