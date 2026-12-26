@@ -1,0 +1,5 @@
+# Commits that only change formatting, for `git blame` to skip. GitHub reads this file by itself;
+# for a local clone, run: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# style: switch C++ code to Allman braces (#93)
+171a818b79d672aae0e4f671f4774d4398cd0c8f
