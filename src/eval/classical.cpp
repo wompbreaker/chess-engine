@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <cstdlib>
 #include <iterator>
-#include <span>
 
 #include "eval/weights.hpp"
 
@@ -13,21 +12,6 @@ namespace {
 
 // Entries kept by the pawn cache. A pure cache, so this only affects speed.
 constexpr std::size_t PAWN_CACHE_SIZE = 1 << 16;
-
-std::span<const Score> mobility_table(PieceType type) {
-    switch (type) {
-        case KNIGHT: return weights::KNIGHT_MOBILITY;
-        case BISHOP: return weights::BISHOP_MOBILITY;
-        case ROOK: return weights::ROOK_MOBILITY;
-        case QUEEN: return weights::QUEEN_MOBILITY;
-        default: return {};
-    }
-}
-
-void add(Score& total, const Score& term) {
-    total.mg += term.mg;
-    total.eg += term.eg;
-}
 
 bool is_outpost(const Position& pos, Color us, Square square, Bitboard our_pawn_attacks) {
     const int rank = relative_rank(us, square);
@@ -46,45 +30,68 @@ Score rook_file(const Position& pos, Color us, Square square) {
     return {};
 }
 
-// Material, piece-square, mobility and piece bonuses for one side. Returns the phase.
-int evaluate_pieces(const Position& pos, Color us, Score& total) {
-    const Color them = us ^ 1;
-    const Bitboard occupied = pos.occupied_all();
-    const int flip = us == WHITE ? 0 : 56;
+// What one side's pieces are worth, and how hard they press the enemy king.
+struct PieceTerms {
+    Score score;
     int phase = 0;
+    int king_attackers = 0;
+    int king_attack_weight = 0;
+};
 
-    // Squares attacked by enemy pawns are not real mobility.
-    const Bitboard their_pawn_attacks = pawn_attacks_bb(them, pos.pieces(them, PAWN));
-    const Bitboard mobility_area = ~(pos.occupied(us) | their_pawn_attacks);
-    const Bitboard our_pawn_attacks = pawn_attacks_bb(us, pos.pieces(us, PAWN));
+template <PieceType TYPE, std::size_t N>
+void evaluate_type(const Position& pos, Color us, Bitboard mobility_area, Bitboard our_pawn_attacks,
+                   const Score (&mobility)[N], PieceTerms& terms) {
+    const Bitboard occupied = pos.occupied_all();
+    const Bitboard king_zone = TABLES.king_zone[pos.king_square(us ^ 1)];
+    const int flip = us == WHITE ? 0 : 56;
 
-    for (PieceType type = PAWN; type < PIECE_TYPE_NB; ++type) {
-        Bitboard bb = pos.pieces(us, type);
-        const auto mobility = mobility_table(type);
-        while (bb) {
-            const Square square = pop_lsb(bb);
-            phase += weights::PHASE_WEIGHT[type];
-            add(total, weights::PIECE_VALUE[type]);
-            add(total, weights::PSQT[type][square ^ flip]);
+    Bitboard bb = pos.pieces(us, TYPE);
+    while (bb) {
+        const Square square = pop_lsb(bb);
+        terms.phase += weights::PHASE_WEIGHT[TYPE];
+        terms.score += weights::PIECE_VALUE[TYPE] + weights::PSQT[TYPE][square ^ flip];
 
-            if (!mobility.empty()) {
-                const int count = popcount(attacks_of(type, square, occupied) & mobility_area);
-                add(total, mobility[std::min<std::size_t>(count, mobility.size() - 1)]);
-            }
+        const Bitboard attacks = attacks_of(TYPE, square, occupied);
+        const auto count = static_cast<std::size_t>(popcount(attacks & mobility_area));
+        terms.score += mobility[std::min(count, N - 1)];
+        if (const int hits = popcount(attacks & king_zone)) {
+            ++terms.king_attackers;
+            terms.king_attack_weight += weights::KING_ATTACKER_WEIGHT[TYPE] * hits;
+        }
 
-            if ((type == KNIGHT || type == BISHOP) &&
-                is_outpost(pos, us, square, our_pawn_attacks)) {
-                add(total, type == KNIGHT ? weights::KNIGHT_OUTPOST : weights::BISHOP_OUTPOST);
-            }
-
-            if (type == ROOK) {
-                add(total, rook_file(pos, us, square));
-                if (relative_rank(us, square) == 6) add(total, weights::ROOK_ON_SEVENTH);
+        if constexpr (TYPE == KNIGHT || TYPE == BISHOP) {
+            if (is_outpost(pos, us, square, our_pawn_attacks)) {
+                terms.score += TYPE == KNIGHT ? weights::KNIGHT_OUTPOST : weights::BISHOP_OUTPOST;
             }
         }
+        if constexpr (TYPE == ROOK) {
+            terms.score += rook_file(pos, us, square);
+            if (relative_rank(us, square) == 6) terms.score += weights::ROOK_ON_SEVENTH;
+        }
     }
-    if (popcount(pos.pieces(us, BISHOP)) >= 2) add(total, weights::BISHOP_PAIR);
-    return phase;
+}
+
+PieceTerms evaluate_pieces(const Position& pos, Color us) {
+    const Color them = us ^ 1;
+    const int flip = us == WHITE ? 0 : 56;
+    // Squares attacked by enemy pawns are not real mobility.
+    const Bitboard their_pawn_attacks = pawn_attacks_bb(them, pos.pieces(them, PAWN));
+    const Bitboard area = ~(pos.occupied(us) | their_pawn_attacks);
+    const Bitboard our_pawn_attacks = pawn_attacks_bb(us, pos.pieces(us, PAWN));
+
+    PieceTerms terms;
+    for (PieceType type : {PAWN, KING}) {
+        Bitboard bb = pos.pieces(us, type);
+        while (bb) {
+            terms.score += weights::PIECE_VALUE[type] + weights::PSQT[type][pop_lsb(bb) ^ flip];
+        }
+    }
+    evaluate_type<KNIGHT>(pos, us, area, our_pawn_attacks, weights::KNIGHT_MOBILITY, terms);
+    evaluate_type<BISHOP>(pos, us, area, our_pawn_attacks, weights::BISHOP_MOBILITY, terms);
+    evaluate_type<ROOK>(pos, us, area, our_pawn_attacks, weights::ROOK_MOBILITY, terms);
+    evaluate_type<QUEEN>(pos, us, area, our_pawn_attacks, weights::QUEEN_MOBILITY, terms);
+    if (popcount(pos.pieces(us, BISHOP)) >= 2) terms.score += weights::BISHOP_PAIR;
+    return terms;
 }
 
 Score pawns_for(const Position& pos, Color us) {
@@ -102,21 +109,21 @@ Score pawns_for(const Position& pos, Color us) {
         const Bitboard adjacent = TABLES.adjacent_files[square & 7];
 
         if (!(pawns & adjacent)) {
-            add(total, weights::ISOLATED_PAWN);
+            total += weights::ISOLATED_PAWN;
         } else {
             // Backward: no friendly pawn on an adjacent file can defend this one, and an
             // enemy pawn covers the square it would advance to.
             const Bitboard support = pawns & adjacent & ~TABLES.forward_ranks[us][square];
             if (!support && ((their_pawn_attacks >> (square + forward)) & 1)) {
-                add(total, weights::BACKWARD_PAWN);
+                total += weights::BACKWARD_PAWN;
             }
         }
 
-        if (TABLES.forward_file[us][square] & pawns) add(total, weights::DOUBLED_PAWN);
+        if (TABLES.forward_file[us][square] & pawns) total += weights::DOUBLED_PAWN;
 
         if (!(TABLES.passed_pawn_mask[us][square] & their_pawns)) {
-            add(total, weights::PASSED_PAWN[relative_rank(us, square)]);
-            if ((our_pawn_attacks >> square) & 1) add(total, weights::PROTECTED_PASSER);
+            total += weights::PASSED_PAWN[relative_rank(us, square)];
+            if ((our_pawn_attacks >> square) & 1) total += weights::PROTECTED_PASSER;
         }
     }
     return total;
@@ -132,8 +139,8 @@ int pawn_shield(const Position& pos, Color us, Square king) {
     for (int file = std::max(0, king_file - 1); file <= std::min(7, king_file + 1); ++file) {
         Bitboard file_pawns = pawns & file_bb(file);
         if (!file_pawns) {
-            midgame += weights::KING_SHIELD_MISSING.mg;
-            if (!(their_pawns & file_bb(file))) midgame += weights::KING_OPEN_FILE.mg;
+            midgame += weights::KING_SHIELD_MISSING.mg();
+            if (!(their_pawns & file_bb(file))) midgame += weights::KING_OPEN_FILE.mg();
             continue;
         }
         // Distance from the king to its nearest pawn ahead on this file.
@@ -143,14 +150,14 @@ int pawn_shield(const Position& pos, Color us, Square king) {
             if (rank > king_rank) nearest = std::min(nearest, rank);
         }
         if (nearest == 8) {
-            midgame += weights::KING_SHIELD_MISSING.mg;
+            midgame += weights::KING_SHIELD_MISSING.mg();
             continue;
         }
         const int distance = nearest - king_rank;
         if (distance == 2) {
-            midgame += weights::KING_SHIELD_ADVANCED.mg;
+            midgame += weights::KING_SHIELD_ADVANCED.mg();
         } else if (distance >= 3) {
-            midgame += weights::KING_SHIELD_MISSING.mg;
+            midgame += weights::KING_SHIELD_MISSING.mg();
         }
     }
     return midgame;
@@ -162,25 +169,12 @@ constexpr int floor_div(int a, int b) {
     return (a % b != 0 && ((a < 0) != (b < 0))) ? q - 1 : q;
 }
 
-int king_attackers(const Position& pos, Color them, Square king) {
-    const Bitboard zone = TABLES.king_zone[king];
-    const Bitboard occupied = pos.occupied_all();
-    int weight = 0;
-    int attackers = 0;
-    for (PieceType type : {KNIGHT, BISHOP, ROOK, QUEEN}) {
-        Bitboard bb = pos.pieces(them, type);
-        while (bb) {
-            const int hits = popcount(attacks_of(type, pop_lsb(bb), occupied) & zone);
-            if (hits) {
-                ++attackers;
-                weight += weights::KING_ATTACKER_WEIGHT[type] * hits;
-            }
-        }
-    }
-    if (attackers < 2) return 0;  // a single attacker is never a real threat
+// The midgame cost of being attacked, never positive.
+int king_danger(const PieceTerms& attacker) {
+    if (attacker.king_attackers < 2) return 0;  // a single attacker is never a real threat
     constexpr int last = static_cast<int>(std::size(weights::KING_ATTACK_SCALE)) - 1;
-    const int scale = weights::KING_ATTACK_SCALE[std::min(attackers, last)];
-    return floor_div(floor_div(-(weight * scale), 100), 8);
+    const int scale = weights::KING_ATTACK_SCALE[std::min(attacker.king_attackers, last)];
+    return floor_div(floor_div(-(attacker.king_attack_weight * scale), 100), 8);
 }
 
 // Truncates toward zero so a position and its colour mirror score exactly opposite.
@@ -217,35 +211,22 @@ Score ClassicalEvaluator::pawn_structure(const Position& pos) {
     PawnEntry& entry = pawn_cache_[pos.pawn_key() & (PAWN_CACHE_SIZE - 1)];
     if (entry.valid && entry.key == pos.pawn_key()) return entry.score;
 
-    const Score white = pawns_for(pos, WHITE);
-    const Score black = pawns_for(pos, BLACK);
-    entry = {pos.pawn_key(), {white.mg - black.mg, white.eg - black.eg}, true};
+    entry = {pos.pawn_key(), pawns_for(pos, WHITE) - pawns_for(pos, BLACK), true};
     return entry.score;
 }
 
 int ClassicalEvaluator::evaluate(const Position& pos) {
     if (is_insufficient_material(pos)) return 0;
 
-    int midgame = 0;
-    int endgame = 0;
-    int phase = 0;
-    for (Color color : {WHITE, BLACK}) {
-        const int sign = color == WHITE ? 1 : -1;
-        Score pieces;
-        phase += evaluate_pieces(pos, color, pieces);
-        midgame += sign * pieces.mg;
-        endgame += sign * pieces.eg;
+    const PieceTerms white = evaluate_pieces(pos, WHITE);
+    const PieceTerms black = evaluate_pieces(pos, BLACK);
+    const Score total = white.score - black.score + pawn_structure(pos);
 
-        const int shield = pawn_shield(pos, color, pos.king_square(color));
-        midgame += sign * (shield + king_attackers(pos, color ^ 1, pos.king_square(color)));
-    }
+    const int white_king = pawn_shield(pos, WHITE, pos.king_square(WHITE)) + king_danger(black);
+    const int black_king = pawn_shield(pos, BLACK, pos.king_square(BLACK)) + king_danger(white);
 
-    const Score pawns = pawn_structure(pos);
-    midgame += pawns.mg;
-    endgame += pawns.eg;
-
-    phase = std::min(phase, weights::TOTAL_PHASE);
-    const int score = taper(midgame, endgame, phase);
+    const int phase = std::min(white.phase + black.phase, weights::TOTAL_PHASE);
+    const int score = taper(total.mg() + white_king - black_king, total.eg(), phase);
     return (pos.side_to_move() == WHITE ? score : -score) + weights::TEMPO;
 }
 
