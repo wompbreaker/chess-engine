@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import random
 import sys
 import time
@@ -312,3 +313,42 @@ def test_progression_chart_is_written(tmp_path):
     assert tournament.progression_command([str(first), str(second), "--out", str(out)]) == 0
     assert out.stat().st_size > 0
     assert out.with_suffix(".md").read_text(encoding="utf-8").startswith("Elo of each release")
+
+
+def write_part(directory: Path, results: list[str], sha: str = "a") -> Path:
+    """A finished run in which "new" has White in every game."""
+    directory.mkdir()
+    engines = [{"name": "new", "sha256": sha}, {"name": "old", "sha256": "b"}]
+    (directory / "run.json").write_text(json.dumps({"engines": engines}))
+    games = [
+        f'[Event "?"]\n[White "new"]\n[Black "old"]\n[Result "{result}"]\n\n1. e4 {result}\n'
+        for result in results
+    ]
+    (directory / "games.pgn").write_text("\n".join(games))
+    return directory
+
+
+def test_combine_joins_the_parts_of_a_match(tmp_path, capsys):
+    parts = [
+        write_part(tmp_path / "0", ["1-0", "1-0", "1/2-1/2"]),
+        write_part(tmp_path / "1", ["0-1", "1-0"]),
+    ]
+    out = tmp_path / "all"
+    argv = [*map(str, parts), "--sprt", "0", "10", "--out", str(out)]
+    assert tournament.combine_command([*argv, "--games", "5"]) == 0
+    assert "new: 3W 1L 1D" in capsys.readouterr().out
+    assert len(tournament.read_results((out / "games.pgn").read_text())) == 5
+    assert len(json.loads((out / "run.json").read_text())["parts"]) == 2
+    assert "SPRT [0, 10]: continue" in (out / "standings.txt").read_text()
+
+
+def test_combine_reports_missing_games(tmp_path):
+    part = write_part(tmp_path / "0", ["1-0"])
+    argv = [str(part), "--sprt", "0", "10", "--out", str(tmp_path / "all"), "--games", "2"]
+    assert tournament.combine_command(argv) == 1
+
+
+def test_combine_refuses_different_builds(tmp_path):
+    parts = [write_part(tmp_path / "0", ["1-0"]), write_part(tmp_path / "1", ["1-0"], sha="c")]
+    with pytest.raises(SystemExit, match="same engines"):
+        tournament.combine_runs(parts)
