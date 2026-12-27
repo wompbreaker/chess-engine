@@ -10,7 +10,7 @@ why it was needed, and how it was verified.
 ## [Unreleased] — C++ only
 
 Development continues in C++ alone, for strength and speed rather than parity with Python.
-The engine plays as v8.1 did except for the search change and the fix below.
+The engine plays as v8.1 did except for the search changes and the fix below.
 
 ### Stronger search
 - **Reverse futility pruning.** With at most six plies left, a node outside the principal
@@ -20,6 +20,12 @@ The engine plays as v8.1 did except for the search change and the fix below.
   mate suite now needs depth 6 instead of 4. An SPRT with bounds [0, 10] accepted it: +61.5 Elo,
   95% interval [+57, +66], after 15,000 games at 2+0.02 against the previous main (6548 wins,
   4532 draws, 3920 losses).
+- **Futility pruning.** In the same nodes, when the static evaluation is at least 100 centipawns
+  below alpha, quiet moves that give no check are skipped once one move has been searched. In a
+  depth 9 bench, none of about 15,300 sampled skips would have raised alpha in a search without
+  this pruning. Bench goes from 19,045 to 15,848 nodes at the default depth and from 1,255,422 to
+  771,011 at depth 10. The mate suite gives the same results. The effect on strength has not been
+  measured yet.
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same
