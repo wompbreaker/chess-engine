@@ -53,6 +53,7 @@ check_ipo_supported(RESULT CE_IPO_SUPPORTED OUTPUT CE_IPO_ERROR LANGUAGES CXX)
 find_package(Threads REQUIRED)
 
 add_library(chess_core STATIC
+  src/types.cpp
   src/text.cpp
   src/magic.cpp
   src/move.cpp

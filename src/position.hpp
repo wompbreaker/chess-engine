@@ -113,4 +113,7 @@ private:
     std::vector<UndoInfo> history_;
 };
 
+// The castling field of a FEN, e.g. KQkq; - for no rights.
+std::string castling_rights_to_string(int rights);
+
 }  // namespace ce

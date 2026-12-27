@@ -80,15 +80,6 @@ std::int64_t move_counter(const std::string& text)
 
 }  // namespace
 
-std::string square_name(Square square)
-{
-    if (square == NO_SQUARE)
-    {
-        return "-";
-    }
-    return {static_cast<char>('a' + file_of(square)), static_cast<char>('1' + rank_of(square))};
-}
-
 std::string castling_rights_to_string(int rights)
 {
     if (rights == 0)
