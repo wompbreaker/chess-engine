@@ -68,7 +68,7 @@ bool is_tt_cutoff(const TTProbe& entry, int depth, int alpha, int beta)
            (entry.bound == TT_UPPER && entry.score <= alpha);
 }
 
-int bound_of(int score, int alpha, int beta)
+Bound bound_of(int score, int alpha, int beta)
 {
     if (score >= beta)
     {
