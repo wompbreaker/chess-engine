@@ -21,7 +21,7 @@ namespace
 {
 
 // Midgame values for capture ordering and delta pruning, with the king worth nothing.
-constexpr int VALUE[6] = {100, 320, 335, 500, 960, 0};
+constexpr int VALUE[PIECE_TYPE_NB] = {100, 320, 335, 500, 960, 0};
 constexpr int DELTA_MARGIN = 200;
 
 // Pruning on the static evaluation: how far from the leaves, the margin above beta for each ply
@@ -30,18 +30,33 @@ constexpr int EVALUATION_PRUNING_DEPTH = 6;
 constexpr int REVERSE_FUTILITY_MARGIN = 80;
 constexpr int FUTILITY_MARGIN = 100;
 
+constexpr std::uint64_t NODES_PER_CLOCK_CHECK = 2048;
+constexpr int FIFTY_MOVES = 100;  // in plies
+
+// Null-move pruning reduces by the base, plus one for every NULL_MOVE_DEPTH_STEP of depth.
+constexpr int NULL_MOVE_MIN_DEPTH = 3;
+constexpr int NULL_MOVE_BASE = 2;
+constexpr int NULL_MOVE_DEPTH_STEP = 6;
+
+// Late move reductions start at this depth, after this many quiet moves.
+constexpr int LMR_MIN_DEPTH = 3;
+constexpr int LMR_MIN_QUIETS = 3;
+constexpr double LMR_BASE = 0.75;
+constexpr double LMR_DIVISOR = 2.25;
+constexpr int LMR_TABLE_SIZE = 64;
+
 bool is_quiet(Move move) { return !(move_flags(move) & (CAPTURE_BIT | PROMOTION_BIT)); }
 
-// Late move reductions by [depth][quiet moves already tried].
+// Late move reductions by [depth][quiet moves already tried]. The last entry serves all above it.
 const auto REDUCTION = []
 {
-    std::array<std::array<std::uint8_t, 64>, 64> table{};
-    for (int depth = 1; depth < 64; ++depth)
+    std::array<std::array<std::uint8_t, LMR_TABLE_SIZE>, LMR_TABLE_SIZE> table{};
+    for (int depth = 1; depth < LMR_TABLE_SIZE; ++depth)
     {
-        for (int tried = 1; tried < 64; ++tried)
+        for (int tried = 1; tried < LMR_TABLE_SIZE; ++tried)
         {
-            table[depth][tried] =
-                static_cast<std::uint8_t>(0.75 + std::log(depth) * std::log(tried) / 2.25);
+            table[depth][tried] = static_cast<std::uint8_t>(
+                LMR_BASE + std::log(depth) * std::log(tried) / LMR_DIVISOR);
         }
     }
     return table;
@@ -49,7 +64,8 @@ const auto REDUCTION = []
 
 int late_move_reduction(int depth, int quiets_tried, bool is_pv)
 {
-    int reduction = REDUCTION[std::min(depth, 63)][std::min(quiets_tried, 63)];
+    constexpr int last = LMR_TABLE_SIZE - 1;
+    int reduction = REDUCTION[std::min(depth, last)][std::min(quiets_tried, last)];
     if (is_pv)
     {
         reduction -= 1;
@@ -102,7 +118,7 @@ void Searcher::check_limits()
     {
         throw SearchAborted{};
     }
-    if (nodes_ & 2047)
+    if (nodes_ % NODES_PER_CLOCK_CHECK != 0)
     {
         return;
     }
@@ -134,7 +150,7 @@ void Searcher::unwind_to(Position& pos, std::size_t root_ply)
 
 bool Searcher::is_draw(Position& pos) const
 {
-    if (pos.halfmove_clock() >= 100)
+    if (pos.halfmove_clock() >= FIFTY_MOVES)
     {
         // Checkmate on the last move still wins; the search finds it when this returns false.
         const bool mated = pos.in_check() && generate_legal(pos).empty();
@@ -260,7 +276,7 @@ bool Searcher::can_use_null_move(const Position& pos, int depth, int beta, int p
                                  bool in_check) const
 {
     // Passing is unsound in zugzwang, so a side with only pawns and king never passes.
-    if (is_pv || in_check || depth < 3 || ply == 0)
+    if (is_pv || in_check || depth < NULL_MOVE_MIN_DEPTH || ply == 0)
     {
         return false;
     }
@@ -286,7 +302,7 @@ bool Searcher::can_prune_on_evaluation(int depth, int beta, bool is_pv, bool in_
 
 int Searcher::null_move_score(Position& pos, int depth, int beta, int ply)
 {
-    const int reduction = 2 + depth / 6;
+    const int reduction = NULL_MOVE_BASE + depth / NULL_MOVE_DEPTH_STEP;
     pos.make_null_move();
     const int score = -negamax(pos, depth - 1 - reduction, -beta, -beta + 1, ply + 1);
     pos.unmake_null_move();
@@ -417,7 +433,8 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
         }
         else
         {
-            const bool reduce = quiet && depth >= 3 && !in_check && quiets_tried >= 3;
+            const bool reduce =
+                quiet && depth >= LMR_MIN_DEPTH && !in_check && quiets_tried >= LMR_MIN_QUIETS;
             const int reduction = reduce ? late_move_reduction(depth, quiets_tried, is_pv) : 0;
             // Null window first: most moves only need to be shown to be no better.
             score = -negamax(pos, depth - 1 - reduction, -alpha - 1, -alpha, ply + 1);
