@@ -222,10 +222,6 @@ bool Position::en_passant_is_legal(Square ep, Square victim) const
     {
         return false;
     }
-    if (victim < 0 || victim >= SQUARE_NB)
-    {
-        return false;
-    }
 
     const Square king = king_square(us);
     const auto& their = pieces_[them];
@@ -570,8 +566,15 @@ void Position::set_fen(const std::string& fen)
 
     if (ep_square_ != NO_SQUARE)
     {
-        const Square victim = ep_square_ - pawn_push(side_to_move_);
-        if (!en_passant_is_legal(ep_square_, victim))
+        // The pawn to capture has just moved two squares, passing over the en passant square.
+        constexpr int EP_RANK = 5;  // from the capturing side
+        const Color us = side_to_move_;
+        const Square victim = ep_square_ - pawn_push(us);
+        const bool follows_double_push = relative_rank(us, ep_square_) == EP_RANK &&
+                                         board_[victim] == make_piece(us ^ 1, PAWN) &&
+                                         board_[ep_square_] == NO_PIECE &&
+                                         board_[ep_square_ + pawn_push(us)] == NO_PIECE;
+        if (!follows_double_push || !en_passant_is_legal(ep_square_, victim))
         {
             ep_square_ = NO_SQUARE;
         }

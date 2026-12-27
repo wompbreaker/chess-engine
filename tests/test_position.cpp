@@ -112,6 +112,23 @@ TEST(Position, EnPassantSquareKeptOnlyWhenCapturable)
     EXPECT_EQ(pos.ep_square(), NO_SQUARE);
 }
 
+TEST(Position, EnPassantSquareNeedsAPawnThatJustMovedTwoSquares)
+{
+    EXPECT_EQ(Position("4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1").ep_square(), 43);
+    EXPECT_EQ(Position("4k3/8/8/8/3Pp3/8/8/4K3 b - d3 0 1").ep_square(), 19);
+    for (const char* fen : {
+             "4k3/8/8/8/8/3P4/8/4K3 w - e4 0 1",     // not on the sixth rank
+             "4k3/8/8/4P3/8/8/8/4K3 w - d6 0 1",     // nothing to capture
+             "4k3/8/8/3nP3/8/8/8/4K3 w - d6 0 1",    // a knight in the pawn's place
+             "4k3/8/8/3PP3/8/8/8/4K3 w - d6 0 1",    // the side's own pawn
+             "4k3/8/3n4/3pP3/8/8/8/4K3 w - d6 0 1",  // the pawn passed over a piece
+             "4k3/3n4/8/3pP3/8/8/8/4K3 w - d6 0 1",  // its starting square is taken
+         })
+    {
+        EXPECT_EQ(Position(fen).ep_square(), NO_SQUARE) << fen;
+    }
+}
+
 TEST(Position, RejectsInvalidFen)
 {
     for (const char* fen : {
