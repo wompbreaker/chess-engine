@@ -24,8 +24,9 @@ The engine plays as v8.1 did except for the search changes and the fix below.
   below alpha, quiet moves that give no check are skipped once one move has been searched. In a
   depth 9 bench, none of about 15,300 sampled skips would have raised alpha in a search without
   this pruning. Bench goes from 19,045 to 15,848 nodes at the default depth and from 1,255,422 to
-  771,011 at depth 10. The mate suite gives the same results. The effect on strength has not been
-  measured yet.
+  771,011 at depth 10. The mate suite gives the same results. An SPRT with bounds [0, 10]
+  accepted it: +42.5 Elo, 95% interval [+38, +47], after 15,000 games at 2+0.02 against the
+  previous main (6005 wins, 4817 draws, 4178 losses).
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same
