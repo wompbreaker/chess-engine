@@ -19,6 +19,16 @@ namespace
 {
 
 constexpr double INF_TIME = std::numeric_limits<double>::infinity();
+constexpr double MS_PER_SECOND = 1000;
+
+// How a clock is spent. The shares are of the time left, after the move overhead.
+constexpr std::int64_t DEFAULT_MOVES_LEFT = 30;  // assumed when the GUI does not say
+constexpr double INCREMENT_SHARE = 0.75;         // of each increment
+constexpr double MAX_SOFT_SHARE = 0.2;
+constexpr double MAX_HARD_SHARE = 0.5;
+constexpr double HARD_TO_SOFT_RATIO = 4;
+// Starting a new iteration past this share of the soft limit usually means aborting it part-way.
+constexpr double LATEST_START_SHARE = 0.5;
 
 const std::set<std::string> KEYWORDS = {"searchmoves", "ponder", "wtime",     "btime",
                                         "winc",        "binc",   "movestogo", "depth",
@@ -137,7 +147,7 @@ void TimeManager::set_budget()
     if (l.movetime)
     {
         const double budget =
-            static_cast<double>(after_overhead(*l.movetime, l.move_overhead)) / 1000;
+            static_cast<double>(after_overhead(*l.movetime, l.move_overhead)) / MS_PER_SECOND;
         soft_limit_ = hard_limit_ = budget;
         return;
     }
@@ -155,15 +165,14 @@ void TimeManager::set_budget()
         return;
     }
     const std::int64_t increment = side_to_move_ == WHITE ? l.winc : l.binc;
-    const std::int64_t moves_left = l.movestogo.value_or(0) ? *l.movestogo : 30;
+    const std::int64_t moves_left = l.movestogo.value_or(0) ? *l.movestogo : DEFAULT_MOVES_LEFT;
     const double usable = static_cast<double>(after_overhead(*remaining, l.move_overhead));
     double target =
-        usable / static_cast<double>(moves_left) + static_cast<double>(increment) * 0.75;
-    // Never commit more than a fifth of the clock to one move.
-    target = std::min(target, usable * 0.2);
-    const double hard = std::min(usable * 0.5, target * 4);
-    soft_limit_ = std::max(target, 1.0) / 1000;
-    hard_limit_ = std::max(hard, 1.0) / 1000;
+        usable / static_cast<double>(moves_left) + static_cast<double>(increment) * INCREMENT_SHARE;
+    target = std::min(target, usable * MAX_SOFT_SHARE);
+    const double hard = std::min(usable * MAX_HARD_SHARE, target * HARD_TO_SOFT_RATIO);
+    soft_limit_ = std::max(target, 1.0) / MS_PER_SECOND;
+    hard_limit_ = std::max(hard, 1.0) / MS_PER_SECOND;
 }
 
 double TimeManager::elapsed() const
@@ -188,8 +197,7 @@ bool TimeManager::should_start_iteration(int depth)
         return false;
     }
     poll_ponderhit();
-    // Starting a new iteration past half the budget usually means aborting it part-way.
-    return elapsed() < soft_limit_ * 0.5;
+    return elapsed() < soft_limit_ * LATEST_START_SHARE;
 }
 
 bool TimeManager::has_deadline()
