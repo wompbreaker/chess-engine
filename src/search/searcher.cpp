@@ -24,6 +24,10 @@ namespace
 constexpr int VALUE[6] = {100, 320, 335, 500, 960, 0};
 constexpr int DELTA_MARGIN = 200;
 
+// Reverse futility pruning: how far from the leaves, and the margin for each ply left.
+constexpr int REVERSE_FUTILITY_DEPTH = 6;
+constexpr int REVERSE_FUTILITY_MARGIN = 80;
+
 bool is_quiet(Move move) { return !(move_flags(move) & (CAPTURE_BIT | PROMOTION_BIT)); }
 
 // Late move reductions by [depth][quiet moves already tried].
@@ -270,6 +274,12 @@ bool Searcher::can_use_null_move(const Position& pos, int depth, int beta, int p
             pos.pieces(us, QUEEN)) != 0;
 }
 
+bool Searcher::can_use_reverse_futility(int depth, int beta, bool is_pv, bool in_check)
+{
+    // In check the static evaluation says little, and against a mate score it says nothing.
+    return !is_pv && !in_check && depth <= REVERSE_FUTILITY_DEPTH && !is_mate_score(beta);
+}
+
 int Searcher::null_move_score(Position& pos, int depth, int beta, int ply)
 {
     const int reduction = 2 + depth / 6;
@@ -328,6 +338,16 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
     }
 
     const bool in_check = pos.in_check();
+
+    // Reverse futility pruning: this far above beta, the few plies left should not lose the lead.
+    if (can_use_reverse_futility(depth, beta, is_pv, in_check))
+    {
+        const int score = evaluator_.evaluate(pos) - REVERSE_FUTILITY_MARGIN * depth;
+        if (score >= beta)
+        {
+            return score;
+        }
+    }
 
     if (can_use_null_move(pos, depth, beta, ply, is_pv, in_check))
     {
