@@ -24,9 +24,11 @@ namespace
 constexpr int VALUE[6] = {100, 320, 335, 500, 960, 0};
 constexpr int DELTA_MARGIN = 200;
 
-// Reverse futility pruning: how far from the leaves, and the margin for each ply left.
-constexpr int REVERSE_FUTILITY_DEPTH = 6;
+// Pruning on the static evaluation: how far from the leaves, the margin above beta for each ply
+// left, and the margin below alpha at any depth.
+constexpr int EVALUATION_PRUNING_DEPTH = 6;
 constexpr int REVERSE_FUTILITY_MARGIN = 80;
+constexpr int FUTILITY_MARGIN = 100;
 
 bool is_quiet(Move move) { return !(move_flags(move) & (CAPTURE_BIT | PROMOTION_BIT)); }
 
@@ -274,10 +276,10 @@ bool Searcher::can_use_null_move(const Position& pos, int depth, int beta, int p
             pos.pieces(us, QUEEN)) != 0;
 }
 
-bool Searcher::can_use_reverse_futility(int depth, int beta, bool is_pv, bool in_check)
+bool Searcher::can_prune_on_evaluation(int depth, int beta, bool is_pv, bool in_check)
 {
     // In check the static evaluation says little, and against a mate score it says nothing.
-    return !is_pv && !in_check && depth <= REVERSE_FUTILITY_DEPTH && !is_mate_score(beta);
+    return !is_pv && !in_check && depth <= EVALUATION_PRUNING_DEPTH && !is_mate_score(beta);
 }
 
 int Searcher::null_move_score(Position& pos, int depth, int beta, int ply)
@@ -339,13 +341,20 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
 
     const bool in_check = pos.in_check();
 
-    // Reverse futility pruning: this far above beta, the few plies left should not lose the lead.
-    if (can_use_reverse_futility(depth, beta, is_pv, in_check))
+    // The most a quiet move is expected to reach, when that is too little to raise alpha.
+    std::optional<int> futility_score;
+    if (can_prune_on_evaluation(depth, beta, is_pv, in_check))
     {
-        const int score = evaluator_.evaluate(pos) - REVERSE_FUTILITY_MARGIN * depth;
+        const int evaluation = evaluator_.evaluate(pos);
+        // Reverse futility pruning: this far above beta, the lead should survive the plies left.
+        const int score = evaluation - REVERSE_FUTILITY_MARGIN * depth;
         if (score >= beta)
         {
             return score;
+        }
+        if (evaluation + FUTILITY_MARGIN <= alpha)
+        {
+            futility_score = evaluation + FUTILITY_MARGIN;
         }
     }
 
@@ -389,6 +398,15 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
         }
         ++legal;
         const bool quiet = is_quiet(move);
+
+        // Futility pruning: skip quiet moves that cannot make up the gap to alpha. Checks are
+        // searched, and so is everything until one move is known not to lose to a forced mate.
+        if (futility_score && quiet && legal > 1 && !is_mate_score(best) && !pos.in_check())
+        {
+            unmake(pos, move);
+            best = std::max(best, *futility_score);
+            continue;
+        }
 
         int score;
         if (legal == 1)

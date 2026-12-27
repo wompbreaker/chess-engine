@@ -1,7 +1,7 @@
 /**
  * @file searcher.hpp
- * @brief Iterative-deepening negamax with a transposition table, quiescence search, reverse
- * futility pruning, null-move pruning and late move reductions.
+ * @brief Iterative-deepening negamax with a transposition table, quiescence search, futility and
+ * reverse futility pruning, null-move pruning and late move reductions.
  *
  * Node limits are exact, stop signals belong to one search, and an aborted search puts the
  * caller's position back as it was.
@@ -46,7 +46,7 @@ private:
     int quiescence(Position& pos, int alpha, int beta, int ply);
     bool can_use_null_move(const Position& pos, int depth, int beta, int ply, bool is_pv,
                            bool in_check) const;
-    static bool can_use_reverse_futility(int depth, int beta, bool is_pv, bool in_check);
+    static bool can_prune_on_evaluation(int depth, int beta, bool is_pv, bool in_check);
 
     // The score when the side to move passes, from a reduced search.
     int null_move_score(Position& pos, int depth, int beta, int ply);
