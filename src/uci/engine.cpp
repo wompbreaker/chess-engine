@@ -192,7 +192,8 @@ void UciEngine::cmd_uci()
 {
     write("id name chess-engine " CE_VERSION);
     write("id author chess-engine");
-    write("option name Hash type spin default 16 min 1 max 1024");
+    write("option name Hash type spin default " + std::to_string(DEFAULT_HASH_MB) + " min 1 max " +
+          std::to_string(MAX_HASH_MB));
     write("option name Threads type spin default 1 min 1 max 1");
     write("option name Move Overhead type spin default 10 min 0 max 5000");
     write("option name Ponder type check default false");
@@ -229,7 +230,7 @@ void UciEngine::cmd_setoption(const std::vector<std::string>& args)
     {
         // Resizing swaps the table out from under a running search.
         stop_search();
-        hash_mb_ = static_cast<int>(std::clamp<std::int64_t>(*number, 1, 1024));
+        hash_mb_ = static_cast<int>(std::clamp<std::int64_t>(*number, 1, MAX_HASH_MB));
         searcher_.resize_hash(hash_mb_);
     }
     else if (name == "clear hash")
