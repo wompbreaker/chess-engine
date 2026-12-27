@@ -110,7 +110,7 @@ TEST(Uci, BenchNodeCountIsUnchanged)
     Capture out;
     UciEngine engine(out.writer());
     engine.handle("bench");
-    EXPECT_TRUE(out.has_prefix("bench depth 4 nodes 15848 ")) << out.lines().at(4);
+    EXPECT_TRUE(out.has_prefix("bench depth 4 nodes 12771 ")) << out.lines().at(4);
 }
 
 TEST(Uci, InfiniteSearchHoldsBestmoveUntilStop)

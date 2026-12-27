@@ -28,6 +28,12 @@ plays as v8.1 did.
   771,011 at depth 10. The mate suite gives the same results. An SPRT with bounds [0, 10]
   accepted it: +42.5 Elo, 95% interval [+38, +47], after 15,000 games at 2+0.02 against the
   previous main (6005 wins, 4817 draws, 4178 losses).
+- **Late move pruning.** With at most six plies left, outside the principal variation and not in
+  check, a node searches (3 + depth²) / 2 quiet moves and skips the later ones unless they give
+  check. Without this pruning, less than 1% of the quiet moves after those raised alpha in depth
+  10 searches of 400 positions from the last SPRT. Those searches now take 26% less time. Bench
+  goes from 15,848 to 12,771 nodes at the default depth and from 771,011 to 466,152 at depth 10.
+  The mate suite gives the same results. The effect on strength has not been measured yet.
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same

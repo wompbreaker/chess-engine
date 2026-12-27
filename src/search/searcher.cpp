@@ -30,6 +30,9 @@ constexpr int EVALUATION_PRUNING_DEPTH = 6;
 constexpr int REVERSE_FUTILITY_MARGIN = 80;
 constexpr int FUTILITY_MARGIN = 100;
 
+// Late move pruning: how far from the leaves. late_move_limit has the number of moves.
+constexpr int LATE_MOVE_PRUNING_DEPTH = 6;
+
 constexpr std::uint64_t NODES_PER_CLOCK_CHECK = 2048;
 constexpr int FIFTY_MOVES = 100;  // in plies
 
@@ -72,6 +75,9 @@ int late_move_reduction(int depth, int quiets_tried, bool is_pv)
     }
     return std::max(0, std::min(reduction, depth - 2));
 }
+
+// How many quiet moves to try before the rest are skipped: 2, 3, 6, 9, 14 and 19 by depth.
+int late_move_limit(int depth) { return (3 + depth * depth) / 2; }
 
 // Whether a stored result already answers a search of this depth and window.
 bool is_tt_cutoff(const TTProbe& entry, int depth, int alpha, int beta)
@@ -404,6 +410,7 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
     Move best_move = MOVE_NONE;
     int legal = 0;
     int quiets_tried = 0;
+    const bool prune_late_moves = !is_pv && !in_check && depth <= LATE_MOVE_PRUNING_DEPTH;
     const int original_alpha = alpha;
 
     for (Move move = picker.next(); move != MOVE_NONE; move = picker.next())
@@ -417,12 +424,16 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
         ++legal;
         const bool quiet = is_quiet(move);
 
-        // Futility pruning: skip quiet moves that cannot make up the gap to alpha. Checks are
-        // searched, and so is everything until one move is known not to lose to a forced mate.
-        if (futility_score && quiet && legal > 1 && !is_mate_score(best) && !pos.in_check())
+        // Futility pruning skips quiet moves that cannot make up the gap to alpha. Late move
+        // pruning skips those that come after enough others, which the ordering ranks as worse.
+        // Checks are searched, and so is everything until one move is known not to lose to a
+        // forced mate.
+        const bool is_late = prune_late_moves && quiets_tried >= late_move_limit(depth);
+        if ((futility_score || is_late) && quiet && legal > 1 && !is_mate_score(best) &&
+            !pos.in_check())
         {
             unmake(pos, move);
-            best = std::max(best, *futility_score);
+            best = std::max(best, futility_score.value_or(best));
             continue;
         }
 
