@@ -460,13 +460,13 @@ std::pair<Key, Key> Position::compute_keys() const
 
 void Position::parse_placement(const std::string& placement, const std::string& fen)
 {
-    int rank = 7;
+    int rank = LAST_RANK;
     int file = 0;
     for (const char c : placement)
     {
         if (c == '/')
         {
-            if (file != 8)
+            if (file != FILE_NB)
             {
                 throw FenError("FEN rank " + std::to_string(rank + 1) +
                                " does not cover 8 files: " + quoted(fen));
@@ -490,7 +490,7 @@ void Position::parse_placement(const std::string& placement, const std::string& 
                 throw FenError("invalid piece " + quoted(std::string(1, c)) +
                                " in FEN: " + quoted(fen));
             }
-            if (file > 7)
+            if (file >= FILE_NB)
             {
                 throw FenError("FEN rank " + std::to_string(rank + 1) +
                                " overflows: " + quoted(fen));
@@ -499,7 +499,7 @@ void Position::parse_placement(const std::string& placement, const std::string& 
             ++file;
         }
     }
-    if (rank != 0 || file != 8)
+    if (rank != 0 || file != FILE_NB)
     {
         throw FenError("FEN placement does not describe 64 squares: " + quoted(fen));
     }
@@ -597,10 +597,10 @@ void Position::set_fen(const std::string& fen)
 std::string Position::fen() const
 {
     std::string placement;
-    for (int rank = 7; rank >= 0; --rank)
+    for (int rank = LAST_RANK; rank >= 0; --rank)
     {
         int empty = 0;
-        for (int file = 0; file < 8; ++file)
+        for (int file = 0; file < FILE_NB; ++file)
         {
             const Piece piece = board_[make_square(file, rank)];
             if (piece == NO_PIECE)
@@ -632,10 +632,10 @@ std::string Position::fen() const
 std::string Position::to_string() const
 {
     std::string out;
-    for (int rank = 7; rank >= 0; --rank)
+    for (int rank = LAST_RANK; rank >= 0; --rank)
     {
         out += std::to_string(rank + 1);
-        for (int file = 0; file < 8; ++file)
+        for (int file = 0; file < FILE_NB; ++file)
         {
             out += ' ';
             out += PIECE_TO_CHAR[board_[make_square(file, rank)]];
