@@ -234,9 +234,8 @@ bool Position::en_passant_is_legal(Square ep, Square victim) const
 
     while (candidates)
     {
-        const Bitboard low = candidates & (~candidates + 1);
-        candidates ^= low;
-        const Bitboard occupied = (occupied_all_ ^ low ^ victim_bb) | ep_bb;
+        const Bitboard capturer_bb = square_bb(pop_lsb(candidates));
+        const Bitboard occupied = (occupied_all_ ^ capturer_bb ^ victim_bb) | ep_bb;
         if (bishop_attacks(king, occupied) & (their[BISHOP] | their[QUEEN]))
         {
             continue;
@@ -302,7 +301,7 @@ void Position::make_move(Move move)
     if (flags & PROMOTION_BIT)
     {
         remove_piece(target);
-        put_piece(us * PIECE_TYPE_NB + KNIGHT + (flags & PROMOTION_PIECE_MASK), target);
+        put_piece(make_piece(us, KNIGHT + (flags & PROMOTION_PIECE_MASK)), target);
     }
     else if (flags == KING_CASTLE)
     {
