@@ -82,7 +82,7 @@ TEST(Position, RandomGamesKeepStateInStep)
                     move = candidate;
                 }
             }
-            const int flags = move_flags(move);
+            const MoveFlags flags = move_flags(move);
             promotions += (flags & PROMOTION_BIT) != 0;
             castles += flags == KING_CASTLE || flags == QUEEN_CASTLE;
             en_passants += flags == EP_CAPTURE;
@@ -108,7 +108,7 @@ TEST(Position, EnPassantSquareKeptOnlyWhenCapturable)
     EXPECT_EQ(Position("rnbqkbnr/pppp1ppp/8/8/4p3/8/PPPPPPPP/RNBQKBNR b KQkq e3 0 1").ep_square(),
               NO_SQUARE);
     Position pos;
-    pos.make_move(make_move(12, 28, DOUBLE_PUSH));  // e2e4, no black pawn can capture
+    pos.make_move(encode_move(12, 28, DOUBLE_PUSH));  // e2e4, no black pawn can capture
     EXPECT_EQ(pos.ep_square(), NO_SQUARE);
 }
 

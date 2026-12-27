@@ -267,7 +267,7 @@ void Position::make_move(Move move)
 {
     const Square origin = move_origin(move);
     const Square target = move_target(move);
-    const int flags = move_flags(move);
+    const MoveFlags flags = move_flags(move);
     const Color us = side_to_move_;
     const Piece moving = board_[origin];
 
@@ -302,7 +302,7 @@ void Position::make_move(Move move)
     if (flags & PROMOTION_BIT)
     {
         remove_piece(target);
-        put_piece(us * PIECE_TYPE_NB + KNIGHT + (flags & 3), target);
+        put_piece(us * PIECE_TYPE_NB + KNIGHT + (flags & PROMOTION_PIECE_MASK), target);
     }
     else if (flags == KING_CASTLE)
     {
@@ -356,7 +356,7 @@ void Position::unmake_move()
     const Move move = undo.move;
     const Square origin = move_origin(move);
     const Square target = move_target(move);
-    const int flags = move_flags(move);
+    const MoveFlags flags = move_flags(move);
 
     const Color us = side_to_move_ ^ 1;
     side_to_move_ = us;

@@ -22,10 +22,10 @@ constexpr Square CASTLING_KING_TO[2][2] = {{G1, C1}, {G8, C8}};
 
 void add_promotions(MoveList& moves, Square origin, Square target, bool capture)
 {
-    const int base = capture ? PROMO_CAPTURE_KNIGHT : PROMO_KNIGHT;
+    const MoveFlags base = capture ? PROMO_CAPTURE_KNIGHT : PROMO_KNIGHT;
     for (int i = 0; i < 4; ++i)
     {
-        moves.push(make_move(origin, target, base + i));
+        moves.push(encode_move(origin, target, base + i));
     }
 }
 
@@ -69,7 +69,7 @@ void generate_pawn_captures_and_promotions(const Position& pos, MoveList& moves,
         while (plain)
         {
             const Square target = pop_lsb(plain);
-            moves.push(make_move(target + delta, target, CAPTURE));
+            moves.push(encode_move(target + delta, target, CAPTURE));
         }
     }
 
@@ -79,7 +79,7 @@ void generate_pawn_captures_and_promotions(const Position& pos, MoveList& moves,
         Bitboard attackers = TABLES.pawn[us ^ 1][ep] & pawns;
         while (attackers)
         {
-            moves.push(make_move(pop_lsb(attackers), ep, EP_CAPTURE));
+            moves.push(encode_move(pop_lsb(attackers), ep, EP_CAPTURE));
         }
     }
 
@@ -104,12 +104,12 @@ void generate_pawn_quiet_moves(const Position& pos, MoveList& moves, Color us, B
     while (quiet_pushes)
     {
         const Square target = pop_lsb(quiet_pushes);
-        moves.push(make_move(target + back, target));
+        moves.push(encode_move(target + back, target));
     }
     while (doubles)
     {
         const Square target = pop_lsb(doubles);
-        moves.push(make_move(target + 2 * back, target, DOUBLE_PUSH));
+        moves.push(encode_move(target + 2 * back, target, DOUBLE_PUSH));
     }
 }
 
@@ -135,7 +135,7 @@ void add_piece_moves(MoveList& moves, Square origin, Bitboard targets, Bitboard 
         const Square target = lsb(targets);
         const Bitboard low = square_bb(target);
         targets ^= low;
-        moves.push(make_move(origin, target, (low & them_bb) ? CAPTURE : QUIET));
+        moves.push(encode_move(origin, target, (low & them_bb) ? CAPTURE : QUIET));
     }
 }
 
@@ -200,7 +200,7 @@ void generate_castling(const Position& pos, MoveList& moves)
         {
             continue;
         }
-        moves.push(make_move(king, king_to, index == 0 ? KING_CASTLE : QUEEN_CASTLE));
+        moves.push(encode_move(king, king_to, index == 0 ? KING_CASTLE : QUEEN_CASTLE));
     }
 }
 

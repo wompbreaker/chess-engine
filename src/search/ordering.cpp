@@ -163,10 +163,10 @@ MoveScore OrderingTables::score(const Position& pos, Move move, int ply, Move tt
         return {TT_MOVE_SCORE};
     }
 
-    const int flags = move_flags(move);
+    const MoveFlags flags = move_flags(move);
     if (flags & PROMOTION_BIT)
     {
-        return {PROMOTION_SCORE + SEE_VALUE[KNIGHT + (flags & 3)]};
+        return {PROMOTION_SCORE + SEE_VALUE[KNIGHT + (flags & PROMOTION_PIECE_MASK)]};
     }
 
     if (flags & CAPTURE_BIT)
