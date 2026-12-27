@@ -234,6 +234,19 @@ TEST(Search, NeverPassesTwiceInARow)
     EXPECT_EQ(evaluator.double_passes, 0u);
 }
 
+TEST(Search, MateOnTheLastMoveBeatsTheFiftyMoveRule)
+{
+    for (const int d : {1, 3})
+    {
+        const auto mate = search("7k/8/6K1/8/8/8/8/R7 w - - 99 80", depth(d));
+        EXPECT_EQ(move_to_uci(mate.best_move), "a1a8");
+        EXPECT_EQ(mate.score, MATE - 1);
+    }
+    // The same check, but the king can step to h7.
+    const auto check = search("7k/8/5K2/8/8/8/8/R7 w - - 99 80", depth(3));
+    EXPECT_EQ(check.score, DRAW);
+}
+
 // Time left on a clock helps later moves, but what is left of a movetime is lost.
 TEST(TimeManager, OnlyAClockKeepsTimeBack)
 {

@@ -132,11 +132,13 @@ void Searcher::unwind_to(Position& pos, std::size_t root_ply)
     }
 }
 
-bool Searcher::is_draw(const Position& pos) const
+bool Searcher::is_draw(Position& pos) const
 {
     if (pos.halfmove_clock() >= 100)
     {
-        return true;
+        // Checkmate on the last move still wins; the search finds it when this returns false.
+        const bool mated = pos.in_check() && generate_legal(pos).empty();
+        return !mated;
     }
     if (is_insufficient_material(pos))
     {

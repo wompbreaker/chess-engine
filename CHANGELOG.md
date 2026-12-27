@@ -65,6 +65,8 @@ plays as v8.1 did.
 - **The Python engine moved to `python/`** and is frozen.
 - **`go movetime` uses all of its time.** It used to start no new depth after half of it, as on
   a clock, although the rest was lost.
+- **Checkmate beats the fifty-move rule** when it comes on the last move, as the rules say. The
+  search used to call it a draw.
 - **Tables are ordinary C++.** They are no longer generated from Python. The weights are in
   `src/eval/weights.hpp`, and late move reductions come from their formula.
 - **Input handling no longer imitates Python:** plainer error messages and strict decimal

@@ -55,7 +55,7 @@ private:
 
     void check_limits();
     void unwind_to(Position& pos, std::size_t root_ply);
-    bool is_draw(const Position& pos) const;
+    bool is_draw(Position& pos) const;
     void update_pv(int ply, Move move);
     std::vector<Move> collect_pv() const;
     std::vector<Move> legal_root_moves(Position& pos, const SearchLimits& limits);
