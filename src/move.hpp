@@ -12,8 +12,6 @@
 
 namespace ce
 {
-// bit:  15 14 13 12 | 11 10 9 8 7 6 | 5 4 3 2 1 0
-//          flags    |    target     |   origin
 
 // type of move (4-bit flags)
 using MoveFlags = int;
@@ -40,6 +38,8 @@ inline constexpr MoveFlags PROMOTION_PIECE_MASK = 3;  // 0011
 
 inline constexpr Move MOVE_NONE = 0;  // no move
 
+// bit:  15 14 13 12 | 11 10 9 8 7 6 | 5 4 3 2 1 0
+//          flags    |    target     |   origin
 inline constexpr int SQUARE_BITS = 6;
 inline constexpr int SQUARE_MASK = (1 << SQUARE_BITS) - 1;  // 111111
 inline constexpr int TARGET_SHIFT = SQUARE_BITS;
