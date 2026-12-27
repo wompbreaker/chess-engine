@@ -17,7 +17,7 @@ std::string move_to_uci(Move move)
     std::string text = square_name(move_origin(move)) + square_name(move_target(move));
     if (move_flags(move) & PROMOTION_BIT)
     {
-        text += "nbrq"[move_flags(move) & 3];
+        text += "nbrq"[move_flags(move) & PROMOTION_PIECE_MASK];
     }
     return text;
 }

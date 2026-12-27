@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <thread>
 #include <vector>
 
 #include "eval/classical.hpp"
@@ -231,4 +232,41 @@ TEST(Search, NeverPassesTwiceInARow)
     searcher.search(pos, depth(9), {}, SearchSignals{});
     EXPECT_GT(evaluator.passes, 0u);
     EXPECT_EQ(evaluator.double_passes, 0u);
+}
+
+TEST(Search, MateOnTheLastMoveBeatsTheFiftyMoveRule)
+{
+    for (const int d : {1, 3})
+    {
+        const auto mate = search("7k/8/6K1/8/8/8/8/R7 w - - 99 80", depth(d));
+        EXPECT_EQ(move_to_uci(mate.best_move), "a1a8");
+        EXPECT_EQ(mate.score, MATE - 1);
+    }
+    // The same check, but the king can step to h7.
+    const auto check = search("7k/8/5K2/8/8/8/8/R7 w - - 99 80", depth(3));
+    EXPECT_EQ(check.score, DRAW);
+}
+
+// Time left on a clock helps later moves, but what is left of a movetime is lost.
+TEST(TimeManager, OnlyAClockKeepsTimeBack)
+{
+    SearchLimits movetime;
+    movetime.movetime = 1000;
+    movetime.move_overhead = 0;
+    SearchLimits clock;
+    clock.wtime = 5000;
+    clock.movestogo = 5;  // a soft limit of one second too
+    clock.move_overhead = 0;
+    TimeManager fixed(movetime, WHITE, nullptr);
+    TimeManager saving(clock, WHITE, nullptr);
+    EXPECT_TRUE(fixed.should_start_iteration(1));
+    EXPECT_TRUE(saving.should_start_iteration(1));
+
+    std::this_thread::sleep_for(std::chrono::milliseconds(600));
+    EXPECT_TRUE(fixed.should_start_iteration(2));
+    EXPECT_FALSE(saving.should_start_iteration(2));
+
+    std::this_thread::sleep_for(std::chrono::milliseconds(500));
+    EXPECT_FALSE(fixed.should_start_iteration(3));
+    EXPECT_TRUE(fixed.should_stop());
 }

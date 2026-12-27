@@ -73,8 +73,11 @@ Bitboard ray_attacks(int direction, Square square, Bitboard occupied)
 }
 
 // One entry per blocker set, summed over all squares.
-Bitboard bishop_table[5248];
-Bitboard rook_table[102400];
+constexpr std::size_t BISHOP_TABLE_SIZE = 5248;
+constexpr std::size_t ROOK_TABLE_SIZE = 102400;
+
+Bitboard bishop_table[BISHOP_TABLE_SIZE];
+Bitboard rook_table[ROOK_TABLE_SIZE];
 
 using AttackFunction = Bitboard (*)(Square, Bitboard);
 
@@ -84,16 +87,17 @@ void fill(std::array<Magic, SQUARE_NB>& magics, const Bitboard (&factors)[SQUARE
     for (Square square = 0; square < SQUARE_NB; ++square)
     {
         // A piece on the last square of a line blocks nothing, so it is left out.
-        const Bitboard edges = ((rank_bb(0) | rank_bb(7)) & ~rank_bb(rank_of(square))) |
+        const Bitboard edges = ((rank_bb(0) | rank_bb(LAST_RANK)) & ~rank_bb(rank_of(square))) |
                                ((FILE_A_BB | FILE_H_BB) & ~file_bb(file_of(square)));
         const Bitboard mask = scan(square, 0) & ~edges;
         const int bits = popcount(mask);
-        magics[square] = {mask, factors[square], table, 64 - bits};
+        const int shift = SQUARE_NB - bits;  // leaves only the top `bits` bits of the product
+        magics[square] = {mask, factors[square], table, shift};
 
         Bitboard blockers = 0;
         do
         {
-            table[(blockers * factors[square]) >> (64 - bits)] = scan(square, blockers);
+            table[(blockers * factors[square]) >> shift] = scan(square, blockers);
             blockers = (blockers - mask) & mask;  // the next subset of the mask
         } while (blockers);
         table += std::size_t{1} << bits;

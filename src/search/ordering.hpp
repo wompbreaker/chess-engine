@@ -15,7 +15,7 @@ namespace ce
 {
 
 // Midgame values for exchange arithmetic, with the king effectively priceless.
-inline constexpr int SEE_VALUE[6] = {100, 320, 335, 500, 960, 20000};
+inline constexpr int SEE_VALUE[PIECE_TYPE_NB] = {100, 320, 335, 500, 960, 20000};
 
 int see(const Position& pos, Move move);
 

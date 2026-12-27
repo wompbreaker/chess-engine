@@ -18,6 +18,9 @@ namespace
 {
 
 constexpr std::uint64_t MOVE_MASK = 0xFFFF;
+constexpr std::uint64_t SCORE_MASK = 0xFFFF;
+constexpr std::uint64_t BOUND_MASK = 0x3;
+constexpr std::uint64_t DEPTH_MASK = 0xFF;
 constexpr int SCORE_SHIFT = 16;
 constexpr int SCORE_OFFSET = 1 << 15;
 constexpr int BOUND_SHIFT = 32;
@@ -52,7 +55,7 @@ int from_tt_score(int score, int ply)
     return score;
 }
 
-int depth_of(std::uint64_t data) { return static_cast<int>((data >> DEPTH_SHIFT) & 0xFF); }
+int depth_of(std::uint64_t data) { return static_cast<int>((data >> DEPTH_SHIFT) & DEPTH_MASK); }
 
 }  // namespace
 
@@ -83,16 +86,16 @@ std::optional<TTProbe> TranspositionTable::probe(Key key, int ply) const
     {
         return std::nullopt;
     }
-    const int score = static_cast<int>((entry.data >> SCORE_SHIFT) & 0xFFFF) - SCORE_OFFSET;
+    const int score = static_cast<int>((entry.data >> SCORE_SHIFT) & SCORE_MASK) - SCORE_OFFSET;
     return TTProbe{depth_of(entry.data), from_tt_score(score, ply),
-                   static_cast<int>((entry.data >> BOUND_SHIFT) & 0x3),
+                   static_cast<Bound>((entry.data >> BOUND_SHIFT) & BOUND_MASK),
                    static_cast<Move>(entry.data & MOVE_MASK)};
 }
 
-void TranspositionTable::store(Key key, int ply, int depth, int score, int bound, Move move)
+void TranspositionTable::store(Key key, int ply, int depth, int score, Bound bound, Move move)
 {
     const int stored_score = to_tt_score(score, ply);
-    assert(depth >= 0 && depth <= 0xFF);
+    assert(depth >= 0 && depth <= static_cast<int>(DEPTH_MASK));
     assert(stored_score >= -SCORE_OFFSET && stored_score < SCORE_OFFSET);
     Entry& entry = entries_[key & mask_];
     const std::uint64_t existing = entry.data;

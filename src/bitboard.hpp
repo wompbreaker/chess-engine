@@ -18,9 +18,10 @@ namespace ce
 constexpr Bitboard square_bb(Square square) { return Bitboard{1} << square; }
 constexpr int popcount(Bitboard bb) { return std::popcount(bb); }
 constexpr Square lsb(Bitboard bb) { return std::countr_zero(bb); }
-constexpr Square msb(Bitboard bb) { return 63 - std::countl_zero(bb); }
+constexpr Square msb(Bitboard bb) { return SQUARE_NB - 1 - std::countl_zero(bb); }
 
-inline Square pop_lsb(Bitboard& bb)
+// Removes the lowest square from `bb` and returns it.
+constexpr Square pop_lsb(Bitboard& bb)
 {
     const Square square = lsb(bb);
     bb &= bb - 1;
@@ -28,21 +29,24 @@ inline Square pop_lsb(Bitboard& bb)
 }
 
 inline constexpr Bitboard FILE_A_BB = 0x0101010101010101ULL;
-inline constexpr Bitboard FILE_H_BB = FILE_A_BB << 7;
+inline constexpr Bitboard FILE_H_BB = FILE_A_BB << (FILE_NB - 1);
 inline constexpr Bitboard NOT_FILE_A = ~FILE_A_BB;
 inline constexpr Bitboard NOT_FILE_H = ~FILE_H_BB;
+inline constexpr Bitboard RANK_1_BB = 0xFF;
 
 constexpr Bitboard file_bb(int file) { return FILE_A_BB << file; }
-constexpr Bitboard rank_bb(int rank) { return Bitboard{0xFF} << (8 * rank); }
+constexpr Bitboard rank_bb(int rank) { return RANK_1_BB << (FILE_NB * rank); }
 
-constexpr Bitboard north(Bitboard bb) { return bb << 8; }
-constexpr Bitboard south(Bitboard bb) { return bb >> 8; }
+// One step for every piece at once: FILE_NB squares per rank, one per file. Sideways steps first
+// drop the pieces on the edge file, which would otherwise wrap around the board.
+constexpr Bitboard north(Bitboard bb) { return bb << FILE_NB; }
+constexpr Bitboard south(Bitboard bb) { return bb >> FILE_NB; }
 constexpr Bitboard east(Bitboard bb) { return (bb & NOT_FILE_H) << 1; }
 constexpr Bitboard west(Bitboard bb) { return (bb & NOT_FILE_A) >> 1; }
-constexpr Bitboard north_east(Bitboard bb) { return (bb & NOT_FILE_H) << 9; }
-constexpr Bitboard north_west(Bitboard bb) { return (bb & NOT_FILE_A) << 7; }
-constexpr Bitboard south_east(Bitboard bb) { return (bb & NOT_FILE_H) >> 7; }
-constexpr Bitboard south_west(Bitboard bb) { return (bb & NOT_FILE_A) >> 9; }
+constexpr Bitboard north_east(Bitboard bb) { return (bb & NOT_FILE_H) << (FILE_NB + 1); }
+constexpr Bitboard north_west(Bitboard bb) { return (bb & NOT_FILE_A) << (FILE_NB - 1); }
+constexpr Bitboard south_east(Bitboard bb) { return (bb & NOT_FILE_H) >> (FILE_NB - 1); }
+constexpr Bitboard south_west(Bitboard bb) { return (bb & NOT_FILE_A) >> (FILE_NB + 1); }
 
 enum Direction
 {
@@ -55,15 +59,16 @@ enum Direction
     WEST,
     NORTH_WEST
 };
+inline constexpr int DIRECTION_NB = 8;
 
 struct Tables
 {
-    std::array<std::array<Bitboard, SQUARE_NB>, 8> ray{};
+    std::array<std::array<Bitboard, SQUARE_NB>, DIRECTION_NB> ray{};
     std::array<std::array<Bitboard, SQUARE_NB>, SQUARE_NB> between{};
     std::array<Bitboard, SQUARE_NB> knight{};
     std::array<Bitboard, SQUARE_NB> king{};
     std::array<std::array<Bitboard, SQUARE_NB>, COLOR_NB> pawn{};
-    std::array<Bitboard, 8> adjacent_files{};
+    std::array<Bitboard, FILE_NB> adjacent_files{};
     std::array<std::array<Bitboard, SQUARE_NB>, COLOR_NB> forward_ranks{};
     std::array<std::array<Bitboard, SQUARE_NB>, COLOR_NB> passed_pawn_mask{};
     std::array<std::array<Bitboard, SQUARE_NB>, COLOR_NB> forward_file{};
@@ -73,16 +78,19 @@ struct Tables
 namespace detail
 {
 
+// Kings and knights both have eight steps, given as {files, ranks}.
+inline constexpr int STEP_NB = 8;
+
 constexpr Bitboard step_table_entry(Square square, const int (*steps)[2])
 {
     Bitboard bb = 0;
     const int file = file_of(square);
     const int rank = rank_of(square);
-    for (int i = 0; i < 8; ++i)
+    for (int i = 0; i < STEP_NB; ++i)
     {
         const int to_file = file + steps[i][0];
         const int to_rank = rank + steps[i][1];
-        if (to_file >= 0 && to_file < 8 && to_rank >= 0 && to_rank < 8)
+        if (to_file >= 0 && to_file < FILE_NB && to_rank >= 0 && to_rank < RANK_NB)
         {
             bb |= square_bb(make_square(to_file, to_rank));
         }
@@ -92,19 +100,19 @@ constexpr Bitboard step_table_entry(Square square, const int (*steps)[2])
 
 constexpr Tables build_tables()
 {
-    constexpr int direction_steps[8][2] = {{0, 1},  {1, 1},   {1, 0},  {1, -1},
-                                           {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
-    constexpr int knight_steps[8][2] = {{1, 2},   {2, 1},   {2, -1}, {1, -2},
-                                        {-1, -2}, {-2, -1}, {-2, 1}, {-1, 2}};
+    constexpr int direction_steps[DIRECTION_NB][2] = {{0, 1},  {1, 1},   {1, 0},  {1, -1},
+                                                      {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
+    constexpr int knight_steps[STEP_NB][2] = {{1, 2},   {2, 1},   {2, -1}, {1, -2},
+                                              {-1, -2}, {-2, -1}, {-2, 1}, {-1, 2}};
     Tables t{};
-    for (int direction = 0; direction < 8; ++direction)
+    for (int direction = 0; direction < DIRECTION_NB; ++direction)
     {
         for (Square square = 0; square < SQUARE_NB; ++square)
         {
             Bitboard bb = 0;
             int file = file_of(square) + direction_steps[direction][0];
             int rank = rank_of(square) + direction_steps[direction][1];
-            while (file >= 0 && file < 8 && rank >= 0 && rank < 8)
+            while (file >= 0 && file < FILE_NB && rank >= 0 && rank < RANK_NB)
             {
                 bb |= square_bb(make_square(file, rank));
                 file += direction_steps[direction][0];
@@ -115,14 +123,13 @@ constexpr Tables build_tables()
     }
     for (Square a = 0; a < SQUARE_NB; ++a)
     {
-        for (int direction = 0; direction < 8; ++direction)
+        for (int direction = 0; direction < DIRECTION_NB; ++direction)
         {
             const Bitboard ray = t.ray[direction][a];
             Bitboard walk = ray;
             while (walk)
             {
-                const Square b = std::countr_zero(walk);
-                walk &= walk - 1;
+                const Square b = pop_lsb(walk);
                 t.between[a][b] = ray & ~t.ray[direction][b] & ~square_bb(b);
             }
         }
@@ -137,17 +144,17 @@ constexpr Tables build_tables()
         t.king_zone[square] = north(bb) | south(bb) | east(bb) | west(bb) | north_east(bb) |
                               north_west(bb) | south_east(bb) | south_west(bb) | bb;
     }
-    for (int file = 0; file < 8; ++file)
+    for (int file = 0; file < FILE_NB; ++file)
     {
         t.adjacent_files[file] =
-            (file > 0 ? file_bb(file - 1) : 0) | (file < 7 ? file_bb(file + 1) : 0);
+            (file > 0 ? file_bb(file - 1) : 0) | (file < FILE_NB - 1 ? file_bb(file + 1) : 0);
     }
     for (Square square = 0; square < SQUARE_NB; ++square)
     {
         const int rank = rank_of(square);
         const int file = file_of(square);
         Bitboard white_ahead = 0;
-        for (int r = rank + 1; r < 8; ++r)
+        for (int r = rank + 1; r < RANK_NB; ++r)
         {
             white_ahead |= rank_bb(r);
         }

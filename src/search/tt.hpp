@@ -15,15 +15,18 @@
 namespace ce
 {
 
-inline constexpr int TT_EXACT = 0;
-inline constexpr int TT_LOWER = 1;
-inline constexpr int TT_UPPER = 2;
+// How a stored score relates to the real one: equal to it, at most it, or at least it.
+using Bound = int;
+
+inline constexpr Bound TT_EXACT = 0;
+inline constexpr Bound TT_LOWER = 1;
+inline constexpr Bound TT_UPPER = 2;
 
 struct TTProbe
 {
     int depth;
     int score;
-    int bound;
+    Bound bound;
     Move move;
 };
 
@@ -36,7 +39,7 @@ public:
     void clear();
     void new_search() { generation_ = (generation_ + 1) & GENERATION_MASK; }
     std::optional<TTProbe> probe(Key key, int ply) const;
-    void store(Key key, int ply, int depth, int score, int bound, Move move);
+    void store(Key key, int ply, int depth, int score, Bound bound, Move move);
     int hashfull() const;
     std::size_t entry_count() const { return entries_.size(); }
 

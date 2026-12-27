@@ -6,7 +6,6 @@
 #include "eval/classical.hpp"
 
 #include <algorithm>
-#include <cstdlib>
 #include <iterator>
 
 #include "eval/weights.hpp"
@@ -20,14 +19,19 @@ namespace
 // Entries kept by the pawn cache. A pure cache, so this only affects speed.
 constexpr std::size_t PAWN_CACHE_SIZE = 1 << 16;
 
+// Ranks as relative_rank counts them, so 0 is a side's own back rank.
+constexpr int FIRST_OUTPOST_RANK = 3;
+constexpr int LAST_OUTPOST_RANK = 5;
+constexpr int SEVENTH_RANK = 6;
+
 bool is_outpost(const Position& pos, Color us, Square square, Bitboard our_pawn_attacks)
 {
     const int rank = relative_rank(us, square);
-    if (rank < 3 || rank > 5)
+    if (rank < FIRST_OUTPOST_RANK || rank > LAST_OUTPOST_RANK)
     {
         return false;
     }
-    if (!((our_pawn_attacks >> square) & 1))
+    if (!(our_pawn_attacks & square_bb(square)))
     {
         return false;
     }
@@ -89,7 +93,7 @@ void evaluate_type(const Position& pos, Color us, Bitboard mobility_area, Bitboa
         if constexpr (TYPE == ROOK)
         {
             terms.score += rook_file(pos, us, square);
-            if (relative_rank(us, square) == 6)
+            if (relative_rank(us, square) == SEVENTH_RANK)
             {
                 terms.score += weights::ROOK_ON_SEVENTH;
             }
@@ -142,7 +146,7 @@ Score pawns_for(const Position& pos, Color us)
             // Backward: no friendly pawn on an adjacent file can defend this one, and an
             // enemy pawn covers the square it would advance to.
             const Bitboard support = pawns & adjacent & ~TABLES.forward_ranks[us][square];
-            if (!support && ((their_pawn_attacks >> (square + forward)) & 1))
+            if (!support && (their_pawn_attacks & square_bb(square + forward)))
             {
                 total += weights::BACKWARD_PAWN;
             }
@@ -156,7 +160,7 @@ Score pawns_for(const Position& pos, Color us)
         if (!(TABLES.passed_pawn_mask[us][square] & their_pawns))
         {
             total += weights::PASSED_PAWN[relative_rank(us, square)];
-            if ((our_pawn_attacks >> square) & 1)
+            if (our_pawn_attacks & square_bb(square))
             {
                 total += weights::PROTECTED_PASSER;
             }
@@ -173,7 +177,8 @@ int pawn_shield(const Position& pos, Color us, Square king)
     const int king_rank = relative_rank(us, king);
 
     int midgame = 0;
-    for (int file = std::max(0, king_file - 1); file <= std::min(7, king_file + 1); ++file)
+    for (int file = std::max(0, king_file - 1); file <= std::min(FILE_NB - 1, king_file + 1);
+         ++file)
     {
         Bitboard file_pawns = pawns & file_bb(file);
         if (!file_pawns)
@@ -186,7 +191,7 @@ int pawn_shield(const Position& pos, Color us, Square king)
             continue;
         }
         // Distance from the king to its nearest pawn ahead on this file.
-        int nearest = 8;
+        int nearest = RANK_NB;  // past the board: no pawn ahead
         while (file_pawns)
         {
             const int rank = relative_rank(us, pop_lsb(file_pawns));
@@ -195,7 +200,7 @@ int pawn_shield(const Position& pos, Color us, Square king)
                 nearest = std::min(nearest, rank);
             }
         }
-        if (nearest == 8)
+        if (nearest == RANK_NB)
         {
             midgame += weights::KING_SHIELD_MISSING.mg();
             continue;
@@ -232,12 +237,11 @@ int king_danger(const PieceTerms& attacker)
     return floor_div(floor_div(-(attacker.king_attack_weight * scale), 100), 8);
 }
 
-// Truncates toward zero so a position and its colour mirror score exactly opposite.
+// The division truncates toward zero, so a position and its colour mirror score exactly opposite.
 int taper(int midgame, int endgame, int phase)
 {
     const int total = midgame * phase + endgame * (weights::TOTAL_PHASE - phase);
-    const int magnitude = std::abs(total) / weights::TOTAL_PHASE;
-    return total >= 0 ? magnitude : -magnitude;
+    return total / weights::TOTAL_PHASE;
 }
 
 }  // namespace

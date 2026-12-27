@@ -18,6 +18,8 @@ constexpr int PROMOTION_SCORE = 1 << 23;
 constexpr int GOOD_CAPTURE = 1 << 22;
 constexpr int KILLER = 1 << 21;
 constexpr int BAD_CAPTURE = -(1 << 22);
+// Captures are ranked by the victim first; the capturing piece decides between equal victims.
+constexpr int VICTIM_WEIGHT = 16;
 // Keeps the history table from saturating and drowning out newer information.
 constexpr int HISTORY_MAX = 1 << 20;
 
@@ -90,8 +92,9 @@ int see(const Position& pos, Move move)
         captured_value = victim == NO_PIECE ? 0 : SEE_VALUE[type_of(victim)];
     }
 
-    // At most 32 pieces can take part, plus the initial capture.
-    std::array<int, 40> gains{};
+    // More than the 32 pieces that could take part.
+    constexpr int MAX_CAPTURES = 40;
+    std::array<int, MAX_CAPTURES> gains{};
     gains[0] = captured_value;
     int on_square = SEE_VALUE[type_of(pos.piece_on(origin))];
     Color side = pos.side_to_move() ^ 1;
@@ -163,21 +166,21 @@ MoveScore OrderingTables::score(const Position& pos, Move move, int ply, Move tt
         return {TT_MOVE_SCORE};
     }
 
-    const int flags = move_flags(move);
+    const MoveFlags flags = move_flags(move);
     if (flags & PROMOTION_BIT)
     {
-        return {PROMOTION_SCORE + SEE_VALUE[KNIGHT + (flags & 3)]};
+        return {PROMOTION_SCORE + SEE_VALUE[KNIGHT + (flags & PROMOTION_PIECE_MASK)]};
     }
 
     if (flags & CAPTURE_BIT)
     {
         if (flags == EP_CAPTURE)
         {
-            return {GOOD_CAPTURE + SEE_VALUE[PAWN] * 16};
+            return {GOOD_CAPTURE + SEE_VALUE[PAWN] * VICTIM_WEIGHT};
         }
         const int victim = SEE_VALUE[type_of(pos.piece_on(move_target(move)))];
         const int attacker = SEE_VALUE[type_of(pos.piece_on(move_origin(move)))];
-        return {GOOD_CAPTURE + victim * 16 - attacker, victim < attacker};
+        return {GOOD_CAPTURE + victim * VICTIM_WEIGHT - attacker, victim < attacker};
     }
 
     if (ply < MAX_KILLER_PLY)

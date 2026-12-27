@@ -42,6 +42,9 @@ public:
     void cmd_display();
 
 private:
+    static constexpr int DEFAULT_HASH_MB = 16;
+    static constexpr int MAX_HASH_MB = 1024;
+
     void write(const std::string& text);
     bool searching() const;
 
@@ -64,7 +67,7 @@ private:
 
     Position pos_;
     std::int64_t move_overhead_ = 10;
-    int hash_mb_ = 16;
+    int hash_mb_ = DEFAULT_HASH_MB;
     ClassicalEvaluator evaluator_;
     Searcher searcher_;
 

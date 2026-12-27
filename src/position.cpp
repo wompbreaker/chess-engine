@@ -80,15 +80,6 @@ std::int64_t move_counter(const std::string& text)
 
 }  // namespace
 
-std::string square_name(Square square)
-{
-    if (square == NO_SQUARE)
-    {
-        return "-";
-    }
-    return {static_cast<char>('a' + file_of(square)), static_cast<char>('1' + rank_of(square))};
-}
-
 std::string castling_rights_to_string(int rights)
 {
     if (rights == 0)
@@ -231,10 +222,6 @@ bool Position::en_passant_is_legal(Square ep, Square victim) const
     {
         return false;
     }
-    if (victim < 0 || victim >= SQUARE_NB)
-    {
-        return false;
-    }
 
     const Square king = king_square(us);
     const auto& their = pieces_[them];
@@ -243,9 +230,8 @@ bool Position::en_passant_is_legal(Square ep, Square victim) const
 
     while (candidates)
     {
-        const Bitboard low = candidates & (~candidates + 1);
-        candidates ^= low;
-        const Bitboard occupied = (occupied_all_ ^ low ^ victim_bb) | ep_bb;
+        const Bitboard capturer_bb = square_bb(pop_lsb(candidates));
+        const Bitboard occupied = (occupied_all_ ^ capturer_bb ^ victim_bb) | ep_bb;
         if (bishop_attacks(king, occupied) & (their[BISHOP] | their[QUEEN]))
         {
             continue;
@@ -276,7 +262,7 @@ void Position::make_move(Move move)
 {
     const Square origin = move_origin(move);
     const Square target = move_target(move);
-    const int flags = move_flags(move);
+    const MoveFlags flags = move_flags(move);
     const Color us = side_to_move_;
     const Piece moving = board_[origin];
 
@@ -311,7 +297,7 @@ void Position::make_move(Move move)
     if (flags & PROMOTION_BIT)
     {
         remove_piece(target);
-        put_piece(us * PIECE_TYPE_NB + KNIGHT + (flags & 3), target);
+        put_piece(make_piece(us, KNIGHT + (flags & PROMOTION_PIECE_MASK)), target);
     }
     else if (flags == KING_CASTLE)
     {
@@ -365,7 +351,7 @@ void Position::unmake_move()
     const Move move = undo.move;
     const Square origin = move_origin(move);
     const Square target = move_target(move);
-    const int flags = move_flags(move);
+    const MoveFlags flags = move_flags(move);
 
     const Color us = side_to_move_ ^ 1;
     side_to_move_ = us;
@@ -474,13 +460,13 @@ std::pair<Key, Key> Position::compute_keys() const
 
 void Position::parse_placement(const std::string& placement, const std::string& fen)
 {
-    int rank = 7;
+    int rank = LAST_RANK;
     int file = 0;
     for (const char c : placement)
     {
         if (c == '/')
         {
-            if (file != 8)
+            if (file != FILE_NB)
             {
                 throw FenError("FEN rank " + std::to_string(rank + 1) +
                                " does not cover 8 files: " + quoted(fen));
@@ -504,7 +490,7 @@ void Position::parse_placement(const std::string& placement, const std::string& 
                 throw FenError("invalid piece " + quoted(std::string(1, c)) +
                                " in FEN: " + quoted(fen));
             }
-            if (file > 7)
+            if (file >= FILE_NB)
             {
                 throw FenError("FEN rank " + std::to_string(rank + 1) +
                                " overflows: " + quoted(fen));
@@ -513,7 +499,7 @@ void Position::parse_placement(const std::string& placement, const std::string& 
             ++file;
         }
     }
-    if (rank != 0 || file != 8)
+    if (rank != 0 || file != FILE_NB)
     {
         throw FenError("FEN placement does not describe 64 squares: " + quoted(fen));
     }
@@ -580,8 +566,15 @@ void Position::set_fen(const std::string& fen)
 
     if (ep_square_ != NO_SQUARE)
     {
-        const Square victim = ep_square_ - pawn_push(side_to_move_);
-        if (!en_passant_is_legal(ep_square_, victim))
+        // The pawn to capture has just moved two squares, passing over the en passant square.
+        constexpr int EP_RANK = 5;  // from the capturing side
+        const Color us = side_to_move_;
+        const Square victim = ep_square_ - pawn_push(us);
+        const bool follows_double_push = relative_rank(us, ep_square_) == EP_RANK &&
+                                         board_[victim] == make_piece(us ^ 1, PAWN) &&
+                                         board_[ep_square_] == NO_PIECE &&
+                                         board_[ep_square_ + pawn_push(us)] == NO_PIECE;
+        if (!follows_double_push || !en_passant_is_legal(ep_square_, victim))
         {
             ep_square_ = NO_SQUARE;
         }
@@ -604,10 +597,10 @@ void Position::set_fen(const std::string& fen)
 std::string Position::fen() const
 {
     std::string placement;
-    for (int rank = 7; rank >= 0; --rank)
+    for (int rank = LAST_RANK; rank >= 0; --rank)
     {
         int empty = 0;
-        for (int file = 0; file < 8; ++file)
+        for (int file = 0; file < FILE_NB; ++file)
         {
             const Piece piece = board_[make_square(file, rank)];
             if (piece == NO_PIECE)
@@ -639,10 +632,10 @@ std::string Position::fen() const
 std::string Position::to_string() const
 {
     std::string out;
-    for (int rank = 7; rank >= 0; --rank)
+    for (int rank = LAST_RANK; rank >= 0; --rank)
     {
         out += std::to_string(rank + 1);
-        for (int file = 0; file < 8; ++file)
+        for (int file = 0; file < FILE_NB; ++file)
         {
             out += ' ';
             out += PIECE_TO_CHAR[board_[make_square(file, rank)]];

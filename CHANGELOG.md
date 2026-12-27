@@ -10,7 +10,8 @@ why it was needed, and how it was verified.
 ## [Unreleased] — C++ only
 
 Development continues in C++ alone, for strength and speed rather than parity with Python.
-The engine plays as v8.1 did except for the search changes and the fix below.
+Apart from the search changes, the fixes and the use of `go movetime` described below, the engine
+plays as v8.1 did.
 
 ### Stronger search
 - **Reverse futility pruning.** With at most six plies left, a node outside the principal
@@ -62,11 +63,15 @@ The engine plays as v8.1 did except for the search changes and the fix below.
   the v5 searcher and the one-ply players are gone; v3.5 to v8.1 stay buildable from the tag
   `cpp-v3.5-v8.1`.
 - **The Python engine moved to `python/`** and is frozen.
+- **`go movetime` uses all of its time.** It used to start no new depth after half of it, as on
+  a clock, although the rest was lost.
+- **Checkmate beats the fifty-move rule** when it comes on the last move, as the rules say. The
+  search used to call it a draw.
 - **Tables are ordinary C++.** They are no longer generated from Python. The weights are in
   `src/eval/weights.hpp`, and late move reductions come from their formula.
 - **Input handling no longer imitates Python:** plainer error messages and strict decimal
-  numbers. A FEN with a negative or absurd move counter is rejected. `d` prints
-  `in check: yes` or `no`.
+  numbers. A FEN with a negative or absurd move counter is rejected, and an en passant square
+  with no pawn to capture is ignored. `d` prints `in check: yes` or `no`.
 - **`tools/` no longer needs the Python engine.** `epdsuite.py` and `perft_divide.py` drive
   the engine over UCI, and `make-openings` uses python-chess to generate positions.
 - **CI is C++ only:** Ubuntu and Windows builds, ASan with UBSan, ThreadSanitizer, and
