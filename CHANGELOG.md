@@ -68,8 +68,8 @@ plays as v8.1 did.
 - **Tables are ordinary C++.** They are no longer generated from Python. The weights are in
   `src/eval/weights.hpp`, and late move reductions come from their formula.
 - **Input handling no longer imitates Python:** plainer error messages and strict decimal
-  numbers. A FEN with a negative or absurd move counter is rejected. `d` prints
-  `in check: yes` or `no`.
+  numbers. A FEN with a negative or absurd move counter is rejected, and an en passant square
+  with no pawn to capture is ignored. `d` prints `in check: yes` or `no`.
 - **`tools/` no longer needs the Python engine.** `epdsuite.py` and `perft_divide.py` drive
   the engine over UCI, and `make-openings` uses python-chess to generate positions.
 - **CI is C++ only:** Ubuntu and Windows builds, ASan with UBSan, ThreadSanitizer, and
