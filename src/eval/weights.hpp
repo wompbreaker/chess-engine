@@ -14,7 +14,7 @@ namespace ce::weights
 
 // Piece-square tables from White's point of view: a1 to h1 first, a8 to h8 last.
 // clang-format off
-inline constexpr Score PSQT[6][64] = {
+inline constexpr Score PSQT[PIECE_TYPE_NB][SQUARE_NB] = {
     // Pawn
     {
         {0, 0},      {0, 0},      {0, 0},      {0, 0},      {0, 0},      {0, 0},      {0, 0},      {0, 0},
@@ -84,9 +84,9 @@ inline constexpr Score PSQT[6][64] = {
 };
 // clang-format on
 
-inline constexpr Score PIECE_VALUE[6] = {{100, 115}, {320, 300}, {335, 320},
-                                         {500, 545}, {960, 960}, {0, 0}};
-inline constexpr int PHASE_WEIGHT[6] = {0, 1, 1, 2, 4, 0};
+inline constexpr Score PIECE_VALUE[PIECE_TYPE_NB] = {{100, 115}, {320, 300}, {335, 320},
+                                                     {500, 545}, {960, 960}, {0, 0}};
+inline constexpr int PHASE_WEIGHT[PIECE_TYPE_NB] = {0, 1, 1, 2, 4, 0};
 inline constexpr int TOTAL_PHASE = 24;
 
 // Material plus piece-square value by [piece][square], from White's point of view. Position
@@ -99,7 +99,8 @@ inline constexpr auto PLACEMENT = []
         for (Square square = 0; square < SQUARE_NB; ++square)
         {
             table[make_piece(WHITE, type)][square] = PIECE_VALUE[type] + PSQT[type][square];
-            table[make_piece(BLACK, type)][square] -= PIECE_VALUE[type] + PSQT[type][square ^ 56];
+            table[make_piece(BLACK, type)][square] -=
+                PIECE_VALUE[type] + PSQT[type][flip_rank(square)];
         }
     }
     return table;
@@ -108,8 +109,8 @@ inline constexpr auto PLACEMENT = []
 inline constexpr Score ISOLATED_PAWN = {-14, -18};
 inline constexpr Score DOUBLED_PAWN = {-10, -24};
 inline constexpr Score BACKWARD_PAWN = {-8, -12};
-inline constexpr Score PASSED_PAWN[8] = {{0, 0},   {0, 10},   {4, 18},   {12, 36},
-                                         {28, 66}, {56, 112}, {92, 178}, {0, 0}};
+inline constexpr Score PASSED_PAWN[RANK_NB] = {{0, 0},   {0, 10},   {4, 18},   {12, 36},
+                                               {28, 66}, {56, 112}, {92, 178}, {0, 0}};
 inline constexpr Score PROTECTED_PASSER = {8, 16};
 inline constexpr Score BISHOP_PAIR = {24, 44};
 inline constexpr Score ROOK_OPEN_FILE = {26, 12};
@@ -121,7 +122,7 @@ inline constexpr int TEMPO = 14;
 inline constexpr Score KING_SHIELD_MISSING = {-18, 0};
 inline constexpr Score KING_SHIELD_ADVANCED = {-8, 0};
 inline constexpr Score KING_OPEN_FILE = {-22, 0};
-inline constexpr int KING_ATTACKER_WEIGHT[6] = {0, 20, 20, 40, 80, 0};
+inline constexpr int KING_ATTACKER_WEIGHT[PIECE_TYPE_NB] = {0, 20, 20, 40, 80, 0};
 inline constexpr int KING_ATTACK_SCALE[11] = {0, 0, 50, 75, 88, 94, 97, 99, 100, 100, 100};
 
 inline constexpr Score KNIGHT_MOBILITY[9] = {{-26, -30}, {-8, -9}, {0, 0},   {6, 7},  {11, 12},

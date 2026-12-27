@@ -96,6 +96,8 @@ constexpr PieceType type_of(Piece piece) { return piece % PIECE_TYPE_NB; }
 constexpr Square make_square(int file, int rank) { return rank * FILE_NB + file; }
 constexpr int file_of(Square square) { return square & FILE_MASK; }
 constexpr int rank_of(Square square) { return square >> FILE_BITS; }
+// The same file on the opposite rank, e.g. e2 and e7. The XOR flips the rank bits only.
+constexpr Square flip_rank(Square square) { return square ^ (LAST_RANK << FILE_BITS); }
 // The rank as that side sees it, 0 being its own back rank. The XOR flips the rank for Black.
 constexpr int relative_rank(Color color, Square square)
 {
