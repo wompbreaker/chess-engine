@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <thread>
 #include <vector>
 
 #include "eval/classical.hpp"
@@ -231,4 +232,28 @@ TEST(Search, NeverPassesTwiceInARow)
     searcher.search(pos, depth(9), {}, SearchSignals{});
     EXPECT_GT(evaluator.passes, 0u);
     EXPECT_EQ(evaluator.double_passes, 0u);
+}
+
+// Time left on a clock helps later moves, but what is left of a movetime is lost.
+TEST(TimeManager, OnlyAClockKeepsTimeBack)
+{
+    SearchLimits movetime;
+    movetime.movetime = 1000;
+    movetime.move_overhead = 0;
+    SearchLimits clock;
+    clock.wtime = 5000;
+    clock.movestogo = 5;  // a soft limit of one second too
+    clock.move_overhead = 0;
+    TimeManager fixed(movetime, WHITE, nullptr);
+    TimeManager saving(clock, WHITE, nullptr);
+    EXPECT_TRUE(fixed.should_start_iteration(1));
+    EXPECT_TRUE(saving.should_start_iteration(1));
+
+    std::this_thread::sleep_for(std::chrono::milliseconds(600));
+    EXPECT_TRUE(fixed.should_start_iteration(2));
+    EXPECT_FALSE(saving.should_start_iteration(2));
+
+    std::this_thread::sleep_for(std::chrono::milliseconds(500));
+    EXPECT_FALSE(fixed.should_start_iteration(3));
+    EXPECT_TRUE(fixed.should_stop());
 }

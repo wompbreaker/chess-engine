@@ -197,7 +197,9 @@ bool TimeManager::should_start_iteration(int depth)
         return false;
     }
     poll_ponderhit();
-    return elapsed() < soft_limit_ * LATEST_START_SHARE;
+    // Time saved on a clock helps later moves, but what is left of a movetime is lost.
+    const double latest_start = limits_.movetime ? soft_limit_ : soft_limit_ * LATEST_START_SHARE;
+    return elapsed() < latest_start;
 }
 
 bool TimeManager::has_deadline()
