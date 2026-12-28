@@ -1,7 +1,7 @@
 /**
  * @file searcher.hpp
  * @brief Iterative-deepening negamax with a transposition table, quiescence search, futility and
- * reverse futility pruning, null-move pruning and late move reductions.
+ * reverse futility pruning, null-move pruning, late move pruning and late move reductions.
  *
  * Node limits are exact, stop signals belong to one search, and an aborted search puts the
  * caller's position back as it was.
@@ -47,6 +47,8 @@ private:
     bool can_use_null_move(const Position& pos, int depth, int beta, int ply, bool is_pv,
                            bool in_check) const;
     static bool can_prune_on_evaluation(int depth, int beta, bool is_pv, bool in_check);
+    // Whether the static evaluation has risen since this side last moved.
+    bool is_improving(int ply) const;
 
     // The score when the side to move passes, from a reduced search.
     int null_move_score(Position& pos, int depth, int beta, int ply);
@@ -81,6 +83,8 @@ private:
     std::vector<Move> root_moves_;
     std::array<std::array<Move, MAX_PLY>, MAX_PLY + 1> pv_{};
     std::array<int, MAX_PLY + 1> pv_length_{};
+    // The static evaluation of each position on the current line.
+    std::array<int, MAX_PLY + 1> evaluations_{};
 };
 
 }  // namespace ce
