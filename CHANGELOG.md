@@ -28,6 +28,13 @@ plays as v8.1 did.
   771,011 at depth 10. The mate suite gives the same results. An SPRT with bounds [0, 10]
   accepted it: +42.5 Elo, 95% interval [+38, +47], after 15,000 games at 2+0.02 against the
   previous main (6005 wins, 4817 draws, 4178 losses).
+- **History penalties.** When a quiet move causes a cutoff, the quiet moves searched before it now
+  lose history score. Every update also takes away a share of the old score, which replaces the
+  halving of the whole table. On positions from an SPRT, searches need 8% fewer nodes to reach
+  depth 10 (400 positions) and 10% fewer to reach depth 12 (160 positions). Bench goes from 15,848
+  to 15,780 nodes at the default depth and from 771,011 to 766,755 at depth 10. An SPRT with
+  bounds [0, 10] accepted it: +74.6 Elo, 95% interval [+70, +79], after 15,000 games at 2+0.02
+  against the previous main (6744 wins, 4684 draws, 3572 losses).
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same
