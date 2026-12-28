@@ -1,8 +1,8 @@
 /**
  * @file searcher.hpp
  * @brief Iterative-deepening negamax with aspiration windows, a transposition table, quiescence
- * search, futility and reverse futility pruning, null-move pruning, late move pruning and late move
- * reductions.
+ * search, futility and reverse futility pruning, null-move pruning, late move pruning, late move
+ * reductions and check extensions.
  *
  * Node limits are exact, stop signals belong to one search, and an aborted search puts the
  * caller's position back as it was.

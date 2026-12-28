@@ -72,6 +72,12 @@ plays as v8.1 did.
   games, depth 8 searches need 10% fewer nodes and 10 to 20% less time. Bench stays at 7,226 nodes
   at the default depth and goes from 510,842 to 496,901 at depth 10. The mate suite gives the same
   results. The effect on strength has not been measured yet.
+- **Check extensions at the horizon.** A side in check with no depth left gets one more ply of the
+  main search instead of going to quiescence. Over 48 games, depth 8 searches need the same nodes
+  and time. Extending every check needed 42% more nodes at depth 9 and did not choose better moves
+  in the same time. Bench goes from 7,226 to 7,375 nodes at the default depth and from 496,901 to
+  525,813 at depth 10. The mate suite gives the same results. The effect on strength has not been
+  measured yet.
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same

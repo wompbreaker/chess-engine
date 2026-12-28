@@ -409,6 +409,11 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
         }
     }
 
+    // Check extension: with no depth left, a side in check still gets a full look at its evasions.
+    if (depth <= 0 && pos.in_check())
+    {
+        depth = 1;
+    }
     if (depth <= 0 || ply >= MAX_PLY - 1)
     {
         return quiescence(pos, alpha, beta, ply);
