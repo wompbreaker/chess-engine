@@ -41,8 +41,9 @@ plays as v8.1 did.
   first version, with lower limits that ignored the evaluation and applied at one ply left too,
   lost 78.8 Elo in an SPRT and was dropped. Depth 10 searches of 1,000 positions from an SPRT take
   17% less time. Bench goes from 15,780 to 14,747 nodes at the default depth and from 766,755 to
-  621,644 at depth 10. The mate suite gives the same results. The effect on strength has not been
-  measured yet.
+  621,644 at depth 10. The mate suite gives the same results. An SPRT with bounds [0, 10] accepted
+  it: +21.8 Elo, 95% interval [+17, +26], after 15,000 games at 2+0.02 against the previous main
+  (5551 wins, 4840 draws, 4609 losses).
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same
