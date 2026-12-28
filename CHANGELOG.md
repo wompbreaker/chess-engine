@@ -52,6 +52,13 @@ plays as v8.1 did.
   less. Bench goes from 14,747 to 7,226 nodes at the default depth and from 621,644 to 523,162 at
   depth 10. The mate suite gives the same results. The effect on strength has not been measured
   yet.
+- **Continuation history.** The history score of a quiet move now also counts how well it did after
+  the opponent's last move, and after this side's move before that. In depth 9 searches of 1,000
+  positions from an SPRT, 1.11 quiet moves instead of 1.28 fail before another one causes a cutoff.
+  The extra lookups cost more time than that saves: over 48 games, depth 8 searches need 2% fewer
+  nodes and about 5% more time. Bench stays at 7,226 nodes at the default depth and goes from
+  523,162 to 495,814 at depth 10. The mate suite gives the same results. The effect on strength has
+  not been measured yet.
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same

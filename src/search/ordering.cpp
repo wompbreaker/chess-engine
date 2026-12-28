@@ -21,11 +21,14 @@ constexpr int KILLER = 1 << 21;
 constexpr int BAD_CAPTURE = -(1 << 22);
 // Captures are ranked by the victim first; the capturing piece decides between equal victims.
 constexpr int VICTIM_WEIGHT = 16;
-// History scores stay within this distance of zero.
+// Each history score stays within this distance of zero.
 constexpr int HISTORY_MAX = 1 << 14;
 // A cutoff counts for this much times the depth squared, up to the limit.
 constexpr int HISTORY_BONUS_FACTOR = 16;
 constexpr int HISTORY_BONUS_MAX = 1200;
+// The same for continuation history. It is updated much less often, so each result counts for more.
+constexpr int CONTINUATION_BONUS_FACTOR = 256;
+constexpr int CONTINUATION_BONUS_MAX = 8000;
 
 // A picker entry: score, reversed index, whether to check the exchange, move.
 constexpr int ENTRY_SCORE_SHIFT = 32;
@@ -36,11 +39,19 @@ constexpr int ENTRY_SCORE_OFFSET = 1 << 30;  // keeps scores positive
 
 int history_index(Move move) { return move_origin(move) * SQUARE_NB + move_target(move); }
 
+int piece_square(Piece piece, Square square) { return piece * SQUARE_NB + square; }
+
+int continuation_index(const Position& pos, Move move)
+{
+    return piece_square(pos.piece_on(move_origin(move)), move_target(move));
+}
+
 // Adds the bonus or penalty, less a share of the old score that grows with its size. That keeps
 // the score in range and lets newer results replace older ones.
-void update_history(int& score, int bonus)
+template <typename Score>
+void update_history(Score& score, int bonus)
 {
-    score += bonus - score * std::abs(bonus) / HISTORY_MAX;
+    score = static_cast<Score>(score + bonus - score * std::abs(bonus) / HISTORY_MAX);
 }
 
 // Cheapest piece of `side` still able to capture on `target`, recomputed against the
@@ -145,6 +156,35 @@ void OrderingTables::clear()
     {
         table.fill(0);
     }
+    for (auto& table : continuation_)
+    {
+        table.fill(0);
+    }
+}
+
+OrderingTables::Continuations OrderingTables::continuations(const Position& pos)
+{
+    constexpr int NONE = NO_PIECE * SQUARE_NB;
+    Continuations result = {NONE, NONE};
+    const auto& history = pos.history();
+    const std::size_t count = history.size();
+    if (count < 1 || history[count - 1].move == MOVE_NONE)
+    {
+        return result;
+    }
+    const UndoInfo& last = history[count - 1];
+    const Square last_target = move_target(last.move);
+    result[0] = piece_square(pos.piece_on(last_target), last_target);
+
+    if (count < 2 || history[count - 2].move == MOVE_NONE)
+    {
+        return result;
+    }
+    // The last move may have captured the piece that made the move before it.
+    const Square target = move_target(history[count - 2].move);
+    const Piece piece = target == last_target ? last.captured : pos.piece_on(target);
+    result[1] = piece_square(piece, target);
+    return result;
 }
 
 void OrderingTables::record_cutoff(const Position& pos, Move move, std::span<const Move> failed,
@@ -166,9 +206,22 @@ void OrderingTables::record_cutoff(const Position& pos, Move move, std::span<con
     {
         update_history(table[history_index(other)], -bonus);
     }
+
+    const int continuation_bonus =
+        std::min(CONTINUATION_BONUS_FACTOR * depth * depth, CONTINUATION_BONUS_MAX);
+    for (const int index : continuations(pos))
+    {
+        ContinuationTable& continuation = continuation_[index];
+        update_history(continuation[continuation_index(pos, move)], continuation_bonus);
+        for (const Move other : failed)
+        {
+            update_history(continuation[continuation_index(pos, other)], -continuation_bonus);
+        }
+    }
 }
 
-MoveScore OrderingTables::score(const Position& pos, Move move, int ply, Move tt_move) const
+MoveScore OrderingTables::score(const Position& pos, Move move, int ply, Move tt_move,
+                                const Continuations& continuations) const
 {
     if (move == tt_move)
     {
@@ -203,16 +256,19 @@ MoveScore OrderingTables::score(const Position& pos, Move move, int ply, Move tt
             return {KILLER};
         }
     }
-    return {history_[pos.side_to_move()][history_index(move)]};
+    const int index = continuation_index(pos, move);
+    return {history_[pos.side_to_move()][history_index(move)] +
+            continuation_[continuations[0]][index] + continuation_[continuations[1]][index]};
 }
 
 MovePicker::MovePicker(const Position& pos, const OrderingTables& ordering,
                        std::span<const Move> moves, int ply, Move tt_move)
     : pos_(pos)
 {
+    const auto continuations = OrderingTables::continuations(pos);
     for (const Move move : moves)
     {
-        const MoveScore score = ordering.score(pos, move, ply, tt_move);
+        const MoveScore score = ordering.score(pos, move, ply, tt_move, continuations);
         const auto high = static_cast<std::uint64_t>(score.value + ENTRY_SCORE_OFFSET);
         const auto index = static_cast<std::uint64_t>(MoveList::CAPACITY - 1 - count_);
         entries_[count_++] = (high << ENTRY_SCORE_SHIFT) | (index << ENTRY_INDEX_SHIFT) |
