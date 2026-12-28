@@ -55,6 +55,8 @@ public:
     void record_cutoff(const Position& pos, Move move, std::span<const Move> failed, int depth,
                        int ply);
     static Continuations continuations(const Position& pos);
+    // How well a quiet move has done, in general and after the moves before it. Zero is neutral.
+    int history(const Position& pos, Move move, const Continuations& continuations) const;
     // `continuations` belongs to the position, so that it is looked up once for all its moves.
     MoveScore score(const Position& pos, Move move, int ply, Move tt_move,
                     const Continuations& continuations) const;

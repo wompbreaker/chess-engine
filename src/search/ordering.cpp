@@ -220,6 +220,14 @@ void OrderingTables::record_cutoff(const Position& pos, Move move, std::span<con
     }
 }
 
+int OrderingTables::history(const Position& pos, Move move,
+                            const Continuations& continuations) const
+{
+    const int index = continuation_index(pos, move);
+    return history_[pos.side_to_move()][history_index(move)] +
+           continuation_[continuations[0]][index] + continuation_[continuations[1]][index];
+}
+
 MoveScore OrderingTables::score(const Position& pos, Move move, int ply, Move tt_move,
                                 const Continuations& continuations) const
 {
@@ -256,9 +264,7 @@ MoveScore OrderingTables::score(const Position& pos, Move move, int ply, Move tt
             return {KILLER};
         }
     }
-    const int index = continuation_index(pos, move);
-    return {history_[pos.side_to_move()][history_index(move)] +
-            continuation_[continuations[0]][index] + continuation_[continuations[1]][index]};
+    return {history(pos, move, continuations)};
 }
 
 MovePicker::MovePicker(const Position& pos, const OrderingTables& ordering,
