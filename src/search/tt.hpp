@@ -12,6 +12,10 @@
 #include "search/huge_pages.hpp"
 #include "types.hpp"
 
+#ifdef _MSC_VER
+#include <intrin.h>
+#endif
+
 namespace ce
 {
 
@@ -40,6 +44,15 @@ public:
     void new_search() { generation_ = (generation_ + 1) & GENERATION_MASK; }
     std::optional<TTProbe> probe(Key key, int ply) const;
     void store(Key key, int ply, int depth, int score, Bound bound, Move move);
+    // Starts loading the entry of a position that will be looked up soon.
+    void prefetch(Key key) const
+    {
+#ifdef _MSC_VER
+        _mm_prefetch(reinterpret_cast<const char*>(&entries_[key & mask_]), _MM_HINT_T0);
+#else
+        __builtin_prefetch(&entries_[key & mask_]);
+#endif
+    }
     int hashfull() const;
     std::size_t entry_count() const { return entries_.size(); }
 
