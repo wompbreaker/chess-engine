@@ -55,6 +55,9 @@ constexpr int LMR_MIN_QUIETS = 3;
 constexpr double LMR_BASE = 0.75;
 constexpr double LMR_DIVISOR = 2.25;
 constexpr int LMR_TABLE_SIZE = 64;
+// This much history score changes the reduction by one ply, up to the limit.
+constexpr int LMR_HISTORY_STEP = 4096;
+constexpr int LMR_HISTORY_MAX = 2;
 
 bool is_quiet(Move move) { return !(move_flags(move) & (CAPTURE_BIT | PROMOTION_BIT)); }
 
@@ -73,7 +76,7 @@ const auto REDUCTION = []
     return table;
 }();
 
-int late_move_reduction(int depth, int quiets_tried, bool is_pv)
+int late_move_reduction(int depth, int quiets_tried, bool is_pv, int history)
 {
     constexpr int last = LMR_TABLE_SIZE - 1;
     int reduction = REDUCTION[std::min(depth, last)][std::min(quiets_tried, last)];
@@ -81,6 +84,8 @@ int late_move_reduction(int depth, int quiets_tried, bool is_pv)
     {
         reduction -= 1;
     }
+    // Moves that have done well before are reduced less, and those that have done badly more.
+    reduction -= std::clamp(history / LMR_HISTORY_STEP, -LMR_HISTORY_MAX, LMR_HISTORY_MAX);
     return std::max(0, std::min(reduction, depth - 2));
 }
 
@@ -434,6 +439,7 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
     Move best_move = MOVE_NONE;
     int legal = 0;
     MoveList failed_quiets;
+    const auto continuations = OrderingTables::continuations(pos);
     const bool prune_late_moves = !is_pv && !in_check && depth >= LATE_MOVE_PRUNING_MIN_DEPTH &&
                                   depth <= LATE_MOVE_PRUNING_MAX_DEPTH;
     const int late_after = late_move_limit(depth, is_improving(ply));
@@ -441,6 +447,13 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
 
     for (Move move = picker.next(); move != MOVE_NONE; move = picker.next())
     {
+        const bool quiet = is_quiet(move);
+        int reduction = 0;
+        if (quiet && depth >= LMR_MIN_DEPTH && !in_check && failed_quiets.size() >= LMR_MIN_QUIETS)
+        {
+            reduction = late_move_reduction(depth, failed_quiets.size(), is_pv,
+                                            ordering_.history(pos, move, continuations));
+        }
         make(pos, move);
         if (pos.left_king_in_check())
         {
@@ -448,7 +461,6 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
             continue;
         }
         ++legal;
-        const bool quiet = is_quiet(move);
 
         // Futility pruning skips quiet moves that cannot make up the gap to alpha. Late move
         // pruning skips those that come after enough others, which the ordering ranks as worse.
@@ -470,10 +482,6 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
         }
         else
         {
-            const bool reduce = quiet && depth >= LMR_MIN_DEPTH && !in_check &&
-                                failed_quiets.size() >= LMR_MIN_QUIETS;
-            const int reduction =
-                reduce ? late_move_reduction(depth, failed_quiets.size(), is_pv) : 0;
             // Null window first: most moves only need to be shown to be no better.
             score = -negamax(pos, depth - 1 - reduction, -alpha - 1, -alpha, ply + 1);
             if (reduction && score > alpha)

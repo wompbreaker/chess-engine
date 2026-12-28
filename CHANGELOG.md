@@ -59,6 +59,13 @@ plays as v8.1 did.
   nodes and about 5% more time. Bench stays at 7,226 nodes at the default depth and goes from
   523,162 to 495,814 at depth 10. The mate suite gives the same results. The effect on strength has
   not been measured yet.
+- **History-guided reductions.** A late move is reduced by one ply less for every 4096 points of
+  history score, and by one more for every 4096 below zero, up to two plies either way. In depth 10
+  searches of 1,000 positions from an SPRT, without this change, about 3% of the reduced moves
+  above 4096 points raised alpha, against about 0.4% of those just below zero. Over 48 games,
+  depth 8 searches need 4.5% fewer nodes and about 5% less time. Bench stays at 7,226 nodes at the
+  default depth and goes from 495,814 to 510,842 at depth 10. The mate suite gives the same
+  results. The effect on strength has not been measured yet.
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same
