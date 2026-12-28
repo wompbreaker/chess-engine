@@ -58,8 +58,9 @@ plays as v8.1 did.
   positions from an SPRT, 1.11 quiet moves instead of 1.28 fail before another one causes a cutoff.
   The extra lookups cost more time than that saves: over 48 games, depth 8 searches need 2% fewer
   nodes and about 5% more time. Bench stays at 7,226 nodes at the default depth and goes from
-  523,162 to 495,814 at depth 10. The mate suite gives the same results. The effect on strength has
-  not been measured yet.
+  523,162 to 495,814 at depth 10. The mate suite gives the same results. An SPRT with bounds
+  [0, 10] accepted it: +12.6 Elo, 95% interval [+8, +17], after 15,000 games at 2+0.02 against the
+  previous main (5316 wins, 4910 draws, 4774 losses).
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same
