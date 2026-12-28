@@ -30,6 +30,14 @@ constexpr int EVALUATION_PRUNING_DEPTH = 6;
 constexpr int REVERSE_FUTILITY_MARGIN = 80;
 constexpr int FUTILITY_MARGIN = 100;
 
+// Late move pruning: how far from the leaves. With one ply left, too many late moves still matter.
+constexpr int LATE_MOVE_PRUNING_MIN_DEPTH = 2;
+constexpr int LATE_MOVE_PRUNING_MAX_DEPTH = 6;
+constexpr int LATE_MOVE_BASE = 8;
+
+// Marks a position in check, which has no static evaluation.
+constexpr int NO_EVALUATION = INF;
+
 constexpr std::uint64_t NODES_PER_CLOCK_CHECK = 2048;
 constexpr int FIFTY_MOVES = 100;  // in plies
 
@@ -71,6 +79,14 @@ int late_move_reduction(int depth, int quiets_tried, bool is_pv)
         reduction -= 1;
     }
     return std::max(0, std::min(reduction, depth - 2));
+}
+
+// How many quiet moves to try before the rest are skipped. Late moves succeed more often when the
+// position is improving, so it gets twice as many.
+int late_move_limit(int depth, bool improving)
+{
+    const int limit = LATE_MOVE_BASE + depth * depth;
+    return improving ? limit : limit / 2;
 }
 
 // Whether a stored result already answers a search of this depth and window.
@@ -300,6 +316,16 @@ bool Searcher::can_prune_on_evaluation(int depth, int beta, bool is_pv, bool in_
     return !is_pv && !in_check && depth <= EVALUATION_PRUNING_DEPTH && !is_mate_score(beta);
 }
 
+bool Searcher::is_improving(int ply) const
+{
+    // Without two evaluations to compare, assume the case that prunes less.
+    if (ply < 2 || evaluations_[ply] == NO_EVALUATION || evaluations_[ply - 2] == NO_EVALUATION)
+    {
+        return true;
+    }
+    return evaluations_[ply] > evaluations_[ply - 2];
+}
+
 int Searcher::null_move_score(Position& pos, int depth, int beta, int ply)
 {
     const int reduction = NULL_MOVE_BASE + depth / NULL_MOVE_DEPTH_STEP;
@@ -358,12 +384,13 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
     }
 
     const bool in_check = pos.in_check();
+    const int evaluation = in_check ? NO_EVALUATION : evaluator_.evaluate(pos);
+    evaluations_[ply] = evaluation;
 
     // The most a quiet move is expected to reach, when that is too little to raise alpha.
     std::optional<int> futility_score;
     if (can_prune_on_evaluation(depth, beta, is_pv, in_check))
     {
-        const int evaluation = evaluator_.evaluate(pos);
         // Reverse futility pruning: this far above beta, the lead should survive the plies left.
         const int score = evaluation - REVERSE_FUTILITY_MARGIN * depth;
         if (score >= beta)
@@ -404,6 +431,9 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
     Move best_move = MOVE_NONE;
     int legal = 0;
     MoveList failed_quiets;
+    const bool prune_late_moves = !is_pv && !in_check && depth >= LATE_MOVE_PRUNING_MIN_DEPTH &&
+                                  depth <= LATE_MOVE_PRUNING_MAX_DEPTH;
+    const int late_after = late_move_limit(depth, is_improving(ply));
     const int original_alpha = alpha;
 
     for (Move move = picker.next(); move != MOVE_NONE; move = picker.next())
@@ -417,12 +447,16 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
         ++legal;
         const bool quiet = is_quiet(move);
 
-        // Futility pruning: skip quiet moves that cannot make up the gap to alpha. Checks are
-        // searched, and so is everything until one move is known not to lose to a forced mate.
-        if (futility_score && quiet && legal > 1 && !is_mate_score(best) && !pos.in_check())
+        // Futility pruning skips quiet moves that cannot make up the gap to alpha. Late move
+        // pruning skips those that come after enough others, which the ordering ranks as worse.
+        // Checks are searched, and so is everything until one move is known not to lose to a
+        // forced mate.
+        const bool is_late = prune_late_moves && failed_quiets.size() >= late_after;
+        if ((futility_score || is_late) && quiet && legal > 1 && !is_mate_score(best) &&
+            !pos.in_check())
         {
             unmake(pos, move);
-            best = std::max(best, *futility_score);
+            best = std::max(best, futility_score.value_or(best));
             continue;
         }
 
