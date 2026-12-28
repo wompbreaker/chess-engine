@@ -46,7 +46,7 @@ TEST(Search, DepthThreeNodeCountsAreUnchanged)
         std::uint64_t nodes;
     };
     const Case cases[] = {
-        {STARTING_FEN, "b1c3", 493},
+        {STARTING_FEN, "b1c3", 492},
         {"r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1", "e2a6", 2054},
         {"8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1", "b4f4", 107},
         {"r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10", "c3d5", 1024},
@@ -109,7 +109,8 @@ TEST(MovePicker, MatchesAStableSort)
         std::vector<Expected> expected;
         for (const Move move : generated)
         {
-            const MoveScore score = ordering.score(pos, move, PLY, tt_move);
+            const MoveScore score =
+                ordering.score(pos, move, PLY, tt_move, OrderingTables::continuations(pos));
             const bool loses = score.check_exchange && see(pos, move) < 0;
             losing_captures += loses;
             expected.push_back({move, loses, score.value});
@@ -142,9 +143,10 @@ TEST(OrderingTables, HistoryRewardsCutoffsAndPenalisesFailures)
     const Move untried = encode_move(12, 20);  // e2e3
     constexpr int PLY = 3;
     OrderingTables ordering;
+    const auto score_at = [&](Move move, int ply)
+    { return ordering.score(pos, move, ply, MOVE_NONE, OrderingTables::continuations(pos)).value; };
     // At another ply, where the moves are not killers.
-    const auto score = [&](Move move)
-    { return ordering.score(pos, move, PLY + 1, MOVE_NONE).value; };
+    const auto score = [&](Move move) { return score_at(move, PLY + 1); };
 
     ordering.record_cutoff(pos, good, {&bad, 1}, 4, PLY);
     EXPECT_GT(score(good), 0);
@@ -156,9 +158,9 @@ TEST(OrderingTables, HistoryRewardsCutoffsAndPenalisesFailures)
     {
         ordering.record_cutoff(pos, good, {&bad, 1}, 60, PLY);
     }
-    EXPECT_LT(score(good), ordering.score(pos, good, PLY, MOVE_NONE).value);
-    EXPECT_LE(score(good), 1 << 14);
-    EXPECT_GE(score(bad), -(1 << 14));
+    EXPECT_LT(score(good), score_at(good, PLY));
+    EXPECT_LE(score(good), 3 * (1 << 14));
+    EXPECT_GE(score(bad), -3 * (1 << 14));
 
     // Newer results replace older ones.
     for (int i = 0; i < 100; ++i)
@@ -166,6 +168,41 @@ TEST(OrderingTables, HistoryRewardsCutoffsAndPenalisesFailures)
         ordering.record_cutoff(pos, bad, {&good, 1}, 60, PLY);
     }
     EXPECT_GT(score(bad), score(good));
+}
+
+TEST(OrderingTables, ContinuationHistoryDependsOnTheMovesBefore)
+{
+    const Move e2e4 = encode_move(12, 28, DOUBLE_PUSH);
+    const Move d2d4 = encode_move(11, 27, DOUBLE_PUSH);
+    const Move e7e5 = encode_move(52, 36, DOUBLE_PUSH);
+    const Move c7c5 = encode_move(50, 34, DOUBLE_PUSH);
+    const Move g1f3 = encode_move(6, 21);
+    constexpr int PLY = 2;
+    OrderingTables ordering;
+    const auto after = [](Move first, Move second)
+    {
+        Position pos;
+        pos.make_move(first);
+        pos.make_move(second);
+        return pos;
+    };
+    // At another ply, where the move is not a killer.
+    const auto score = [&](const Position& pos)
+    {
+        return ordering.score(pos, g1f3, PLY + 1, MOVE_NONE, OrderingTables::continuations(pos))
+            .value;
+    };
+
+    ordering.record_cutoff(after(e2e4, e7e5), g1f3, {}, 4, PLY);
+    const int same = score(after(e2e4, e7e5));
+    const int other_reply = score(after(e2e4, c7c5));
+    const int other_moves = score(after(d2d4, c7c5));
+    EXPECT_GT(same, other_reply);
+    EXPECT_GT(other_reply, other_moves);
+    EXPECT_GT(other_moves, 0);  // the plain history
+
+    ordering.clear();
+    EXPECT_EQ(score(after(e2e4, e7e5)), 0);
 }
 
 TEST(Search, FindsMateInOne)
