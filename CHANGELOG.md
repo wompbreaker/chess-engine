@@ -50,8 +50,9 @@ plays as v8.1 did.
   pat skip the table, because looking there costs more than it saves. Depth 9 searches of 1,000
   positions from an SPRT need 8.4% fewer nodes and about 1% less time; a depth 12 bench takes 10%
   less. Bench goes from 14,747 to 7,226 nodes at the default depth and from 621,644 to 523,162 at
-  depth 10. The mate suite gives the same results. The effect on strength has not been measured
-  yet.
+  depth 10. The mate suite gives the same results. An SPRT with bounds [0, 10] accepted it
+  together with the hash prefetching below: +23.1 Elo, 95% interval [+19, +28], after 15,000 games
+  at 2+0.02 against the version with late move pruning (5516 wins, 4963 draws, 4521 losses).
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same
