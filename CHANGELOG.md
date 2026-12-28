@@ -53,6 +53,14 @@ plays as v8.1 did.
   depth 10. The mate suite gives the same results. An SPRT with bounds [0, 10] accepted it
   together with the hash prefetching below: +23.1 Elo, 95% interval [+19, +28], after 15,000 games
   at 2+0.02 against the version with late move pruning (5516 wins, 4963 draws, 4521 losses).
+- **Continuation history.** The history score of a quiet move now also counts how well it did after
+  the opponent's last move, and after this side's move before that. In depth 9 searches of 1,000
+  positions from an SPRT, 1.11 quiet moves instead of 1.28 fail before another one causes a cutoff.
+  The extra lookups cost more time than that saves: over 48 games, depth 8 searches need 2% fewer
+  nodes and about 5% more time. Bench stays at 7,226 nodes at the default depth and goes from
+  523,162 to 495,814 at depth 10. The mate suite gives the same results. An SPRT with bounds
+  [0, 10] accepted it: +12.6 Elo, 95% interval [+8, +17], after 15,000 games at 2+0.02 against the
+  previous main (5316 wins, 4910 draws, 4774 losses).
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same

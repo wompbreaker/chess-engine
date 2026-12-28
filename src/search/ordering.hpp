@@ -7,6 +7,7 @@
 #include <array>
 #include <cstdint>
 #include <span>
+#include <vector>
 
 #include "movegen.hpp"
 #include "position.hpp"
@@ -26,10 +27,19 @@ struct MoveScore
     bool check_exchange = false;
 };
 
+// A piece and a square as one index. NO_PIECE stands for a move that does not exist.
+inline constexpr int PIECE_SQUARE_NB = PIECE_NB * SQUARE_NB;
+
+// How well quiet moves have done after one earlier move, by moving piece and target.
+using ContinuationTable = std::array<std::int16_t, PIECE_SQUARE_NB>;
+
 class OrderingTables
 {
 public:
     static constexpr int MAX_KILLER_PLY = 130;
+
+    // The tables that follow the opponent's last move and this side's move before it, by index.
+    using Continuations = std::array<int, 2>;
 
     OrderingTables() { clear(); }
 
@@ -44,12 +54,18 @@ public:
     // A quiet move caused a cutoff, after the quiet moves in `failed` did not.
     void record_cutoff(const Position& pos, Move move, std::span<const Move> failed, int depth,
                        int ply);
-    MoveScore score(const Position& pos, Move move, int ply, Move tt_move) const;
+    static Continuations continuations(const Position& pos);
+    // `continuations` belongs to the position, so that it is looked up once for all its moves.
+    MoveScore score(const Position& pos, Move move, int ply, Move tt_move,
+                    const Continuations& continuations) const;
 
 private:
     std::array<std::array<Move, 2>, MAX_KILLER_PLY> killers_{};
     // How well quiet moves have done, by [side][origin and target].
     std::array<std::array<int, SQUARE_NB * SQUARE_NB>, COLOR_NB> history_{};
+    // By [piece and target of the earlier move]. Moves by either side share the tables, because the
+    // colour of the moving piece keeps their scores apart.
+    std::vector<ContinuationTable> continuation_ = std::vector<ContinuationTable>(PIECE_SQUARE_NB);
 };
 
 // Hands out moves from best to worst, finding each one only when it is asked for: most nodes
