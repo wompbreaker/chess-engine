@@ -44,6 +44,15 @@ plays as v8.1 did.
   621,644 at depth 10. The mate suite gives the same results. An SPRT with bounds [0, 10] accepted
   it: +21.8 Elo, 95% interval [+17, +26], after 15,000 games at 2+0.02 against the previous main
   (5551 wins, 4840 draws, 4609 losses).
+- **Hash table in quiescence.** Quiescence search, which visits most of the nodes, now reads and
+  writes the transposition table at depth 0. It cuts off on a stored score, tries the stored move
+  first, and never replaces a main search result for the same position. Nodes that end by standing
+  pat skip the table, because looking there costs more than it saves. Depth 9 searches of 1,000
+  positions from an SPRT need 8.4% fewer nodes and about 1% less time; a depth 12 bench takes 10%
+  less. Bench goes from 14,747 to 7,226 nodes at the default depth and from 621,644 to 523,162 at
+  depth 10. The mate suite gives the same results. An SPRT with bounds [0, 10] accepted it
+  together with the hash prefetching below: +23.1 Elo, 95% interval [+19, +28], after 15,000 games
+  at 2+0.02 against the version with late move pruning (5516 wins, 4963 draws, 4521 losses).
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same
@@ -71,6 +80,9 @@ plays as v8.1 did.
   keys instead of recomputing them. The search visits the same nodes about 20% faster, and perft
   runs 18% faster.
 - **Huge memory pages** for the transposition table on Linux: 1 to 3% faster.
+- **Hash prefetching** starts loading the table entry of a position as soon as the move is made.
+  The search visits the same nodes about 2% faster. It gained nothing before quiescence used the
+  table.
 - **Builds target `x86-64-v3`** on x86, which is about 9% faster and needs a CPU with AVX2 and
   BMI2. The new CMake option `CE_ARCH` selects another CPU and replaces `CE_NATIVE`.
 

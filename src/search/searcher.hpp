@@ -64,6 +64,7 @@ private:
     void make(Position& pos, Move move)
     {
         pos.make_move(move);
+        tt_.prefetch(pos.key());
         evaluator_.on_make(pos, move);
     }
     void unmake(Position& pos, Move move)
