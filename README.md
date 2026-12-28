@@ -18,7 +18,7 @@ alpha-beta pruning. The evaluation sits behind an interface so that a neural net
 evaluation, and an alpha-beta search with a transposition table, enhanced move ordering,
 null-move pruning and late move reductions. The search runs on a worker thread behind a
 complete UCI interface, so it loads in any chess GUI, responds to `stop` promptly and
-supports pondering. The depth-4 benchmark uses 15,848 nodes.
+supports pondering. The depth-4 benchmark uses 15,780 nodes.
 
 ---
 

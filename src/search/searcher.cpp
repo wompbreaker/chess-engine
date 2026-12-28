@@ -403,7 +403,7 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
     int best = -INF;
     Move best_move = MOVE_NONE;
     int legal = 0;
-    int quiets_tried = 0;
+    MoveList failed_quiets;
     const int original_alpha = alpha;
 
     for (Move move = picker.next(); move != MOVE_NONE; move = picker.next())
@@ -433,9 +433,10 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
         }
         else
         {
-            const bool reduce =
-                quiet && depth >= LMR_MIN_DEPTH && !in_check && quiets_tried >= LMR_MIN_QUIETS;
-            const int reduction = reduce ? late_move_reduction(depth, quiets_tried, is_pv) : 0;
+            const bool reduce = quiet && depth >= LMR_MIN_DEPTH && !in_check &&
+                                failed_quiets.size() >= LMR_MIN_QUIETS;
+            const int reduction =
+                reduce ? late_move_reduction(depth, failed_quiets.size(), is_pv) : 0;
             // Null window first: most moves only need to be shown to be no better.
             score = -negamax(pos, depth - 1 - reduction, -alpha - 1, -alpha, ply + 1);
             if (reduction && score > alpha)
@@ -449,10 +450,6 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
         }
 
         unmake(pos, move);
-        if (quiet)
-        {
-            ++quiets_tried;
-        }
 
         if (score > best)
         {
@@ -466,11 +463,15 @@ int Searcher::negamax(Position& pos, int depth, int alpha, int beta, int ply)
                 {
                     if (quiet)
                     {
-                        ordering_.record_cutoff(pos, move, depth, ply);
+                        ordering_.record_cutoff(pos, move, failed_quiets, depth, ply);
                     }
                     break;
                 }
             }
+        }
+        if (quiet)
+        {
+            failed_quiets.push(move);
         }
     }
 

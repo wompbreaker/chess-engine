@@ -6,6 +6,7 @@
 #include "search/ordering.hpp"
 
 #include <algorithm>
+#include <cstdlib>
 
 namespace ce
 {
@@ -20,8 +21,11 @@ constexpr int KILLER = 1 << 21;
 constexpr int BAD_CAPTURE = -(1 << 22);
 // Captures are ranked by the victim first; the capturing piece decides between equal victims.
 constexpr int VICTIM_WEIGHT = 16;
-// Keeps the history table from saturating and drowning out newer information.
-constexpr int HISTORY_MAX = 1 << 20;
+// History scores stay within this distance of zero.
+constexpr int HISTORY_MAX = 1 << 14;
+// A cutoff counts for this much times the depth squared, up to the limit.
+constexpr int HISTORY_BONUS_FACTOR = 16;
+constexpr int HISTORY_BONUS_MAX = 1200;
 
 // A picker entry: score, reversed index, whether to check the exchange, move.
 constexpr int ENTRY_SCORE_SHIFT = 32;
@@ -31,6 +35,13 @@ constexpr std::uint64_t ENTRY_MOVE_MASK = 0xFFFF;
 constexpr int ENTRY_SCORE_OFFSET = 1 << 30;  // keeps scores positive
 
 int history_index(Move move) { return move_origin(move) * SQUARE_NB + move_target(move); }
+
+// Adds the bonus or penalty, less a share of the old score that grows with its size. That keeps
+// the score in range and lets newer results replace older ones.
+void update_history(int& score, int bonus)
+{
+    score += bonus - score * std::abs(bonus) / HISTORY_MAX;
+}
 
 // Cheapest piece of `side` still able to capture on `target`, recomputed against the
 // current occupancy so x-ray attackers are picked up.
@@ -136,7 +147,8 @@ void OrderingTables::clear()
     }
 }
 
-void OrderingTables::record_cutoff(const Position& pos, Move move, int depth, int ply)
+void OrderingTables::record_cutoff(const Position& pos, Move move, std::span<const Move> failed,
+                                   int depth, int ply)
 {
     if (ply < MAX_KILLER_PLY)
     {
@@ -148,14 +160,11 @@ void OrderingTables::record_cutoff(const Position& pos, Move move, int depth, in
         }
     }
     auto& table = history_[pos.side_to_move()];
-    const int index = history_index(move);
-    table[index] += depth * depth;
-    if (table[index] > HISTORY_MAX)
+    const int bonus = std::min(HISTORY_BONUS_FACTOR * depth * depth, HISTORY_BONUS_MAX);
+    update_history(table[history_index(move)], bonus);
+    for (const Move other : failed)
     {
-        for (int& value : table)
-        {
-            value >>= 1;
-        }
+        update_history(table[history_index(other)], -bonus);
     }
 }
 

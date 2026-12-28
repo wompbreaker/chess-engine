@@ -46,7 +46,7 @@ TEST(Search, DepthThreeNodeCountsAreUnchanged)
         std::uint64_t nodes;
     };
     const Case cases[] = {
-        {STARTING_FEN, "b1c3", 525},
+        {STARTING_FEN, "b1c3", 493},
         {"r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1", "e2a6", 7269},
         {"8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1", "b4f4", 107},
         {"r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10", "c3d5", 1117},
@@ -80,13 +80,22 @@ TEST(MovePicker, MatchesAStableSort)
 
         // Two killers, some history, and a table move from the middle of the list.
         OrderingTables ordering;
+        MoveList failed;
         int seen = 0;
         for (const Move move : generated)
         {
-            const bool quiet = !(move_flags(move) & (CAPTURE_BIT | PROMOTION_BIT));
-            if (quiet && ++seen % 3 == 0)
+            if (move_flags(move) & (CAPTURE_BIT | PROMOTION_BIT))
             {
-                ordering.record_cutoff(pos, move, 1 + seen % 5, PLY);
+                continue;
+            }
+            if (++seen % 3 == 0)
+            {
+                ordering.record_cutoff(pos, move, failed, 1 + seen % 5, PLY);
+                failed.clear();
+            }
+            else
+            {
+                failed.push(move);
             }
         }
         const Move tt_move = generated[generated.size() / 2];
@@ -123,6 +132,40 @@ TEST(MovePicker, MatchesAStableSort)
         EXPECT_EQ(picker.next(), MOVE_NONE);
     }
     EXPECT_GT(losing_captures, 5);
+}
+
+TEST(OrderingTables, HistoryRewardsCutoffsAndPenalisesFailures)
+{
+    const Position pos;
+    const Move good = encode_move(6, 21);      // g1f3
+    const Move bad = encode_move(1, 16);       // b1a3
+    const Move untried = encode_move(12, 20);  // e2e3
+    constexpr int PLY = 3;
+    OrderingTables ordering;
+    // At another ply, where the moves are not killers.
+    const auto score = [&](Move move)
+    { return ordering.score(pos, move, PLY + 1, MOVE_NONE).value; };
+
+    ordering.record_cutoff(pos, good, {&bad, 1}, 4, PLY);
+    EXPECT_GT(score(good), 0);
+    EXPECT_LT(score(bad), 0);
+    EXPECT_EQ(score(untried), 0);
+
+    // However often it happens, the scores stay in range and below the killers.
+    for (int i = 0; i < 10000; ++i)
+    {
+        ordering.record_cutoff(pos, good, {&bad, 1}, 60, PLY);
+    }
+    EXPECT_LT(score(good), ordering.score(pos, good, PLY, MOVE_NONE).value);
+    EXPECT_LE(score(good), 1 << 14);
+    EXPECT_GE(score(bad), -(1 << 14));
+
+    // Newer results replace older ones.
+    for (int i = 0; i < 100; ++i)
+    {
+        ordering.record_cutoff(pos, bad, {&good, 1}, 60, PLY);
+    }
+    EXPECT_GT(score(bad), score(good));
 }
 
 TEST(Search, FindsMateInOne)

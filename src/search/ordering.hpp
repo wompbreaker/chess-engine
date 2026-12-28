@@ -41,11 +41,14 @@ public:
             killers_[ply] = {MOVE_NONE, MOVE_NONE};
         }
     }
-    void record_cutoff(const Position& pos, Move move, int depth, int ply);
+    // A quiet move caused a cutoff, after the quiet moves in `failed` did not.
+    void record_cutoff(const Position& pos, Move move, std::span<const Move> failed, int depth,
+                       int ply);
     MoveScore score(const Position& pos, Move move, int ply, Move tt_move) const;
 
 private:
     std::array<std::array<Move, 2>, MAX_KILLER_PLY> killers_{};
+    // How well quiet moves have done, by [side][origin and target].
     std::array<std::array<int, SQUARE_NB * SQUARE_NB>, COLOR_NB> history_{};
 };
 
