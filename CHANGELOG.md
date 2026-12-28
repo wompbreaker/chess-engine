@@ -66,6 +66,12 @@ plays as v8.1 did.
   depth 8 searches need 4.5% fewer nodes and about 5% less time. Bench stays at 7,226 nodes at the
   default depth and goes from 495,814 to 510,842 at depth 10. The mate suite gives the same
   results. The effect on strength has not been measured yet.
+- **Aspiration windows.** From depth 5 on, an iteration first searches a window of 20 centipawns on
+  each side of the previous score. When the score falls outside, that side is widened by twice as
+  much each time, and it is opened completely past 800 centipawns or for a mate score. Over 48
+  games, depth 8 searches need 10% fewer nodes and 10 to 20% less time. Bench stays at 7,226 nodes
+  at the default depth and goes from 510,842 to 496,901 at depth 10. The mate suite gives the same
+  results. The effect on strength has not been measured yet.
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same
