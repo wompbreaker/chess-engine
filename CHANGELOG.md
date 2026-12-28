@@ -70,6 +70,12 @@ plays as v8.1 did.
   results. An SPRT with bounds [0, 10] accepted it: +10.3 Elo, 95% interval [+6, +15], after 15,000
   games at 2+0.02 against the version with continuation history (5291 wins, 4864 draws, 4845
   losses).
+- **Aspiration windows.** From depth 5 on, an iteration first searches a window of 20 centipawns on
+  each side of the previous score. When the score falls outside, that side is widened by twice as
+  much each time, and it is opened completely past 800 centipawns or for a mate score. Over 48
+  games, depth 8 searches need 10% fewer nodes and 10 to 20% less time. Bench stays at 7,226 nodes
+  at the default depth and goes from 510,842 to 496,901 at depth 10. The mate suite gives the same
+  results. The effect on strength has not been measured yet.
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same
