@@ -44,6 +44,14 @@ plays as v8.1 did.
   621,644 at depth 10. The mate suite gives the same results. An SPRT with bounds [0, 10] accepted
   it: +21.8 Elo, 95% interval [+17, +26], after 15,000 games at 2+0.02 against the previous main
   (5551 wins, 4840 draws, 4609 losses).
+- **Hash table in quiescence.** Quiescence search, which visits most of the nodes, now reads and
+  writes the transposition table at depth 0. It cuts off on a stored score, tries the stored move
+  first, and never replaces a main search result for the same position. Nodes that end by standing
+  pat skip the table, because looking there costs more than it saves. Depth 9 searches of 1,000
+  positions from an SPRT need 8.4% fewer nodes and about 1% less time; a depth 12 bench takes 10%
+  less. Bench goes from 14,747 to 7,226 nodes at the default depth and from 621,644 to 523,162 at
+  depth 10. The mate suite gives the same results. The effect on strength has not been measured
+  yet.
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same

@@ -24,6 +24,9 @@ namespace
 constexpr int VALUE[PIECE_TYPE_NB] = {100, 320, 335, 500, 960, 0};
 constexpr int DELTA_MARGIN = 200;
 
+// The depth of quiescence results in the transposition table, below every depth of the main search.
+constexpr int QUIESCENCE_DEPTH = 0;
+
 // Pruning on the static evaluation: how far from the leaves, the margin above beta for each ply
 // left, and the margin below alpha at any depth.
 constexpr int EVALUATION_PRUNING_DEPTH = 6;
@@ -534,29 +537,39 @@ int Searcher::quiescence(Position& pos, int alpha, int beta, int ply)
     }
 
     const bool in_check = pos.in_check();
+    const bool is_pv = beta - alpha > 1;
+    const int original_alpha = alpha;
 
-    int best;
+    // Standing pat would ignore a check, so in check there is no score yet.
+    int best = in_check ? -INF : evaluator_.evaluate(pos);
+    if (best >= beta)
+    {
+        return best;
+    }
+
+    // Standing pat ends many nodes, and it costs less than a look at the table, so it comes first.
+    const auto entry = tt_.probe(pos.key(), ply);
+    if (!is_pv && entry && is_tt_cutoff(*entry, QUIESCENCE_DEPTH, alpha, beta))
+    {
+        return entry->score;
+    }
+    alpha = std::max(alpha, best);
+
     MoveList moves;
     if (in_check)
     {
-        // Every evasion must be searched; standing pat would ignore the check.
-        best = -INF;
+        // Every evasion must be searched.
         generate_pseudo_legal(pos, moves);
     }
     else
     {
-        best = evaluator_.evaluate(pos);
-        if (best >= beta)
-        {
-            return best;
-        }
-        alpha = std::max(alpha, best);
         generate_pseudo_legal_captures(pos, moves);
     }
-    MovePicker picker(pos, ordering_, moves, ply, MOVE_NONE);
+    MovePicker picker(pos, ordering_, moves, ply, entry ? entry->move : MOVE_NONE);
     // Out of check, the loop below drops losing captures itself, after a cheaper test.
     const auto next = [&] { return in_check ? picker.next() : picker.next_unchecked(); };
 
+    Move best_move = MOVE_NONE;
     int legal = 0;
     for (Move move = next(); move != MOVE_NONE; move = next())
     {
@@ -578,6 +591,7 @@ int Searcher::quiescence(Position& pos, int alpha, int beta, int ply)
         if (score > best)
         {
             best = score;
+            best_move = move;
             if (score > alpha)
             {
                 alpha = score;
@@ -592,6 +606,13 @@ int Searcher::quiescence(Position& pos, int alpha, int beta, int ply)
     if (in_check && legal == 0)
     {
         return -MATE + ply;
+    }
+
+    // A result from the main search is worth more than this one.
+    if (!entry || entry->depth <= QUIESCENCE_DEPTH)
+    {
+        tt_.store(pos.key(), ply, QUIESCENCE_DEPTH, best, bound_of(best, original_alpha, beta),
+                  best_move);
     }
     return best;
 }
