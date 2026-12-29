@@ -67,7 +67,9 @@ plays as v8.1 did.
   above 4096 points raised alpha, against about 0.4% of those just below zero. Over 48 games,
   depth 8 searches need 4.5% fewer nodes and about 5% less time. Bench stays at 7,226 nodes at the
   default depth and goes from 495,814 to 510,842 at depth 10. The mate suite gives the same
-  results. The effect on strength has not been measured yet.
+  results. An SPRT with bounds [0, 10] accepted it: +10.3 Elo, 95% interval [+6, +15], after 15,000
+  games at 2+0.02 against the version with continuation history (5291 wins, 4864 draws, 4845
+  losses).
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same
