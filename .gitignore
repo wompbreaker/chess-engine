@@ -30,3 +30,6 @@ selfplay*.pgn
 
 # Local environment
 .env
+
+# Network training: Rust build tree
+/training/target/

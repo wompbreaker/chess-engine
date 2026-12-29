@@ -152,6 +152,9 @@ plays as v8.1 did.
 - **A nightly deep perft** (`make perft-deep`) of 5.4 billion nodes, from
   `data/perft_deep.epd`. It can also be started by hand.
 - **Compiler caching in CI** for the Linux jobs.
+- **The training program** for the network, in `training/`, built on bullet. It runs on Google Colab
+  with `train.ipynb` and also measures the error on the held-out games, which bullet does not do. On
+  1,975 positions and an untrained network, that error matches the one from the engine's own scores.
 
 ### Verified
 - 648 searches at depths 4 and 8, on positions from match games with their move histories and
