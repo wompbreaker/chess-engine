@@ -36,9 +36,9 @@ evaluation: +263.3 Elo [+257.0, +269.8] after 15,000 games, run 52594996880. It 
 `476f19e`, which has the same content as #110, on the data of run 52577292080. The files are in
 `networks/first/`.
 
-**Release of v9** (`chore/release-v9`, `6c44aeb`, not pushed): v9 beat v8.1 by +569 Elo [+526, +623]
+**Release of v9** (`chore/release-v9`, `6c44aeb`, PR #113): v9 beat v8.1 by +569 Elo [+526, +623]
 in 1,000 games at 5+0.05 on the PC. Version, changelog, README, `results/` and the progression are done.
-Still to do: the rating against Stockfish, PR, merge, then the tag `v9` on main. The tag must build the
+Still to do: the rating against Stockfish, merge, then the tag `v9` on main. The tag must build the
 binary with checksum `36bcbfec`, which played the match.
 
 **Matches against Stockfish** (#112, workflow `stockfish.yml`):
