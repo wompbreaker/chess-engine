@@ -61,6 +61,8 @@ add_library(chess_core STATIC
   src/movegen.cpp
   src/perft.cpp
   src/eval/classical.cpp
+  src/eval/nnue_network.cpp
+  src/eval/nnue.cpp
   src/search/common.cpp
   src/search/time_manager.cpp
   src/search/tt.cpp
@@ -119,6 +121,7 @@ if(CE_BUILD_TESTS)
     tests/test_position.cpp
     tests/test_perft.cpp
     tests/test_eval.cpp
+    tests/test_nnue.cpp
     tests/test_search.cpp
     tests/test_uci.cpp
     tests/test_datagen.cpp

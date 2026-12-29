@@ -141,6 +141,10 @@ plays as v8.1 did.
   from random openings and writes quiet positions with their score and the result of the game. The
   same settings give the same data with any number of threads. The workflow `datagen.yml` runs it on
   ten GitHub runners, and `tools/datagen.py` combines the parts and removes duplicates.
+- **Neural network evaluation** (`NnueEvaluator`), loaded with the new UCI option `EvalFile`. The
+  accumulators are updated from move to move and only computed when a position is evaluated. The
+  output layer has a plain and an AVX2 version with identical results. There is no trained network
+  yet, so the hand-written evaluation stays the default. `tools/nnue.py` makes network files.
 - **`run.json`** in every tournament run: commits, checksums, compiler, machine and command.
 - **`results/`** tracks the matches between versions.
 - **A Clang build in CI**, with a `clang` preset to run it locally. The tests are now linked

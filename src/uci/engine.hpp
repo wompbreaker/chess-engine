@@ -17,7 +17,8 @@
 #include <thread>
 #include <vector>
 
-#include "eval/classical.hpp"
+#include "eval/evaluator.hpp"
+#include "eval/nnue_network.hpp"
 #include "search/searcher.hpp"
 
 namespace ce
@@ -46,11 +47,14 @@ private:
     static constexpr int MAX_HASH_MB = 1024;
 
     void write(const std::string& text);
+    std::unique_ptr<Evaluator> make_evaluator() const;
     bool searching() const;
 
     void cmd_uci();
     void cmd_ucinewgame();
     void cmd_setoption(const std::vector<std::string>& args);
+    // The `EvalFile` option: a network file, or `classical`.
+    void select_evaluation(const std::string& file);
     void cmd_position(const std::vector<std::string>& args);
     void cmd_go(const std::vector<std::string>& args);
     void cmd_ponderhit();
@@ -68,8 +72,10 @@ private:
     Position pos_;
     std::int64_t move_overhead_ = 10;
     int hash_mb_ = DEFAULT_HASH_MB;
-    ClassicalEvaluator evaluator_;
-    Searcher searcher_;
+    // Without a network, the classical evaluation is used.
+    std::shared_ptr<const nnue::Network> network_;
+    std::unique_ptr<Evaluator> evaluator_;
+    std::unique_ptr<Searcher> searcher_;  // refers to *evaluator_
 
     std::thread thread_;
     std::shared_ptr<std::atomic<bool>> thread_done_;
