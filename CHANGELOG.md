@@ -10,8 +10,8 @@ why it was needed, and how it was verified.
 ## [Unreleased] — C++ only
 
 Development continues in C++ alone, for strength and speed rather than parity with Python.
-Apart from the search changes, the fixes and the use of `go movetime` described below, the engine
-plays as v8.1 did.
+Apart from the neural network, the search changes, the fixes and the use of `go movetime` described
+below, the engine plays as v8.1 did.
 
 ### Stronger search
 - **Reverse futility pruning.** With at most six plies left, a node outside the principal
@@ -79,6 +79,16 @@ plays as v8.1 did.
   games at 2+0.02 against the version with history-guided reductions (5639 wins, 5108 draws, 4253
   losses).
 
+### Neural network evaluation
+- **The first trained network is the default evaluation.** It learned only from this engine's own
+  games and is compiled in, from `networks/first/`. `EvalFile` also accepts `classical` for the
+  hand-written evaluation and `built-in` to go back. The output scale is stored in the network file:
+  240 instead of the 400 of the training, because the pruning margins were chosen for the smaller
+  scores of the hand-written evaluation. Bench goes from 7,226 to 9,291 nodes at the default depth
+  and from 496,901 to 663,972 at depth 10. An SPRT with bounds [0, 10] accepted it: +263.3 Elo, 95%
+  interval [+257, +270], after 15,000 games at 2+0.02 against the hand-written evaluation (11334
+  wins, 1930 draws, 1736 losses).
+
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same
   position, which counts as a repetition, so the opponent could answer any pass with a draw
@@ -141,10 +151,10 @@ plays as v8.1 did.
   from random openings and writes quiet positions with their score and the result of the game. The
   same settings give the same data with any number of threads. The workflow `datagen.yml` runs it on
   ten GitHub runners, and `tools/datagen.py` combines the parts and removes duplicates.
-- **Neural network evaluation** (`NnueEvaluator`), loaded with the new UCI option `EvalFile`. The
-  accumulators are updated from move to move and only computed when a position is evaluated. The
-  output layer has a plain and an AVX2 version with identical results. There is no trained network
-  yet, so the hand-written evaluation stays the default. `tools/nnue.py` makes network files.
+- **Neural network evaluation** (`NnueEvaluator`), with the new UCI option `EvalFile` to load
+  another network. The accumulators are updated from move to move and only computed when a position
+  is evaluated. The output layer has a plain and an AVX2 version with identical results.
+  `tools/nnue.py` makes network files.
 - **`run.json`** in every tournament run: commits, checksums, compiler, machine and command.
 - **`results/`** tracks the matches between versions.
 - **A Clang build in CI**, with a `clang` preset to run it locally. The tests are now linked
