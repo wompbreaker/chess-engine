@@ -2,7 +2,7 @@
 
 Working notes: what is going on, and why things are the way they are. Results with numbers are in
 [CHANGELOG.md](https://github.com/wompbreaker/chess-engine/blob/main/CHANGELOG.md). Last updated
-2026-12-29, 19:20 UTC.
+2026-12-29, 21:21 UTC.
 
 This file is alone on the branch `notes`, which takes direct pushes. It is checked out in its own
 worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to it (ignored in
@@ -28,21 +28,18 @@ NNUE design (#107), the data generator (#108), the network evaluation (#109).
 - After an accepted SPRT: save the run in a new folder in `tournaments/`, put the result in the
   changelog, then open the PR.
 - After each merge, rebase the next branch: `git rebase --onto origin/main <old parent commit>`.
-- Do not rebase or force-push `feat/nnue-default` before its SPRT has built its engines. The workflow
-  finds the commit through that branch.
 
 **NNUE:**
 
 | Branch | State |
 |---|---|
 | `feat/nnue-training` (`8241c63`) | `training/`: training program and Colab notebook (#59). Rebased on main, no PR yet |
-| `feat/nnue-default` (`01f9624`) | The first network, compiled in as the default (#60). On top of `feat/nnue-training`. SPRT against `252ac7b` (hand-written evaluation) running: run 52594996880 |
+| `feat/nnue-default` (`6aedfd1`) | The first network, compiled in as the default (#60). On top of `feat/nnue-training`. `01f9624` passed its SPRT against `252ac7b` (hand-written evaluation): +263.3 Elo [+257.0, +269.8] after 15,000 games, run 52594996880. Run saved, changelog written, not pushed, no PR yet |
 
 - The first network was trained on Colab at `476f19e`, which has the same content as `8241c63`, on the
   data of run 52577292080. The files are in `networks/first/`.
-- If the SPRT accepts it: changelog entry, then the PRs, training first. If not, the default goes back to
-  the hand-written evaluation.
-- #60 stays open until it is compiled in and has passed its SPRT.
+- Next: the PRs, training first.
+- #60 stays open until the network is the default on main. Its SPRT has passed.
 
 **Release of v9,** once the search branches are merged: version in `CMakeLists.txt`, `RELEASES` in
 `tools/engines.py`, changelog, README, 1,000 games against v8.1 at 5+0.05, tag.
