@@ -53,7 +53,7 @@ private:
     void cmd_uci();
     void cmd_ucinewgame();
     void cmd_setoption(const std::vector<std::string>& args);
-    // The `EvalFile` option: a network file, or `classical`.
+    // The `EvalFile` option: a network file, `built-in` or `classical`.
     void select_evaluation(const std::string& file);
     void cmd_position(const std::vector<std::string>& args);
     void cmd_go(const std::vector<std::string>& args);
@@ -72,7 +72,7 @@ private:
     Position pos_;
     std::int64_t move_overhead_ = 10;
     int hash_mb_ = DEFAULT_HASH_MB;
-    // Without a network, the classical evaluation is used.
+    // Null when the classical evaluation is selected.
     std::shared_ptr<const nnue::Network> network_;
     std::unique_ptr<Evaluator> evaluator_;
     std::unique_ptr<Searcher> searcher_;  // refers to *evaluator_

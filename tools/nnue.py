@@ -3,7 +3,10 @@
 The header describes the network, so that the engine can reject a wrong or damaged file.
 docs/nnue.md has the format.
 
-    python3 tools/nnue.py quantised.bin first.nnue
+    python3 tools/nnue.py quantised.bin first.nnue --scale 240
+
+The scale brings the scores to the size that the search's margins expect. Training with 400 does not
+mean that 400 is right for playing: compare the scores with the hand-written evaluation.
 
 The engine loads the result with `setoption name EvalFile value first.nnue`.
 """
@@ -15,7 +18,8 @@ import struct
 from pathlib import Path
 
 INPUTS, HIDDEN = 768, 128
-QA, QB, SCALE = 255, 64, 400
+QA, QB = 255, 64
+TRAINING_SCALE, MAX_SCALE = 400, 1000
 FORMAT_VERSION = 1
 FEATURE_WEIGHTS = (INPUTS + 1) * HIDDEN  # with the biases
 WEIGHTS = FEATURE_WEIGHTS + 2 * HIDDEN + 1
@@ -32,10 +36,12 @@ def fnv1a(data: bytes) -> int:
     return value
 
 
-def pack(payload: bytes) -> bytes:
+def pack(payload: bytes, scale: int = TRAINING_SCALE) -> bytes:
     """The network file for the contents of `quantised.bin`."""
     if len(payload) != PAYLOAD_SIZE:
         raise ValueError(f"expected {PAYLOAD_SIZE} bytes, got {len(payload)}")
+    if not 1 <= scale <= MAX_SCALE:
+        raise ValueError(f"the scale must be from 1 to {MAX_SCALE}")
     weights = struct.unpack_from(f"<{WEIGHTS}h", payload)
     if max(map(abs, weights[:FEATURE_WEIGHTS])) > MAX_FEATURE_WEIGHT:
         raise ValueError(f"a weight of the first layer is beyond {MAX_FEATURE_WEIGHT}")
@@ -48,7 +54,7 @@ def pack(payload: bytes) -> bytes:
         HIDDEN,
         QA,
         QB,
-        SCALE,
+        scale,
         0,
         len(payload),
         fnv1a(payload),
@@ -62,9 +68,12 @@ def main() -> int:
     )
     parser.add_argument("quantised", type=Path, help="quantised.bin from the trainer")
     parser.add_argument("out", type=Path, help="the network file to write")
+    parser.add_argument(
+        "--scale", type=int, default=TRAINING_SCALE, help="centipawns for an output of 1"
+    )
     args = parser.parse_args()
     try:
-        network = pack(args.quantised.read_bytes())
+        network = pack(args.quantised.read_bytes(), args.scale)
     except ValueError as error:
         parser.error(str(error))
     args.out.write_bytes(network)

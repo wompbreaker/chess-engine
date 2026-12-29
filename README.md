@@ -18,7 +18,7 @@ alpha-beta pruning. The evaluation sits behind an interface so that a neural net
 evaluation, and an alpha-beta search with a transposition table, enhanced move ordering,
 null-move pruning and late move reductions. The search runs on a worker thread behind a
 complete UCI interface, so it loads in any chess GUI, responds to `stop` promptly and
-supports pondering. The depth-4 benchmark uses 7,226 nodes.
+supports pondering. The depth-4 benchmark uses 9,291 nodes.
 
 ---
 
@@ -274,6 +274,8 @@ tools/             Python tooling around the engine; drives it over UCI
 training/          Rust program that trains the network with bullet, and a Google Colab notebook
                    that runs it
 
+networks/          Trained networks with the records of their training
+
 results/           Tournament runs kept as evidence
 python/            The original Python engine, frozen
 ```
@@ -383,12 +385,13 @@ gh workflow run datagen.yml -f games=<total> -f seed=<new number>
 
 ### Neural network
 
-The engine uses the hand-written evaluation until a network is loaded with the UCI option
-`EvalFile`. The value `classical` goes back. `tools/nnue.py` makes a network file from the
+The engine evaluates with the network from [networks/](networks/), which is compiled in. The UCI
+option `EvalFile` loads another one. Its value `classical` selects the hand-written evaluation, and
+`built-in` goes back. `tools/nnue.py` makes a network file from the
 `quantised.bin` that the trainer writes:
 
 ```bash
-uv run python tools/nnue.py quantised.bin first.nnue
+uv run python tools/nnue.py quantised.bin first.nnue --scale 240
 ```
 
 ```

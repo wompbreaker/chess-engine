@@ -10,7 +10,7 @@ The network, the file format and the interface are decided.
 |---|---|
 | Input | 768 features (own or enemy piece, 6 types, 64 squares), seen from both sides |
 | Network | (768 → 128) × 2 → 1, squared clipped ReLU (SCReLU) |
-| Numbers | 16-bit integers, `QA` = 255, `QB` = 64, scale 400 |
+| Numbers | 16-bit integers, `QA` = 255, `QB` = 64, output scale from the file |
 | Trainer | [bullet](https://github.com/jw1912/bullet) (MIT licence), on a GPU in Google Colab |
 | Data | Our own self-play, generated on GitHub runners, stored as `FEN \| score \| result` |
 | In the engine | `NnueEvaluator` behind `Evaluator`; the network is compiled in, `EvalFile` replaces it |
@@ -53,7 +53,7 @@ score and node counts stay reproducible.
 
 ```
 sum    = Σ clamp(a, 0, 255)² * w        over the 256 accumulator values
-score  = (sum / 255 + bias) * 400 / (255 * 64)
+score  = (sum / 255 + bias) * scale / (255 * 64)
 ```
 
 Both divisions truncate toward zero, as in bullet's reference code.
@@ -65,7 +65,7 @@ The trainer clips weights to ±1.98, which rules out overflow:
   values at once and add them in pairs with a second multiplication by `clamp(a)`.
 - **Sum:** at most 255² × 127 × 256 ≈ 2.114 billion, just within `int32`. A larger layer loses this
   guarantee.
-- **Last step:** the multiplication by 400 can pass the limit of `int32`, so it uses `int64`.
+- **Last step:** the multiplication by the scale can pass the limit of `int32`, so it uses `int64`.
 
 The loader rejects a file whose weights break these limits, so it never has to be checked in the
 search.
@@ -79,7 +79,7 @@ Little-endian: a 32-byte header, then bullet's `quantised.bin` unchanged.
 | 0 | 4 bytes | `CENN` |
 | 4 | `uint32` | Format version, 1 |
 | 8 | `uint32` | Accumulator size, 128 |
-| 12 | 3 × `uint16` | `QA`, `QB`, scale |
+| 12 | 3 × `uint16` | `QA`, `QB`, output scale from 1 to 1000 |
 | 18 | `uint16` | 0 |
 | 20 | `uint32` | Number of bytes after the header |
 | 24 | `uint64` | FNV-1a hash of those bytes |
@@ -113,10 +113,10 @@ The search does not change. `src/eval/evaluator.hpp` already has the calls that 
 - **Drawn material** still scores 0, through the existing `is_insufficient_material`.
 - **The score is clamped** well below the mate scores.
 
-Once there is a trained network, CMake compiles it into the binary as the default. Until then
-the default is the hand-written evaluation. Any commit can then be built and matched with
-`tools/engines.py` without a separate file. The UCI option `EvalFile` loads another file, or selects
-the hand-written evaluation with the value `classical`. If a file cannot be loaded, the engine says
+CMake compiles a network from `networks/` into the binary as the default, so any commit can be
+built and matched with `tools/engines.py` without a separate file. The UCI option `EvalFile` loads
+another file, selects the hand-written evaluation with the value `classical`, and goes back with
+`built-in`. If a file cannot be loaded, the engine says
 so in an `info string` and keeps the current evaluation. `bench` uses the selected evaluation too.
 
 The output layer has a plain C++ version and an AVX2 version that gives the same integers. The plain
@@ -172,6 +172,19 @@ and a target that mixes the search score with the game result.
   the `run.json` of the data.
 
 A lower error does not prove a stronger engine. Only the SPRT decides.
+
+## The first network
+
+`networks/first/` has the network with the records of its training and data. `commit.txt` names the
+commit it was trained with.
+
+- **Error on the held-out games:** from 0.02581 after the first pass to 0.02552 after pass 36, which
+  was kept. It hardly falls after the fifth pass.
+- **Against the hand-written evaluation:** on 32,575 positions of 400 other games, the mean squared
+  error against the result of the game is 0.0922, and 0.1030 for the hand-written evaluation, each
+  with its best scale.
+- **Output scale 240:** with 400, as in training, the scores are 1.66 times as large as those of the
+  hand-written evaluation. The pruning margins of the search were chosen for its scores.
 
 ## Checks
 

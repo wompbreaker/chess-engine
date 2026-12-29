@@ -185,6 +185,17 @@ TEST(Nnue, ScoresMatchAnIndependentCalculation)
     }
 }
 
+TEST(Nnue, ScaleComesFromTheFile)
+{
+    Bytes file = make_file([](std::size_t i) { return i == OUTPUT_BIAS ? 255 * 64 : 0; });
+    for (const int scale : {1, 240, 1000})
+    {
+        put(file, 16, static_cast<std::uint64_t>(scale), 2);
+        NnueEvaluator evaluator(nnue::parse_network(file));
+        EXPECT_EQ(evaluator.evaluate(Position()), scale);
+    }
+}
+
 TEST(Nnue, IncrementalUpdatesMatchAFullRefresh)
 {
     const auto network = nnue::parse_network(random_file(4));
@@ -359,7 +370,8 @@ TEST(Nnue, WrongFilesAreRejected)
     EXPECT_TRUE(rejects(changed(8, 256), "wrong accumulator size"));
     EXPECT_TRUE(rejects(changed(12, 181), "wrong scales"));
     EXPECT_TRUE(rejects(changed(14, 32), "wrong scales"));
-    EXPECT_TRUE(rejects(changed(16, 200), "wrong scales"));
+    EXPECT_TRUE(rejects(changed(16, 0), "the output scale is out of range"));
+    EXPECT_TRUE(rejects(changed(16, 1001), "the output scale is out of range"));
     EXPECT_TRUE(rejects(changed(18, 1), "the reserved field is not 0"));
     EXPECT_TRUE(rejects(changed(20, 0), "wrong size"));
     EXPECT_TRUE(rejects(Bytes(good.begin(), good.end() - 1), "wrong size"));
@@ -392,7 +404,10 @@ TEST(Nnue, EvalFileSelectsTheEvaluation)
         engine.handle("eval");
         return lines.back();
     };
+    const std::string built_in = score_of_start();
+    engine.handle("setoption name EvalFile value classical");
     const std::string classical = score_of_start();
+    ASSERT_NE(built_in, classical);
     const std::string network =
         "score " + std::to_string(reference_score(file, Position())) + " cp (side to move)";
     ASSERT_NE(network, classical);
@@ -404,5 +419,7 @@ TEST(Nnue, EvalFileSelectsTheEvaluation)
     EXPECT_EQ(score_of_start(), network);
     engine.handle("setoption name EvalFile value classical");
     EXPECT_EQ(score_of_start(), classical);
+    engine.handle("setoption name EvalFile value built-in");
+    EXPECT_EQ(score_of_start(), built_in);
     std::remove(path.c_str());
 }
