@@ -8,7 +8,8 @@ made it. Tournaments copy that record into their results.
     python3 tools/engines.py v9              # one release
     python3 tools/engines.py HEAD --name candidate
 
-A tournament enters them by name. ``dev`` is the working tree's own release build.
+A tournament enters them by name. ``dev`` is the working tree's own release build, and
+``stockfish-2400`` is the installed Stockfish, limited to 2400 Elo.
 """
 
 from __future__ import annotations
@@ -33,6 +34,9 @@ DEV_BINARY = ROOT / "build" / "release" / "bin" / "chess-engine"
 #: Every release, oldest first. Append each new one: charts and run names use this order.
 RELEASES = ("v3.5", "v4", "v5", "v6", "v7", "v8", "v8.1")
 _SUFFIX = ".exe" if sys.platform == "win32" else ""
+_STOCKFISH = re.compile(r"stockfish-(\d+)")
+#: What Stockfish 17 accepts as ``UCI_Elo``.
+STOCKFISH_ELO = range(1320, 3191)
 
 
 def sha256(path: Path) -> str:
@@ -45,8 +49,23 @@ def git(*args: str) -> str:
     ).stdout.strip()
 
 
+def stockfish_elo(name: str) -> int | None:
+    """The limit in a name like ``stockfish-2400``; None for this project's engines."""
+    match = _STOCKFISH.fullmatch(name)
+    if match is None:
+        return None
+    elo = int(match.group(1))
+    if elo not in STOCKFISH_ELO:
+        raise SystemExit(f"{name}: Elo must be {STOCKFISH_ELO[0]} to {STOCKFISH_ELO[-1]}")
+    return elo
+
+
 def binary_path(name: str, engine_dir: Path = ENGINES) -> Path:
     """Where the engine called ``name`` lives, whether or not it has been built."""
+    if stockfish_elo(name) is not None:
+        # Debian and Ubuntu install it in /usr/games, which is not on every PATH.
+        found = shutil.which("stockfish") or shutil.which("stockfish", path="/usr/games")
+        return Path(found or "stockfish")
     if name == "dev":
         return DEV_BINARY.with_name(DEV_BINARY.name + _SUFFIX)
     return engine_dir / name / f"chess-engine{_SUFFIX}"
@@ -57,7 +76,11 @@ def describe(name: str, engine_dir: Path = ENGINES) -> dict[str, Any]:
     path = binary_path(name, engine_dir)
     info: dict[str, Any] = {"name": name, "sha256": sha256(path)}
     record = path.with_name("build.json")
-    if name == "dev":
+    if stockfish_elo(name) is not None:
+        banner = subprocess.run([path, "quit"], check=True, capture_output=True, text=True).stdout
+        info["version"] = banner.splitlines()[0]
+        info["elo_limit"] = stockfish_elo(name)
+    elif name == "dev":
         # The build may be older than the working tree, so this commit is only a hint.
         info["working_tree"] = tree_state()
     elif record.exists():

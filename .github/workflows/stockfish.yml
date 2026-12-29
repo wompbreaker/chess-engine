@@ -1,0 +1,152 @@
+name: Stockfish
+
+# Plays one commit against Stockfish at several strength limits, to place the engine on a scale
+# outside this project. A pull request that changes the match tooling plays a short match, only to
+# show that it works.
+on:
+  workflow_dispatch:
+    inputs:
+      engine:
+        description: Commit or tag to test
+        required: true
+      elos:
+        description: Stockfish limits from 1320 to 3190, separated by spaces, at most 5
+        default: "2400 2600 2800 3000"
+      games:
+        description: Games for each limit, a multiple of 8 and at most 1200
+        default: "200"
+      tc:
+        description: Time control, seconds+increment (the limits are CCRL Blitz ratings, 120+1)
+        default: "120+1"
+  pull_request:
+    paths:
+      - .github/workflows/stockfish.yml
+      - tools/engines.py
+      - tools/tournament.py
+
+permissions:
+  contents: read
+
+env:
+  ENGINE: ${{ inputs.engine || github.sha }}
+  ELOS: ${{ inputs.elos || '2400' }}
+  GAMES: ${{ inputs.games || '16' }}
+  TC: ${{ inputs.tc || '1+0.01' }}
+  PARTS: 4
+
+jobs:
+  build:
+    name: build engine
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      elos: ${{ steps.check.outputs.elos }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the engine is built from any commit
+      - name: Check the inputs
+        id: check
+        run: |
+          openings=$(wc -l < data/openings.epd)
+          if (( GAMES < 1 || GAMES % (2 * PARTS) != 0 || GAMES / 2 > openings )); then
+            echo "::error::games must be a multiple of $((2 * PARTS)), at most $((2 * openings))"
+            exit 1
+          fi
+          read -ra elos <<< "$ELOS"
+          if (( ${#elos[@]} < 1 || ${#elos[@]} > 5 )); then
+            echo "::error::give one to five limits"
+            exit 1
+          fi
+          for elo in "${elos[@]}"; do
+            if ! [[ $elo =~ ^[0-9]{4}$ ]] || (( elo < 1320 || elo > 3190 )); then
+              echo "::error::limits must be from 1320 to 3190"
+              exit 1
+            fi
+          done
+          list=$(IFS=,; echo "${elos[*]}")
+          echo "elos=[$list]" >> "$GITHUB_OUTPUT"
+      - run: python3 tools/engines.py "$ENGINE" --name candidate
+      - uses: actions/upload-artifact@v7
+        with:
+          name: engines
+          path: engines/
+
+  play:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        elo: ${{ fromJSON(needs.build.outputs.elos) }}
+        part: [0, 1, 2, 3]
+    name: play ${{ matrix.elo }} (${{ matrix.part }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      ELO: ${{ matrix.elo }}
+      PART: ${{ matrix.part }}
+      CUTECHESS_URL: https://github.com/cutechess/cutechess/releases/download/v1.5.1/Cute_Chess-1.5.1-x86_64.AppImage
+      CUTECHESS_SHA256: d9448693e45bd57f1aeb32c46e94466894cd7cc5b6937effd285a02e871387b5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/download-artifact@v8
+        with:
+          name: engines
+          path: engines/
+      - name: Install Stockfish
+        run: |
+          sudo apt-get update --quiet=2
+          sudo apt-get install --yes --quiet=2 stockfish
+          /usr/games/stockfish quit
+      - name: Install cutechess-cli
+        run: |
+          mkdir "$RUNNER_TEMP/cutechess" && cd "$RUNNER_TEMP/cutechess"
+          curl --fail --silent --show-error --location --retry 3 --output app "$CUTECHESS_URL"
+          echo "$CUTECHESS_SHA256  app" | sha256sum --check
+          chmod +x app
+          ./app --appimage-extract > /dev/null
+          squashfs-root/usr/bin/cutechess-cli --version
+      - name: Play
+        run: |
+          chmod +x engines/*/chess-engine  # artifacts do not keep the executable bit
+          pairs=$((GAMES / 2 / PARTS))
+          openings="$RUNNER_TEMP/openings_$PART.epd"
+          sed -n "$((PART * pairs + 1)),$(((PART + 1) * pairs))p" data/openings.epd > "$openings"
+          # Two games at once leave half of the runner's four threads free.
+          uv run --no-dev python tools/tournament.py --versions candidate "stockfish-$ELO" \
+            --games $((GAMES / PARTS)) --tc "$TC" --concurrency 2 --openings "$openings" \
+            --cutechess "$RUNNER_TEMP/cutechess/squashfs-root/usr/bin/cutechess-cli" --no-plot
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: games-${{ matrix.elo }}-${{ matrix.part }}
+          path: tournaments/*_match_*/
+
+  result:
+    needs: play
+    if: ${{ !cancelled() && needs.play.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: games-*
+          path: parts/
+      - name: Combine
+        run: |
+          status=0
+          for elo in $ELOS; do
+            uv run --no-dev python tools/tournament.py combine parts/games-"$elo"-*/*/ \
+              --games "$GAMES" --out "combined/$elo" > report.txt || status=1
+            { echo "### Stockfish at $elo"; echo '```'; cat report.txt; echo '```'; } \
+              | tee --append "$GITHUB_STEP_SUMMARY"
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: result
+          path: combined/

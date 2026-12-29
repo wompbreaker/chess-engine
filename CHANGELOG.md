@@ -147,6 +147,9 @@ below, the engine plays as v8.1 did.
   deeper, run several engines at once and leave out the openings of another file.
 - **An SPRT workflow on GitHub** (`sprt.yml`), started by hand, plays two commits against each
   other on ten runners. `tournament.py combine` joins the parts and applies the SPRT.
+- **Matches against Stockfish** with limited strength. `stockfish-2400` is an entrant of
+  `tournament.py`, and the workflow `stockfish.yml` plays several limits on GitHub. `combine` no
+  longer needs `--sprt`.
 - **A training data generator** for the neural network. `datagen` plays the engine against itself
   from random openings and writes quiet positions with their score and the result of the game. The
   same settings give the same data with any number of threads. The workflow `datagen.yml` runs it on

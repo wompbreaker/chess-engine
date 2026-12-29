@@ -434,6 +434,23 @@ Python tag. Two things differ on purpose: every port has v8.1's protocol handlin
 can hang a tournament, and from v5 on a clock-limited search stops after depth 1 when only
 one move is legal, which the Python tags do not do.
 
+Matches between versions do not say how strong the engine is in general. For that, it can play
+Stockfish with limited strength (`sudo apt install stockfish`), from 1320 to 3190 Elo:
+
+```bash
+uv run python tools/tournament.py --versions dev stockfish-2400 --games 100 --tc 10+0.1
+```
+
+The `Stockfish` workflow on GitHub plays several limits at once, on four runners each:
+
+```bash
+gh workflow run stockfish.yml -f engine=<commit> -f elos="2400 2600 2800 3000" -f games=200
+```
+
+The result is an estimate. The limits are approximate CCRL Blitz ratings, and a limited Stockfish
+picks its move at a fixed depth, so it gains nothing from more time while this engine does. The
+workflow therefore uses the time control of that list, 2 minutes and 1 second a move, by default.
+
 Tournaments write PGN, the cutechess log and standings to `tournaments/<run>/`, where
 `<run>` is `<date>_<time>_<format>_<engines>_<limit>`, so a listing sorts by date and says
 what was played:
