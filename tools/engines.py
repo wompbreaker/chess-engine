@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ENGINES = ROOT / "engines"
 DEV_BINARY = ROOT / "build" / "release" / "bin" / "chess-engine"
 #: Every release, oldest first. Append each new one: charts and run names use this order.
-RELEASES = ("v3.5", "v4", "v5", "v6", "v7", "v8", "v8.1")
+RELEASES = ("v3.5", "v4", "v5", "v6", "v7", "v8", "v8.1", "v9")
 _SUFFIX = ".exe" if sys.platform == "win32" else ""
 _STOCKFISH = re.compile(r"stockfish-(\d+)")
 #: What Stockfish 17 accepts as ``UCI_Elo``.

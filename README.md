@@ -10,13 +10,13 @@ happens.
 
 The goal is **not** to produce a top-tier engine in one go. It is to build each
 component properly, understand why it works, and prove it correct before moving on. The
-engine uses bitboards, a classical hand-written evaluation, and a minimax search with
-alpha-beta pruning. The evaluation sits behind an interface so that a neural network
-(NNUE) can replace it later without touching the search.
+engine uses bitboards, a small neural network (NNUE) trained on its own games, and a minimax
+search with alpha-beta pruning. The evaluation sits behind an interface, so the network
+replaced the hand-written evaluation without touching the search.
 
-**Current state (v8.1):** legal move generation verified by perft, a classical tapered
-evaluation, and an alpha-beta search with a transposition table, enhanced move ordering,
-null-move pruning and late move reductions. The search runs on a worker thread behind a
+**Current state (v9):** legal move generation verified by perft, a neural network evaluation,
+and an alpha-beta search with a transposition table, enhanced move ordering, null-move,
+futility and late move pruning, late move reductions and aspiration windows. The search runs on a worker thread behind a
 complete UCI interface, so it loads in any chess GUI, responds to `stop` promptly and
 supports pondering. The depth-4 benchmark uses 9,291 nodes.
 
@@ -143,7 +143,7 @@ Progress is tracked on the [project board](https://github.com/users/wompbreaker/
 | 6 | Search enhancements (TT, move ordering, null move, LMR) | **Done** |
 | 7 | Full UCI (threading, `stop`, pondering, options) | **Done** |
 | 8 | Strength testing and tuning (SPRT, Texel tuning) | **Done** |
-| 9 | NNUE seams (interface only, no neural network) | Not started |
+| 9 | NNUE: interface, training data, training and the first network | **Done** |
 | 10 | C++ port, one binary per version | **Done** |
 
 ### Done so far
@@ -204,15 +204,13 @@ SPRT decides accept/reject/keep-playing after every pair, a verified forced-mate
 acts as a tactical regression gate, the benchmark has a recorded baseline that `make
 check` enforces, and a Texel tuner fits evaluation weights to self-play results.
 
-### What comes next
+**Phase 9 — NNUE.** A [design](docs/nnue.md), a generator that makes training data from
+self-play, a training program, and an evaluator that updates its accumulators from move to
+move. The first network learned only from this engine's own games and is the default since v9.
 
-**Phase 9** defines the NNUE interface: incremental update hooks and a documented feature
-set, with no neural network behind it yet.
-
-**Phase 10** ported every version, v3.5 to v8.1, to C++, so they could play each other
-and show what each phase was worth ([results](#results)). From here on there is one engine
-and the aim is strength and speed: magic bitboards, allocation-free move lists,
-profile-guided builds, and a tuner that fits the C++ evaluation. Each release gets a tag, so
+**Phase 10 — C++ port.** Every version, v3.5 to v8.1, was ported to C++, so they could play
+each other and show what each phase was worth ([results](#results)). Since then there is one
+engine, and the aim is strength and speed. Each release gets a tag, so
 [tools/engines.py](#comparing-versions) can rebuild it as an opponent for the next.
 
 ---
@@ -316,7 +314,7 @@ make perft-deep    # perft over billions of nodes; takes minutes
 make bench         # fixed-depth node count and speed
 make tactics       # solve rate on the forced-mate suite
 make perft         # compare with python-chess and locate any bug
-make tournament    # the working tree against v8.1
+make tournament    # the working tree against v9
 make check         # tests, and lint and tests for the Python tooling
 make hooks         # install the commit hooks
 ```
@@ -345,7 +343,7 @@ search or evaluation will move them; update them in the same commit.
 Only games can say whether a change made the engine stronger or weaker:
 
 ```bash
-uv run python tools/tournament.py --versions dev v8.1 --sprt 0 5 --games 4000 --tc 5+0.05
+uv run python tools/tournament.py --versions dev v9 --sprt 0 5 --games 4000 --tc 5+0.05
 ```
 
 An SPRT plays the openings in `data/openings_sprt.epd`, so that a release is measured on
@@ -412,6 +410,7 @@ needed, into `engines/<name>/`, with a record of the commit and compiler:
 
 ```bash
 uv run python tools/engines.py cpp-v3.5-v8.1            # v3.5, v4, v5, v6, v7, v8 and v8.1
+uv run python tools/engines.py v9                       # a later release
 uv run python tools/engines.py HEAD --name candidate    # any other commit
 uv run python tools/tournament.py --versions v5 v6 v8.1 --games 40 --tc 5+0.05
 uv run python tools/tournament.py --gauntlet dev --depth 5    # dev is build/release
@@ -480,7 +479,7 @@ that are far apart score close to 100%, and the Elo from that score is almost me
 At 1000 games a match measures a step to about ±20 Elo (95%):
 
 ```bash
-for pair in "v3.5 v4" "v4 v5" "v5 v6" "v6 v7" "v7 v8" "v8 v8.1"; do
+for pair in "v3.5 v4" "v4 v5" "v5 v6" "v6 v7" "v7 v8" "v8 v8.1" "v8.1 v9"; do
   uv run python tools/tournament.py --versions $pair --games 1000 --tc 5+0.05 --concurrency 3
 done
 uv run python tools/tournament.py progression tournaments/*_match_*
