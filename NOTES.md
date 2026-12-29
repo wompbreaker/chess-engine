@@ -2,7 +2,7 @@
 
 Working notes: what is going on, and why things are the way they are. Results with numbers are in
 [CHANGELOG.md](https://github.com/wompbreaker/chess-engine/blob/main/CHANGELOG.md). Last updated
-2026-12-29, 21:47 UTC.
+2026-12-29, 22:00 UTC.
 
 This file is alone on the branch `notes`, which takes direct pushes. It is checked out in its own
 worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to it (ignored in
@@ -38,11 +38,15 @@ evaluation: +263.3 Elo [+257.0, +269.8] after 15,000 games, run 52594996880. It 
 **Release of v9** (`chore/release-v9`, `a5c4131`, not pushed): version, `RELEASES`, changelog and README
 are done, and `engines/v9` is built from that commit. Still to do:
 
-1. 1,000 games against v8.1 on the PC at 5+0.05, three at a time, like the earlier releases (at most
-   about 75 minutes). Agree on the time first.
+1. Running since 2026-12-29, 21:55 UTC: 1,000 games against v8.1 on the PC at 5+0.05, three at a time, like the earlier releases (about
+   an hour).
 2. Copy the run to `results/`, extend the progression there and in the README, and put the result in the
    changelog.
 3. PR, merge, then the tag `v9` on main.
+
+**Matches against Stockfish** (`feat/stockfish-matches`, `8acc12e`, not pushed, worktree
+`chess-engine-stockfish`): `stockfish-<Elo>` as an entrant and the workflow `stockfish.yml`. It can only be
+started by hand once it is on main. Plan: a quick run at 10+0.1 to find the right limits, then 120+1.
 
 **Left for later:** stronger late move reductions, less depth for nodes without a hash move, searching
 the hash move before generating the others, more time when the best move keeps changing.
@@ -88,6 +92,9 @@ the hash move before generating the others, more time when the best move keeps c
 - **`EvalFile` makes a new `Searcher`,** because the hash table holds scores of the old evaluation.
 - **Vision does not recognise pieces** (#63). It finds the squares that changed and compares them with
   the legal moves.
+- **Ratings against Stockfish need 120+1.** Its limits are approximate CCRL Blitz ratings, and a limited
+  Stockfish picks its move at a fixed depth. More time helps only our engine, so the time control
+  changes the result.
 - **All six CI jobs are required on main,** including clang.
 - **`python/` is frozen**, kept but not improved. `tools/` stays in Python. CI has no Python jobs.
 
