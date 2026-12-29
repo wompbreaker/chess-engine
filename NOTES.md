@@ -2,7 +2,7 @@
 
 Working notes: what is going on, and why things are the way they are. Results with numbers are in
 [CHANGELOG.md](https://github.com/wompbreaker/chess-engine/blob/main/CHANGELOG.md). Last updated
-2026-12-29, 17:51 UTC.
+2026-12-29, 19:20 UTC.
 
 This file is alone on the branch `notes`, which takes direct pushes. It is checked out in its own
 worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to it (ignored in
@@ -19,36 +19,29 @@ worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to i
 
 **Done, on main:** reverse futility and futility pruning, history penalties, late move pruning, hash
 table in quiescence, continuation history, history-guided reductions, aspiration windows (#106), the
-NNUE design (#107), the data generator (#108).
+NNUE design (#107), the data generator (#108), the network evaluation (#109).
 
 **In progress:**
 
-| Branch | State |
-|---|---|
-| `feat/check-extensions` (`93dd8ae`) | Trial about level, -3.8 [-21, +14]. Full SPRT against `148b6e8` running: run 52566927857 |
-
+- Check extensions (`feat/check-extensions`, `93dd8ae`) failed their SPRT and are dropped: -2.4 Elo
+  [-6.8, +2.1] after 15,000 games, run 52566927857.
 - After an accepted SPRT: save the run in a new folder in `tournaments/`, put the result in the
   changelog, then open the PR.
-- After each merge, rebase the next branch: `git rebase --onto origin/main <old parent commit>`. The
-  old parent of `feat/check-extensions` is `148b6e8`. Conflicts so far were only in the changelog,
-  README and pinned counts.
-- Do not rebase or force-push `feat/check-extensions` before its SPRT has built its engines. The
-  workflow finds both commits through that branch.
+- After each merge, rebase the next branch: `git rebase --onto origin/main <old parent commit>`.
+- Do not rebase or force-push `feat/nnue-default` before its SPRT has built its engines. The workflow
+  finds the commit through that branch.
 
 **NNUE:**
 
 | Branch | State |
 |---|---|
-| `feat/nnue-evaluator` (`7157f75`) | `NnueEvaluator`, `EvalFile` and `tools/nnue.py` (#60). PR #109 open |
-| `feat/nnue-training` | `training/`: training program and Colab notebook (#59). On top of `feat/nnue-evaluator`, not pushed |
+| `feat/nnue-training` (`8241c63`) | `training/`: training program and Colab notebook (#59). Rebased on main, no PR yet |
+| `feat/nnue-default` (`01f9624`) | The first network, compiled in as the default (#60). On top of `feat/nnue-training`. SPRT against `252ac7b` (hand-written evaluation) running: run 52594996880 |
 
-- The full data set is being made: run 52577292080, 360,000 games with seed 2, from `e031dfa`. In the
-  test run (seed 1) a runner needed 9 to 16 seconds for 200 games, so this should take up to about 50
-  minutes and give about 29 million positions. Download the artifact `training-data` before GitHub
-  deletes it, and keep its `run.json` with the network.
-- Then train the first network (#59) with `training/train.ipynb` on Colab. Its `REF` must name a pushed
-  branch until the training program is on main. Everything but the learning itself was tested on the PC;
-  the CUDA build has not run on Colab yet.
+- The first network was trained on Colab at `476f19e`, which has the same content as `8241c63`, on the
+  data of run 52577292080. The files are in `networks/first/`.
+- If the SPRT accepts it: changelog entry, then the PRs, training first. If not, the default goes back to
+  the hand-written evaluation.
 - #60 stays open until it is compiled in and has passed its SPRT.
 
 **Release of v9,** once the search branches are merged: version in `CMakeLists.txt`, `RELEASES` in
@@ -74,14 +67,14 @@ the hash move before generating the others, more time when the best move keeps c
 - **Checks are extended only at the horizon.** Extending all of them cost 42% more nodes and chose no
   better moves in the same time.
 - **Continuation history makes the search about 5% slower** and is still worth it (+12.6 Elo).
-- **Check extensions get a full SPRT** although the trial was level, because a trial cannot rule out a
-  small gain. Without an accepted SPRT they are dropped.
 - **No more work on the hand-written evaluation** (#56 closed), because NNUE replaces it. It stays as
   the fallback and as the opponent NNUE has to beat.
 - **The first network** is small (128) and learns only from this engine's own games, so that it is
   entirely this project's work. Public data from stronger engines is an option for a later one.
 - **Data comes from GitHub runners and training runs on Google Colab** with bullet. The PC cannot stay
   on for it, and AMD does not support its RX 6600 for the tools bullet needs.
+- **The output scale of a network is in its file.** The first one uses 240, not the 400 of the training,
+  because its scores were 1.66 times too large for the pruning margins of the search.
 - **bullet is pinned to `ba82af5`** (2026-12-23). Newer commits rewrote the operations our network uses
   on the day of the choice.
 - **Our own program measures the held-out error and shuffles the data.** bullet has no validation, and
@@ -92,8 +85,7 @@ the hash move before generating the others, more time when the best move keeps c
   position with 1,500 or more was won by the side ahead.
 - **A self-play game depends only on seed, number and node limit,** so runners share one seed with
   separate ranges of games. A new data set needs a new seed.
-- **The hand-written evaluation stays the default** until a trained network passes its SPRT. Compiling a
-  network into the binary comes with that network, because there is no file to compile in before.
+- **A network becomes the default on main** only after it passes its SPRT.
 - **Only the NNUE output layer uses AVX2 intrinsics.** The accumulator updates are plain loops that the
   compilers vectorise. There is no NEON version; other CPUs use the plain one.
 - **`EvalFile` makes a new `Searcher`,** because the hash table holds scores of the old evaluation.
@@ -132,6 +124,7 @@ Do not try these again without a new reason.
 - **Late move pruning with (3 + depth²) / 2 moves from depth 1:** -78.8 Elo. Kept on
   `feat/late-move-pruning`.
 - **Extending every check, or every check that loses no material:** see Decisions.
+- **Extending checks at the horizon:** -2.4 Elo [-6.8, +2.1] in its SPRT.
 - **Quiescence: sharpening the stand-pat score with stored bounds, or caching the evaluation in the
   table.** The first saved nothing. The second was not built: evaluation takes only about 10% of the
   time.
