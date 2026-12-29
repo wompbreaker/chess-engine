@@ -89,7 +89,7 @@ Little-endian: a 32-byte header, then bullet's `quantised.bin` unchanged.
 | | `int16` | Output bias |
 | | | Padding to a multiple of 64 bytes, which bullet adds |
 
-That is 197,440 bytes after the header. A small script in `tools/` adds the header. The loader
+That is 197,440 bytes after the header. `tools/nnue.py` adds the header. The loader
 checks every header field, the size and the hash.
 
 ## In the engine
@@ -113,13 +113,14 @@ The search does not change. `src/eval/evaluator.hpp` already has the calls that 
 - **Drawn material** still scores 0, through the existing `is_insufficient_material`.
 - **The score is clamped** well below the mate scores.
 
-CMake compiles the default network into the binary. Any commit can then be built and matched with
+Once there is a trained network, CMake compiles it into the binary as the default. Until then
+the default is the hand-written evaluation. Any commit can then be built and matched with
 `tools/engines.py` without a separate file. The UCI option `EvalFile` loads another file, or selects
 the hand-written evaluation with the value `classical`. If a file cannot be loaded, the engine says
 so in an `info string` and keeps the current evaluation. `bench` uses the selected evaluation too.
 
-A plain C++ version comes first. The AVX2 version must give the same integers, and the plain one
-stays for other CPUs.
+The output layer has a plain C++ version and an AVX2 version that gives the same integers. The plain
+one stays for other CPUs. The accumulator updates are simple loops that compilers vectorise.
 
 ## Training data
 

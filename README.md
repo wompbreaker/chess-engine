@@ -237,6 +237,8 @@ src/
     evaluator.hpp  The interface the search depends on (the NNUE seam)
     weights.hpp    Every evaluation weight and piece-square table
     classical.*    Hand-written tapered evaluation
+    nnue.*         Neural network evaluation with incremental updates
+    nnue_network.* Network files and the output layer (plain C++ and AVX2)
   search/
     common.*       Shared search types, mate scores, repetition, stop events
     searcher.*     Negamax, alpha-beta, iterative deepening, quiescence
@@ -263,6 +265,7 @@ tools/             Python tooling around the engine; drives it over UCI
   tournament_plot.py  Charts of a finished tournament
   stats.py         Elo estimates and SPRT
   datagen.py       Combines the parts of a training data run
+  nnue.py          Turns the trainer's output into a network file for the engine
   epdsuite.py, epd.py  Runs an EPD suite and reports the solve rate
   perft_divide.py  Finds move generation bugs by bisecting against python-chess
   uci.py           Talks to a UCI engine over pipes
@@ -372,6 +375,20 @@ The `Training data` workflow does this on ten runners and combines their output.
 
 ```bash
 gh workflow run datagen.yml -f games=<total> -f seed=<new number>
+```
+
+### Neural network
+
+The engine uses the hand-written evaluation until a network is loaded with the UCI option
+`EvalFile`. The value `classical` goes back. `tools/nnue.py` makes a network file from the
+`quantised.bin` that the trainer writes:
+
+```bash
+uv run python tools/nnue.py quantised.bin first.nnue
+```
+
+```
+setoption name EvalFile value first.nnue
 ```
 
 ---

@@ -13,6 +13,8 @@
 #include <unordered_map>
 #include <utility>
 
+#include "eval/classical.hpp"
+#include "eval/nnue.hpp"
 #include "movegen.hpp"
 #include "perft.hpp"
 #include "text.hpp"
@@ -33,6 +35,9 @@ const char* const BENCH_POSITIONS[] = {
     "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
     "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10",
 };
+
+// The value of `EvalFile` that selects the hand-written evaluation.
+constexpr const char* CLASSICAL = "classical";
 
 void print_line(const std::string& text)
 {
@@ -113,7 +118,9 @@ int depth_argument(const std::vector<std::string>& args, int fallback)
 }  // namespace
 
 UciEngine::UciEngine(Writer write)
-    : write_raw_(write ? std::move(write) : Writer(print_line)), searcher_(evaluator_, hash_mb_)
+    : write_raw_(write ? std::move(write) : Writer(print_line)),
+      evaluator_(make_evaluator()),
+      searcher_(std::make_unique<Searcher>(*evaluator_, hash_mb_))
 {
 }
 
@@ -124,6 +131,15 @@ void UciEngine::write(const std::string& text)
     // The search thread and the main thread both emit lines; never interleave them.
     std::lock_guard lock(write_mutex_);
     write_raw_(text);
+}
+
+std::unique_ptr<Evaluator> UciEngine::make_evaluator() const
+{
+    if (network_)
+    {
+        return std::make_unique<NnueEvaluator>(network_);
+    }
+    return std::make_unique<ClassicalEvaluator>();
 }
 
 bool UciEngine::searching() const
@@ -198,6 +214,7 @@ void UciEngine::cmd_uci()
     write("option name Move Overhead type spin default 10 min 0 max 5000");
     write("option name Ponder type check default false");
     write("option name Clear Hash type button");
+    write(std::string("option name EvalFile type string default ") + CLASSICAL);
     write("uciok");
 }
 
@@ -205,8 +222,8 @@ void UciEngine::cmd_ucinewgame()
 {
     stop_search();
     pos_ = Position();
-    evaluator_.reset(pos_);
-    searcher_.new_game();
+    evaluator_->reset(pos_);
+    searcher_->new_game();
 }
 
 void UciEngine::cmd_setoption(const std::vector<std::string>& args)
@@ -231,17 +248,46 @@ void UciEngine::cmd_setoption(const std::vector<std::string>& args)
         // Resizing swaps the table out from under a running search.
         stop_search();
         hash_mb_ = static_cast<int>(std::clamp<std::int64_t>(*number, 1, MAX_HASH_MB));
-        searcher_.resize_hash(hash_mb_);
+        searcher_->resize_hash(hash_mb_);
+    }
+    else if (name == "evalfile")
+    {
+        select_evaluation(value);
     }
     else if (name == "clear hash")
     {
         stop_search();
-        searcher_.new_game();
+        searcher_->new_game();
     }
     else if (name == "threads" && value != "" && value != "1")
     {
         write("info string only one search thread is supported");
     }
+}
+
+void UciEngine::select_evaluation(const std::string& file)
+{
+    stop_search();
+    std::shared_ptr<const nnue::Network> network;
+    if (file != CLASSICAL)
+    {
+        try
+        {
+            network = nnue::load_network(file);
+        }
+        catch (const nnue::NetworkError& error)
+        {
+            write("info string EvalFile '" + file + "': " + error.what() +
+                  "; keeping the current evaluation");
+            return;
+        }
+    }
+    network_ = std::move(network);
+    // A new searcher too: scores in the hash table come from the old evaluation.
+    auto evaluator = make_evaluator();
+    searcher_ = std::make_unique<Searcher>(*evaluator, hash_mb_);
+    evaluator_ = std::move(evaluator);
+    write("info string evaluation: " + file);
 }
 
 void UciEngine::cmd_position(const std::vector<std::string>& args)
@@ -350,8 +396,8 @@ void UciEngine::cmd_eval()
         write("info string eval unavailable during search");
         return;
     }
-    evaluator_.reset(pos_);
-    write("score " + std::to_string(evaluator_.evaluate(pos_)) + " cp (side to move)");
+    evaluator_->reset(pos_);
+    write("score " + std::to_string(evaluator_->evaluate(pos_)) + " cp (side to move)");
 }
 
 void UciEngine::run_search(Position pos, SearchLimits limits, SearchSignals signals)
@@ -359,7 +405,7 @@ void UciEngine::run_search(Position pos, SearchLimits limits, SearchSignals sign
     try
     {
         const SearchResult result =
-            searcher_.search(pos, limits, [this](const SearchResult& r) { report(r); }, signals);
+            searcher_->search(pos, limits, [this](const SearchResult& r) { report(r); }, signals);
         if (limits.ponder || limits.infinite)
         {
             // The protocol forbids `bestmove` while pondering or during an infinite
@@ -390,7 +436,7 @@ void UciEngine::report(const SearchResult& result)
         "info depth " + std::to_string(result.depth) + " seldepth " +
         std::to_string(result.seldepth) + " score " + score + " nodes " +
         std::to_string(result.nodes) + " nps " + std::to_string(per_second(result.nodes, elapsed)) +
-        " hashfull " + std::to_string(searcher_.hashfull()) + " time " +
+        " hashfull " + std::to_string(searcher_->hashfull()) + " time " +
         std::to_string(static_cast<std::int64_t>(elapsed * 1000)) + " pv " + text::join(pv, " ");
     write(line);
 }
@@ -459,8 +505,8 @@ void UciEngine::cmd_bench(const std::vector<std::string>& args)
     for (const char* fen : BENCH_POSITIONS)
     {
         Position pos(fen);
-        ClassicalEvaluator evaluator;
-        Searcher searcher(evaluator, hash_mb_);
+        const auto evaluator = make_evaluator();
+        Searcher searcher(*evaluator, hash_mb_);
         SearchLimits limits;
         limits.depth = depth;
         const SearchResult result = searcher.search(pos, limits, {}, SearchSignals{});
