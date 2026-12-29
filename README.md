@@ -271,6 +271,9 @@ tools/             Python tooling around the engine; drives it over UCI
   uci.py           Talks to a UCI engine over pipes
   tests/           Tests for the tooling
 
+training/          Rust program that trains the network with bullet, and a Google Colab notebook
+                   that runs it
+
 results/           Tournament runs kept as evidence
 python/            The original Python engine, frozen
 ```
@@ -284,6 +287,7 @@ python/            The original Python engine, frozen
 | **CMake 3.20+ and a C++20 compiler** | The engine. GoogleTest is downloaded at configure time. |
 | **Python 3.12+ and [uv](https://docs.astral.sh/uv/)** | The tooling in `tools/` and the commit hooks. Not needed to build or test the engine. |
 | **clang-tidy** | The commit hooks. Run `cmake --preset release` first: it reads that build's compile commands. |
+| **Rust and an NVIDIA GPU** | Only for training a network. The Colab notebook provides both. |
 | **[cutechess](#install-cutechess-cli)** | Tournaments, and playing against the engine by hand. |
 
 The engine itself has **no dependencies** beyond the standard library. This is deliberate:
@@ -390,6 +394,10 @@ uv run python tools/nnue.py quantised.bin first.nnue
 ```
 setoption name EvalFile value first.nnue
 ```
+
+[training/train.ipynb](training/train.ipynb) trains a network from the `training-data` artifact on
+a GPU in Google Colab and also makes the network file.
+[docs/nnue.md](docs/nnue.md#training) explains the settings.
 
 ---
 

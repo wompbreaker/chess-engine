@@ -1,0 +1,17 @@
+[package]
+name = "train"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.87"
+publish = false
+description = "Trains the neural network evaluation. See docs/nnue.md."
+
+[dependencies]
+bullet_lib = { git = "https://github.com/jw1912/bullet", rev = "ba82af5be80205abb930a9f94a7024d7ecd3ea6a" }
+bulletformat = "1.8.0"
+clap = { version = "4.5", features = ["derive"] }
+oorandom = "11.1.5"
+
+[features]
+# Needed for training. Without it the program compiles and its tests run on any computer.
+cuda = ["bullet_lib/cuda"]

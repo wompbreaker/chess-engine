@@ -136,8 +136,8 @@ evaluation plus search. Public data from stronger engines is an option for a lat
 - **Kept positions:** not in check, best move neither a capture nor a promotion, no mate score, no
   duplicate.
 - **Format:** one line each, `<FEN> | <score> | <result>`, both from White's point of view, the
-  score in centipawns and the result as `1.0`, `0.5` or `0.0`. `bullet-utils` converts, shuffles and
-  interleaves it. Text is larger than a binary format but easy to check, and it can be reused for
+  score in centipawns and the result as `1.0`, `0.5` or `0.0`. The training program converts and
+  shuffles it. Text is larger than a binary format but easy to check, and it can be reused for
   other networks.
 - **Amount:** 20 to 30 million positions for the first network. A game gives about 84, so that is
   240,000 to 360,000 games. Four threads of a Core i5-10400F make about 5.5 million positions an
@@ -153,11 +153,23 @@ evaluation plus search. Public data from stronger engines is an option for a lat
 
 ## Training
 
-bullet's basic example is the starting point: AdamW, and a target that mixes the search score with
-the game result. Its schedule shows the network about 4 billion positions, which would repeat our
-data more than 130 times. The first run is therefore much shorter and stops when the error on the
-held-out games stops falling. The bullet commit and the training configuration are tracked in the
-repository.
+`training/` has a small Rust program around bullet, with the bullet commit in `Cargo.toml`, and the
+notebook `train.ipynb` that runs it on Google Colab. It starts from bullet's basic example: AdamW,
+and a target that mixes the search score with the game result.
+
+- **Length:** 40 passes over the data. The example's schedule shows the network about 4 billion
+  positions, which would repeat our data more than 130 times.
+- **Learning rate:** from 0.001 down to 0.0000025 along a cosine.
+- **Target:** half search score, half game result. The best share is not known. The errors of
+  networks with different shares cannot be compared, only their games.
+- **Held-out error:** bullet does not measure one. After the training, the program computes the
+  error of every pass with the quantised weights and the engine's integer arithmetic, on the
+  held-out positions and on as many training positions. It keeps the pass with the lowest held-out
+  error.
+- **Shuffling** is the same every time. `bullet-utils` is not used, because it shuffles differently
+  every time and skips lines it cannot read.
+- **Provenance:** `training.json` has the settings and all errors. It is kept with the network and
+  the `run.json` of the data.
 
 A lower error does not prove a stronger engine. Only the SPRT decides.
 
