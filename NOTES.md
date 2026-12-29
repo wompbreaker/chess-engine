@@ -2,7 +2,7 @@
 
 Working notes: what is going on, and why things are the way they are. Results with numbers are in
 [CHANGELOG.md](https://github.com/wompbreaker/chess-engine/blob/main/CHANGELOG.md). Last updated
-2026-12-29, 16:40 UTC.
+2026-12-29, 17:00 UTC.
 
 This file is alone on the branch `notes`, which takes direct pushes. It is checked out in its own
 worktree, and `NOTES.md` in the other worktrees is a link to it (ignored in `.git/info/exclude`).
@@ -17,23 +17,22 @@ worktree, and `NOTES.md` in the other worktrees is a link to it (ignored in `.gi
 ## Status
 
 **Done, on main:** reverse futility and futility pruning, history penalties, late move pruning, hash
-table in quiescence, continuation history.
+table in quiescence, continuation history, history-guided reductions.
 
 **In progress.** Each branch is built on the one above it, so merge them in this order:
 
 | Branch | State |
 |---|---|
-| `feat/history-reductions` (`b27989c`) | SPRT accepted, +10.3 [+6, +15] (run 52400884502, tested as `ba7868c`). PR open, waiting for the merge |
-| `feat/aspiration-windows` (`148b6e8`) | SPRT accepted, +32.2 [+28, +37], 5639 wins, 5108 draws, 4253 losses (run 52409653335, saved in `tournaments/`). To do after the merge above: rebase, changelog, PR |
-| `feat/check-extensions` (`93dd8ae`) | Trial about level, -3.8 [-21, +14] (run 52409680630). To do: start the full SPRT against `148b6e8` |
+| `feat/aspiration-windows` (`e38960e`) | SPRT accepted, +32.2 [+28, +37] (run 52409653335, tested as `148b6e8`). Rebased onto main locally, result in the changelog, all checks pass. To do: push, PR |
+| `feat/check-extensions` (`93dd8ae`) | Trial about level, -3.8 [-21, +14]. Full SPRT against `148b6e8` running: run 52566927857 |
 
 - A result counts only if the branches above it are accepted. If one is rejected, take it out and
   test the ones after it again.
 - After an accepted SPRT: save the run in a new folder in `tournaments/`, put the result in the
   changelog, then open the PR.
-- After each merge, rebase the next branch: `git rebase --onto origin/main <old parent commit>`. Old
-  parents: `ba7868c` for aspiration windows, `148b6e8` for check extensions. Conflicts so far were
-  only in the changelog, README and pinned counts.
+- After each merge, rebase the next branch: `git rebase --onto origin/main <old parent commit>`. The
+  old parent of `feat/check-extensions` is `148b6e8`. Conflicts so far were only in the changelog,
+  README and pinned counts.
 - Do not rebase or force-push `feat/check-extensions` before its SPRT has built its engines. The
   workflow finds both commits through that branch.
 
