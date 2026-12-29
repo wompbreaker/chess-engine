@@ -61,6 +61,15 @@ plays as v8.1 did.
   523,162 to 495,814 at depth 10. The mate suite gives the same results. An SPRT with bounds
   [0, 10] accepted it: +12.6 Elo, 95% interval [+8, +17], after 15,000 games at 2+0.02 against the
   previous main (5316 wins, 4910 draws, 4774 losses).
+- **History-guided reductions.** A late move is reduced by one ply less for every 4096 points of
+  history score, and by one more for every 4096 below zero, up to two plies either way. In depth 10
+  searches of 1,000 positions from an SPRT, without this change, about 3% of the reduced moves
+  above 4096 points raised alpha, against about 0.4% of those just below zero. Over 48 games,
+  depth 8 searches need 4.5% fewer nodes and about 5% less time. Bench stays at 7,226 nodes at the
+  default depth and goes from 495,814 to 510,842 at depth 10. The mate suite gives the same
+  results. An SPRT with bounds [0, 10] accepted it: +10.3 Elo, 95% interval [+6, +15], after 15,000
+  games at 2+0.02 against the version with continuation history (5291 wins, 4864 draws, 4845
+  losses).
 
 ### Fixed
 - **Null-move pruning no longer passes twice in a row.** The second pass brought back the same
