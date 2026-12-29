@@ -2,7 +2,7 @@
 
 Working notes: what is going on, and why things are the way they are. Results with numbers are in
 [CHANGELOG.md](https://github.com/wompbreaker/chess-engine/blob/main/CHANGELOG.md). Last updated
-2026-12-29, 17:41 UTC.
+2026-12-29, 17:51 UTC.
 
 This file is alone on the branch `notes`, which takes direct pushes. It is checked out in its own
 worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to it (ignored in
@@ -40,12 +40,16 @@ NNUE design (#107), the data generator (#108).
 | Branch | State |
 |---|---|
 | `feat/nnue-evaluator` (`7157f75`) | `NnueEvaluator`, `EvalFile` and `tools/nnue.py` (#60). PR #109 open |
+| `feat/nnue-training` | `training/`: training program and Colab notebook (#59). On top of `feat/nnue-evaluator`, not pushed |
 
 - The full data set is being made: run 52577292080, 360,000 games with seed 2, from `e031dfa`. In the
   test run (seed 1) a runner needed 9 to 16 seconds for 200 games, so this should take up to about 50
   minutes and give about 29 million positions. Download the artifact `training-data` before GitHub
   deletes it, and keep its `run.json` with the network.
-- Then train the first network (#59). #60 stays open until it is compiled in and has passed its SPRT.
+- Then train the first network (#59) with `training/train.ipynb` on Colab. Its `REF` must name a pushed
+  branch until the training program is on main. Everything but the learning itself was tested on the PC;
+  the CUDA build has not run on Colab yet.
+- #60 stays open until it is compiled in and has passed its SPRT.
 
 **Release of v9,** once the search branches are merged: version in `CMakeLists.txt`, `RELEASES` in
 `tools/engines.py`, changelog, README, 1,000 games against v8.1 at 5+0.05, tag.
@@ -78,6 +82,12 @@ the hash move before generating the others, more time when the best move keeps c
   entirely this project's work. Public data from stronger engines is an option for a later one.
 - **Data comes from GitHub runners and training runs on Google Colab** with bullet. The PC cannot stay
   on for it, and AMD does not support its RX 6600 for the tools bullet needs.
+- **bullet is pinned to `ba82af5`** (2026-12-23). Newer commits rewrote the operations our network uses
+  on the day of the choice.
+- **Our own program measures the held-out error and shuffles the data.** bullet has no validation, and
+  bullet-utils shuffles differently every time and skips bad lines.
+- **The first target is half score, half result,** a guess between the extremes. Errors of networks with
+  different shares cannot be compared, only their games.
 - **Self-play games end early** at 2,000 centipawns for four plies in a row. In 700 games, every
   position with 1,500 or more was won by the side ahead.
 - **A self-play game depends only on seed, number and node limit,** so runners share one seed with
@@ -100,6 +110,7 @@ the hash move before generating the others, more time when the best move keeps c
 - `tests/test_search.cpp`, `tests/test_uci.cpp`, `README.md`: pinned node counts.
 - `.github/workflows/sprt.yml`, `tools/tournament.py combine`: SPRTs on GitHub.
 - `src/eval/nnue*`, `src/uci/engine.*`, `tools/nnue.py`: the neural network evaluation.
+- `training/`: training program (Rust) and Colab notebook.
 - `src/datagen/`, `tools/datagen.py`, `.github/workflows/datagen.yml`: training data.
 
 ## Open questions and known issues
