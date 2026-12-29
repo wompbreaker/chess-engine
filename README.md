@@ -245,6 +245,7 @@ src/
     ordering.*     Static exchange evaluation, killers, history, move picker
     time_manager.* UCI limits and soft/hard time budgets
   uci/engine.*     Protocol loop, worker thread, debug commands
+  datagen/         Self-play program that makes training data for the neural network
 
 tests/             GoogleTest unit tests
 
@@ -261,6 +262,7 @@ tools/             Python tooling around the engine; drives it over UCI
   tournament.py    Tournaments through cutechess-cli, standings, progression
   tournament_plot.py  Charts of a finished tournament
   stats.py         Elo estimates and SPRT
+  datagen.py       Combines the parts of a training data run
   epdsuite.py, epd.py  Runs an EPD suite and reports the solve rate
   perft_divide.py  Finds move generation bugs by bisecting against python-chess
   uci.py           Talks to a UCI engine over pipes
@@ -355,6 +357,22 @@ gh workflow run sprt.yml -f candidate=<commit> -f base=<commit>
 
 It always plays all games and applies the SPRT formula once at the end, so it does not stop
 early. The `result` artifact has the games, the standings and the run record of every part.
+
+### Training data
+
+`datagen` plays the engine against itself and writes quiet positions with their score and the
+result of the game, as described in [docs/nnue.md](docs/nnue.md):
+
+```bash
+build/release/bin/datagen --out positions --games 1000 --threads 4
+```
+
+The `Training data` workflow does this on ten runners and combines their output. The
+`training-data` artifact has both files and a record of the run:
+
+```bash
+gh workflow run datagen.yml -f games=<total> -f seed=<new number>
+```
 
 ---
 

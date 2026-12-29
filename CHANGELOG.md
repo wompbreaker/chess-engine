@@ -137,6 +137,10 @@ plays as v8.1 did.
   deeper, run several engines at once and leave out the openings of another file.
 - **An SPRT workflow on GitHub** (`sprt.yml`), started by hand, plays two commits against each
   other on ten runners. `tournament.py combine` joins the parts and applies the SPRT.
+- **A training data generator** for the neural network. `datagen` plays the engine against itself
+  from random openings and writes quiet positions with their score and the result of the game. The
+  same settings give the same data with any number of threads. The workflow `datagen.yml` runs it on
+  ten GitHub runners, and `tools/datagen.py` combines the parts and removes duplicates.
 - **`run.json`** in every tournament run: commits, checksums, compiler, machine and command.
 - **`results/`** tracks the matches between versions.
 - **A Clang build in CI**, with a `clang` preset to run it locally. The tests are now linked

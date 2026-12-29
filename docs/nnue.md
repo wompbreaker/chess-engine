@@ -127,22 +127,28 @@ The data comes only from this engine's own games. The network is then entirely t
 and there are no licence questions. The price is strength: it learns from the hand-written
 evaluation plus search. Public data from stronger engines is an option for a later network.
 
-- **Games:** 8 or 9 random opening plies, then about 5,000 nodes a move for both sides. Openings
-  that are already decided are dropped.
+- **Games:** 8 or 9 random opening plies, then 5,000 nodes a move for both sides. Openings that
+  score more than 400 centipawns for one side are replaced.
+- **End of a game:** the rules, a mate score, 2,000 centipawns or more for the same side four plies in
+  a row (a win), or 400 plies (a draw). In 700 test games, all 2,090 positions with a score of 1,500
+  or more were won by the side ahead.
 - **Kept positions:** not in check, best move neither a capture nor a promotion, no mate score, no
   duplicate.
 - **Format:** one line each, `<FEN> | <score> | <result>`, both from White's point of view, the
   score in centipawns and the result as `1.0`, `0.5` or `0.0`. `bullet-utils` converts, shuffles and
   interleaves it. Text is larger than a binary format but easy to check, and it can be reused for
   other networks.
-- **Amount:** 20 to 30 million positions for the first network. The engine searches about 2.2
-  million nodes a second on one thread of a Core i5-10400F, or about 440 moves. If half are kept,
-  four threads give about 3 million positions an hour.
-- **Where:** a workflow on ten GitHub runners, like the SPRTs. Their speed has to be measured in a
-  short run first.
-- **Held out:** about 5% of the games, whole games only, to notice overfitting.
-- **Provenance:** the commit, settings, seeds, number of positions and checksums are recorded with
-  the network. The data itself is not tracked in git.
+- **Amount:** 20 to 30 million positions for the first network. A game gives about 84, so that is
+  240,000 to 360,000 games. Four threads of a Core i5-10400F make about 5.5 million positions an
+  hour.
+- **Where:** the workflow `datagen.yml` on ten GitHub runners, like the SPRTs. Their speed has to be
+  measured in a short run first.
+- **Held out:** every 20th game, whole games only, to notice overfitting. The training data
+  leaves out every position that is also held out.
+- **Repeatable:** a game depends only on the seed, its number and the node limit, so the same commit
+  and settings always give the same data.
+- **Provenance:** `run.json` has the commit, settings, seed, number of positions and checksums, and
+  is kept with the network. The data itself is not tracked in git.
 
 ## Training
 
