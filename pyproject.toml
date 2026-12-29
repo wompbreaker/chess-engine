@@ -35,7 +35,7 @@ files = ["tools"]
 mypy_path = ["tools"]
 
 [[tool.mypy.overrides]]
-module = ["conftest", "test_epd", "test_stats", "test_tournament"]
+module = ["conftest", "test_datagen", "test_epd", "test_stats", "test_tournament"]
 disallow_untyped_defs = false
 disallow_untyped_calls = false
 

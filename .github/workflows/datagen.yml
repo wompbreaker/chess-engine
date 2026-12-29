@@ -1,0 +1,106 @@
+name: Training data
+
+# Plays the engine against itself on ten runners and combines the positions into one data set.
+# A pull request that changes the generator plays a few games, only to show that it works.
+on:
+  workflow_dispatch:
+    inputs:
+      games:
+        description: Total games, a multiple of 10
+        required: true
+      seed:
+        description: Seed of the openings; use a new one for every data set
+        required: true
+      nodes:
+        description: Nodes for each move
+        default: "5000"
+      minutes:
+        description: Start no new game after this many minutes
+        default: "300"
+  pull_request:
+    paths:
+      - .github/workflows/datagen.yml
+      - src/datagen/**
+      - tools/datagen.py
+
+permissions:
+  contents: read
+
+env:
+  GAMES: ${{ inputs.games || '2000' }}
+  SEED: ${{ inputs.seed || '1' }}
+  NODES: ${{ inputs.nodes || '5000' }}
+  MINUTES: ${{ inputs.minutes || '5' }}
+  SHARDS: 10
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the number of games
+        run: |
+          if (( GAMES < SHARDS || GAMES % SHARDS != 0 )); then
+            echo "::error::games must be a multiple of $SHARDS"
+            exit 1
+          fi
+      - run: cmake --preset release -DCE_BUILD_TESTS=OFF
+      - run: cmake --build --preset release --parallel 4 --target datagen
+      - uses: actions/upload-artifact@v7
+        with:
+          name: datagen
+          path: build/release/bin/datagen
+
+  play:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    name: play (${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: datagen
+      - name: Play
+        run: |
+          chmod +x datagen  # artifacts do not keep the executable bit
+          mkdir part
+          games=$((GAMES / SHARDS))
+          ./datagen --out "part/$SHARD" --games "$games" --first-game $((SHARD * games)) \
+            --seed "$SEED" --nodes "$NODES" --minutes "$MINUTES" --threads "$(nproc)" \
+            > "part/$SHARD.json"
+          cat "part/$SHARD.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: part-${{ matrix.shard }}
+          path: part/
+
+  combine:
+    needs: play
+    # The parts that worked are still a complete data set of their games.
+    if: ${{ !cancelled() && needs.play.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: part-*
+          path: parts/
+      - name: Combine
+        run: |
+          set -o pipefail
+          python3 tools/datagen.py parts/ --out combined --commit "$GITHUB_SHA" | tee report.txt
+          { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          zstd --rm -T0 combined/*.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: training-data
+          path: combined/
+          compression-level: 0  # already compressed

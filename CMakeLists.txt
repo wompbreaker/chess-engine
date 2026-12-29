@@ -67,6 +67,7 @@ add_library(chess_core STATIC
   src/search/ordering.cpp
   src/search/searcher.cpp
   src/uci/engine.cpp
+  src/datagen/selfplay.cpp
 )
 target_include_directories(chess_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_compile_definitions(chess_core PRIVATE CE_VERSION="${PROJECT_VERSION}")
@@ -86,6 +87,19 @@ set_target_properties(chess-engine PROPERTIES
   RUNTIME_OUTPUT_DIRECTORY_RELEASE ${CMAKE_BINARY_DIR}/bin
   RUNTIME_OUTPUT_DIRECTORY_DEBUG ${CMAKE_BINARY_DIR}/bin
   RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO ${CMAKE_BINARY_DIR}/bin)
+
+# Self-play training data. Its name must not start with chess-engine: tools/engines.py collects those.
+add_executable(datagen src/datagen/main.cpp)
+target_link_libraries(datagen PRIVATE chess_core)
+if(CE_IPO_SUPPORTED AND NOT CE_SANITIZE AND NOT CE_TSAN)
+  set_property(TARGET datagen PROPERTY INTERPROCEDURAL_OPTIMIZATION_RELEASE ON)
+endif()
+get_target_property(CE_BIN_DIR chess-engine RUNTIME_OUTPUT_DIRECTORY)
+set_target_properties(datagen PROPERTIES
+  RUNTIME_OUTPUT_DIRECTORY ${CE_BIN_DIR}
+  RUNTIME_OUTPUT_DIRECTORY_RELEASE ${CE_BIN_DIR}
+  RUNTIME_OUTPUT_DIRECTORY_DEBUG ${CE_BIN_DIR}
+  RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO ${CE_BIN_DIR})
 
 if(CE_BUILD_TESTS)
   include(FetchContent)
@@ -107,6 +121,7 @@ if(CE_BUILD_TESTS)
     tests/test_eval.cpp
     tests/test_search.cpp
     tests/test_uci.cpp
+    tests/test_datagen.cpp
   )
   target_link_libraries(chess_core_tests PRIVATE chess_core GTest::gtest_main)
   target_compile_definitions(chess_core_tests PRIVATE
