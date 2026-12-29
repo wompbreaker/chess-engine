@@ -2,7 +2,7 @@
 
 Working notes: what is going on, and why things are the way they are. Results with numbers are in
 [CHANGELOG.md](https://github.com/wompbreaker/chess-engine/blob/main/CHANGELOG.md). Last updated
-2026-12-29, 21:28 UTC.
+2026-12-29, 21:38 UTC.
 
 This file is alone on the branch `notes`, which takes direct pushes. It is checked out in its own
 worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to it (ignored in
@@ -19,7 +19,8 @@ worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to i
 
 **Done, on main:** reverse futility and futility pruning, history penalties, late move pruning, hash
 table in quiescence, continuation history, history-guided reductions, aspiration windows (#106), the
-NNUE design (#107), the data generator (#108), the network evaluation (#109).
+NNUE design (#107), the data generator (#108), the network evaluation (#109), the training program
+(#110).
 
 **In progress:**
 
@@ -33,13 +34,11 @@ NNUE design (#107), the data generator (#108), the network evaluation (#109).
 
 | Branch | State |
 |---|---|
-| `feat/nnue-training` (`8241c63`) | `training/`: training program and Colab notebook (#59). PR #110, open |
-| `feat/nnue-default` (`6aedfd1`) | The first network, compiled in as the default (#60). On top of `feat/nnue-training`. `01f9624` passed its SPRT against `252ac7b` (hand-written evaluation): +263.3 Elo [+257.0, +269.8] after 15,000 games, run 52594996880. PR #111, open, based on `feat/nnue-training` |
+| `feat/nnue-default` (`82d4855`) | The first network, compiled in as the default (#60). Rebased on main. `01f9624` passed its SPRT against `252ac7b` (hand-written evaluation): +263.3 Elo [+257.0, +269.8] after 15,000 games, run 52594996880. PR #111, open |
 
-- The first network was trained on Colab at `476f19e`, which has the same content as `8241c63`, on the
+- The first network was trained on Colab at `476f19e`, which has the same content as #110, on the
   data of run 52577292080. The files are in `networks/first/`.
-- Next: merge #110. Then rebase `feat/nnue-default` onto main without `8241c63`, check that #111 has
-  main as its base, and merge it. It closes #59 and #60.
+- Next: merge #111. It closes #59 and #60.
 - #60 stays open until the network is the default on main. Its SPRT has passed.
 
 **Release of v9,** once the search branches are merged: version in `CMakeLists.txt`, `RELEASES` in
