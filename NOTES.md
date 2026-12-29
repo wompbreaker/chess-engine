@@ -2,16 +2,16 @@
 
 Working notes: what is going on, and why things are the way they are. Results with numbers are in
 [CHANGELOG.md](https://github.com/wompbreaker/chess-engine/blob/main/CHANGELOG.md). Last updated
-2026-12-29, 17:00 UTC.
+2026-12-29, 17:10 UTC.
 
 This file is alone on the branch `notes`, which takes direct pushes. It is checked out in its own
 worktree, and `NOTES.md` in the other worktrees is a link to it (ignored in `.git/info/exclude`).
 
 ## Goal
 
-- Make v9 clearly stronger and faster than v8.1. Search first (#54), then evaluation (#56).
-- Finish the project by about 2027-01-05: the hand-written evaluation, then NNUE (#57 to #60), then
-  vision (#61 to #65).
+- Make v9 clearly stronger and faster than v8.1, through the search (#54).
+- Finish the project by about 2027-01-05: NNUE (#57 to #60), with vision (#61, #62, #64 and
+  #65) alongside.
 - The matches from v3.5 to v8.1 are data for a master's thesis.
 
 ## Status
@@ -23,7 +23,7 @@ table in quiescence, continuation history, history-guided reductions.
 
 | Branch | State |
 |---|---|
-| `feat/aspiration-windows` (`e38960e`) | SPRT accepted, +32.2 [+28, +37] (run 52409653335, tested as `148b6e8`). Rebased onto main locally, result in the changelog, all checks pass. To do: push, PR |
+| `feat/aspiration-windows` (`e38960e`) | SPRT accepted, +32.2 [+28, +37] (run 52409653335, tested as `148b6e8`). PR #106 open, waiting for the merge |
 | `feat/check-extensions` (`93dd8ae`) | Trial about level, -3.8 [-21, +14]. Full SPRT against `148b6e8` running: run 52566927857 |
 
 - A result counts only if the branches above it are accepted. If one is rejected, take it out and
@@ -36,11 +36,14 @@ table in quiescence, continuation history, history-guided reductions.
 - Do not rebase or force-push `feat/check-extensions` before its SPRT has built its engines. The
   workflow finds both commits through that branch.
 
-**Next in search:** stronger late move reductions, less depth for nodes without a hash move, searching
-the hash move before generating the others, more time when the best move keeps changing.
+**NNUE:** the design (#57) is `docs/nnue.md` on `docs/nnue-design`, not pushed yet. Then the data
+generator (#58), `NnueEvaluator` (#60), and training the first network (#59).
 
-**Then:** the NNUE design doc (#57) before the data generator, so that it saves position, score and
-result; one tuning pass of the evaluation; v9 against v8.1 over 1,000 games at 5+0.05; release.
+**Release of v9,** once the search branches are merged: version in `CMakeLists.txt`, `RELEASES` in
+`tools/engines.py`, changelog, README, 1,000 games against v8.1 at 5+0.05, tag.
+
+**Left for later:** stronger late move reductions, less depth for nodes without a hash move, searching
+the hash move before generating the others, more time when the best move keeps changing.
 
 ## Decisions
 
@@ -61,6 +64,11 @@ result; one tuning pass of the evaluation; v9 against v8.1 over 1,000 games at 5
 - **Continuation history makes the search about 5% slower** and is still worth it (+12.6 Elo).
 - **Check extensions get a full SPRT** although the trial was level, because a trial cannot rule out a
   small gain. Without an accepted SPRT they are dropped.
+- **No more work on the hand-written evaluation** (#56 closed), because NNUE replaces it. It stays as
+  the fallback and as the opponent NNUE has to beat.
+- **Vision does not recognise pieces** (#63). It finds the squares that changed and compares them with
+  the legal moves.
+- **All six CI jobs are required on main,** including clang.
 - **`python/` is frozen**, kept but not improved. `tools/` stays in Python. CI has no Python jobs.
 
 ## Areas touched
@@ -73,9 +81,6 @@ result; one tuning pass of the evaluation; v9 against v8.1 over 1,000 games at 5
 
 ## Open questions and known issues
 
-- How much more work does the hand-written evaluation (#56) need, now that NNUE will replace it?
-  Suggested: none, so that the week goes to NNUE and vision.
-- The `clang (ubuntu-latest)` job runs on PRs but is not a required check on main.
 - CI does not run clang-tidy. Only the pre-commit hook does, and it needs `cmake --preset release`.
 - Dependabot alert 31 (moderate, `pillow` in `uv.lock`) is open. No fixed version exists. The flaw
   is in ImageMath, which neither `tools/` nor matplotlib uses.
@@ -101,4 +106,5 @@ Do not try these again without a new reason.
 - **Speed (from earlier work, unverified):** a smaller undo record, profile-guided builds (about 1%),
   PEXT.
 - **Tuning on few positions:** `python/tools/tune.py` overfitted 1,200 positions and lost about 163 Elo
-  (unverified). The new tuner needs far more data and a held-out set.
+  (unverified). Any new training needs far more data and a held-out
+  set.
