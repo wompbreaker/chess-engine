@@ -2,16 +2,18 @@
 
 Engines are entered by name. ``tools/engines.py <tag>`` builds a release from git, so the
 whole history can play in one tournament and show how much each phase added. ``dev`` is
-the working tree's own build.
+the working tree's own build, and ``stockfish-2400`` the installed Stockfish, limited to
+that Elo.
 
     python3 tools/tournament.py                                   # round robin, all versions
     python3 tools/tournament.py --versions v5 v6 v8.1 --games 40 --tc 5+0.05
     python3 tools/tournament.py --gauntlet v8.1 --depth 4         # v8.1 against the rest
     python3 tools/tournament.py --versions v6 v8.1 --sprt 0 5     # two engines, with SPRT
+    python3 tools/tournament.py --versions v8.1 stockfish-2400    # against another engine
     python3 tools/tournament.py make-openings --out <file>        # a new openings file
     python3 tools/tournament.py progression tournaments/*_match_* # chart a chain of matches
     python3 tools/tournament.py plot tournaments/<run>            # redraw a run's charts
-    python3 tools/tournament.py combine <runs> --sprt 0 10 --out <dir>  # join parts of a match
+    python3 tools/tournament.py combine <runs> --out <dir>        # join parts of a match
 
 PGN and the cutechess log go to ``tournaments/<run>/``; the standings printed at the
 end are computed from the PGN with ``stats.py``. They are also charted in
@@ -47,7 +49,15 @@ from typing import Any
 
 import chess
 
-from engines import ENGINES, RELEASES, binary_path, describe, sha256, tree_state
+from engines import (
+    ENGINES,
+    RELEASES,
+    binary_path,
+    describe,
+    sha256,
+    stockfish_elo,
+    tree_state,
+)
 from stats import MatchResult, score_to_elo, sprt_bounds, sprt_llr, sprt_verdict
 from uci import UciProcess
 
@@ -64,16 +74,25 @@ OUTPUT_ROOT = ROOT / "tournaments"
 class Entrant:
     name: str
     command: list[str]
+    options: tuple[str, ...] = ()  # UCI options as name=value
 
     def cutechess_args(self) -> list[str]:
         args = ["-engine", f"name={self.name}", f"cmd={self.command[0]}", "proto=uci"]
-        return args + [f"arg={arg}" for arg in self.command[1:]]
+        args += [f"arg={arg}" for arg in self.command[1:]]
+        return args + [f"option.{option}" for option in self.options]
 
 
 def engine_entrants(names: list[str], engine_dir: Path) -> list[Entrant]:
     entrants = []
     for name in names:
         path = binary_path(name, engine_dir)
+        elo = stockfish_elo(name)
+        if elo is not None:
+            if not path.exists():
+                raise SystemExit("Stockfish is not installed; see its package `stockfish`")
+            limit = ("UCI_LimitStrength=true", f"UCI_Elo={elo}")
+            entrants.append(Entrant(name, [str(path.resolve())], limit))
+            continue
         if not path.exists():
             how = "`make build`" if name == "dev" else "`python3 tools/engines.py <tag>`"
             raise SystemExit(f"missing {path}; build it with {how}")
@@ -275,26 +294,31 @@ def format_report(games: list[tuple[str, str, str]]) -> str:
     table = standings(games)
     ranked = sorted(table.items(), key=lambda item: item[1].score, reverse=True)
     names = [name for name, _ in ranked]
+    width = max([7, *map(len, names)]) + 1
     lines = [f"{len(games)} games", ""]
-    lines.append(f"{'#':>2} {'engine':<8} {'games':>5} {'score':>6}  elo vs field  [95% interval]")
+    lines.append(
+        f"{'#':>2} {'engine':<{width}} {'games':>5} {'score':>6}  elo vs field  [95% interval]"
+    )
     for rank, (name, result) in enumerate(ranked, start=1):
         low, high = result.elo_interval()
         lines.append(
-            f"{rank:>2} {name:<8} {result.games:>5} {result.score:>6.3f}  "
+            f"{rank:>2} {name:<{width}} {result.games:>5} {result.score:>6.3f}  "
             f"{result.elo:+8.1f}      [{low:+.0f}, {high:+.0f}]"
         )
     if len(names) > 2:
         points = head_to_head(games)
         lines += ["", "head to head (points scored by row against column)"]
-        lines.append(" " * 9 + "".join(f"{name:>8}" for name in names))
+        lines.append(" " * (width + 1) + "".join(f"{name:>{width}}" for name in names))
         for row in names:
             cells = []
             for column in names:
                 played = sum(1 for white, black, _ in games if {white, black} == {row, column})
                 cells.append(
-                    f"{'-':>8}" if row == column or not played else f"{points[(row, column)]:>8.1f}"
+                    f"{'-':>{width}}"
+                    if row == column or not played
+                    else f"{points[(row, column)]:>{width}.1f}"
                 )
-            lines.append(f"{row:<9}" + "".join(cells))
+            lines.append(f"{row:<{width}} " + "".join(cells))
     return "\n".join(lines)
 
 
@@ -605,7 +629,7 @@ def combine_command(argv: list[str]) -> int:
         description="Join runs of the same two engines on different openings into one match.",
     )
     parser.add_argument("directories", type=Path, nargs="+", help="the runs to join")
-    parser.add_argument("--sprt", nargs=2, type=float, required=True, metavar=("ELO0", "ELO1"))
+    parser.add_argument("--sprt", nargs=2, type=float, metavar=("ELO0", "ELO1"))
     parser.add_argument("--games", type=int, help="fail unless this many games were finished")
     parser.add_argument("--out", type=Path, required=True, help="a new directory")
     args = parser.parse_args(argv)
@@ -615,15 +639,10 @@ def combine_command(argv: list[str]) -> int:
     candidate = records[0]["engines"][0]["name"]
     result = standings(games).get(candidate, MatchResult())
     forfeits = sum(ending == "forfeit" for *_, ending in read_endings(pgn))
-    report = "\n".join(
-        [
-            format_report(games),
-            "",
-            f"{candidate}: {result}",
-            format_sprt(result, *args.sprt),
-            f"forfeits: {forfeits}",
-        ]
-    )
+    lines = [format_report(games), "", f"{candidate}: {result}"]
+    if args.sprt is not None:
+        lines.append(format_sprt(result, *args.sprt))
+    report = "\n".join([*lines, f"forfeits: {forfeits}"])
     args.out.mkdir(parents=True)
     (args.out / "games.pgn").write_text(pgn, encoding="utf-8")
     record = {"sprt": args.sprt, "parts": records}
@@ -645,7 +664,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         nargs="+",
         default=list(RELEASES),
         metavar="NAME",
-        help="engines under engines/, or 'dev' for the working tree's build",
+        help="engines under engines/, 'dev' for the working tree's build, or 'stockfish-<Elo>'",
     )
     parser.add_argument(
         "--gauntlet", metavar="NAME", help="play this engine against every other entrant only"

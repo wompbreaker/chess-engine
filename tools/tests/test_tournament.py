@@ -13,6 +13,7 @@ import chess
 import pytest
 
 import tournament
+from engines import describe
 from stats import MatchResult
 from uci import UciProcess
 
@@ -163,6 +164,30 @@ def test_run_record_names_the_builds(tmp_path):
         }
     ]
     assert len(record["tools"]["commit"]) == 40
+
+
+def test_stockfish_plays_with_limited_strength(monkeypatch, tmp_path):
+    program = tmp_path / "stockfish"
+    program.write_text("#!/bin/sh\necho Stockfish 17.1\n", encoding="utf-8")
+    monkeypatch.setattr("engines.shutil.which", lambda *_args, **_kwargs: str(program))
+    program.chmod(0o755)
+    [entrant] = tournament.engine_entrants(["stockfish-2400"], tmp_path)
+    assert entrant.cutechess_args() == [
+        "-engine",
+        "name=stockfish-2400",
+        f"cmd={program}",
+        "proto=uci",
+        "option.UCI_LimitStrength=true",
+        "option.UCI_Elo=2400",
+    ]
+    record = describe("stockfish-2400")
+    assert (record["version"], record["elo_limit"]) == ("Stockfish 17.1", 2400)
+
+
+@pytest.mark.parametrize("elo", [1319, 3191])
+def test_stockfish_limits_out_of_range_are_rejected(elo, tmp_path):
+    with pytest.raises(SystemExit, match="1320 to 3190"):
+        tournament.engine_entrants([f"stockfish-{elo}"], tmp_path)
 
 
 # --- Progression --------------------------------------------------------------------------------
