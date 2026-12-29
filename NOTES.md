@@ -2,7 +2,7 @@
 
 Working notes: what is going on, and why things are the way they are. Results with numbers are in
 [CHANGELOG.md](https://github.com/wompbreaker/chess-engine/blob/main/CHANGELOG.md). Last updated
-2026-12-29, 17:35 UTC.
+2026-12-29, 17:41 UTC.
 
 This file is alone on the branch `notes`, which takes direct pushes. It is checked out in its own
 worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to it (ignored in
@@ -19,7 +19,7 @@ worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to i
 
 **Done, on main:** reverse futility and futility pruning, history penalties, late move pruning, hash
 table in quiescence, continuation history, history-guided reductions, aspiration windows (#106), the
-NNUE design (#107).
+NNUE design (#107), the data generator (#108).
 
 **In progress:**
 
@@ -35,17 +35,16 @@ NNUE design (#107).
 - Do not rebase or force-push `feat/check-extensions` before its SPRT has built its engines. The
   workflow finds both commits through that branch.
 
-**NNUE,** each branch built on the one above it:
+**NNUE:**
 
 | Branch | State |
 |---|---|
-| `feat/datagen` (`32db80d`) | The data generator (#58). PR #108 open, all checks pass |
-| `feat/nnue-evaluator` (`6688d1d`) | `NnueEvaluator`, `EvalFile` and `tools/nnue.py` (#60), one commit on top of `32db80d`, not pushed |
+| `feat/nnue-evaluator` (`7157f75`) | `NnueEvaluator`, `EvalFile` and `tools/nnue.py` (#60). PR #109 open |
 
-- Next: merge #108, then `git rebase --onto origin/main 32db80d feat/nnue-evaluator` and open its PR.
-- After the merge of #108, start the full data set: `datagen.yml` with 360,000 games and a new seed (seed
-  1 was the test run). In the test run a runner needed 9 to 16 seconds for 200 games, so this takes up to
-  about 50 minutes and gives about 29 million positions.
+- The full data set is being made: run 52577292080, 360,000 games with seed 2, from `e031dfa`. In the
+  test run (seed 1) a runner needed 9 to 16 seconds for 200 games, so this should take up to about 50
+  minutes and give about 29 million positions. Download the artifact `training-data` before GitHub
+  deletes it, and keep its `run.json` with the network.
 - Then train the first network (#59). #60 stays open until it is compiled in and has passed its SPRT.
 
 **Release of v9,** once the search branches are merged: version in `CMakeLists.txt`, `RELEASES` in
