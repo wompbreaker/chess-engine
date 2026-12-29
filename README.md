@@ -506,9 +506,11 @@ Each release against the one before it, 1000 games at 5+0.05:
 | v7 vs v6 | 1000 | 357 / 307 / 336 | 31% | +7 | [-8, +22] | +1285 ± 44 |
 | v8 vs v7 | 1000 | 319 / 330 / 351 | 33% | -11 | [-26, +4] | +1274 ± 47 |
 | v8.1 vs v8 | 1000 | 350 / 283 / 367 | 28% | -6 | [-23, +12] | +1268 ± 50 |
+| v9 vs v8.1 | 1000 | 942 / 43 / 15 | 4% | +569 | [+526, +623] | +1837 ± 70 |
 
 v5 won all 1000 games against v4, so +800 is the tools' cap rather than a measurement, and
-every later total includes it. The steps after v6 are too small for 1000 games to resolve.
+every later total includes it. The steps from v7 to v8.1 are too small for 1000 games to resolve.
+v9 brought the C++-only search and the neural network.
 
 [results/](results/README.md) has the games, logs and charts, and says which build played
 each match.

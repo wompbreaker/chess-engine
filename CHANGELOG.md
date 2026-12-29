@@ -13,6 +13,9 @@ Development continues in C++ alone, for strength and speed rather than parity wi
 Apart from the neural network, the search changes, the fixes and the use of `go movetime` described
 below, the engine plays as v8.1 did.
 
+v9 scored 96% against v8.1: +569 Elo, 95% interval [+526, +623], after 1,000 games at 5+0.05 (942
+wins, 43 draws, 15 losses). The games are in `results/2026-12-29/`.
+
 ### Stronger search
 - **Reverse futility pruning.** With at most six plies left, a node outside the principal
   variation is cut off when its static evaluation beats beta by 80 centipawns for each ply
