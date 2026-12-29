@@ -2,7 +2,7 @@
 
 Working notes: what is going on, and why things are the way they are. Results with numbers are in
 [CHANGELOG.md](https://github.com/wompbreaker/chess-engine/blob/main/CHANGELOG.md). Last updated
-2026-12-29, 21:38 UTC.
+2026-12-29, 21:47 UTC.
 
 This file is alone on the branch `notes`, which takes direct pushes. It is checked out in its own
 worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to it (ignored in
@@ -20,7 +20,7 @@ worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to i
 **Done, on main:** reverse futility and futility pruning, history penalties, late move pruning, hash
 table in quiescence, continuation history, history-guided reductions, aspiration windows (#106), the
 NNUE design (#107), the data generator (#108), the network evaluation (#109), the training program
-(#110).
+(#110), the first network as the default (#111).
 
 **In progress:**
 
@@ -30,19 +30,19 @@ NNUE design (#107), the data generator (#108), the network evaluation (#109), th
   changelog, then open the PR.
 - After each merge, rebase the next branch: `git rebase --onto origin/main <old parent commit>`.
 
-**NNUE:**
+**NNUE:** the first network is the default on main. It passed its SPRT against the hand-written
+evaluation: +263.3 Elo [+257.0, +269.8] after 15,000 games, run 52594996880. It was trained on Colab at
+`476f19e`, which has the same content as #110, on the data of run 52577292080. The files are in
+`networks/first/`.
 
-| Branch | State |
-|---|---|
-| `feat/nnue-default` (`82d4855`) | The first network, compiled in as the default (#60). Rebased on main. `01f9624` passed its SPRT against `252ac7b` (hand-written evaluation): +263.3 Elo [+257.0, +269.8] after 15,000 games, run 52594996880. PR #111, open |
+**Release of v9** (`chore/release-v9`, `a5c4131`, not pushed): version, `RELEASES`, changelog and README
+are done, and `engines/v9` is built from that commit. Still to do:
 
-- The first network was trained on Colab at `476f19e`, which has the same content as #110, on the
-  data of run 52577292080. The files are in `networks/first/`.
-- Next: merge #111. It closes #59 and #60.
-- #60 stays open until the network is the default on main. Its SPRT has passed.
-
-**Release of v9,** once the search branches are merged: version in `CMakeLists.txt`, `RELEASES` in
-`tools/engines.py`, changelog, README, 1,000 games against v8.1 at 5+0.05, tag.
+1. 1,000 games against v8.1 on the PC at 5+0.05, three at a time, like the earlier releases (at most
+   about 75 minutes). Agree on the time first.
+2. Copy the run to `results/`, extend the progression there and in the README, and put the result in the
+   changelog.
+3. PR, merge, then the tag `v9` on main.
 
 **Left for later:** stronger late move reductions, less depth for nodes without a hash move, searching
 the hash move before generating the others, more time when the best move keeps changing.
