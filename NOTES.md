@@ -2,7 +2,7 @@
 
 Working notes: what is going on, and why things are the way they are. Results with numbers are in
 [CHANGELOG.md](https://github.com/wompbreaker/chess-engine/blob/main/CHANGELOG.md). Last updated
-2026-12-29, 17:23 UTC.
+2026-12-29, 17:35 UTC.
 
 This file is alone on the branch `notes`, which takes direct pushes. It is checked out in its own
 worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to it (ignored in
@@ -18,7 +18,8 @@ worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to i
 ## Status
 
 **Done, on main:** reverse futility and futility pruning, history penalties, late move pruning, hash
-table in quiescence, continuation history, history-guided reductions, aspiration windows (#106).
+table in quiescence, continuation history, history-guided reductions, aspiration windows (#106), the
+NNUE design (#107).
 
 **In progress:**
 
@@ -38,12 +39,14 @@ table in quiescence, continuation history, history-guided reductions, aspiration
 
 | Branch | State |
 |---|---|
-| `docs/nnue-design` | The design (#57), `docs/nnue.md`. PR #107 open, waiting for the merge |
-| `feat/datagen` (`dd24341`) | The data generator (#58), committed but not pushed. The workflow `datagen.yml` has not run on GitHub yet |
+| `feat/datagen` (`32db80d`) | The data generator (#58). PR #108 open, all checks pass |
+| `feat/nnue-evaluator` (`6688d1d`) | `NnueEvaluator`, `EvalFile` and `tools/nnue.py` (#60), one commit on top of `32db80d`, not pushed |
 
-- Next: push `feat/datagen` and open its PR, which plays 2,000 games on the runners. That shows their
-  speed. After the merge, make 240,000 to 360,000 games (20 to 30 million positions).
-- Meanwhile `NnueEvaluator` (#60), then training the first network (#59).
+- Next: merge #108, then `git rebase --onto origin/main 32db80d feat/nnue-evaluator` and open its PR.
+- After the merge of #108, start the full data set: `datagen.yml` with 360,000 games and a new seed (seed
+  1 was the test run). In the test run a runner needed 9 to 16 seconds for 200 games, so this takes up to
+  about 50 minutes and gives about 29 million positions.
+- Then train the first network (#59). #60 stays open until it is compiled in and has passed its SPRT.
 
 **Release of v9,** once the search branches are merged: version in `CMakeLists.txt`, `RELEASES` in
 `tools/engines.py`, changelog, README, 1,000 games against v8.1 at 5+0.05, tag.
@@ -80,6 +83,11 @@ the hash move before generating the others, more time when the best move keeps c
   position with 1,500 or more was won by the side ahead.
 - **A self-play game depends only on seed, number and node limit,** so runners share one seed with
   separate ranges of games. A new data set needs a new seed.
+- **The hand-written evaluation stays the default** until a trained network passes its SPRT. Compiling a
+  network into the binary comes with that network, because there is no file to compile in before.
+- **Only the NNUE output layer uses AVX2 intrinsics.** The accumulator updates are plain loops that the
+  compilers vectorise. There is no NEON version; other CPUs use the plain one.
+- **`EvalFile` makes a new `Searcher`,** because the hash table holds scores of the old evaluation.
 - **Vision does not recognise pieces** (#63). It finds the squares that changed and compares them with
   the legal moves.
 - **All six CI jobs are required on main,** including clang.
@@ -92,6 +100,7 @@ the hash move before generating the others, more time when the best move keeps c
 - `src/search/tt.hpp`: `prefetch`, which has a separate code path for MSVC.
 - `tests/test_search.cpp`, `tests/test_uci.cpp`, `README.md`: pinned node counts.
 - `.github/workflows/sprt.yml`, `tools/tournament.py combine`: SPRTs on GitHub.
+- `src/eval/nnue*`, `src/uci/engine.*`, `tools/nnue.py`: the neural network evaluation.
 - `src/datagen/`, `tools/datagen.py`, `.github/workflows/datagen.yml`: training data.
 
 ## Open questions and known issues
