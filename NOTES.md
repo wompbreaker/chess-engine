@@ -2,7 +2,7 @@
 
 Working notes: what is going on, and why things are the way they are. Results with numbers are in
 [CHANGELOG.md](https://github.com/wompbreaker/chess-engine/blob/main/CHANGELOG.md). Last updated
-2026-12-29, 22:00 UTC.
+2026-12-29, 22:53 UTC.
 
 This file is alone on the branch `notes`, which takes direct pushes. It is checked out in its own
 worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to it (ignored in
@@ -20,7 +20,8 @@ worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to i
 **Done, on main:** reverse futility and futility pruning, history penalties, late move pruning, hash
 table in quiescence, continuation history, history-guided reductions, aspiration windows (#106), the
 NNUE design (#107), the data generator (#108), the network evaluation (#109), the training program
-(#110), the first network as the default (#111).
+(#110), the first network as the default (#111),
+matches against Stockfish (#112).
 
 **In progress:**
 
@@ -35,18 +36,16 @@ evaluation: +263.3 Elo [+257.0, +269.8] after 15,000 games, run 52594996880. It 
 `476f19e`, which has the same content as #110, on the data of run 52577292080. The files are in
 `networks/first/`.
 
-**Release of v9** (`chore/release-v9`, `a5c4131`, not pushed): version, `RELEASES`, changelog and README
-are done, and `engines/v9` is built from that commit. Still to do:
+**Release of v9** (`chore/release-v9`, `6c44aeb`, not pushed): v9 beat v8.1 by +569 Elo [+526, +623]
+in 1,000 games at 5+0.05 on the PC. Version, changelog, README, `results/` and the progression are done.
+Still to do: the rating against Stockfish, PR, merge, then the tag `v9` on main. The tag must build the
+binary with checksum `36bcbfec`, which played the match.
 
-1. Running since 2026-12-29, 21:55 UTC: 1,000 games against v8.1 on the PC at 5+0.05, three at a time, like the earlier releases (about
-   an hour).
-2. Copy the run to `results/`, extend the progression there and in the README, and put the result in the
-   changelog.
-3. PR, merge, then the tag `v9` on main.
+**Matches against Stockfish** (#112, workflow `stockfish.yml`):
 
-**Matches against Stockfish** (`feat/stockfish-matches`, `8acc12e`, not pushed, worktree
-`chess-engine-stockfish`): `stockfish-<Elo>` as an entrant and the workflow `stockfish.yml`. It can only be
-started by hand once it is on main. Plan: a quick run at 10+0.1 to find the right limits, then 120+1.
+- At 10+0.1, run 52626107322, 200 games each: 61% against 2800, 44% against 3000, 22% against 3190. That
+  is about 2,900 to 3,000.
+- At 120+1 against 2900, 3000, 3100 and 3190: run 52628857094, started 2026-12-29, 22:36 UTC.
 
 **Left for later:** stronger late move reductions, less depth for nodes without a hash move, searching
 the hash move before generating the others, more time when the best move keeps changing.
