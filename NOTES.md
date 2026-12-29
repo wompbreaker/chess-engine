@@ -2,7 +2,7 @@
 
 Working notes: what is going on, and why things are the way they are. Results with numbers are in
 [CHANGELOG.md](https://github.com/wompbreaker/chess-engine/blob/main/CHANGELOG.md). Last updated
-2026-12-29, 00:20 UTC.
+2026-12-29, 16:40 UTC.
 
 This file is alone on the branch `notes`, which takes direct pushes. It is checked out in its own
 worktree, and `NOTES.md` in the other worktrees is a link to it (ignored in `.git/info/exclude`).
@@ -10,7 +10,8 @@ worktree, and `NOTES.md` in the other worktrees is a link to it (ignored in `.gi
 ## Goal
 
 - Make v9 clearly stronger and faster than v8.1. Search first (#54), then evaluation (#56).
-- After v9, NNUE (#57 to #60) is the suggested focus of v10. Recommended, not explicitly confirmed.
+- Finish the project by about 2027-01-05: the hand-written evaluation, then NNUE (#57 to #60), then
+  vision (#61 to #65).
 - The matches from v3.5 to v8.1 are data for a master's thesis.
 
 ## Status
@@ -22,9 +23,9 @@ table in quiescence, continuation history.
 
 | Branch | State |
 |---|---|
-| `feat/history-reductions` (`b27989c`) | SPRT accepted, +10.3 [+6, +15] (run 52400884502, tested as `ba7868c`). Rebased onto main locally, result in the changelog, all checks pass. To do: push, PR |
-| `feat/aspiration-windows` (`148b6e8`) | Trial +31.7 [+14, +50]. Full SPRT running: run 52409653335 |
-| `feat/check-extensions` (`93dd8ae`) | Trial about level, -3.8 [-21, +14] (run 52409680630). To do: full SPRT if aspiration windows are accepted |
+| `feat/history-reductions` (`b27989c`) | SPRT accepted, +10.3 [+6, +15] (run 52400884502, tested as `ba7868c`). PR open, waiting for the merge |
+| `feat/aspiration-windows` (`148b6e8`) | SPRT accepted, +32.2 [+28, +37], 5639 wins, 5108 draws, 4253 losses (run 52409653335, saved in `tournaments/`). To do after the merge above: rebase, changelog, PR |
+| `feat/check-extensions` (`93dd8ae`) | Trial about level, -3.8 [-21, +14] (run 52409680630). To do: start the full SPRT against `148b6e8` |
 
 - A result counts only if the branches above it are accepted. If one is rejected, take it out and
   test the ones after it again.
@@ -73,8 +74,8 @@ result; one tuning pass of the evaluation; v9 against v8.1 over 1,000 games at 5
 
 ## Open questions and known issues
 
-- Does the thesis need a strong hand-written evaluation, and when is it due? This decides how much
-  time goes into #56 before NNUE.
+- How much more work does the hand-written evaluation (#56) need, now that NNUE will replace it?
+  Suggested: none, so that the week goes to NNUE and vision.
 - The `clang (ubuntu-latest)` job runs on PRs but is not a required check on main.
 - CI does not run clang-tidy. Only the pre-commit hook does, and it needs `cmake --preset release`.
 - Dependabot alert 31 (moderate, `pillow` in `uv.lock`) is open. No fixed version exists. The flaw
