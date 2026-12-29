@@ -248,6 +248,8 @@ src/
 
 tests/             GoogleTest unit tests
 
+docs/nnue.md       Design of the neural network evaluation
+
 data/
   perft_*.epd      Perft positions with expected node counts
   mates.epd        Forced-mate positions with their solutions
