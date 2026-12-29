@@ -2,7 +2,7 @@
 
 Working notes: what is going on, and why things are the way they are. Results with numbers are in
 [CHANGELOG.md](https://github.com/wompbreaker/chess-engine/blob/main/CHANGELOG.md). Last updated
-2026-12-29, 17:30 UTC.
+2026-12-29, 17:23 UTC.
 
 This file is alone on the branch `notes`, which takes direct pushes. It is checked out in its own
 worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to it (ignored in
@@ -18,17 +18,14 @@ worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to i
 ## Status
 
 **Done, on main:** reverse futility and futility pruning, history penalties, late move pruning, hash
-table in quiescence, continuation history, history-guided reductions.
+table in quiescence, continuation history, history-guided reductions, aspiration windows (#106).
 
-**In progress.** Each branch is built on the one above it, so merge them in this order:
+**In progress:**
 
 | Branch | State |
 |---|---|
-| `feat/aspiration-windows` (`e38960e`) | SPRT accepted, +32.2 [+28, +37] (run 52409653335, tested as `148b6e8`). PR #106 open, waiting for the merge |
 | `feat/check-extensions` (`93dd8ae`) | Trial about level, -3.8 [-21, +14]. Full SPRT against `148b6e8` running: run 52566927857 |
 
-- A result counts only if the branches above it are accepted. If one is rejected, take it out and
-  test the ones after it again.
 - After an accepted SPRT: save the run in a new folder in `tournaments/`, put the result in the
   changelog, then open the PR.
 - After each merge, rebase the next branch: `git rebase --onto origin/main <old parent commit>`. The
@@ -37,8 +34,16 @@ table in quiescence, continuation history, history-guided reductions.
 - Do not rebase or force-push `feat/check-extensions` before its SPRT has built its engines. The
   workflow finds both commits through that branch.
 
-**NNUE:** the design (#57) is `docs/nnue.md` on `docs/nnue-design`, not pushed yet. Then the data
-generator (#58), `NnueEvaluator` (#60), and training the first network (#59).
+**NNUE,** each branch built on the one above it:
+
+| Branch | State |
+|---|---|
+| `docs/nnue-design` | The design (#57), `docs/nnue.md`. PR #107 open, waiting for the merge |
+| `feat/datagen` (`dd24341`) | The data generator (#58), committed but not pushed. The workflow `datagen.yml` has not run on GitHub yet |
+
+- Next: push `feat/datagen` and open its PR, which plays 2,000 games on the runners. That shows their
+  speed. After the merge, make 240,000 to 360,000 games (20 to 30 million positions).
+- Meanwhile `NnueEvaluator` (#60), then training the first network (#59).
 
 **Release of v9,** once the search branches are merged: version in `CMakeLists.txt`, `RELEASES` in
 `tools/engines.py`, changelog, README, 1,000 games against v8.1 at 5+0.05, tag.
@@ -71,6 +76,10 @@ the hash move before generating the others, more time when the best move keeps c
   entirely this project's work. Public data from stronger engines is an option for a later one.
 - **Data comes from GitHub runners and training runs on Google Colab** with bullet. The PC cannot stay
   on for it, and AMD does not support its RX 6600 for the tools bullet needs.
+- **Self-play games end early** at 2,000 centipawns for four plies in a row. In 700 games, every
+  position with 1,500 or more was won by the side ahead.
+- **A self-play game depends only on seed, number and node limit,** so runners share one seed with
+  separate ranges of games. A new data set needs a new seed.
 - **Vision does not recognise pieces** (#63). It finds the squares that changed and compares them with
   the legal moves.
 - **All six CI jobs are required on main,** including clang.
@@ -83,6 +92,7 @@ the hash move before generating the others, more time when the best move keeps c
 - `src/search/tt.hpp`: `prefetch`, which has a separate code path for MSVC.
 - `tests/test_search.cpp`, `tests/test_uci.cpp`, `README.md`: pinned node counts.
 - `.github/workflows/sprt.yml`, `tools/tournament.py combine`: SPRTs on GitHub.
+- `src/datagen/`, `tools/datagen.py`, `.github/workflows/datagen.yml`: training data.
 
 ## Open questions and known issues
 
