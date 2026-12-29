@@ -36,7 +36,8 @@ const char* const BENCH_POSITIONS[] = {
     "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10",
 };
 
-// The value of `EvalFile` that selects the hand-written evaluation.
+// The values of `EvalFile` that select the compiled-in network and the hand-written evaluation.
+constexpr const char* BUILT_IN = "built-in";
 constexpr const char* CLASSICAL = "classical";
 
 void print_line(const std::string& text)
@@ -119,6 +120,7 @@ int depth_argument(const std::vector<std::string>& args, int fallback)
 
 UciEngine::UciEngine(Writer write)
     : write_raw_(write ? std::move(write) : Writer(print_line)),
+      network_(nnue::built_in_network()),
       evaluator_(make_evaluator()),
       searcher_(std::make_unique<Searcher>(*evaluator_, hash_mb_))
 {
@@ -214,7 +216,7 @@ void UciEngine::cmd_uci()
     write("option name Move Overhead type spin default 10 min 0 max 5000");
     write("option name Ponder type check default false");
     write("option name Clear Hash type button");
-    write(std::string("option name EvalFile type string default ") + CLASSICAL);
+    write(std::string("option name EvalFile type string default ") + BUILT_IN);
     write("uciok");
 }
 
@@ -269,7 +271,11 @@ void UciEngine::select_evaluation(const std::string& file)
 {
     stop_search();
     std::shared_ptr<const nnue::Network> network;
-    if (file != CLASSICAL)
+    if (file == BUILT_IN)
+    {
+        network = nnue::built_in_network();
+    }
+    else if (file != CLASSICAL)
     {
         try
         {

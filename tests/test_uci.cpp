@@ -73,7 +73,7 @@ TEST(Uci, HandshakeListsTheOptions)
     EXPECT_TRUE(out.has_prefix("id name chess-engine "));
     EXPECT_TRUE(out.has_prefix("option name Hash type spin default 16 min 1 max 1024"));
     EXPECT_TRUE(out.has_prefix("option name Ponder type check default false"));
-    EXPECT_TRUE(out.has_prefix("option name EvalFile type string default classical"));
+    EXPECT_TRUE(out.has_prefix("option name EvalFile type string default built-in"));
     EXPECT_EQ(out.lines().back(), "uciok");
 }
 
@@ -111,7 +111,7 @@ TEST(Uci, BenchNodeCountIsUnchanged)
     Capture out;
     UciEngine engine(out.writer());
     engine.handle("bench");
-    EXPECT_TRUE(out.has_prefix("bench depth 4 nodes 7226 ")) << out.lines().at(4);
+    EXPECT_TRUE(out.has_prefix("bench depth 4 nodes 9291 ")) << out.lines().at(4);
 }
 
 TEST(Uci, EvalFileKeepsTheEvaluationWhenItCannotLoad)
@@ -125,7 +125,7 @@ TEST(Uci, EvalFileKeepsTheEvaluationWhenItCannotLoad)
     EXPECT_EQ(lines[0],
               "info string EvalFile 'no/such file.nnue': cannot open the file; "
               "keeping the current evaluation");
-    EXPECT_EQ(lines[1], "score 14 cp (side to move)");
+    EXPECT_EQ(lines[1], "score 26 cp (side to move)");
 }
 
 TEST(Uci, InfiniteSearchHoldsBestmoveUntilStop)

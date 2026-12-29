@@ -52,7 +52,27 @@ check_ipo_supported(RESULT CE_IPO_SUPPORTED OUTPUT CE_IPO_ERROR LANGUAGES CXX)
 
 find_package(Threads REQUIRED)
 
+# The default evaluation: its file as a C++ array, because no standard way to embed one exists yet.
+set(CE_NETWORK ${CMAKE_CURRENT_SOURCE_DIR}/networks/first/first.nnue)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CE_NETWORK})
+file(READ ${CE_NETWORK} CE_NETWORK_BYTES HEX)
+string(REPEAT "." 64 CE_LINE)
+string(REGEX REPLACE "(${CE_LINE})" "\\1\n" CE_NETWORK_BYTES "${CE_NETWORK_BYTES}")
+string(REGEX REPLACE "([0-9a-f][0-9a-f])" "0x\\1," CE_NETWORK_BYTES "${CE_NETWORK_BYTES}")
+file(CONFIGURE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/built_in_network.cpp @ONLY CONTENT [[
+#include <cstdint>
+#include <span>
+
+namespace ce::nnue
+{
+static constexpr std::uint8_t BYTES[] = {@CE_NETWORK_BYTES@};
+extern const std::span<const std::uint8_t> BUILT_IN_FILE;
+constinit const std::span<const std::uint8_t> BUILT_IN_FILE{BYTES};
+}  // namespace ce::nnue
+]])
+
 add_library(chess_core STATIC
+  ${CMAKE_CURRENT_BINARY_DIR}/built_in_network.cpp
   src/types.cpp
   src/text.cpp
   src/magic.cpp

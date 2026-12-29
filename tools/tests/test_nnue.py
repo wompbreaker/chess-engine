@@ -21,6 +21,14 @@ def test_header_describes_the_payload():
     assert network[24:32] == fnv1a(payload).to_bytes(8, "little")
 
 
+def test_the_scale_is_in_the_header():
+    payload = bytes(PAYLOAD_SIZE)
+    assert pack(payload, 240)[16:18] == (240).to_bytes(2, "little")
+    for scale in (0, 1001):
+        with pytest.raises(ValueError, match="scale"):
+            pack(payload, scale)
+
+
 def test_checksum_matches_the_published_test_vectors():
     assert fnv1a(b"") == 0xCBF29CE484222325
     assert fnv1a(b"foobar") == 0x85944171F73967E8
