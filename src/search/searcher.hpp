@@ -1,7 +1,8 @@
 /**
  * @file searcher.hpp
- * @brief Iterative-deepening negamax with a transposition table, quiescence search, futility and
- * reverse futility pruning, null-move pruning, late move pruning and late move reductions.
+ * @brief Iterative-deepening negamax with aspiration windows, a transposition table, quiescence
+ * search, futility and reverse futility pruning, null-move pruning, late move pruning and late move
+ * reductions.
  *
  * Node limits are exact, stop signals belong to one search, and an aborted search puts the
  * caller's position back as it was.
@@ -42,6 +43,8 @@ public:
     int hashfull() const { return tt_.hashfull(); }
 
 private:
+    // One iteration, starting with a narrow window around the previous score.
+    int search_root(Position& pos, int depth, int previous);
     int negamax(Position& pos, int depth, int alpha, int beta, int ply);
     int quiescence(Position& pos, int alpha, int beta, int ply);
     bool can_use_null_move(const Position& pos, int depth, int beta, int ply, bool is_pv,

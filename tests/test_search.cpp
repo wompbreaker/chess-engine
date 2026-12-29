@@ -215,6 +215,17 @@ TEST(Search, FindsMateInOne)
     EXPECT_EQ(mate_distance_in_moves(result.score), 1);
 }
 
+// The score jumps from about 14 pawns to a mate, far outside the window around the last score.
+TEST(Search, AspirationWindowWidensToAMateScore)
+{
+    const char* fen = "8/4k1P1/2p5/2P3Pp/1RP5/4p3/6K1/5n2 w - - 0 1";
+    EXPECT_FALSE(is_mate_score(search(fen, depth(5)).score));
+    const auto result = search(fen, depth(6));
+    EXPECT_EQ(move_to_uci(result.best_move), "g7g8q");
+    ASSERT_TRUE(is_mate_score(result.score));
+    EXPECT_EQ(mate_distance_in_moves(result.score), 2);
+}
+
 TEST(Search, NodeLimitIsExactAndPositionIsRestored)
 {
     ClassicalEvaluator evaluator;

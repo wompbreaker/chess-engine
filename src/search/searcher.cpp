@@ -41,6 +41,12 @@ constexpr int LATE_MOVE_BASE = 8;
 // Marks a position in check, which has no static evaluation.
 constexpr int NO_EVALUATION = INF;
 
+// Aspiration windows: the first depth, the distance from the previous score to each bound, and the
+// distance from which a bound is dropped instead of moved.
+constexpr int ASPIRATION_MIN_DEPTH = 5;
+constexpr int ASPIRATION_MARGIN = 20;
+constexpr int ASPIRATION_MARGIN_MAX = 800;
+
 constexpr std::uint64_t NODES_PER_CLOCK_CHECK = 2048;
 constexpr int FIFTY_MOVES = 100;  // in plies
 
@@ -257,7 +263,7 @@ SearchResult Searcher::search(Position& pos, const SearchLimits& limits,
         int score;
         try
         {
-            score = negamax(pos, depth, -INF, INF, 0);
+            score = search_root(pos, depth, result.score);
         }
         catch (const SearchAborted&)
         {
@@ -294,6 +300,37 @@ SearchResult Searcher::search(Position& pos, const SearchLimits& limits,
     result.nodes = nodes_;
     result.time = time_->elapsed();
     return result;
+}
+
+int Searcher::search_root(Position& pos, int depth, int previous)
+{
+    // Shallow scores still jump around, and a mate score is no guide to the next one.
+    if (depth < ASPIRATION_MIN_DEPTH || is_mate_score(previous))
+    {
+        return negamax(pos, depth, -INF, INF, 0);
+    }
+    int margin = ASPIRATION_MARGIN;
+    int alpha = previous - margin;
+    int beta = previous + margin;
+    while (true)
+    {
+        const int score = negamax(pos, depth, alpha, beta, 0);
+        if (alpha < score && score < beta)
+        {
+            return score;
+        }
+        // Outside the window the score is only a bound, so widen that side and search again.
+        margin *= 2;
+        const bool unlimited = margin > ASPIRATION_MARGIN_MAX || is_mate_score(score);
+        if (score <= alpha)
+        {
+            alpha = unlimited ? -INF : score - margin;
+        }
+        else
+        {
+            beta = unlimited ? INF : score + margin;
+        }
+    }
 }
 
 bool Searcher::can_use_null_move(const Position& pos, int depth, int beta, int ply, bool is_pv,
