@@ -2,10 +2,11 @@
 
 Working notes: what is going on, and why things are the way they are. Results with numbers are in
 [CHANGELOG.md](https://github.com/wompbreaker/chess-engine/blob/main/CHANGELOG.md). Last updated
-2026-12-29, 17:10 UTC.
+2026-12-29, 17:30 UTC.
 
 This file is alone on the branch `notes`, which takes direct pushes. It is checked out in its own
-worktree, and `NOTES.md` in the other worktrees is a link to it (ignored in `.git/info/exclude`).
+worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to it (ignored in
+`.git/info/exclude`). All other work happens in the main folder.
 
 ## Goal
 
@@ -66,6 +67,10 @@ the hash move before generating the others, more time when the best move keeps c
   small gain. Without an accepted SPRT they are dropped.
 - **No more work on the hand-written evaluation** (#56 closed), because NNUE replaces it. It stays as
   the fallback and as the opponent NNUE has to beat.
+- **The first network** is small (128) and learns only from this engine's own games, so that it is
+  entirely this project's work. Public data from stronger engines is an option for a later one.
+- **Data comes from GitHub runners and training runs on Google Colab** with bullet. The PC cannot stay
+  on for it, and AMD does not support its RX 6600 for the tools bullet needs.
 - **Vision does not recognise pieces** (#63). It finds the squares that changed and compares them with
   the legal moves.
 - **All six CI jobs are required on main,** including clang.
