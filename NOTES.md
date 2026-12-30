@@ -2,7 +2,7 @@
 
 Working notes: what is going on, and why things are the way they are. Results with numbers are in
 [CHANGELOG.md](https://github.com/wompbreaker/chess-engine/blob/main/CHANGELOG.md). Last updated
-2026-12-29, 22:53 UTC.
+2026-12-30, 08:44 UTC.
 
 This file is alone on the branch `notes`, which takes direct pushes. It is checked out in its own
 worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to it (ignored in
@@ -36,16 +36,19 @@ evaluation: +263.3 Elo [+257.0, +269.8] after 15,000 games, run 52594996880. It 
 `476f19e`, which has the same content as #110, on the data of run 52577292080. The files are in
 `networks/first/`.
 
-**Release of v9** (`chore/release-v9`, `6c44aeb`, PR #113): v9 beat v8.1 by +569 Elo [+526, +623]
-in 1,000 games at 5+0.05 on the PC. Version, changelog, README, `results/` and the progression are done.
-Still to do: the rating against Stockfish, merge, then the tag `v9` on main. The tag must build the
+**Release of v9** (`chore/release-v9`, `f45b04a`, PR #113): v9 beat v8.1 by +569 Elo [+526, +623]
+in 1,000 games at 5+0.05 on the PC. Version, changelog, README, `results/`, the progression and
+the rating against Stockfish are done. `f45b04a` is committed but not pushed.
+Still to do: push, wait for CI, merge, then the tag `v9` on main. The tag must build the
 binary with checksum `36bcbfec`, which played the match.
 
 **Matches against Stockfish** (#112, workflow `stockfish.yml`):
 
 - At 10+0.1, run 52626107322, 200 games each: 61% against 2800, 44% against 3000, 22% against 3190. That
   is about 2,900 to 3,000.
-- At 120+1 against 2900, 3000, 3100 and 3190: run 52628857094, started 2026-12-29, 22:36 UTC.
+- At 120+1, run 52628857094, 200 games each: 67.5% against 2900, 53.5% against 3000, 36% against 3100,
+  23.3% against 3190. One rating fitted to all: about 3010, 95% interval [2990, 3030]. The games are in
+  `results/2026-12-29/`. The run played `39ccf9f`, which differs from v9 only in the version number.
 
 **Left for later:** stronger late move reductions, less depth for nodes without a hash move, searching
 the hash move before generating the others, more time when the best move keeps changing.
