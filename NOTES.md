@@ -2,7 +2,7 @@
 
 Working notes: what is going on, and why things are the way they are. Results with numbers are in
 [CHANGELOG.md](https://github.com/wompbreaker/chess-engine/blob/main/CHANGELOG.md). Last updated
-2026-12-30, 08:44 UTC.
+2026-12-30, 08:48 UTC.
 
 This file is alone on the branch `notes`, which takes direct pushes. It is checked out in its own
 worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to it (ignored in
@@ -21,7 +21,7 @@ worktree, `chess-engine-notes`, and `NOTES.md` in the main folder is a link to i
 table in quiescence, continuation history, history-guided reductions, aspiration windows (#106), the
 NNUE design (#107), the data generator (#108), the network evaluation (#109), the training program
 (#110), the first network as the default (#111),
-matches against Stockfish (#112).
+matches against Stockfish (#112), the release of v9 (#113).
 
 **In progress:**
 
@@ -36,11 +36,9 @@ evaluation: +263.3 Elo [+257.0, +269.8] after 15,000 games, run 52594996880. It 
 `476f19e`, which has the same content as #110, on the data of run 52577292080. The files are in
 `networks/first/`.
 
-**Release of v9** (`chore/release-v9`, `f45b04a`, PR #113): v9 beat v8.1 by +569 Elo [+526, +623]
-in 1,000 games at 5+0.05 on the PC. Version, changelog, README, `results/`, the progression and
-the rating against Stockfish are done. `f45b04a` is committed but not pushed.
-Still to do: push, wait for CI, merge, then the tag `v9` on main. The tag must build the
-binary with checksum `36bcbfec`, which played the match.
+**Release of v9** (#113, merged as `9f46d3b`): v9 beat v8.1 by +569 Elo [+526, +623] in 1,000 games
+at 5+0.05 on the PC. A build of `9f46d3b` has checksum `36bcbfec`, the binary that played the match.
+Still to do: the tag `v9` on `9f46d3b`.
 
 **Matches against Stockfish** (#112, workflow `stockfish.yml`):
 
