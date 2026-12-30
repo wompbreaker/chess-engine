@@ -1,0 +1,325 @@
+{
+  "sprt": null,
+  "parts": [
+    {
+      "started": "2026-12-29T22:37:16+0000",
+      "engines": [
+        {
+          "name": "candidate",
+          "sha256": "6325c5dd3482cce3d8b92ebe44aa3a9cc13280da286aeabcd56a821c9fdeae60",
+          "build": {
+            "ref": "39ccf9fe6e39e8da4ebfcc00cfa64c1375930611",
+            "commit": "39ccf9fe6e39e8da4ebfcc00cfa64c1375930611",
+            "compiler": "GNU 15.2.0",
+            "build_type": "Release",
+            "sha256": "6325c5dd3482cce3d8b92ebe44aa3a9cc13280da286aeabcd56a821c9fdeae60"
+          }
+        },
+        {
+          "name": "stockfish-3100",
+          "sha256": "250ff9c3548d06b06616356b01972230607469c95fb187e262f7044c4f6cfbe9",
+          "version": "Stockfish 17.1 by the Stockfish developers (see AUTHORS file)",
+          "elo_limit": 3100
+        }
+      ],
+      "tools": {
+        "commit": "39ccf9fe6e39e8da4ebfcc00cfa64c1375930611",
+        "modified": false
+      },
+      "openings": {
+        "file": "openings_0.epd",
+        "sha256": "34b34248a9f9b58c81f80004d9dc8bb93fe08b55a65e612f22e12ab223debcb9"
+      },
+      "cutechess": "cutechess-cli 1.5.1",
+      "machine": {
+        "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "threads": 4,
+        "system": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43"
+      },
+      "command": [
+        "/home/runner/work/_temp/cutechess/squashfs-root/usr/bin/cutechess-cli",
+        "-engine",
+        "name=candidate",
+        "cmd=/home/runner/work/chess-engine/chess-engine/engines/candidate/chess-engine",
+        "proto=uci",
+        "-engine",
+        "name=stockfish-3100",
+        "cmd=/usr/games/stockfish",
+        "proto=uci",
+        "option.UCI_LimitStrength=true",
+        "option.UCI_Elo=3100",
+        "-each",
+        "proto=uci",
+        "option.Hash=16",
+        "tc=120+1",
+        "-tournament",
+        "round-robin",
+        "-games",
+        "2",
+        "-rounds",
+        "25",
+        "-repeat",
+        "-concurrency",
+        "2",
+        "-recover",
+        "-openings",
+        "file=/home/runner/work/_temp/openings_0.epd",
+        "format=epd",
+        "order=sequential",
+        "-srand",
+        "1",
+        "-maxmoves",
+        "200",
+        "-draw",
+        "movenumber=40",
+        "movecount=8",
+        "score=10",
+        "-resign",
+        "movecount=4",
+        "score=1000",
+        "-pgnout",
+        "/home/runner/work/chess-engine/chess-engine/tournaments/2026-12-29_223716_match_candidate-vs-stockfish-3100_tc120+1/games.pgn"
+      ]
+    },
+    {
+      "started": "2026-12-29T22:37:19+0000",
+      "engines": [
+        {
+          "name": "candidate",
+          "sha256": "6325c5dd3482cce3d8b92ebe44aa3a9cc13280da286aeabcd56a821c9fdeae60",
+          "build": {
+            "ref": "39ccf9fe6e39e8da4ebfcc00cfa64c1375930611",
+            "commit": "39ccf9fe6e39e8da4ebfcc00cfa64c1375930611",
+            "compiler": "GNU 15.2.0",
+            "build_type": "Release",
+            "sha256": "6325c5dd3482cce3d8b92ebe44aa3a9cc13280da286aeabcd56a821c9fdeae60"
+          }
+        },
+        {
+          "name": "stockfish-3100",
+          "sha256": "250ff9c3548d06b06616356b01972230607469c95fb187e262f7044c4f6cfbe9",
+          "version": "Stockfish 17.1 by the Stockfish developers (see AUTHORS file)",
+          "elo_limit": 3100
+        }
+      ],
+      "tools": {
+        "commit": "39ccf9fe6e39e8da4ebfcc00cfa64c1375930611",
+        "modified": false
+      },
+      "openings": {
+        "file": "openings_1.epd",
+        "sha256": "24dcc259b008580ba584b6f0048f30a1595901ac86903a1fdfdef5b53006a6e2"
+      },
+      "cutechess": "cutechess-cli 1.5.1",
+      "machine": {
+        "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "threads": 4,
+        "system": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43"
+      },
+      "command": [
+        "/home/runner/work/_temp/cutechess/squashfs-root/usr/bin/cutechess-cli",
+        "-engine",
+        "name=candidate",
+        "cmd=/home/runner/work/chess-engine/chess-engine/engines/candidate/chess-engine",
+        "proto=uci",
+        "-engine",
+        "name=stockfish-3100",
+        "cmd=/usr/games/stockfish",
+        "proto=uci",
+        "option.UCI_LimitStrength=true",
+        "option.UCI_Elo=3100",
+        "-each",
+        "proto=uci",
+        "option.Hash=16",
+        "tc=120+1",
+        "-tournament",
+        "round-robin",
+        "-games",
+        "2",
+        "-rounds",
+        "25",
+        "-repeat",
+        "-concurrency",
+        "2",
+        "-recover",
+        "-openings",
+        "file=/home/runner/work/_temp/openings_1.epd",
+        "format=epd",
+        "order=sequential",
+        "-srand",
+        "1",
+        "-maxmoves",
+        "200",
+        "-draw",
+        "movenumber=40",
+        "movecount=8",
+        "score=10",
+        "-resign",
+        "movecount=4",
+        "score=1000",
+        "-pgnout",
+        "/home/runner/work/chess-engine/chess-engine/tournaments/2026-12-29_223719_match_candidate-vs-stockfish-3100_tc120+1/games.pgn"
+      ]
+    },
+    {
+      "started": "2026-12-29T22:37:16+0000",
+      "engines": [
+        {
+          "name": "candidate",
+          "sha256": "6325c5dd3482cce3d8b92ebe44aa3a9cc13280da286aeabcd56a821c9fdeae60",
+          "build": {
+            "ref": "39ccf9fe6e39e8da4ebfcc00cfa64c1375930611",
+            "commit": "39ccf9fe6e39e8da4ebfcc00cfa64c1375930611",
+            "compiler": "GNU 15.2.0",
+            "build_type": "Release",
+            "sha256": "6325c5dd3482cce3d8b92ebe44aa3a9cc13280da286aeabcd56a821c9fdeae60"
+          }
+        },
+        {
+          "name": "stockfish-3100",
+          "sha256": "250ff9c3548d06b06616356b01972230607469c95fb187e262f7044c4f6cfbe9",
+          "version": "Stockfish 17.1 by the Stockfish developers (see AUTHORS file)",
+          "elo_limit": 3100
+        }
+      ],
+      "tools": {
+        "commit": "39ccf9fe6e39e8da4ebfcc00cfa64c1375930611",
+        "modified": false
+      },
+      "openings": {
+        "file": "openings_2.epd",
+        "sha256": "93c77e6fb15a184d011ebb5606a038cf35ec4d6cbb9a494f33d8647c515406bd"
+      },
+      "cutechess": "cutechess-cli 1.5.1",
+      "machine": {
+        "cpu": "AMD EPYC 9V45 96-Core Processor",
+        "threads": 4,
+        "system": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43"
+      },
+      "command": [
+        "/home/runner/work/_temp/cutechess/squashfs-root/usr/bin/cutechess-cli",
+        "-engine",
+        "name=candidate",
+        "cmd=/home/runner/work/chess-engine/chess-engine/engines/candidate/chess-engine",
+        "proto=uci",
+        "-engine",
+        "name=stockfish-3100",
+        "cmd=/usr/games/stockfish",
+        "proto=uci",
+        "option.UCI_LimitStrength=true",
+        "option.UCI_Elo=3100",
+        "-each",
+        "proto=uci",
+        "option.Hash=16",
+        "tc=120+1",
+        "-tournament",
+        "round-robin",
+        "-games",
+        "2",
+        "-rounds",
+        "25",
+        "-repeat",
+        "-concurrency",
+        "2",
+        "-recover",
+        "-openings",
+        "file=/home/runner/work/_temp/openings_2.epd",
+        "format=epd",
+        "order=sequential",
+        "-srand",
+        "1",
+        "-maxmoves",
+        "200",
+        "-draw",
+        "movenumber=40",
+        "movecount=8",
+        "score=10",
+        "-resign",
+        "movecount=4",
+        "score=1000",
+        "-pgnout",
+        "/home/runner/work/chess-engine/chess-engine/tournaments/2026-12-29_223716_match_candidate-vs-stockfish-3100_tc120+1/games.pgn"
+      ]
+    },
+    {
+      "started": "2026-12-29T22:37:18+0000",
+      "engines": [
+        {
+          "name": "candidate",
+          "sha256": "6325c5dd3482cce3d8b92ebe44aa3a9cc13280da286aeabcd56a821c9fdeae60",
+          "build": {
+            "ref": "39ccf9fe6e39e8da4ebfcc00cfa64c1375930611",
+            "commit": "39ccf9fe6e39e8da4ebfcc00cfa64c1375930611",
+            "compiler": "GNU 15.2.0",
+            "build_type": "Release",
+            "sha256": "6325c5dd3482cce3d8b92ebe44aa3a9cc13280da286aeabcd56a821c9fdeae60"
+          }
+        },
+        {
+          "name": "stockfish-3100",
+          "sha256": "250ff9c3548d06b06616356b01972230607469c95fb187e262f7044c4f6cfbe9",
+          "version": "Stockfish 17.1 by the Stockfish developers (see AUTHORS file)",
+          "elo_limit": 3100
+        }
+      ],
+      "tools": {
+        "commit": "39ccf9fe6e39e8da4ebfcc00cfa64c1375930611",
+        "modified": false
+      },
+      "openings": {
+        "file": "openings_3.epd",
+        "sha256": "dee505a9378e1364765f0f079b9966f4525799496328566ca4c7475d5fffb29f"
+      },
+      "cutechess": "cutechess-cli 1.5.1",
+      "machine": {
+        "cpu": "AMD EPYC 9V74 80-Core Processor",
+        "threads": 4,
+        "system": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43"
+      },
+      "command": [
+        "/home/runner/work/_temp/cutechess/squashfs-root/usr/bin/cutechess-cli",
+        "-engine",
+        "name=candidate",
+        "cmd=/home/runner/work/chess-engine/chess-engine/engines/candidate/chess-engine",
+        "proto=uci",
+        "-engine",
+        "name=stockfish-3100",
+        "cmd=/usr/games/stockfish",
+        "proto=uci",
+        "option.UCI_LimitStrength=true",
+        "option.UCI_Elo=3100",
+        "-each",
+        "proto=uci",
+        "option.Hash=16",
+        "tc=120+1",
+        "-tournament",
+        "round-robin",
+        "-games",
+        "2",
+        "-rounds",
+        "25",
+        "-repeat",
+        "-concurrency",
+        "2",
+        "-recover",
+        "-openings",
+        "file=/home/runner/work/_temp/openings_3.epd",
+        "format=epd",
+        "order=sequential",
+        "-srand",
+        "1",
+        "-maxmoves",
+        "200",
+        "-draw",
+        "movenumber=40",
+        "movecount=8",
+        "score=10",
+        "-resign",
+        "movecount=4",
+        "score=1000",
+        "-pgnout",
+        "/home/runner/work/chess-engine/chess-engine/tournaments/2026-12-29_223718_match_candidate-vs-stockfish-3100_tc120+1/games.pgn"
+      ]
+    }
+  ]
+}

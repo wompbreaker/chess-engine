@@ -1,0 +1,8 @@
+200 games
+
+ # engine          games  score  elo vs field  [95% interval]
+ 1 stockfish-3190    200  0.767    +207.5      [+166, +255]
+ 2 candidate         200  0.233    -207.5      [-255, -166]
+
+candidate: 18W 125L 57D  score 0.233  elo -207.5 [-255.2, -165.9]
+forfeits: 0

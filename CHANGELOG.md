@@ -16,6 +16,10 @@ below, the engine plays as v8.1 did.
 v9 scored 96% against v8.1: +569 Elo, 95% interval [+526, +623], after 1,000 games at 5+0.05 (942
 wins, 43 draws, 15 losses). The games are in `results/2026-12-29/`.
 
+Against Stockfish 17.1 with limited strength, v9 rates about 3010 Elo, 95% interval [2990, 3030],
+after 800 games at 120+1 against the limits 2900, 3000, 3100 and 3190. The limits are approximate
+CCRL Blitz ratings, and the interval covers only the luck of the games.
+
 ### Stronger search
 - **Reverse futility pruning.** With at most six plies left, a node outside the principal
   variation is cut off when its static evaluation beats beta by 80 centipawns for each ply

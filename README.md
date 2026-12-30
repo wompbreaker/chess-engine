@@ -512,6 +512,19 @@ v5 won all 1000 games against v4, so +800 is the tools' cap rather than a measur
 every later total includes it. The steps from v7 to v8.1 are too small for 1000 games to resolve.
 v9 brought the C++-only search and the neural network.
 
+Against Stockfish 17.1 with limited strength, at 120+1, v9 rates **about 3010 Elo**, 95% interval
+[2990, 3030]:
+
+| Stockfish limit | Games | W / D / L | Score | Elo difference | 95% interval |
+|---|---:|---:|---:|---:|---:|
+| 2900 | 200 | 115 / 40 / 45 | 67.5% | +127 | [+84, +175] |
+| 3000 | 200 | 83 / 48 / 69 | 53.5% | +24 | [-18, +67] |
+| 3100 | 200 | 47 / 50 / 103 | 36.0% | -100 | [-145, -58] |
+| 3190 | 200 | 18 / 57 / 125 | 23.3% | -208 | [-255, -166] |
+
+This is one rating fitted to all four matches. The interval covers only the luck of the games, not
+how accurate Stockfish's limits are.
+
 [results/](results/README.md) has the games, logs and charts, and says which build played
 each match.
 
