@@ -38,7 +38,7 @@ evaluation: +263.3 Elo [+257.0, +269.8] after 15,000 games, run 52594996880. It 
 
 **Release of v9** (#113, merged as `9f46d3b`): v9 beat v8.1 by +569 Elo [+526, +623] in 1,000 games
 at 5+0.05 on the PC. A build of `9f46d3b` has checksum `36bcbfec`, the binary that played the match.
-Still to do: the tag `v9` on `9f46d3b`.
+The tag `v9` is on `9f46d3b`, so the release is finished.
 
 **Matches against Stockfish** (#112, workflow `stockfish.yml`):
 
