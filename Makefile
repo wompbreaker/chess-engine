@@ -41,7 +41,7 @@ perft: build
 
 # The working tree against the last release: build that once with tools/engines.py
 tournament: build
-	uv run python tools/tournament.py --versions dev v8.1
+	uv run python tools/tournament.py --versions dev v9
 
 format:
 	uv run pre-commit run clang-format --all-files

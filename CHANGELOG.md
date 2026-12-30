@@ -7,11 +7,18 @@ why it was needed, and how it was verified.
 
 ---
 
-## [Unreleased] — C++ only
+## [v9] — C++ only, with a neural network
 
 Development continues in C++ alone, for strength and speed rather than parity with Python.
 Apart from the neural network, the search changes, the fixes and the use of `go movetime` described
 below, the engine plays as v8.1 did.
+
+v9 scored 96% against v8.1: +569 Elo, 95% interval [+526, +623], after 1,000 games at 5+0.05 (942
+wins, 43 draws, 15 losses). The games are in `results/2026-12-29/`.
+
+Against Stockfish 17.1 with limited strength, v9 rates about 3010 Elo, 95% interval [2990, 3030],
+after 800 games at 120+1 against the limits 2900, 3000, 3100 and 3190. The limits are approximate
+CCRL Blitz ratings, and the interval covers only the luck of the games.
 
 ### Stronger search
 - **Reverse futility pruning.** With at most six plies left, a node outside the principal
@@ -170,11 +177,12 @@ below, the engine plays as v8.1 did.
   1,975 positions and an untrained network, that error matches the one from the engine's own scores.
 
 ### Verified
-- 648 searches at depths 4 and 8, on positions from match games with their move histories and
-  on the mate suite, gave the same output as the v8.1 binary (scores, nodes and lines). Bench
-  is still 28,499 nodes, at the same speed.
-- All 31 C++ tests pass in the release, ASan with UBSan, and ThreadSanitizer builds, with no
-  compiler warnings. The mate suite is 24/24, and perft agrees with python-chess.
+- Before the search changes, 648 searches at depths 4 and 8, on positions from match games with
+  their move histories and on the mate suite, gave the same output as the v8.1 binary (scores,
+  nodes and lines). Bench was still 28,499 nodes, at the same speed.
+- All 62 C++ tests pass in the release, Clang, ASan with UBSan, and ThreadSanitizer builds, and
+  perft agrees with python-chess. The mate suite is 23/24 at depth 4 and 24/24 at depth 8: the
+  pruning and the network find one mate in two later than v8.1 did.
 - The Python engine passes all its tests from `python/`, including the slow ones.
 
 ---

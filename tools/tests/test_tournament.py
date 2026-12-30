@@ -133,9 +133,9 @@ def test_draw_plots(tmp_path):
 @pytest.mark.parametrize(
     ("argv", "expected"),
     [
-        ([], "roundrobin_v3.5-to-v8.1_tc10+0.1"),
+        ([], "roundrobin_v3.5-to-v9_tc10+0.1"),
         (["--versions", "v8.1", "v5", "v6"], "roundrobin_v5+v6+v8.1_tc10+0.1"),
-        (["--gauntlet", "v8.1", "--depth", "5"], "gauntlet_v8.1-vs-v3.5-to-v8_depth5"),
+        (["--gauntlet", "v9", "--depth", "5"], "gauntlet_v9-vs-v3.5-to-v8.1_depth5"),
         (["--versions", "v8.1", "v6", "--sprt", "0", "5"], "sprt_v8.1-vs-v6_tc10+0.1"),
         (["--versions", "dev", "v8.1"], "match_dev-vs-v8.1_tc10+0.1"),
         (["--versions", "dev", "v8", "v8.1"], "roundrobin_v8+v8.1+dev_tc10+0.1"),

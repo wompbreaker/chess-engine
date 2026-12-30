@@ -1,0 +1,8 @@
+200 games
+
+ # engine          games  score  elo vs field  [95% interval]
+ 1 stockfish-3100    200  0.640    +100.0      [+58, +145]
+ 2 candidate         200  0.360    -100.0      [-145, -58]
+
+candidate: 47W 103L 50D  score 0.360  elo -100.0 [-144.5, -58.4]
+forfeits: 0
